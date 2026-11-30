@@ -39,7 +39,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 126308,
@@ -61,7 +64,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 76331,
@@ -83,7 +90,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 76331,
@@ -105,7 +116,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 65494,
@@ -127,7 +142,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -149,7 +167,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 1399,
@@ -171,7 +193,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 1399,
@@ -193,7 +220,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 69478,
@@ -215,7 +247,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 1399,
@@ -237,7 +274,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 1399,
@@ -259,7 +301,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 1396,
@@ -281,7 +328,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1396,
@@ -303,7 +354,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1407,
@@ -325,7 +380,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 1104,
@@ -347,7 +407,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -369,7 +432,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -391,7 +457,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -413,7 +482,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1398,
@@ -435,7 +507,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1973,
@@ -457,7 +533,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            18,
+            80
+          ]
         },
         {
           "id": 4607,
@@ -479,7 +560,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            9648,
+            10759,
+            18
+          ]
         },
         {
           "id": 1398,
@@ -501,7 +587,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 688,
@@ -523,7 +613,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 688,
@@ -545,7 +638,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 688,
@@ -567,7 +663,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 688,
@@ -589,7 +688,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 3050,
@@ -611,7 +713,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 3050,
@@ -633,7 +738,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 549,
@@ -655,7 +763,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 4588,
@@ -677,7 +789,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 194,
@@ -699,7 +814,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 206,
@@ -721,7 +839,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35,
+            80
+          ]
         },
         {
           "id": 4396,
@@ -743,7 +866,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            35,
+            18,
+            10765
+          ]
         },
         {
           "id": 732,
@@ -765,7 +893,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 1448,
@@ -787,7 +919,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 4223,
@@ -809,7 +944,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 3828,
@@ -831,7 +970,11 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 954,
@@ -853,7 +996,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 492,
@@ -875,7 +1023,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 5021,
@@ -897,7 +1048,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 4357,
@@ -919,7 +1073,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            80,
+            18
+          ]
         },
         {
           "id": 10083,
@@ -941,7 +1100,12 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            18,
+            9648
+          ]
         },
         {
           "id": 11515,
@@ -963,7 +1127,10 @@ export const tvAwardsData = {
           "award": "Outstanding Drama Series",
           "position": 1,
           "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -1002,7 +1169,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 136315,
@@ -1024,7 +1195,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 97546,
@@ -1046,7 +1221,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 97546,
@@ -1068,7 +1247,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 61662,
@@ -1090,7 +1273,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 67070,
@@ -1112,7 +1298,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 70796,
@@ -1134,7 +1324,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 2947,
@@ -1156,7 +1350,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10768
+          ]
         },
         {
           "id": 2947,
@@ -1178,7 +1376,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10768
+          ]
         },
         {
           "id": 2947,
@@ -1200,7 +1402,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10768
+          ]
         },
         {
           "id": 1421,
@@ -1222,7 +1428,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1421,
@@ -1244,7 +1453,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1421,
@@ -1266,7 +1478,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1421,
@@ -1288,7 +1503,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1421,
@@ -1310,7 +1528,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4608,
@@ -1332,7 +1553,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4608,
@@ -1354,7 +1578,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4608,
@@ -1376,7 +1603,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2316,
@@ -1398,7 +1628,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2140,
@@ -1420,7 +1653,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4589,
@@ -1442,7 +1678,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1668,
@@ -1464,7 +1703,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 105,
@@ -1486,7 +1728,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 4454,
@@ -1508,7 +1754,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1480,
@@ -1530,7 +1779,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 3452,
@@ -1552,7 +1805,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10751
+          ]
         },
         {
           "id": 1400,
@@ -1574,7 +1831,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 3219,
@@ -1596,7 +1856,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 141,
@@ -1618,7 +1881,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4500,
@@ -1640,7 +1906,12 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18,
+            10751
+          ]
         },
         {
           "id": 1678,
@@ -1662,7 +1933,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1759,
@@ -1684,7 +1958,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10751
+          ]
         },
         {
           "id": 2251,
@@ -1706,7 +1984,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 2962,
@@ -1728,7 +2010,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 918,
@@ -1750,7 +2035,12 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            10768,
+            18,
+            35
+          ]
         },
         {
           "id": 1922,
@@ -1772,7 +2062,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 7626,
@@ -1794,7 +2087,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10751
+          ]
         },
         {
           "id": 2132,
@@ -1816,7 +2113,10 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2730,
@@ -1838,7 +2138,11 @@ export const tvAwardsData = {
           "award": "Outstanding Comedy Series",
           "position": 1,
           "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series"
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10751
+          ]
         }
       ]
     },
@@ -1877,7 +2181,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 154385,
@@ -1899,7 +2206,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 111803,
@@ -1921,7 +2232,12 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            35,
+            18,
+            9648
+          ]
         },
         {
           "id": 87739,
@@ -1943,7 +2259,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 79788,
@@ -1965,7 +2284,13 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18,
+            80,
+            10765,
+            9648
+          ]
         },
         {
           "id": 87108,
@@ -1987,7 +2312,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 64513,
@@ -2009,7 +2337,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 66292,
@@ -2031,7 +2363,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 64513,
@@ -2053,7 +2388,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 61585,
@@ -2075,7 +2414,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 60622,
@@ -2097,7 +2439,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 43016,
@@ -2119,7 +2465,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            37,
+            18
+          ]
         },
         {
           "id": 33907,
@@ -2141,7 +2491,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 16997,
@@ -2163,7 +2516,12 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18,
+            10759,
+            10768
+          ]
         },
         {
           "id": 15114,
@@ -2185,7 +2543,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 13291,
@@ -2207,7 +2568,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 11245,
@@ -2229,7 +2593,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 2432,
@@ -2251,7 +2619,12 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            10765,
+            9648,
+            80
+          ]
         },
         {
           "id": 4613,
@@ -2273,7 +2646,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 21276,
@@ -2295,7 +2672,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 14531,
@@ -2317,7 +2697,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 3556,
@@ -2339,7 +2723,11 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            10759,
+            18
+          ]
         },
         {
           "id": 2583,
@@ -2361,7 +2749,12 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 3591,
@@ -2383,7 +2776,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 13555,
@@ -2405,7 +2801,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 15986,
@@ -2427,7 +2826,10 @@ export const tvAwardsData = {
           "award": "Outstanding Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series"
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -2466,7 +2868,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            10759,
+            16
+          ]
         },
         {
           "id": 456,
@@ -2488,7 +2894,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35
+          ]
         },
         {
           "id": 94605,
@@ -2510,7 +2920,12 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            10759,
+            10765
+          ]
         },
         {
           "id": 89456,
@@ -2532,7 +2947,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            10759,
+            16
+          ]
         },
         {
           "id": 60625,
@@ -2554,7 +2973,13 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35,
+            10765,
+            10759
+          ]
         },
         {
           "id": 60625,
@@ -2576,7 +3001,13 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35,
+            10765,
+            10759
+          ]
         },
         {
           "id": 32726,
@@ -2598,7 +3029,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35
+          ]
         },
         {
           "id": 10283,
@@ -2620,7 +3055,12 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            35,
+            10759,
+            16
+          ]
         },
         {
           "id": 61617,
@@ -2642,7 +3082,14 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            9648,
+            10765,
+            16,
+            10751,
+            35
+          ]
         },
         {
           "id": 2190,
@@ -2664,7 +3111,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            35,
+            16
+          ]
         },
         {
           "id": 615,
@@ -2686,7 +3137,12 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35,
+            10765
+          ]
         },
         {
           "id": 246,
@@ -2708,7 +3164,12 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            10759,
+            10765
+          ]
         },
         {
           "id": 2723,
@@ -2730,7 +3191,12 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            10765,
+            10759,
+            16
+          ]
         },
         {
           "id": 615,
@@ -2752,7 +3218,12 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35,
+            10765
+          ]
         },
         {
           "id": 2122,
@@ -2774,7 +3245,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35
+          ]
         },
         {
           "id": 2228,
@@ -2796,7 +3271,14 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35,
+            10751,
+            10765,
+            10762
+          ]
         },
         {
           "id": 2098,
@@ -2818,7 +3300,13 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            10759,
+            16,
+            18,
+            9648
+          ]
         },
         {
           "id": 456,
@@ -2840,7 +3328,11 @@ export const tvAwardsData = {
           "award": "Outstanding Animated Program",
           "position": 1,
           "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program"
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "genreIds": [
+            16,
+            35
+          ]
         }
       ]
     },
@@ -2879,7 +3371,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 76331,
@@ -2901,7 +3397,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 94997,
@@ -2923,7 +3423,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 76331,
@@ -2945,7 +3450,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 65494,
@@ -2967,7 +3476,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -2989,7 +3501,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 46533,
@@ -3011,7 +3527,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 69478,
@@ -3033,7 +3553,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 65494,
@@ -3055,7 +3580,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 62560,
@@ -3077,7 +3605,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 61463,
@@ -3099,7 +3631,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1396,
@@ -3121,7 +3656,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1407,
@@ -3143,7 +3682,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 1407,
@@ -3165,7 +3709,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 1621,
@@ -3187,7 +3736,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1104,
@@ -3209,7 +3762,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -3231,7 +3787,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -3253,7 +3812,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1416,
@@ -3275,7 +3837,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 4607,
@@ -3297,7 +3862,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            9648,
+            10759,
+            18
+          ]
         },
         {
           "id": 3750,
@@ -3319,7 +3889,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1973,
@@ -3341,7 +3914,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            18,
+            80
+          ]
         },
         {
           "id": 1414,
@@ -3363,7 +3941,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            10759
+          ]
         },
         {
           "id": 1274,
@@ -3385,7 +3968,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 688,
@@ -3407,7 +3993,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1398,
@@ -3429,7 +4018,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 3050,
@@ -3451,7 +4044,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 4087,
@@ -3473,7 +4069,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            9648,
+            10765,
+            80
+          ]
         },
         {
           "id": 4266,
@@ -3495,7 +4096,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1920,
@@ -3517,7 +4121,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 484,
@@ -3539,7 +4147,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            9648,
+            80,
+            18
+          ]
         },
         {
           "id": 492,
@@ -3561,7 +4174,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Drama",
           "position": 1,
           "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series"
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -3600,7 +4216,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 136315,
@@ -3622,7 +4242,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 125935,
@@ -3644,7 +4268,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 124101,
@@ -3666,7 +4293,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 61662,
@@ -3688,7 +4319,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 67070,
@@ -3710,7 +4344,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 81290,
@@ -3732,7 +4370,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 70796,
@@ -3754,7 +4396,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 65495,
@@ -3776,7 +4422,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 61744,
@@ -3798,7 +4448,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 61406,
@@ -3820,7 +4474,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 48891,
@@ -3842,7 +4500,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            80
+          ]
         },
         {
           "id": 42282,
@@ -3864,7 +4526,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 1421,
@@ -3886,7 +4552,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1417,
@@ -3908,7 +4577,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 4608,
@@ -3930,7 +4603,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2693,
@@ -3952,7 +4628,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4626,
@@ -3974,7 +4653,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 693,
@@ -3996,7 +4679,12 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            9648,
+            18,
+            35
+          ]
         },
         {
           "id": 2996,
@@ -4018,7 +4706,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4546,
@@ -4040,7 +4731,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 105,
@@ -4062,7 +4756,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 1480,
@@ -4084,7 +4782,11 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 1400,
@@ -4106,7 +4808,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 141,
@@ -4128,7 +4833,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1922,
@@ -4150,7 +4858,10 @@ export const tvAwardsData = {
           "award": "Best Television Series – Musical or Comedy",
           "position": 1,
           "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series"
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "genreIds": [
+            35
+          ]
         }
       ]
     },
@@ -4189,7 +4900,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 154385,
@@ -4211,7 +4925,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 111803,
@@ -4233,7 +4951,12 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            35,
+            18,
+            9648
+          ]
         },
         {
           "id": 80039,
@@ -4255,7 +4978,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 87739,
@@ -4277,7 +5004,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 87108,
@@ -4299,7 +5029,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 66292,
@@ -4321,7 +5054,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 64513,
@@ -4343,7 +5079,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 61697,
@@ -4365,7 +5105,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 60622,
@@ -4387,7 +5130,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 33907,
@@ -4409,7 +5156,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 41693,
@@ -4431,7 +5181,12 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18,
+            80,
+            10768
+          ]
         },
         {
           "id": 15114,
@@ -4453,7 +5208,10 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 11245,
@@ -4475,7 +5233,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 4613,
@@ -4497,7 +5259,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 41692,
@@ -4519,7 +5285,11 @@ export const tvAwardsData = {
           "award": "Best Limited or Anthology Series",
           "position": 1,
           "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series"
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "genreIds": [
+            18,
+            37
+          ]
         }
       ]
     },
@@ -4558,7 +5328,13 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            16,
+            35,
+            10751,
+            10762
+          ]
         },
         {
           "id": 136315,
@@ -4580,7 +5356,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 95215,
@@ -4602,7 +5382,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 95396,
@@ -4624,7 +5408,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            9648,
+            10765
+          ]
         },
         {
           "id": 83867,
@@ -4646,7 +5435,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            10765,
+            10759,
+            10768
+          ]
         },
         {
           "id": 199318,
@@ -4668,7 +5462,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 201124,
@@ -4690,7 +5488,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 110695,
@@ -4712,7 +5514,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 124101,
@@ -4734,7 +5540,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 133342,
@@ -4756,7 +5566,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 97546,
@@ -4778,7 +5592,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 102619,
@@ -4800,7 +5618,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 90705,
@@ -4822,7 +5643,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 87108,
@@ -4844,7 +5668,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -4866,7 +5693,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 67070,
@@ -4888,7 +5719,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 79788,
@@ -4910,7 +5745,13 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            80,
+            10765,
+            9648
+          ]
         },
         {
           "id": 79084,
@@ -4932,7 +5773,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 73107,
@@ -4954,7 +5798,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            80,
+            18
+          ]
         },
         {
           "id": 72750,
@@ -4976,7 +5825,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 60059,
@@ -4998,7 +5851,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 69478,
@@ -5020,7 +5877,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 65495,
@@ -5042,7 +5904,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 62560,
@@ -5064,7 +5930,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 54344,
@@ -5086,7 +5956,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            10765,
+            18
+          ]
         },
         {
           "id": 60622,
@@ -5108,7 +5982,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 46533,
@@ -5130,7 +6008,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1396,
@@ -5152,7 +6034,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 42009,
@@ -5174,7 +6060,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            10765,
+            18,
+            9648
+          ]
         },
         {
           "id": 1424,
@@ -5196,7 +6087,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            35,
+            80
+          ]
         },
         {
           "id": 17611,
@@ -5218,7 +6114,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 121,
@@ -5240,7 +6139,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            10759,
+            10765
+          ]
         },
         {
           "id": 4385,
@@ -5262,7 +6166,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            10763,
+            35
+          ]
         },
         {
           "id": 19885,
@@ -5284,7 +6192,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 16208,
@@ -5306,7 +6219,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 246,
@@ -5328,7 +6245,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            16,
+            10759,
+            10765
+          ]
         },
         {
           "id": 14951,
@@ -5350,7 +6272,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            99,
+            10751
+          ]
         },
         {
           "id": 1685,
@@ -5372,7 +6298,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            10764
+          ]
         },
         {
           "id": 4556,
@@ -5394,7 +6323,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 78,
@@ -5416,7 +6348,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            99
+          ]
         },
         {
           "id": 47432,
@@ -5438,7 +6374,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            99
+          ]
         },
         {
           "id": 1438,
@@ -5460,7 +6399,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1406,
@@ -5482,7 +6425,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            37,
+            80,
+            18
+          ]
         },
         {
           "id": 10029,
@@ -5504,7 +6452,12 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            35,
+            99,
+            18
+          ]
         },
         {
           "id": 278,
@@ -5526,7 +6479,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            10763,
+            99
+          ]
         },
         {
           "id": 21276,
@@ -5548,7 +6505,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1398,
@@ -5570,7 +6530,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 688,
@@ -5592,7 +6556,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 2153,
@@ -5614,7 +6581,13 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            16,
+            35,
+            10762,
+            10751
+          ]
         },
         {
           "id": 9554,
@@ -5636,7 +6609,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            99
+          ]
         },
         {
           "id": 3050,
@@ -5658,7 +6634,10 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1480,
@@ -5680,7 +6659,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 1920,
@@ -5702,7 +6685,11 @@ export const tvAwardsData = {
           "award": "George Foster Peabody Award",
           "position": 1,
           "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television"
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "genreIds": [
+            18,
+            9648
+          ]
         }
       ]
     },
@@ -5741,7 +6728,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 194764,
@@ -5763,7 +6754,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 124101,
@@ -5785,7 +6780,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 100088,
@@ -5807,7 +6806,10 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -5829,7 +6831,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 136315,
@@ -5851,7 +6857,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 154385,
@@ -5873,7 +6883,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 120998,
@@ -5895,7 +6909,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            80,
+            9648
+          ]
         },
         {
           "id": 60059,
@@ -5917,7 +6935,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 95396,
@@ -5939,7 +6961,12 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            9648,
+            10765
+          ]
         },
         {
           "id": 110382,
@@ -5961,7 +6988,10 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 111803,
@@ -5983,7 +7013,12 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            35,
+            18,
+            9648
+          ]
         },
         {
           "id": 76331,
@@ -6005,7 +7040,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 115004,
@@ -6027,7 +7066,12 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 87739,
@@ -6049,7 +7093,10 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 82856,
@@ -6071,7 +7118,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            10765,
+            10759
+          ]
         },
         {
           "id": 87108,
@@ -6093,7 +7144,10 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 79788,
@@ -6115,7 +7169,13 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            80,
+            10765,
+            9648
+          ]
         },
         {
           "id": 65495,
@@ -6137,7 +7197,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 46533,
@@ -6159,7 +7223,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 66732,
@@ -6181,7 +7249,12 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            10759,
+            9648,
+            10765
+          ]
         },
         {
           "id": 1104,
@@ -6203,7 +7276,10 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1396,
@@ -6225,7 +7301,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1438,
@@ -6247,7 +7327,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1398,
@@ -6269,7 +7353,11 @@ export const tvAwardsData = {
           "award": "AFI Television Program of the Year",
           "position": 1,
           "ceremonyId": "afi_tv",
-          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year"
+          "ceremonyName": "American Film Institute (AFI) – TV Programs of the Year",
+          "genreIds": [
+            80,
+            18
+          ]
         }
       ]
     },
@@ -6308,7 +7396,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 131488,
@@ -6330,7 +7421,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 126167,
@@ -6352,7 +7446,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 103913,
@@ -6374,7 +7472,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 87508,
@@ -6396,7 +7497,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80
+          ]
         },
         {
           "id": 75666,
@@ -6418,7 +7522,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 71446,
@@ -6440,7 +7548,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 60563,
@@ -6462,7 +7574,12 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 62681,
@@ -6484,7 +7601,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 11726,
@@ -6506,7 +7626,13 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 46511,
@@ -6528,7 +7654,14 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            9648,
+            18,
+            35,
+            10765,
+            10759
+          ]
         },
         {
           "id": 46616,
@@ -6550,7 +7683,12 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            9648,
+            10765,
+            18
+          ]
         },
         {
           "id": 37363,
@@ -6572,7 +7710,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            18
+          ]
         },
         {
           "id": 32940,
@@ -6594,7 +7736,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 17340,
@@ -6616,7 +7762,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 61912,
@@ -6638,7 +7787,12 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 2973,
@@ -6660,7 +7814,13 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648,
+            10765
+          ]
         },
         {
           "id": 2973,
@@ -6682,7 +7842,13 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648,
+            10765
+          ]
         },
         {
           "id": 2873,
@@ -6704,7 +7870,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 54151,
@@ -6726,7 +7896,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 11924,
@@ -6748,7 +7921,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Drama Series",
           "position": 1,
           "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series"
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         }
       ]
     },
@@ -6787,7 +7964,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            80
+          ]
         },
         {
           "id": 76148,
@@ -6809,7 +7990,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 81356,
@@ -6831,7 +8016,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 64165,
@@ -6853,7 +8042,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 95121,
@@ -6875,7 +8068,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 75608,
@@ -6897,7 +8093,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 63032,
@@ -6919,7 +8118,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 50116,
@@ -6941,7 +8143,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 56817,
@@ -6963,7 +8168,11 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35,
+            10751
+          ]
         },
         {
           "id": 39491,
@@ -6985,7 +8194,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 31243,
@@ -7007,7 +8219,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2490,
@@ -7029,7 +8244,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 380,
@@ -7051,7 +8269,10 @@ export const tvAwardsData = {
           "award": "International Emmy for Best Comedy Series",
           "position": 1,
           "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series"
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "genreIds": [
+            35
+          ]
         }
       ]
     },
@@ -7090,7 +8311,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 41889,
@@ -7112,7 +8337,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 199318,
@@ -7134,7 +8362,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 101797,
@@ -7156,7 +8388,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35,
+            10751
+          ]
         },
         {
           "id": 75789,
@@ -7178,7 +8415,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 87108,
@@ -7200,7 +8442,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 74577,
@@ -7222,7 +8467,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            35,
+            18,
+            80
+          ]
         },
         {
           "id": 72750,
@@ -7244,7 +8494,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 60574,
@@ -7266,7 +8520,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 61244,
@@ -7288,7 +8546,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 61697,
@@ -7310,7 +8573,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 61244,
@@ -7332,7 +8598,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 1427,
@@ -7354,7 +8625,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 47801,
@@ -7376,7 +8652,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 41211,
@@ -7398,7 +8678,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 19885,
@@ -7420,7 +8704,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 31295,
@@ -7442,7 +8731,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            10765,
+            18,
+            35
+          ]
         },
         {
           "id": 7263,
@@ -7464,7 +8758,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 17340,
@@ -7486,7 +8785,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 17340,
@@ -7508,7 +8810,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 121,
@@ -7530,7 +8835,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10759,
+            10765
+          ]
         },
         {
           "id": 57243,
@@ -7552,7 +8862,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            10759,
+            18,
+            10765
+          ]
         },
         {
           "id": 16532,
@@ -7574,7 +8889,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            80,
+            99
+          ]
         },
         {
           "id": 4046,
@@ -7596,7 +8916,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18,
+            10759,
+            80
+          ]
         },
         {
           "id": 35,
@@ -7618,7 +8943,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 3476,
@@ -7640,7 +8969,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 492,
@@ -7662,7 +8996,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series"
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -7701,7 +9038,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 76148,
@@ -7723,7 +9063,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 67804,
@@ -7745,7 +9089,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 61746,
@@ -7767,7 +9114,14 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35,
+            9648,
+            80,
+            10765,
+            18
+          ]
         },
         {
           "id": 80459,
@@ -7789,7 +9143,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 83657,
@@ -7811,7 +9168,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 70596,
@@ -7833,7 +9193,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 67468,
@@ -7855,7 +9218,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 62557,
@@ -7877,7 +9243,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 61828,
@@ -7899,7 +9268,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 33829,
@@ -7921,7 +9293,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 38210,
@@ -7943,7 +9318,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4507,
@@ -7965,7 +9343,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2490,
@@ -7987,7 +9368,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 815,
@@ -8009,7 +9393,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2996,
@@ -8031,7 +9418,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 903,
@@ -8053,7 +9443,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 1813,
@@ -8075,7 +9468,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 4493,
@@ -8097,7 +9493,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 7246,
@@ -8119,7 +9518,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 72,
@@ -8141,7 +9543,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2207,
@@ -8163,7 +9568,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Scripted Comedy",
           "position": 1,
           "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy"
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "genreIds": [
+            35
+          ]
         }
       ]
     },
@@ -8202,7 +9610,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 155500,
@@ -8224,7 +9636,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 126116,
@@ -8246,7 +9661,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 102619,
@@ -8268,7 +9687,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 87108,
@@ -8290,7 +9712,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 72787,
@@ -8312,7 +9737,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 71754,
@@ -8334,7 +9762,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 67716,
@@ -8356,7 +9788,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 44641,
@@ -8378,7 +9814,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 73605,
@@ -8400,7 +9839,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 46746,
@@ -8422,7 +9865,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 42174,
@@ -8444,7 +9890,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 34603,
@@ -8466,7 +9915,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 7460,
@@ -8488,7 +9940,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 47494,
@@ -8510,7 +9966,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 4043,
@@ -8532,7 +9991,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best Mini-Series",
           "position": 1,
           "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series"
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "genreIds": [
+            9648,
+            18,
+            80
+          ]
         }
       ]
     },
@@ -8571,7 +10035,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 113988,
@@ -8593,7 +10060,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 80039,
@@ -8615,7 +10086,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 81355,
@@ -8637,7 +10112,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -8659,7 +10137,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 69478,
@@ -8681,7 +10163,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 64513,
@@ -8703,7 +10190,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 61406,
@@ -8725,7 +10216,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 46648,
@@ -8747,7 +10242,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 1396,
@@ -8769,7 +10268,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 42282,
@@ -8791,7 +10294,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 42445,
@@ -8813,7 +10320,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 32368,
@@ -8835,7 +10345,12 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            80,
+            9648,
+            18
+          ]
         },
         {
           "id": 1104,
@@ -8857,7 +10372,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -8879,7 +10397,10 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1639,
@@ -8901,7 +10422,11 @@ export const tvAwardsData = {
           "award": "BAFTA TV Award for Best International Programme",
           "position": 1,
           "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme"
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "genreIds": [
+            10765,
+            18
+          ]
         }
       ]
     },
@@ -8940,7 +10465,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 155243,
@@ -8962,7 +10492,11 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            9648
+          ]
         },
         {
           "id": 101797,
@@ -8984,7 +10518,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18,
+            35,
+            10751
+          ]
         },
         {
           "id": 75789,
@@ -9006,7 +10545,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 93166,
@@ -9028,7 +10572,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 75789,
@@ -9050,7 +10599,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 74577,
@@ -9072,7 +10626,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            35,
+            18,
+            80
+          ]
         },
         {
           "id": 61244,
@@ -9094,7 +10653,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 62620,
@@ -9116,7 +10680,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            9648,
+            80,
+            18
+          ]
         },
         {
           "id": 43982,
@@ -9138,7 +10707,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 60574,
@@ -9160,7 +10734,11 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 44037,
@@ -9182,7 +10760,11 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18,
+            36
+          ]
         },
         {
           "id": 1426,
@@ -9204,7 +10786,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 19885,
@@ -9226,7 +10813,12 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 17340,
@@ -9248,7 +10840,10 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 2371,
@@ -9270,7 +10865,10 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1906,
@@ -9292,7 +10890,11 @@ export const tvAwardsData = {
           "award": "RTS Award for Best Drama Series",
           "position": 1,
           "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards"
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         }
       ]
     },
@@ -9331,7 +10933,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 156591,
@@ -9353,7 +10958,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 99530,
@@ -9375,7 +10983,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 99530,
@@ -9397,7 +11008,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 67743,
@@ -9419,7 +11033,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 70785,
@@ -9441,7 +11059,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10751
+          ]
         },
         {
           "id": 70785,
@@ -9463,7 +11085,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10751
+          ]
         },
         {
           "id": 56296,
@@ -9485,7 +11111,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 61546,
@@ -9507,7 +11137,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 56296,
@@ -9529,7 +11163,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 56296,
@@ -9551,7 +11189,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 5829,
@@ -9573,7 +11215,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10759
+          ]
         },
         {
           "id": 33025,
@@ -9595,7 +11241,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 2942,
@@ -9617,7 +11267,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            10749
+          ]
         },
         {
           "id": 10851,
@@ -9639,7 +11293,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 3810,
@@ -9661,7 +11319,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1527,
@@ -9683,7 +11345,12 @@ export const tvAwardsData = {
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "position": 1,
           "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series"
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "genreIds": [
+            18,
+            80,
+            35
+          ]
         }
       ]
     },
@@ -9722,7 +11389,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 205242,
@@ -9744,7 +11414,11 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 130842,
@@ -9766,7 +11440,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 79243,
@@ -9788,7 +11465,12 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            9648,
+            18,
+            80
+          ]
         },
         {
           "id": 92388,
@@ -9810,7 +11492,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 79243,
@@ -9832,7 +11517,12 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            9648,
+            18,
+            80
+          ]
         },
         {
           "id": 46638,
@@ -9854,7 +11544,12 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 44856,
@@ -9876,7 +11571,11 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 63201,
@@ -9898,7 +11597,11 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 61496,
@@ -9920,7 +11623,11 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 46402,
@@ -9942,7 +11649,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 40015,
@@ -9964,7 +11674,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 5566,
@@ -9986,7 +11699,11 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 13796,
@@ -10008,7 +11725,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 2324,
@@ -10030,7 +11750,10 @@ export const tvAwardsData = {
           "award": "AACTA Award for Best Television Drama Series",
           "position": 1,
           "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series"
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -10069,7 +11792,10 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 206010,
@@ -10091,7 +11817,12 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            10759,
+            18,
+            80
+          ]
         },
         {
           "id": 146128,
@@ -10113,7 +11844,10 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 99581,
@@ -10135,7 +11869,10 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 85526,
@@ -10157,7 +11894,11 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 76892,
@@ -10179,7 +11920,11 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 70523,
@@ -10201,7 +11946,13 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            80,
+            18,
+            10765,
+            9648
+          ]
         },
         {
           "id": 66980,
@@ -10223,7 +11974,12 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 71641,
@@ -10245,7 +12001,11 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 62681,
@@ -10267,7 +12027,10 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 51488,
@@ -10289,7 +12052,11 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            35,
+            80
+          ]
         },
         {
           "id": 46849,
@@ -10311,7 +12078,12 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            10768,
+            18,
+            10759
+          ]
         },
         {
           "id": 37131,
@@ -10333,7 +12105,11 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 6202,
@@ -10355,7 +12131,10 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 11904,
@@ -10377,7 +12156,11 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 43059,
@@ -10399,7 +12182,10 @@ export const tvAwardsData = {
           "award": "Grimme-Preis for Best Fiction",
           "position": 1,
           "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion"
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -10438,7 +12224,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 206010,
@@ -10460,7 +12249,12 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            10759,
+            18,
+            80
+          ]
         },
         {
           "id": 146128,
@@ -10482,7 +12276,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 123710,
@@ -10504,7 +12301,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 85526,
@@ -10526,7 +12326,11 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 76892,
@@ -10548,7 +12352,11 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 66980,
@@ -10570,7 +12378,12 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 64145,
@@ -10592,7 +12405,11 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 62681,
@@ -10614,7 +12431,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 34335,
@@ -10636,7 +12456,11 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 46849,
@@ -10658,7 +12482,12 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            10768,
+            18,
+            10759
+          ]
         },
         {
           "id": 41064,
@@ -10680,7 +12509,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            80
+          ]
         },
         {
           "id": 41255,
@@ -10702,7 +12534,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 37131,
@@ -10724,7 +12559,11 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 6202,
@@ -10746,7 +12585,10 @@ export const tvAwardsData = {
           "award": "Beste Drama-Serie (Best Drama Series)",
           "position": 1,
           "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)"
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            35
+          ]
         }
       ]
     },
@@ -10785,7 +12627,10 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 219102,
@@ -10807,7 +12652,11 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18,
+            10751
+          ]
         },
         {
           "id": 121171,
@@ -10829,7 +12678,10 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 136787,
@@ -10851,7 +12703,11 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 87932,
@@ -10873,7 +12729,10 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 79830,
@@ -10895,7 +12754,11 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 88491,
@@ -10917,7 +12780,11 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 67166,
@@ -10939,7 +12806,11 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 62681,
@@ -10961,7 +12832,10 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 111743,
@@ -10983,7 +12857,11 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 46616,
@@ -11005,7 +12883,12 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            9648,
+            10765,
+            18
+          ]
         },
         {
           "id": 42445,
@@ -11027,7 +12910,10 @@ export const tvAwardsData = {
           "award": "International Competition Grand Prize",
           "position": 1,
           "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize"
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -11066,7 +12952,10 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 224916,
@@ -11088,7 +12977,11 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 158811,
@@ -11110,7 +13003,11 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 113182,
@@ -11132,7 +13029,12 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            35,
+            10751,
+            18
+          ]
         },
         {
           "id": 155319,
@@ -11154,7 +13056,11 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 134254,
@@ -11176,7 +13082,11 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 126643,
@@ -11198,7 +13108,10 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 107306,
@@ -11220,7 +13133,11 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 92999,
@@ -11242,7 +13159,10 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 94734,
@@ -11264,7 +13184,11 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 79720,
@@ -11286,7 +13210,12 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18,
+            10759,
+            10768
+          ]
         },
         {
           "id": 83859,
@@ -11308,7 +13237,10 @@ export const tvAwardsData = {
           "award": "Best Series (Meilleure Série)",
           "position": 1,
           "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)"
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -11347,7 +13279,10 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            80
+          ]
         },
         {
           "id": 121171,
@@ -11369,7 +13304,10 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 119060,
@@ -11391,7 +13329,10 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 95428,
@@ -11413,7 +13354,10 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 87778,
@@ -11435,7 +13379,11 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 84363,
@@ -11457,7 +13405,10 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 62476,
@@ -11479,7 +13430,11 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 62476,
@@ -11501,7 +13456,11 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 65430,
@@ -11523,7 +13482,11 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 64165,
@@ -11545,7 +13508,11 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 11726,
@@ -11567,7 +13534,13 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            10759,
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 63953,
@@ -11589,7 +13562,12 @@ export const tvAwardsData = {
           "award": "Meilleure Série (Best French Series)",
           "position": 1,
           "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards"
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "genreIds": [
+            35,
+            18,
+            80
+          ]
         }
       ]
     },
@@ -11628,7 +13606,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 111803,
@@ -11650,7 +13631,12 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35,
+            18,
+            9648
+          ]
         },
         {
           "id": 76331,
@@ -11672,7 +13658,11 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 89905,
@@ -11694,7 +13684,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 87108,
@@ -11716,7 +13709,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 83256,
@@ -11738,7 +13734,11 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 86007,
@@ -11760,7 +13760,11 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 67070,
@@ -11782,7 +13786,11 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 61920,
@@ -11804,7 +13812,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 61413,
@@ -11826,7 +13837,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 57857,
@@ -11848,7 +13862,11 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 34435,
@@ -11870,7 +13888,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 7317,
@@ -11892,7 +13913,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2490,
@@ -11914,7 +13938,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2693,
@@ -11936,7 +13963,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 815,
@@ -11958,7 +13988,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 2996,
@@ -11980,7 +14013,10 @@ export const tvAwardsData = {
           "award": "Golden Rose for Best Drama & Comedy",
           "position": 1,
           "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)"
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "genreIds": [
+            35
+          ]
         }
       ]
     },
@@ -12019,7 +14055,11 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 217645,
@@ -12041,7 +14081,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 120909,
@@ -12063,7 +14108,11 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            9648,
+            18
+          ]
         },
         {
           "id": 116174,
@@ -12085,7 +14134,11 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 78154,
@@ -12107,7 +14160,10 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 72039,
@@ -12129,7 +14185,11 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 71446,
@@ -12151,7 +14211,11 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 67419,
@@ -12173,7 +14237,10 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 64158,
@@ -12195,7 +14262,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 61244,
@@ -12217,7 +14289,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 46638,
@@ -12239,7 +14316,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 1396,
@@ -12261,7 +14343,11 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1399,
@@ -12283,7 +14369,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 1104,
@@ -12305,7 +14396,10 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1405,
@@ -12327,7 +14421,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 4607,
@@ -12349,7 +14448,12 @@ export const tvAwardsData = {
           "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
           "position": 1,
           "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph"
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "genreIds": [
+            9648,
+            10759,
+            18
+          ]
         }
       ]
     },
@@ -12388,7 +14492,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 100088,
@@ -12410,7 +14518,10 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 133342,
@@ -12432,7 +14543,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 102619,
@@ -12454,7 +14569,10 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 67070,
@@ -12476,7 +14594,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 87108,
@@ -12498,7 +14620,10 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 69478,
@@ -12520,7 +14645,12 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 66732,
@@ -12542,7 +14672,12 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            10759,
+            9648,
+            10765
+          ]
         },
         {
           "id": 60622,
@@ -12564,7 +14699,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 56296,
@@ -12586,7 +14725,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 1396,
@@ -12608,7 +14751,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 42282,
@@ -12630,7 +14777,11 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 1399,
@@ -12652,7 +14803,12 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 19885,
@@ -12674,7 +14830,12 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 4392,
@@ -12696,7 +14857,10 @@ export const tvAwardsData = {
           "award": "Rockie Award Grand Jury Prize & Best Series",
           "position": 1,
           "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards"
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -12735,7 +14899,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 114502,
@@ -12757,7 +14924,14 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            10751,
+            35,
+            10762,
+            16,
+            10759
+          ]
         },
         {
           "id": 119732,
@@ -12779,7 +14953,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 324261,
@@ -12801,7 +14979,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 85964,
@@ -12823,7 +15004,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 96005,
@@ -12845,7 +15031,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 89586,
@@ -12867,7 +15057,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 94734,
@@ -12889,7 +15083,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 77555,
@@ -12911,7 +15109,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 83256,
@@ -12933,7 +15134,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 74685,
@@ -12955,7 +15160,13 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            10759,
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 62099,
@@ -12977,7 +15188,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            18,
+            10759
+          ]
         },
         {
           "id": 66806,
@@ -12999,7 +15214,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series (Spain)",
           "position": 1,
           "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática"
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "genreIds": [
+            35
+          ]
         }
       ]
     },
@@ -13038,7 +15256,10 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 114502,
@@ -13060,7 +15281,14 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            10751,
+            35,
+            10762,
+            16,
+            10759
+          ]
         },
         {
           "id": 119732,
@@ -13082,7 +15310,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 96005,
@@ -13104,7 +15336,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 100834,
@@ -13126,7 +15362,10 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 85964,
@@ -13148,7 +15387,12 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 89586,
@@ -13170,7 +15414,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 77555,
@@ -13192,7 +15440,10 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 66806,
@@ -13214,7 +15465,10 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 65549,
@@ -13236,7 +15490,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 62099,
@@ -13258,7 +15516,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            10759
+          ]
         },
         {
           "id": 62455,
@@ -13280,7 +15542,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 61260,
@@ -13302,7 +15568,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            10766
+          ]
         },
         {
           "id": 21631,
@@ -13324,7 +15594,11 @@ export const tvAwardsData = {
           "award": "Ondas Award for Best Spanish Drama & Comedy",
           "position": 1,
           "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española"
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18,
+            35
+          ]
         }
       ]
     },
@@ -13363,7 +15637,12 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            9648,
+            18,
+            80
+          ]
         },
         {
           "id": 207333,
@@ -13385,7 +15664,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 206637,
@@ -13407,7 +15690,10 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 79008,
@@ -13429,7 +15715,10 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 130364,
@@ -13451,7 +15740,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 85964,
@@ -13473,7 +15766,12 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 71446,
@@ -13495,7 +15793,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 80968,
@@ -13517,7 +15819,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 83256,
@@ -13539,7 +15845,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 62099,
@@ -13561,7 +15871,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            10759
+          ]
         },
         {
           "id": 73700,
@@ -13583,7 +15897,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 69063,
@@ -13605,7 +15923,11 @@ export const tvAwardsData = {
           "award": "Mejor Miniserie o Teleserie Cinematográfica",
           "position": 1,
           "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series"
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "genreIds": [
+            18,
+            80
+          ]
         }
       ]
     },
@@ -13644,7 +15966,12 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18,
+            80,
+            10768
+          ]
         },
         {
           "id": 218532,
@@ -13666,7 +15993,10 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 222108,
@@ -13688,7 +16018,11 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 110283,
@@ -13710,7 +16044,11 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 158053,
@@ -13732,7 +16070,10 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 135918,
@@ -13754,7 +16095,12 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            16,
+            35,
+            18
+          ]
         },
         {
           "id": 78154,
@@ -13776,7 +16122,10 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 158050,
@@ -13798,7 +16147,12 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            80,
+            18,
+            35
+          ]
         },
         {
           "id": 61068,
@@ -13820,7 +16174,11 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 73671,
@@ -13842,7 +16200,11 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 123925,
@@ -13864,7 +16226,11 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 88408,
@@ -13886,7 +16252,10 @@ export const tvAwardsData = {
           "award": "Miglior Serie TV (Best Italian Series)",
           "position": 1,
           "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)"
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -13925,7 +16294,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            10768,
+            9648
+          ]
         },
         {
           "id": 197067,
@@ -13947,7 +16321,10 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 136283,
@@ -13969,7 +16346,11 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 110534,
@@ -13991,7 +16372,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            10759,
+            80
+          ]
         },
         {
           "id": 93405,
@@ -14013,7 +16399,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            10759,
+            9648,
+            18
+          ]
         },
         {
           "id": 116612,
@@ -14035,7 +16426,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 95484,
@@ -14057,7 +16453,10 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 93097,
@@ -14079,7 +16478,11 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 76662,
@@ -14101,7 +16504,10 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76092,
@@ -14123,7 +16529,10 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 70626,
@@ -14145,7 +16554,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 67915,
@@ -14167,7 +16581,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            10765,
+            35
+          ]
         },
         {
           "id": 66434,
@@ -14189,7 +16608,11 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 64840,
@@ -14211,7 +16634,13 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            80,
+            9648,
+            10765,
+            18
+          ]
         },
         {
           "id": 62265,
@@ -14233,7 +16662,11 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 57647,
@@ -14255,7 +16688,10 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 45579,
@@ -14277,7 +16713,11 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 37636,
@@ -14299,7 +16739,12 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            35,
+            18,
+            10765
+          ]
         },
         {
           "id": 31505,
@@ -14321,7 +16766,11 @@ export const tvAwardsData = {
           "award": "Best Drama (TV 부문 작품상)",
           "position": 1,
           "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)"
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "genreIds": [
+            18,
+            10759
+          ]
         }
       ]
     },
@@ -14360,7 +16809,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            9648,
+            18,
+            10759
+          ]
         },
         {
           "id": 215072,
@@ -14382,7 +16836,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            18,
+            10759,
+            9648
+          ]
         },
         {
           "id": 205319,
@@ -14404,7 +16863,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 200709,
@@ -14426,7 +16888,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            10759,
+            18
+          ]
         },
         {
           "id": 136283,
@@ -14448,7 +16914,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 97970,
@@ -14470,7 +16940,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            80
+          ]
         },
         {
           "id": 112486,
@@ -14492,7 +16965,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            18,
+            10759,
+            80
+          ]
         },
         {
           "id": 110534,
@@ -14514,7 +16992,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            18,
+            10759,
+            80
+          ]
         },
         {
           "id": 93405,
@@ -14536,7 +17019,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            10759,
+            9648,
+            18
+          ]
         },
         {
           "id": 146102,
@@ -14558,7 +17046,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Daesang (최우수 작품상)",
           "position": 1,
           "ceremonyId": "blue_dragon_series",
-          "ceremonyName": "Blue Dragon Series Awards – Best Drama"
+          "ceremonyName": "Blue Dragon Series Awards – Best Drama",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         }
       ]
     },
@@ -14597,7 +17090,12 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            9648,
+            18,
+            10759
+          ]
         },
         {
           "id": 153496,
@@ -14619,7 +17117,11 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18,
+            10765
+          ]
         },
         {
           "id": 221148,
@@ -14641,7 +17143,13 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            16,
+            10759,
+            35,
+            10765
+          ]
         },
         {
           "id": 137965,
@@ -14663,7 +17171,13 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            35,
+            10765,
+            9648,
+            10751
+          ]
         },
         {
           "id": 121438,
@@ -14685,7 +17199,10 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 91941,
@@ -14707,7 +17224,11 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 79830,
@@ -14729,7 +17250,11 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 66980,
@@ -14751,7 +17276,12 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18,
+            80,
+            9648
+          ]
         },
         {
           "id": 67136,
@@ -14773,7 +17303,10 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 65143,
@@ -14795,7 +17328,11 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18,
+            10759
+          ]
         },
         {
           "id": 61859,
@@ -14817,7 +17354,12 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18,
+            9648,
+            80
+          ]
         },
         {
           "id": 60957,
@@ -14839,7 +17381,11 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 43257,
@@ -14861,7 +17407,10 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 51157,
@@ -14883,7 +17432,11 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 41652,
@@ -14905,7 +17458,10 @@ export const tvAwardsData = {
           "award": "Grand Prize (Daesang) & Golden Bird Prize",
           "position": 1,
           "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards"
+          "ceremonyName": "Seoul International Drama Awards",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -14944,7 +17500,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 215197,
@@ -14966,7 +17526,12 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18,
+            35,
+            10765
+          ]
         },
         {
           "id": 135730,
@@ -14988,7 +17553,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 117184,
@@ -15010,7 +17579,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 86014,
@@ -15032,7 +17605,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 85529,
@@ -15054,7 +17631,12 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 80051,
@@ -15076,7 +17658,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 68293,
@@ -15098,7 +17684,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 83853,
@@ -15120,7 +17710,10 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 70187,
@@ -15142,7 +17735,10 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 55925,
@@ -15164,7 +17760,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 64347,
@@ -15186,7 +17786,10 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 41733,
@@ -15208,7 +17811,10 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 46198,
@@ -15230,7 +17836,11 @@ export const tvAwardsData = {
           "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
           "position": 1,
           "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)"
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "genreIds": [
+            18,
+            10765
+          ]
         }
       ]
     },
@@ -15269,7 +17879,12 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18,
+            35,
+            10751
+          ]
         },
         {
           "id": 210876,
@@ -15291,7 +17906,12 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 135360,
@@ -15313,7 +17933,11 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 119154,
@@ -15335,7 +17959,10 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 101174,
@@ -15357,7 +17984,12 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18,
+            9648,
+            10765
+          ]
         },
         {
           "id": 95717,
@@ -15379,7 +18011,12 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            9648,
+            10765,
+            18
+          ]
         },
         {
           "id": 87969,
@@ -15401,7 +18038,10 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 73638,
@@ -15423,7 +18063,10 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 81900,
@@ -15445,7 +18088,12 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            80,
+            18,
+            9648
+          ]
         },
         {
           "id": 70432,
@@ -15467,7 +18115,11 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18,
+            10751
+          ]
         },
         {
           "id": 23279,
@@ -15489,7 +18141,11 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 40444,
@@ -15511,7 +18167,10 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 37666,
@@ -15533,7 +18192,12 @@ export const tvAwardsData = {
           "award": "Best Television Series (戲劇節目獎)",
           "position": 1,
           "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series"
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "genreIds": [
+            10759,
+            18,
+            80
+          ]
         }
       ]
     },
@@ -15572,7 +18236,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 136315,
@@ -15594,7 +18262,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 154385,
@@ -15616,7 +18288,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 60059,
@@ -15638,7 +18314,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 125935,
@@ -15660,7 +18340,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 97546,
@@ -15682,7 +18365,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 76331,
@@ -15704,7 +18391,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 65494,
@@ -15726,7 +18417,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -15748,7 +18442,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 67070,
@@ -15770,7 +18468,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 70796,
@@ -15792,7 +18494,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 46533,
@@ -15814,7 +18520,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 69478,
@@ -15836,7 +18546,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 1399,
@@ -15858,7 +18573,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 60573,
@@ -15880,7 +18600,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 46533,
@@ -15902,7 +18625,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1396,
@@ -15924,7 +18651,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1396,
@@ -15946,7 +18677,11 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1407,
@@ -15968,7 +18703,12 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18,
+            10768,
+            80
+          ]
         },
         {
           "id": 1104,
@@ -15990,7 +18730,10 @@ export const tvAwardsData = {
           "award": "Best Drama & Comedy Series",
           "position": 1,
           "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards"
+          "ceremonyName": "Critics' Choice Television Awards",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -16029,7 +18772,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            10768
+          ]
         },
         {
           "id": 76331,
@@ -16051,7 +18798,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 125935,
@@ -16073,7 +18824,10 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            35
+          ]
         },
         {
           "id": 97546,
@@ -16095,7 +18849,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 79788,
@@ -16117,7 +18875,13 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            80,
+            10765,
+            9648
+          ]
         },
         {
           "id": 67070,
@@ -16139,7 +18903,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 46533,
@@ -16161,7 +18929,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 69478,
@@ -16183,7 +18955,12 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 64513,
@@ -16205,7 +18982,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 61733,
@@ -16227,7 +19008,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            10766
+          ]
         },
         {
           "id": 1396,
@@ -16249,7 +19034,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1396,
@@ -16271,7 +19060,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1399,
@@ -16293,7 +19086,12 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            10765,
+            18,
+            10759
+          ]
         },
         {
           "id": 4278,
@@ -16315,7 +19113,10 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1417,
@@ -16337,7 +19138,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            35,
+            18
+          ]
         },
         {
           "id": 1972,
@@ -16359,7 +19164,12 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            10765,
+            10759,
+            18
+          ]
         },
         {
           "id": 1104,
@@ -16381,7 +19191,10 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 693,
@@ -16403,7 +19216,12 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            9648,
+            18,
+            35
+          ]
         },
         {
           "id": 1398,
@@ -16425,7 +19243,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 688,
@@ -16447,7 +19269,10 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1398,
@@ -16469,7 +19294,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1920,
@@ -16491,7 +19320,11 @@ export const tvAwardsData = {
           "award": "Program of the Year",
           "position": 1,
           "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards"
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "genreIds": [
+            18,
+            9648
+          ]
         }
       ]
     },
@@ -16530,7 +19363,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 136315,
@@ -16552,7 +19389,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 111803,
@@ -16574,7 +19415,12 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            35,
+            18,
+            9648
+          ]
         },
         {
           "id": 76331,
@@ -16596,7 +19442,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 65494,
@@ -16618,7 +19468,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 65494,
@@ -16640,7 +19493,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 67136,
@@ -16662,7 +19518,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 67136,
@@ -16684,7 +19543,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 66732,
@@ -16706,7 +19568,12 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            10759,
+            9648,
+            10765
+          ]
         },
         {
           "id": 33907,
@@ -16728,7 +19595,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 33907,
@@ -16750,7 +19620,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1396,
@@ -16772,7 +19645,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 33907,
@@ -16794,7 +19671,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1621,
@@ -16816,7 +19696,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1104,
@@ -16838,7 +19722,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -16860,7 +19747,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1398,
@@ -16882,7 +19772,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 4607,
@@ -16904,7 +19798,12 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            9648,
+            10759,
+            18
+          ]
         },
         {
           "id": 1274,
@@ -16926,7 +19825,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 688,
@@ -16948,7 +19850,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1398,
@@ -16970,7 +19875,11 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 4588,
@@ -16992,7 +19901,10 @@ export const tvAwardsData = {
           "award": "Outstanding Performance by an Ensemble in a Series",
           "position": 1,
           "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble"
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
         }
       ]
     },
@@ -17031,7 +19943,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 95396,
@@ -17053,7 +19969,12 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            9648,
+            10765
+          ]
         },
         {
           "id": 76331,
@@ -17075,7 +19996,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 65494,
@@ -17097,7 +20022,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 76331,
@@ -17119,7 +20047,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            35
+          ]
         },
         {
           "id": 46533,
@@ -17141,7 +20073,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 69478,
@@ -17163,7 +20099,12 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            10765,
+            10759
+          ]
         },
         {
           "id": 46533,
@@ -17185,7 +20126,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1104,
@@ -17207,7 +20152,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 46648,
@@ -17229,7 +20177,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            9648
+          ]
         },
         {
           "id": 1396,
@@ -17251,7 +20203,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1396,
@@ -17273,7 +20229,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1396,
@@ -17295,7 +20255,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18,
+            80
+          ]
         },
         {
           "id": 1104,
@@ -17317,7 +20281,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -17339,7 +20306,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1104,
@@ -17361,7 +20331,10 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            18
+          ]
         },
         {
           "id": 1438,
@@ -17383,7 +20356,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 1398,
@@ -17405,7 +20382,11 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            80,
+            18
+          ]
         },
         {
           "id": 4607,
@@ -17427,7 +20408,12 @@ export const tvAwardsData = {
           "award": "Best Dramatic & Episodic Series",
           "position": 1,
           "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors"
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "genreIds": [
+            9648,
+            10759,
+            18
+          ]
         }
       ]
     },
@@ -17466,7 +20452,11 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            10759,
+            16
+          ]
         },
         {
           "id": 94605,
@@ -17488,7 +20478,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            10759,
+            10765
+          ]
         },
         {
           "id": 89456,
@@ -17510,7 +20505,11 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            10759,
+            16
+          ]
         },
         {
           "id": 61222,
@@ -17532,7 +20531,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            18
+          ]
         },
         {
           "id": 61222,
@@ -17554,7 +20558,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            18
+          ]
         },
         {
           "id": 60625,
@@ -17576,7 +20585,13 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            10765,
+            10759
+          ]
         },
         {
           "id": 32726,
@@ -17598,7 +20613,11 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35
+          ]
         },
         {
           "id": 40075,
@@ -17620,7 +20639,14 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            10759,
+            35,
+            9648,
+            10751
+          ]
         },
         {
           "id": 15260,
@@ -17642,7 +20668,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            10765
+          ]
         },
         {
           "id": 709,
@@ -17664,7 +20695,11 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            35,
+            16
+          ]
         },
         {
           "id": 246,
@@ -17686,7 +20721,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            10759,
+            10765
+          ]
         },
         {
           "id": 292,
@@ -17708,7 +20748,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            18
+          ]
         },
         {
           "id": 387,
@@ -17730,7 +20775,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            10751
+          ]
         },
         {
           "id": 2723,
@@ -17752,7 +20802,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            10765,
+            10759,
+            16
+          ]
         },
         {
           "id": 456,
@@ -17774,7 +20829,11 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35
+          ]
         },
         {
           "id": 1719,
@@ -17796,7 +20855,12 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            10765,
+            10759
+          ]
         },
         {
           "id": 2098,
@@ -17818,7 +20882,13 @@ export const tvAwardsData = {
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series"
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            10759,
+            16,
+            18,
+            9648
+          ]
         }
       ]
     }
@@ -17981,6 +21051,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -18133,6 +21207,9 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -18264,6 +21341,10 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -18353,6 +21434,10 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -18428,6 +21513,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -18503,6 +21591,11 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        18,
+        10759
       ]
     },
     {
@@ -18578,6 +21671,9 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -18653,6 +21749,11 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765,
+        10759
       ]
     },
     {
@@ -18728,6 +21829,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -18796,6 +21901,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -18864,6 +21973,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -18932,6 +22044,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -18993,6 +22109,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -19047,6 +22166,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -19101,6 +22224,9 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -19155,6 +22281,11 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        10759,
+        18
       ]
     },
     {
@@ -19209,6 +22340,11 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -19263,6 +22399,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18,
+        9648
       ]
     },
     {
@@ -19317,6 +22458,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -19371,6 +22516,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -19418,6 +22567,11 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -19465,6 +22619,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768
       ]
     },
     {
@@ -19512,6 +22670,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -19559,6 +22721,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -19606,6 +22772,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -19653,6 +22823,12 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        10765,
+        9648
       ]
     },
     {
@@ -19700,6 +22876,11 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768,
+        80
       ]
     },
     {
@@ -19747,6 +22928,9 @@ export const tvAwardsData = {
           "year": "1998",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -19794,6 +22978,9 @@ export const tvAwardsData = {
           "year": "2008",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -19841,6 +23028,9 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -19888,6 +23078,9 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -19928,6 +23121,11 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        10759,
+        10765
       ]
     },
     {
@@ -19968,6 +23166,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -20008,6 +23210,12 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10765,
+        10759
       ]
     },
     {
@@ -20048,6 +23256,10 @@ export const tvAwardsData = {
           "year": "2008",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -20088,6 +23300,11 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        9648,
+        10765
       ]
     },
     {
@@ -20128,6 +23345,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -20168,6 +23388,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648,
+        10765
       ]
     },
     {
@@ -20208,6 +23433,10 @@ export const tvAwardsData = {
           "year": "1990",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -20248,6 +23477,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -20288,6 +23521,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -20328,6 +23564,9 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -20368,6 +23607,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -20408,6 +23651,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -20448,6 +23695,10 @@ export const tvAwardsData = {
           "year": "1998",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35
       ]
     },
     {
@@ -20488,6 +23739,9 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -20528,6 +23782,11 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
       ]
     },
     {
@@ -20568,6 +23827,9 @@ export const tvAwardsData = {
           "year": "1974",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -20608,6 +23870,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759
       ]
     },
     {
@@ -20648,6 +23914,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -20688,6 +23957,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10768
       ]
     },
     {
@@ -20728,6 +24001,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -20768,6 +24044,11 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768,
+        80
       ]
     },
     {
@@ -20808,6 +24089,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -20848,6 +24132,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -20888,6 +24175,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -20928,6 +24219,10 @@ export const tvAwardsData = {
           "year": "1998",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -20968,6 +24263,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -21008,6 +24307,11 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
       ]
     },
     {
@@ -21041,6 +24345,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        10759,
+        10765
       ]
     },
     {
@@ -21074,6 +24383,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10751
       ]
     },
     {
@@ -21107,6 +24420,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        16
       ]
     },
     {
@@ -21140,6 +24457,10 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768
       ]
     },
     {
@@ -21173,6 +24494,12 @@ export const tvAwardsData = {
           "year": "1993",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        16,
+        18,
+        9648
       ]
     },
     {
@@ -21206,6 +24533,11 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        18
       ]
     },
     {
@@ -21239,6 +24571,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -21272,6 +24608,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18,
+        10759
       ]
     },
     {
@@ -21305,6 +24646,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        16
       ]
     },
     {
@@ -21338,6 +24683,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -21371,6 +24720,11 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        10759,
+        16
       ]
     },
     {
@@ -21404,6 +24758,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -21437,6 +24794,11 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10765
       ]
     },
     {
@@ -21470,6 +24832,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -21503,6 +24869,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -21536,6 +24906,9 @@ export const tvAwardsData = {
           "year": "1994",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -21569,6 +24942,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -21602,6 +24979,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -21635,6 +25016,9 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -21668,6 +25052,11 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10768,
+        18,
+        10759
       ]
     },
     {
@@ -21701,6 +25090,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -21734,6 +25126,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -21767,6 +25162,11 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18,
+        80
       ]
     },
     {
@@ -21800,6 +25200,9 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -21833,6 +25236,10 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -21866,6 +25273,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -21899,6 +25310,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        80
       ]
     },
     {
@@ -21932,6 +25348,11 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18,
+        35
       ]
     },
     {
@@ -21965,6 +25386,11 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        10765
       ]
     },
     {
@@ -21998,6 +25424,12 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -22031,6 +25463,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -22064,6 +25500,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22097,6 +25536,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        9648,
+        18
       ]
     },
     {
@@ -22130,6 +25574,9 @@ export const tvAwardsData = {
           "year": "1996",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22163,6 +25610,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -22196,6 +25646,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35
       ]
     },
     {
@@ -22229,6 +25683,9 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -22262,6 +25719,9 @@ export const tvAwardsData = {
           "year": "1977",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -22295,6 +25755,11 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18,
+        80
       ]
     },
     {
@@ -22328,6 +25793,9 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -22361,6 +25829,9 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22394,6 +25865,12 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648,
+        10765
       ]
     },
     {
@@ -22427,6 +25904,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -22460,6 +25941,9 @@ export const tvAwardsData = {
           "year": "1991",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -22493,6 +25977,10 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -22526,6 +26014,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35,
+        10751
       ]
     },
     {
@@ -22559,6 +26052,9 @@ export const tvAwardsData = {
           "year": "2001",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22592,6 +26088,9 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22625,6 +26124,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22658,6 +26160,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -22691,6 +26197,11 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        10765,
+        18
       ]
     },
     {
@@ -22724,6 +26235,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22757,6 +26271,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22790,6 +26307,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -22823,6 +26344,13 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10751,
+        35,
+        10762,
+        16,
+        10759
       ]
     },
     {
@@ -22856,6 +26384,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -22889,6 +26420,10 @@ export const tvAwardsData = {
           "year": "2000",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -22922,6 +26457,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -22955,6 +26494,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -22988,6 +26531,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23021,6 +26567,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -23054,6 +26604,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -23087,6 +26641,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18,
+        80
       ]
     },
     {
@@ -23120,6 +26679,11 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -23153,6 +26717,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -23186,6 +26753,11 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18,
+        80
       ]
     },
     {
@@ -23219,6 +26791,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23252,6 +26827,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -23285,6 +26864,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -23318,6 +26901,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -23351,6 +26938,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -23384,6 +26975,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -23417,6 +27012,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -23443,6 +27042,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -23469,6 +27072,9 @@ export const tvAwardsData = {
           "year": "1975",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23495,6 +27101,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -23521,6 +27130,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -23547,6 +27160,11 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        10765,
+        18
       ]
     },
     {
@@ -23573,6 +27191,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35,
+        10765
       ]
     },
     {
@@ -23599,6 +27222,9 @@ export const tvAwardsData = {
           "year": "2025",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23625,6 +27251,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18
       ]
     },
     {
@@ -23651,6 +27281,11 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765,
+        35
       ]
     },
     {
@@ -23677,6 +27312,13 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        10759,
+        35,
+        9648,
+        10751
       ]
     },
     {
@@ -23703,6 +27345,13 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        10765,
+        16,
+        10751,
+        35
       ]
     },
     {
@@ -23729,6 +27378,12 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10751,
+        10762
       ]
     },
     {
@@ -23755,6 +27410,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23781,6 +27439,9 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -23807,6 +27468,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23833,6 +27497,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23859,6 +27526,11 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
       ]
     },
     {
@@ -23885,6 +27557,11 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10765
       ]
     },
     {
@@ -23911,6 +27588,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -23937,6 +27617,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        9648
       ]
     },
     {
@@ -23963,6 +27648,12 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        10765,
+        9648
       ]
     },
     {
@@ -23989,6 +27680,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24015,6 +27709,9 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -24041,6 +27738,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        10759
       ]
     },
     {
@@ -24067,6 +27768,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        18
       ]
     },
     {
@@ -24093,6 +27799,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10751
       ]
     },
     {
@@ -24119,6 +27829,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        18,
+        10759
       ]
     },
     {
@@ -24145,6 +27860,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768,
+        9648
       ]
     },
     {
@@ -24171,6 +27891,11 @@ export const tvAwardsData = {
           "year": "1997",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        10765,
+        80
       ]
     },
     {
@@ -24197,6 +27922,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -24223,6 +27952,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -24249,6 +27982,11 @@ export const tvAwardsData = {
           "year": "1988",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18,
+        10751
       ]
     },
     {
@@ -24275,6 +28013,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        16
       ]
     },
     {
@@ -24301,6 +28043,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        10759,
+        10768
       ]
     },
     {
@@ -24327,6 +28074,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759
       ]
     },
     {
@@ -24353,6 +28104,9 @@ export const tvAwardsData = {
           "year": "1999",
           "position": 1
         }
+      ],
+      "genreIds": [
+        99
       ]
     },
     {
@@ -24379,6 +28133,9 @@ export const tvAwardsData = {
           "year": "1980",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -24405,6 +28162,10 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -24431,6 +28192,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18,
+        80
       ]
     },
     {
@@ -24457,6 +28223,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24483,6 +28252,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -24509,6 +28282,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -24535,6 +28312,9 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24561,6 +28341,11 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        18,
+        9648
       ]
     },
     {
@@ -24587,6 +28372,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24613,6 +28401,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24639,6 +28430,11 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -24665,6 +28461,11 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -24691,6 +28492,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        80
       ]
     },
     {
@@ -24717,6 +28522,9 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24743,6 +28551,11 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        10759
       ]
     },
     {
@@ -24769,6 +28582,10 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -24795,6 +28612,9 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -24821,6 +28641,9 @@ export const tvAwardsData = {
           "year": "1999",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -24847,6 +28670,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -24873,6 +28699,11 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -24899,6 +28730,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10751
       ]
     },
     {
@@ -24925,6 +28760,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -24951,6 +28790,11 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        10759,
+        18
       ]
     },
     {
@@ -24977,6 +28821,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -25003,6 +28851,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -25029,6 +28881,9 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25055,6 +28910,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        80
       ]
     },
     {
@@ -25081,6 +28940,12 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        9648,
+        10765,
+        18
       ]
     },
     {
@@ -25107,6 +28972,11 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
       ]
     },
     {
@@ -25133,6 +29003,9 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25159,6 +29032,11 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        37,
+        80,
+        18
       ]
     },
     {
@@ -25185,6 +29063,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25211,6 +29092,10 @@ export const tvAwardsData = {
           "year": "1998",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18
       ]
     },
     {
@@ -25237,6 +29122,9 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25263,6 +29151,9 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25289,6 +29180,9 @@ export const tvAwardsData = {
           "year": "1982",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25315,6 +29209,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10751,
+        18
       ]
     },
     {
@@ -25341,6 +29240,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25367,6 +29269,11 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -25393,6 +29300,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35,
+        10751
       ]
     },
     {
@@ -25419,6 +29331,11 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648,
+        10765
       ]
     },
     {
@@ -25445,6 +29362,11 @@ export const tvAwardsData = {
           "year": "1995",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        10765,
+        10759
       ]
     },
     {
@@ -25471,6 +29393,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -25497,6 +29423,13 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        9648,
+        80,
+        10765,
+        18
       ]
     },
     {
@@ -25523,6 +29456,9 @@ export const tvAwardsData = {
           "year": "2001",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25549,6 +29485,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -25575,6 +29515,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        80
       ]
     },
     {
@@ -25601,6 +29545,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -25627,6 +29575,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -25653,6 +29605,9 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25679,6 +29634,11 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        99
       ]
     },
     {
@@ -25705,6 +29665,9 @@ export const tvAwardsData = {
           "year": "1990",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -25731,6 +29694,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -25757,6 +29724,9 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25783,6 +29753,9 @@ export const tvAwardsData = {
           "year": "1985",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25809,6 +29782,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -25835,6 +29812,9 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25861,6 +29841,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -25887,6 +29871,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -25913,6 +29901,11 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18,
+        80
       ]
     },
     {
@@ -25939,6 +29932,11 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        18
       ]
     },
     {
@@ -25965,6 +29963,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -25991,6 +29992,11 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        9648,
+        18
       ]
     },
     {
@@ -26017,6 +30023,11 @@ export const tvAwardsData = {
           "year": "1974",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10768,
+        18,
+        35
       ]
     },
     {
@@ -26043,6 +30054,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -26069,6 +30084,10 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        99,
+        10751
       ]
     },
     {
@@ -26095,6 +30114,10 @@ export const tvAwardsData = {
           "year": "1953",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -26121,6 +30144,11 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10759,
+        16
       ]
     },
     {
@@ -26147,6 +30175,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -26173,6 +30205,11 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        80,
+        18
       ]
     },
     {
@@ -26199,6 +30236,13 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18,
+        35,
+        10765,
+        10759
       ]
     },
     {
@@ -26225,6 +30269,11 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -26251,6 +30300,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -26277,6 +30330,9 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -26303,6 +30359,10 @@ export const tvAwardsData = {
           "year": "1989",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        37
       ]
     },
     {
@@ -26329,6 +30389,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -26355,6 +30418,11 @@ export const tvAwardsData = {
           "year": "1993",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -26381,6 +30449,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -26407,6 +30478,9 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -26433,6 +30507,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -26459,6 +30536,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -26485,6 +30565,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -26511,6 +30595,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768
       ]
     },
     {
@@ -26537,6 +30625,10 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -26563,6 +30655,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -26589,6 +30685,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -26615,6 +30715,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -26641,6 +30744,11 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -26667,6 +30775,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -26693,6 +30804,11 @@ export const tvAwardsData = {
           "year": "1995",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -26719,6 +30835,11 @@ export const tvAwardsData = {
           "year": "1992",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18,
+        10765
       ]
     },
     {
@@ -26745,6 +30866,11 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        10768
       ]
     },
     {
@@ -26771,6 +30897,10 @@ export const tvAwardsData = {
           "year": "2000",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -26797,6 +30927,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10749
       ]
     },
     {
@@ -26823,6 +30957,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80
       ]
     },
     {
@@ -26849,6 +30986,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -26875,6 +31016,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -26901,6 +31047,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768
       ]
     },
     {
@@ -26927,6 +31077,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -26953,6 +31107,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80
       ]
     },
     {
@@ -26979,6 +31136,11 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10751
       ]
     },
     {
@@ -27005,6 +31167,10 @@ export const tvAwardsData = {
           "year": "1998",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -27031,6 +31197,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27057,6 +31226,9 @@ export const tvAwardsData = {
           "year": "1975",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -27083,6 +31255,13 @@ export const tvAwardsData = {
           "year": "1995",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10751,
+        10765,
+        10762
       ]
     },
     {
@@ -27109,6 +31288,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -27135,6 +31318,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27161,6 +31347,11 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        80
       ]
     },
     {
@@ -27187,6 +31378,9 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -27213,6 +31407,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80
       ]
     },
     {
@@ -27239,6 +31436,11 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648,
+        80
       ]
     },
     {
@@ -27265,6 +31467,9 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27291,6 +31496,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        18
       ]
     },
     {
@@ -27317,6 +31526,11 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35,
+        80
       ]
     },
     {
@@ -27343,6 +31557,11 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18,
+        10765
       ]
     },
     {
@@ -27369,6 +31588,11 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -27395,6 +31619,10 @@ export const tvAwardsData = {
           "year": "1981",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -27421,6 +31649,11 @@ export const tvAwardsData = {
           "year": "1978",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -27447,6 +31680,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -27473,6 +31710,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -27499,6 +31740,11 @@ export const tvAwardsData = {
           "year": "1967",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        80,
+        18
       ]
     },
     {
@@ -27525,6 +31771,9 @@ export const tvAwardsData = {
           "year": "1966",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -27551,6 +31800,9 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27577,6 +31829,9 @@ export const tvAwardsData = {
           "year": "1995",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -27603,6 +31858,10 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -27629,6 +31888,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -27655,6 +31918,10 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -27681,6 +31948,11 @@ export const tvAwardsData = {
           "year": "1996",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        35
       ]
     },
     {
@@ -27707,6 +31979,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -27733,6 +32009,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27759,6 +32038,9 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27785,6 +32067,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        16
       ]
     },
     {
@@ -27811,6 +32097,11 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        18,
+        35
       ]
     },
     {
@@ -27837,6 +32128,9 @@ export const tvAwardsData = {
           "year": "1986",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -27863,6 +32157,10 @@ export const tvAwardsData = {
           "year": "2025",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -27889,6 +32187,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -27915,6 +32216,9 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -27941,6 +32245,11 @@ export const tvAwardsData = {
           "year": "1986",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        80,
+        18
       ]
     },
     {
@@ -27967,6 +32276,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -27993,6 +32306,10 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        37,
+        18
       ]
     },
     {
@@ -28019,6 +32336,11 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        9648,
+        80
       ]
     },
     {
@@ -28045,6 +32367,10 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -28071,6 +32397,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28097,6 +32426,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28123,6 +32455,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -28149,6 +32485,9 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -28175,6 +32514,9 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -28201,6 +32543,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28227,6 +32572,11 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18,
+        80
       ]
     },
     {
@@ -28253,6 +32603,11 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        80,
+        18
       ]
     },
     {
@@ -28279,6 +32634,10 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -28305,6 +32664,9 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28331,6 +32693,9 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -28357,6 +32722,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -28383,6 +32752,11 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        35
       ]
     },
     {
@@ -28409,6 +32783,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -28435,6 +32813,11 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18,
+        10765
       ]
     },
     {
@@ -28461,6 +32844,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28487,6 +32873,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -28513,6 +32904,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28539,6 +32933,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        9648
       ]
     },
     {
@@ -28565,6 +32963,10 @@ export const tvAwardsData = {
           "year": "2008",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10765,
+        18
       ]
     },
     {
@@ -28591,6 +32993,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -28617,6 +33023,10 @@ export const tvAwardsData = {
           "year": "1999",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35
       ]
     },
     {
@@ -28643,6 +33053,11 @@ export const tvAwardsData = {
           "year": "1994",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35,
+        80
       ]
     },
     {
@@ -28669,6 +33084,11 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        10768
       ]
     },
     {
@@ -28695,6 +33115,11 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
       ]
     },
     {
@@ -28721,6 +33146,9 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -28747,6 +33175,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -28773,6 +33205,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        36
       ]
     },
     {
@@ -28799,6 +33235,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759
       ]
     },
     {
@@ -28825,6 +33265,10 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -28851,6 +33295,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -28877,6 +33325,9 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -28903,6 +33354,11 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -28929,6 +33385,11 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        10768
       ]
     },
     {
@@ -28955,6 +33416,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -28981,6 +33445,10 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759
       ]
     },
     {
@@ -29007,6 +33475,9 @@ export const tvAwardsData = {
           "year": "1977",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29033,6 +33504,10 @@ export const tvAwardsData = {
           "year": "1979",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -29059,6 +33534,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -29085,6 +33564,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -29111,6 +33594,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -29137,6 +33624,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29163,6 +33653,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -29189,6 +33682,10 @@ export const tvAwardsData = {
           "year": "1997",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -29215,6 +33712,11 @@ export const tvAwardsData = {
           "year": "1966",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18,
+        9648
       ]
     },
     {
@@ -29241,6 +33743,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29267,6 +33772,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29293,6 +33801,10 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -29319,6 +33831,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80
       ]
     },
     {
@@ -29345,6 +33860,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -29371,6 +33889,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -29397,6 +33919,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -29423,6 +33948,9 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29449,6 +33977,10 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -29475,6 +34007,10 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -29501,6 +34037,9 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -29527,6 +34066,9 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29553,6 +34095,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -29579,6 +34125,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -29605,6 +34155,11 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        10768
       ]
     },
     {
@@ -29631,6 +34186,11 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18,
+        80
       ]
     },
     {
@@ -29657,6 +34217,9 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29683,6 +34246,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -29709,6 +34276,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -29735,6 +34306,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10766
       ]
     },
     {
@@ -29761,6 +34336,9 @@ export const tvAwardsData = {
           "year": "1995",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29787,6 +34365,9 @@ export const tvAwardsData = {
           "year": "1973",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29813,6 +34394,11 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -29839,6 +34425,10 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        18
       ]
     },
     {
@@ -29865,6 +34455,9 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -29891,6 +34484,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -29917,6 +34514,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -29943,6 +34544,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -29969,6 +34573,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -29995,6 +34603,12 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        10759,
+        35,
+        10765
       ]
     },
     {
@@ -30021,6 +34635,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -30047,6 +34665,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -30073,6 +34695,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30099,6 +34724,9 @@ export const tvAwardsData = {
           "year": "1995",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30125,6 +34753,10 @@ export const tvAwardsData = {
           "year": "1990",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768
       ]
     },
     {
@@ -30151,6 +34783,10 @@ export const tvAwardsData = {
           "year": "1985",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -30177,6 +34813,10 @@ export const tvAwardsData = {
           "year": "1985",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -30203,6 +34843,10 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10763,
+        35
       ]
     },
     {
@@ -30229,6 +34873,12 @@ export const tvAwardsData = {
           "year": "2000",
           "position": 1
         }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10762,
+        10751
       ]
     },
     {
@@ -30255,6 +34905,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -30281,6 +34935,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30307,6 +34964,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -30333,6 +34994,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30359,6 +35023,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -30385,6 +35053,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -30411,6 +35083,9 @@ export const tvAwardsData = {
           "year": "2000",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -30437,6 +35112,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30463,6 +35141,10 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        9648
       ]
     },
     {
@@ -30489,6 +35171,9 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30515,6 +35200,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -30541,6 +35230,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -30567,6 +35260,9 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30593,6 +35289,10 @@ export const tvAwardsData = {
           "year": "2013",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -30619,6 +35319,9 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -30645,6 +35348,11 @@ export const tvAwardsData = {
           "year": "2009",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
       ]
     },
     {
@@ -30671,6 +35379,10 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -30697,6 +35409,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -30723,6 +35438,10 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -30749,6 +35468,10 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -30775,6 +35498,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        9648,
+        18
       ]
     },
     {
@@ -30801,6 +35528,9 @@ export const tvAwardsData = {
           "year": "2015",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30827,6 +35557,9 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -30853,6 +35586,9 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30879,6 +35615,9 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -30905,6 +35644,9 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -30931,6 +35673,11 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -30957,6 +35704,10 @@ export const tvAwardsData = {
           "year": "2006",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        99
       ]
     },
     {
@@ -30983,6 +35734,10 @@ export const tvAwardsData = {
           "year": "1996",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -31009,6 +35764,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31035,6 +35793,9 @@ export const tvAwardsData = {
           "year": "2008",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31061,6 +35822,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -31087,6 +35853,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31113,6 +35882,9 @@ export const tvAwardsData = {
           "year": "1992",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -31139,6 +35911,10 @@ export const tvAwardsData = {
           "year": "1967",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -31165,6 +35941,9 @@ export const tvAwardsData = {
           "year": "1985",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31191,6 +35970,9 @@ export const tvAwardsData = {
           "year": "2016",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -31217,6 +35999,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -31243,6 +36029,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31269,6 +36058,10 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -31295,6 +36088,10 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -31321,6 +36118,9 @@ export const tvAwardsData = {
           "year": "2011",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31347,6 +36147,12 @@ export const tvAwardsData = {
           "year": "2018",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10759,
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -31373,6 +36179,9 @@ export const tvAwardsData = {
           "year": "1988",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31399,6 +36208,9 @@ export const tvAwardsData = {
           "year": "1962",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31425,6 +36237,9 @@ export const tvAwardsData = {
           "year": "2007",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10764
       ]
     },
     {
@@ -31451,6 +36266,9 @@ export const tvAwardsData = {
           "year": "2012",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -31477,6 +36295,10 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -31503,6 +36325,10 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10768
       ]
     },
     {
@@ -31529,6 +36355,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -31555,6 +36385,10 @@ export const tvAwardsData = {
           "year": "2004",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -31581,6 +36415,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -31607,6 +36445,11 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        99,
+        18
       ]
     },
     {
@@ -31633,6 +36476,9 @@ export const tvAwardsData = {
           "year": "2024",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31659,6 +36505,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10766
       ]
     },
     {
@@ -31685,6 +36535,10 @@ export const tvAwardsData = {
           "year": "2017",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -31711,6 +36565,9 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -31737,6 +36594,9 @@ export const tvAwardsData = {
           "year": "2005",
           "position": 1
         }
+      ],
+      "genreIds": [
+        99
       ]
     },
     {
@@ -31763,6 +36623,10 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -31789,6 +36653,9 @@ export const tvAwardsData = {
           "year": "2014",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -31815,6 +36682,10 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -31841,6 +36712,11 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        80
       ]
     },
     {
@@ -31867,6 +36743,9 @@ export const tvAwardsData = {
           "year": "2010",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -31893,6 +36772,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31919,6 +36801,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -31945,6 +36831,9 @@ export const tvAwardsData = {
           "year": "2003",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -31971,6 +36860,10 @@ export const tvAwardsData = {
           "year": "2020",
           "position": 1
         }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -31997,6 +36890,10 @@ export const tvAwardsData = {
           "year": "2002",
           "position": 1
         }
+      ],
+      "genreIds": [
+        10763,
+        99
       ]
     },
     {
@@ -32023,6 +36920,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -32049,6 +36949,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -32075,6 +36978,9 @@ export const tvAwardsData = {
           "year": "2019",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -32101,6 +37007,12 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35,
+        10765,
+        9648,
+        10751
       ]
     },
     {
@@ -32127,6 +37039,9 @@ export const tvAwardsData = {
           "year": "2023",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -32153,6 +37068,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -32179,6 +37097,9 @@ export const tvAwardsData = {
           "year": "2021",
           "position": 1
         }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -32205,6 +37126,9 @@ export const tvAwardsData = {
           "year": "2022",
           "position": 1
         }
+      ],
+      "genreIds": [
+        35
       ]
     }
   ]

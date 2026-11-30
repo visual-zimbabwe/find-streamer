@@ -162,6 +162,73 @@ export function isWhereFilterNarrowing(country, serviceKey) {
 }
 
 /**
+ * Tri-state where-to-watch matcher supporting multiple included and excluded
+ * countries and services.
+ * @param {ServiceCountryMap | null | undefined} services
+ * @param {{
+ *   includeCountries?: string[],
+ *   excludeCountries?: string[],
+ *   includeServices?: string[],
+ *   excludeServices?: string[],
+ * }} filter
+ * @returns {boolean}
+ */
+export function titleMatchesWhereToWatchTriState(services, filter = {}) {
+  const incC = Array.isArray(filter.includeCountries) ? filter.includeCountries.filter(Boolean) : [];
+  const excC = Array.isArray(filter.excludeCountries) ? filter.excludeCountries.filter(Boolean) : [];
+  const incS = Array.isArray(filter.includeServices) ? filter.includeServices.filter(Boolean) : [];
+  const excS = Array.isArray(filter.excludeServices) ? filter.excludeServices.filter(Boolean) : [];
+
+  const hasIncludes = incC.length > 0 || incS.length > 0;
+  const hasExcludes = excC.length > 0 || excS.length > 0;
+  if (!hasIncludes && !hasExcludes) return true;
+  if (!services) return !hasIncludes;
+
+  const allServiceKeys = Object.keys(SERVICE_LABELS);
+
+  if (hasIncludes) {
+    const candidateServices = incS.length > 0 ? incS : allServiceKeys;
+    const includeMatched =
+      incC.length > 0
+        ? candidateServices.some((s) => incC.some((c) => services[s]?.includes(c)))
+        : candidateServices.some((s) => (services[s]?.length || 0) > 0);
+    if (!includeMatched) return false;
+  }
+
+  if (excS.length > 0) {
+    const onExcludedService =
+      incC.length > 0
+        ? excS.some((s) => incC.some((c) => services[s]?.includes(c)))
+        : excS.some((s) => (services[s]?.length || 0) > 0);
+    if (onExcludedService) return false;
+  }
+
+  if (excC.length > 0) {
+    const scopeServices = incS.length > 0 ? incS : allServiceKeys;
+    const inExcludedCountry = scopeServices.some((s) =>
+      excC.some((c) => services[s]?.includes(c)),
+    );
+    if (inExcludedCountry) return false;
+  }
+
+  return true;
+}
+
+export function isWhereTriStateNarrowing({
+  includeCountries = [],
+  excludeCountries = [],
+  includeServices = [],
+  excludeServices = [],
+} = {}) {
+  return (
+    includeCountries.length > 0 ||
+    excludeCountries.length > 0 ||
+    includeServices.length > 0 ||
+    excludeServices.length > 0
+  );
+}
+
+/**
  * The library items a where-to-watch run should check: in the user's library
  * and, when a collection selection is given, in at least one selected
  * collection. `selectedCollectionIds` null/empty means all collections.

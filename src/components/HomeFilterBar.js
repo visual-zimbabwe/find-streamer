@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Image, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
@@ -8,21 +8,21 @@ import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
 import { GOLD_ACCENT } from '../theme/programme';
-import { getServiceLabel } from '../lib/whereToWatch';
-import { resolveLanguageLabel } from '../lib/languages';
 
 /**
- * Home's browse header: the wordmark over a single horizontally-scrollable chip
- * row. Five chips, three meanings, deliberately one line:
- *   Movies · Shows        — media-type toggle (mutually exclusive)
- *   Collections           — navigates to the Collections screen (chevron ›)
- *   Country · Service      — the where-to-watch availability filter
- *
- * A scroll row (rather than five static pills) is what lets all five share one
- * line on a phone without truncating a long country/service name, and it unifies
- * the type toggle and the filter into one chip language.
+ * Home's browse header: the wordmark over a single navigation row with
+ *   Movies · Shows · Collections ›  — centered on screen
+ *   [options icon + optional badge] — bare icon pinned to the far right
  */
-function Chip({ logoUrl, label, active, trailingIcon, onPress, accessibilityLabel, accessibilityRole = 'button', selected }) {
+function Chip({
+  label,
+  active,
+  trailingIcon,
+  onPress,
+  accessibilityLabel,
+  accessibilityRole = 'button',
+  selected,
+}) {
   const { theme } = useTheme();
   const { typography } = theme;
   return (
@@ -37,14 +37,6 @@ function Chip({ logoUrl, label, active, trailingIcon, onPress, accessibilityLabe
       accessibilityState={accessibilityRole === 'tab' ? { selected } : undefined}
       accessibilityLabel={accessibilityLabel}
     >
-      {logoUrl ? (
-        <Image
-          source={{ uri: logoUrl }}
-          style={styles.chipLogo}
-          resizeMode="contain"
-          importantForAccessibility="no"
-        />
-      ) : null}
       <Text
         style={[
           styles.chipText,
@@ -72,21 +64,14 @@ export const HomeFilterBar = memo(function HomeFilterBar({
   mediaFilter = null,
   onMediaFilterChange,
   onOpenCollections,
-  language = null,
-  onOpenLanguage,
-  country = null,
-  serviceKey = null,
-  serviceLogoUrl = null,
-  onOpenCountry,
-  onOpenService,
+  activeFilterCount = 0,
+  onOpenFilters,
 }) {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const { colors } = theme;
 
-  const languageActive = Boolean(language?.code);
-  const countryActive = Boolean(country?.code);
-  const serviceActive = Boolean(serviceKey);
+  const filtersActive = activeFilterCount > 0;
 
   const toggleMedia = (key) => {
     onMediaFilterChange?.(mediaFilter === key ? null : key);
@@ -120,59 +105,59 @@ export const HomeFilterBar = memo(function HomeFilterBar({
         Trova
       </Text>
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.chipRow}
-        keyboardShouldPersistTaps="handled"
-        overScrollMode="never"
-        decelerationRate="fast"
-      >
-        <Chip
-          label="Movies"
-          accessibilityRole="tab"
-          selected={mediaFilter === 'movie'}
-          active={mediaFilter === 'movie'}
-          onPress={() => toggleMedia('movie')}
-          accessibilityLabel="Show movies"
-        />
-        <Chip
-          label="Shows"
-          accessibilityRole="tab"
-          selected={mediaFilter === 'tv'}
-          active={mediaFilter === 'tv'}
-          onPress={() => toggleMedia('tv')}
-          accessibilityLabel="Show TV shows"
-        />
-        <Chip
-          label="Collections"
-          trailingIcon="chevron-forward"
-          onPress={onOpenCollections}
-          accessibilityLabel="Open Collections"
-        />
-        <Chip
-          label={languageActive ? (resolveLanguageLabel(language?.code) || language.label) : 'All languages'}
-          trailingIcon="chevron-down"
-          active={languageActive}
-          onPress={onOpenLanguage}
-          accessibilityLabel={`Language: ${languageActive ? (resolveLanguageLabel(language?.code) || language.label) : 'All languages'}. Change language filter`}
-        />
-        <Chip
-          label={countryActive ? country.label : 'All countries'}
-          trailingIcon="chevron-down"
-          active={countryActive}
-          onPress={onOpenCountry}
-          accessibilityLabel={`Country: ${countryActive ? country.label : 'All countries'}. Change country`}
-        />
-        <Chip
-          logoUrl={serviceActive ? serviceLogoUrl : null}
-          label={serviceActive ? getServiceLabel(serviceKey) : 'All services'}
-          trailingIcon="chevron-down"
-          active={serviceActive}
-          onPress={onOpenService}
-          accessibilityLabel={`Service: ${serviceActive ? getServiceLabel(serviceKey) : 'All services'}. Change streaming service`}
-        />
-      </ScrollView>
+      <View style={styles.navRow}>
+        <View style={styles.centerNav}>
+          <Chip
+            label="Movies"
+            accessibilityRole="tab"
+            selected={mediaFilter === 'movie'}
+            active={mediaFilter === 'movie'}
+            onPress={() => toggleMedia('movie')}
+            accessibilityLabel="Show movies"
+          />
+          <Chip
+            label="Shows"
+            accessibilityRole="tab"
+            selected={mediaFilter === 'tv'}
+            active={mediaFilter === 'tv'}
+            onPress={() => toggleMedia('tv')}
+            accessibilityLabel="Show TV shows"
+          />
+          <Chip
+            label="Collections"
+            trailingIcon="chevron-forward"
+            onPress={onOpenCollections}
+            accessibilityLabel="Open Collections"
+          />
+        </View>
+
+        <TouchableOpacity
+          style={styles.filterIconButton}
+          activeOpacity={0.75}
+          onPress={() => {
+            Haptics.selectionAsync();
+            onOpenFilters?.();
+          }}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel={
+            filtersActive
+              ? `Filters, ${activeFilterCount} active. Open home filters`
+              : 'Open home filters'
+          }
+        >
+          <Ionicons
+            name="options-outline"
+            size={20}
+            color={filtersActive ? GOLD_ACCENT : 'rgba(255,255,255,0.82)'}
+          />
+          {filtersActive ? (
+            <View style={styles.filterBadge} pointerEvents="none">
+              <Text style={styles.filterBadgeText}>{activeFilterCount}</Text>
+            </View>
+          ) : null}
+        </TouchableOpacity>
+      </View>
     </View>
   );
 });
@@ -201,11 +186,19 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 8,
   },
-  chipRow: {
+  navRow: {
+    position: 'relative',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: scale(16),
-    paddingHorizontal: scale(20),
+    justifyContent: 'center',
+    paddingHorizontal: scale(52),
+    minHeight: 36,
+  },
+  centerNav: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: scale(18),
   },
   // No fill and no border: the row reads as type sitting in the header, not as
   // controls floated on top of it. Active/idle live entirely on text colour and
@@ -219,11 +212,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: scale(4),
     paddingVertical: 6,
   },
-  chipLogo: {
-    width: 18,
-    height: 18,
-    borderRadius: 4,
-  },
   chipText: {
     fontWeight: '600',
     letterSpacing: 0.4,
@@ -231,6 +219,32 @@ const styles = StyleSheet.create({
   // Weight carries the selected state alongside the gold, so it doesn't rest on
   // colour alone now that the fill is gone.
   chipTextActive: {
+    fontWeight: '800',
+  },
+  filterIconButton: {
+    position: 'absolute',
+    right: scale(14),
+    minWidth: 40,
+    minHeight: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  filterBadge: {
+    position: 'absolute',
+    top: 1,
+    right: 2,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    paddingHorizontal: 4,
+    backgroundColor: GOLD_ACCENT,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  filterBadgeText: {
+    color: '#0A0908',
+    fontSize: 10,
+    lineHeight: 12,
     fontWeight: '800',
   },
 });

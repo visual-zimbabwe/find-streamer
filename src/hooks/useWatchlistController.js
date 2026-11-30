@@ -16,7 +16,7 @@ import {
   watchlistEntryKey,
   HIGHLY_RECOMMEND_COLLECTION_ID,
 } from '../lib/watchlistModel';
-import { fetchOriginalLanguageCode } from '../lib/tmdb';
+import { fetchTitleFilterMeta } from '../lib/tmdb';
 import {
   mergeResolvedSynopsisIntoWatchlistRow,
   applyCreateCollection,
@@ -80,20 +80,22 @@ export function useWatchlistController({ showToast }) {
     init();
   }, []);
 
-  // ── One-time language backfill ─────────────────────────────────────────────
-  // Titles saved before the app captured `originalLanguageCode` at save time have
-  // no language data, so Discover's personalized Quick Picks would ignore them.
-  // Once, after the list loads, fetch the code for any Highly Recommend row that
-  // is missing it (undefined = never checked) and persist. Rate-limited and
-  // capped so a large list doesn't hammer TMDB on launch. Rows that come back
-  // with no language are stored as '' so they aren't retried every launch.
+  // ── One-time filter metadata backfill ──────────────────────────────────────
+  // Titles saved before the app captured `originalLanguageCode`, `genreIds`, or
+  // movie `runtime` at save time have missing fields. Once after the list loads,
+  // fetch those fields in a single TMDB request per missing row and persist.
+  // Rate-limited and capped so a large list doesn't hammer TMDB on launch.
   const languageBackfillRanRef = useRef(false);
   useEffect(() => {
     if (languageBackfillRanRef.current) return;
     if (!watchlist.length) return; // wait until the saved list has loaded
 
     const pending = watchlist.filter(
-      (row) => row && row.originalLanguageCode === undefined,
+      (row) =>
+        row &&
+        (row.originalLanguageCode === undefined ||
+          row.genreIds === undefined ||
+          (row.mediaType === 'movie' && row.runtime === undefined)),
     );
 
     languageBackfillRanRef.current = true;
@@ -101,24 +103,36 @@ export function useWatchlistController({ showToast }) {
 
     let cancelled = false;
     (async () => {
-      const codeByKey = new Map();
+      const metaByKey = new Map();
       for (const row of pending.slice(0, 50)) {
         if (cancelled) return;
-        const code = await fetchOriginalLanguageCode(row.mediaType, row.tmdbId);
-        codeByKey.set(watchlistEntryKey(row), code || '');
+        const meta = await fetchTitleFilterMeta(row.mediaType, row.tmdbId);
+        if (meta) {
+          metaByKey.set(watchlistEntryKey(row), meta);
+        }
         await new Promise((resolve) => setTimeout(resolve, 150));
       }
-      if (cancelled || codeByKey.size === 0) return;
+      if (cancelled || metaByKey.size === 0) return;
 
       setWatchlist((prev) => {
         let changed = false;
         const next = prev.map((row) => {
           const key = watchlistEntryKey(row);
-          if (codeByKey.has(key) && row.originalLanguageCode === undefined) {
-            changed = true;
-            return normalizeWatchlistItem({ ...row, originalLanguageCode: codeByKey.get(key) });
+          const meta = metaByKey.get(key);
+          if (!meta) return row;
+          const patch = {};
+          if (row.originalLanguageCode === undefined) {
+            patch.originalLanguageCode = meta.originalLanguageCode || '';
           }
-          return row;
+          if (row.genreIds === undefined) {
+            patch.genreIds = meta.genreIds || [];
+          }
+          if (row.mediaType === 'movie' && row.runtime === undefined) {
+            patch.runtime = meta.runtime;
+          }
+          if (Object.keys(patch).length === 0) return row;
+          changed = true;
+          return normalizeWatchlistItem({ ...row, ...patch });
         });
         if (!changed) return prev;
         watchlistRef.current = next;
@@ -158,12 +172,27 @@ export function useWatchlistController({ showToast }) {
       if (idx < 0) return prev;
 
       const prevRow = prev[idx];
-      const merged = mergeResolvedSynopsisIntoWatchlistRow(prevRow, fullResult);
+      const baseMerged = mergeResolvedSynopsisIntoWatchlistRow(prevRow, fullResult);
+      const nextGenreIds =
+        Array.isArray(fullResult.genreIds) && fullResult.genreIds.length > 0
+          ? fullResult.genreIds
+          : prevRow.genreIds;
+      const resolvedRuntime =
+        fullResult.mediaType === 'movie'
+          ? fullResult.runtime ?? fullResult.runtimeMinutes ?? prevRow.runtime
+          : prevRow.runtime;
+      const merged = normalizeWatchlistItem({
+        ...baseMerged,
+        ...(nextGenreIds !== undefined ? { genreIds: nextGenreIds } : {}),
+        ...(resolvedRuntime !== undefined ? { runtime: resolvedRuntime } : {}),
+      });
 
       const same =
         merged.synopsis === prevRow.synopsis &&
         (merged.omdbRatings?.plot || '') === (prevRow.omdbRatings?.plot || '') &&
-        (merged.omdbRatings?.imdbRating || '') === (prevRow.omdbRatings?.imdbRating || '');
+        (merged.omdbRatings?.imdbRating || '') === (prevRow.omdbRatings?.imdbRating || '') &&
+        JSON.stringify(merged.genreIds || null) === JSON.stringify(prevRow.genreIds || null) &&
+        (merged.runtime ?? null) === (prevRow.runtime ?? null);
 
       if (same) return prev;
 

@@ -478,6 +478,9 @@ function mapSearchMediaItem(item) {
     ...(item.original_language
       ? { originalLanguageCode: String(item.original_language).toLowerCase() }
       : {}),
+    ...(Array.isArray(item.genre_ids) && item.genre_ids.length > 0
+      ? { genreIds: item.genre_ids.filter((id) => Number.isFinite(id)) }
+      : {}),
   };
 }
 
@@ -704,6 +707,9 @@ async function getTitleMetadata(mediaType, tmdbId) {
   return {
     year,
     genres: genres.length ? genres.join(', ') : 'N/A',
+    genreIds: (data.genres || [])
+      .map((g) => g?.id)
+      .filter((id) => Number.isFinite(id)),
     rating,
     runtimeMinutes,
     imdbId,
@@ -1284,6 +1290,9 @@ function mapDiscoverRawItem(item, mediaType, extra = {}) {
     ...(item.original_language
       ? { originalLanguageCode: String(item.original_language).toLowerCase() }
       : {}),
+    ...(Array.isArray(item.genre_ids) && item.genre_ids.length > 0
+      ? { genreIds: item.genre_ids.filter((id) => Number.isFinite(id)) }
+      : {}),
     ...extra,
   };
 }
@@ -1454,6 +1463,34 @@ export async function fetchOriginalLanguageCode(mediaType, tmdbId) {
     const data = await tmdbGet(`/${mediaType}/${tmdbId}`, { language: 'en-US' });
     const code = (data.original_language || '').toLowerCase().trim();
     return code || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Fetch filter metadata (originalLanguageCode, genreIds, and movie runtime)
+ * for a single title in one TMDB request. Best-effort: never throws.
+ * @param {'movie'|'tv'} mediaType
+ * @param {number|string} tmdbId
+ * @returns {Promise<{ originalLanguageCode: string | null, genreIds: number[], runtime: number | null } | null>}
+ */
+export async function fetchTitleFilterMeta(mediaType, tmdbId) {
+  try {
+    const data = await tmdbGet(`/${mediaType}/${tmdbId}`, { language: 'en-US' });
+    const code = (data.original_language || '').toLowerCase().trim();
+    const genreIds = Array.isArray(data.genres)
+      ? data.genres.map((g) => g?.id).filter((id) => Number.isFinite(id))
+      : [];
+    const runtime =
+      mediaType === 'movie' && typeof data.runtime === 'number' && data.runtime > 0
+        ? Math.round(data.runtime)
+        : null;
+    return {
+      originalLanguageCode: code || null,
+      genreIds,
+      runtime,
+    };
   } catch {
     return null;
   }
