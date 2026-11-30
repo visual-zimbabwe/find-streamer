@@ -19,10 +19,12 @@ import { watchlistEntryKey } from '../lib/watchlistModel';
 import {
   ensureAvailabilityForItems,
   getFreshAvailability,
+  isWhereTriStateNarrowing,
   loadAvailabilityCache,
   matchingServiceKeys,
   persistAvailabilityCache,
   titleMatchesWhereToWatch,
+  titleMatchesWhereToWatchTriState,
   whereToWatchScopeItems,
 } from '../lib/whereToWatch';
 
@@ -47,8 +49,12 @@ import {
 export function useWhereToWatchFilter({
   items,
   active,
-  country,
-  serviceKey,
+  country = null,
+  serviceKey = null,
+  includeCountries = null,
+  excludeCountries = null,
+  includeServices = null,
+  excludeServices = null,
   collectionIds = null,
   retryNonce = 0,
 }) {
@@ -128,6 +134,32 @@ export function useWhereToWatchFilter({
 
   const matches = useMemo(() => {
     if (!active) return null;
+    const useTriState =
+      Array.isArray(includeCountries) ||
+      Array.isArray(excludeCountries) ||
+      Array.isArray(includeServices) ||
+      Array.isArray(excludeServices);
+
+    if (useTriState) {
+      const triFilter = {
+        includeCountries: includeCountries || [],
+        excludeCountries: excludeCountries || [],
+        includeServices: includeServices || [],
+        excludeServices: excludeServices || [],
+      };
+      if (!isWhereTriStateNarrowing(triFilter)) return null;
+      const keys = new Set();
+      const services = new Map();
+      if (availability) {
+        availability.forEach((svc, entryKey) => {
+          if (titleMatchesWhereToWatchTriState(svc, triFilter)) {
+            keys.add(entryKey);
+          }
+        });
+      }
+      return { keys, services };
+    }
+
     const countryCode = country?.code || null;
     // Both facets at "All" = no narrowing = show everything.
     if (!countryCode && !serviceKey) return null;
@@ -147,7 +179,16 @@ export function useWhereToWatchFilter({
       });
     }
     return { keys, services };
-  }, [active, country, serviceKey, availability]);
+  }, [
+    active,
+    country,
+    serviceKey,
+    includeCountries,
+    excludeCountries,
+    includeServices,
+    excludeServices,
+    availability,
+  ]);
 
   const scopeCount = useMemo(
     () => (active ? whereToWatchScopeItems(items || [], collectionIds).length : 0),

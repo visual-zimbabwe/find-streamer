@@ -25,13 +25,31 @@ import {
 } from '../lib/watchlistModel';
 import { useBottomNavScroll } from '../context/BottomNavVisibilityContext';
 import { useWhereToWatchFilter } from '../hooks/useWhereToWatchFilter';
-import { getServiceLabel, isWhereFilterNarrowing } from '../lib/whereToWatch';
+import {
+  FALLBACK_WATCH_REGIONS,
+  getServiceLabel,
+  isWhereTriStateNarrowing,
+} from '../lib/whereToWatch';
 import { useBottomSheet } from './StackBottomSheet';
 import {
-  WhereToWatchCountrySheet,
-  WhereToWatchLanguageSheet,
-  WhereToWatchServiceSheet,
-} from './WhereToWatchSheets';
+  HomeCountrySheet,
+  HomeFiltersHubSheet,
+  HomeGenreSheet,
+  HomeLanguageSheet,
+  HomeRuntimeSheet,
+  HomeServiceSheet,
+} from './HomeFilterSheets';
+import {
+  countActiveHomeFilters,
+  formatHomeGenreSummary,
+  formatHomeRuntimeSummary,
+  formatTriStateSummary,
+  getAvailableHomeGenres,
+  isRuntimeFilterActive,
+  matchesHomeGenreFilter,
+  matchesHomeLanguageFilter,
+  matchesHomeRuntimeFilter,
+} from '../lib/homeFilters';
 import { ContentRail } from './ContentRail';
 import { scale, verticalScale } from '../utils/responsive';
 import { resolveRatingValue } from '../lib/ratings';
@@ -39,7 +57,6 @@ import { loadRailSortPrefs, saveRailSortPrefs } from '../lib/storage';
 import { sortRailItems, toggleRailSortMode } from '../lib/railSort';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
 import { HomeFeedSkeleton } from './SkeletonLoaders';
-import { useServiceLogos } from '../hooks/useServiceLogos';
 import {
   getAwardCeremonyRows,
   getTvAwardCeremonyRows,
@@ -101,6 +118,8 @@ export function HomeScreen({
   const { colors, typography, radii } = theme;
   const insets = useSafeAreaInsets();
   const bottomSheet = useBottomSheet();
+  const { show: showBottomSheet, dismiss: dismissBottomSheet, update: updateBottomSheet } =
+    bottomSheet;
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const headerScrolledRef = useRef(false);
   const bottomNavScroll = useBottomNavScroll((event) => {
@@ -113,14 +132,83 @@ export function HomeScreen({
   });
   const headerOffset = insets.top + HEADER_BODY_H;
 
-  // ─── Where-to-watch and Language filters (Home owns the facets; the shared engine does the
-  // scan). Rests at All / All = off, so first paint shows the whole library and
-  // nothing is fetched until the user narrows.
-  const [homeCountry, setHomeCountry] = useState(null); // { code, label } | null = all
-  const [homeServiceKey, setHomeServiceKey] = useState(null); // null = all services
-  const [homeLanguage, setHomeLanguage] = useState(null); // { code, label } | null = all
-  const whereActive = isWhereFilterNarrowing(homeCountry, homeServiceKey);
-  const isFiltered = whereActive || Boolean(homeLanguage);
+  // ─── Home filters (Genre, Runtime, Language, Country, Service).
+  // Genre, Language, Country, and Service all support tap-to-include and
+  // hold-to-exclude (matching Discover's tri-state grammar).
+  const [includeCountries, setIncludeCountries] = useState([]); // string[] ISO codes
+  const [excludeCountries, setExcludeCountries] = useState([]); // string[] ISO codes
+  const [countryLabelByCode, setCountryLabelByCode] = useState(() =>
+    Object.fromEntries(FALLBACK_WATCH_REGIONS.map((r) => [r.code, r.label])),
+  );
+  const [includeServices, setIncludeServices] = useState([]); // string[] service keys
+  const [excludeServices, setExcludeServices] = useState([]); // string[] service keys
+  const [includeLanguages, setIncludeLanguages] = useState([]); // string[] ISO codes / 'other'
+  const [excludeLanguages, setExcludeLanguages] = useState([]); // string[] ISO codes / 'other'
+  const [homeGenreIds, setHomeGenreIds] = useState([]); // number[] included genres
+  const [excludeGenreIds, setExcludeGenreIds] = useState([]); // number[] excluded genres
+  const [homeMinRuntime, setHomeMinRuntime] = useState(''); // string minutes | '' = any
+  const [homeMaxRuntime, setHomeMaxRuntime] = useState(''); // string minutes | '' = any
+
+  // Runtime is movies-only (matching Discover): clear it when switching to Shows.
+  const handleMediaFilterChange = useCallback(
+    (nextMediaFilter) => {
+      if (nextMediaFilter === 'tv') {
+        setHomeMinRuntime('');
+        setHomeMaxRuntime('');
+      }
+      onMediaFilterChange?.(nextMediaFilter);
+    },
+    [onMediaFilterChange],
+  );
+
+  const handleRegionsLoaded = useCallback((regions) => {
+    if (!Array.isArray(regions) || regions.length === 0) return;
+    setCountryLabelByCode((prev) => {
+      const next = { ...prev };
+      regions.forEach((r) => {
+        if (r?.code && r?.label) next[r.code] = r.label;
+      });
+      return next;
+    });
+  }, []);
+
+  const effectiveMinRuntime = mediaFilter === 'tv' ? '' : homeMinRuntime;
+  const effectiveMaxRuntime = mediaFilter === 'tv' ? '' : homeMaxRuntime;
+  const whereActive = isWhereTriStateNarrowing({
+    includeCountries,
+    excludeCountries,
+    includeServices,
+    excludeServices,
+  });
+  const genreActive = homeGenreIds.length > 0 || excludeGenreIds.length > 0;
+  const languageActive = includeLanguages.length > 0 || excludeLanguages.length > 0;
+  const runtimeActive = isRuntimeFilterActive(effectiveMinRuntime, effectiveMaxRuntime);
+  const activeFilterCount = countActiveHomeFilters({
+    genreIds: homeGenreIds,
+    excludeGenreIds,
+    minRuntime: effectiveMinRuntime,
+    maxRuntime: effectiveMaxRuntime,
+    includeLanguages,
+    excludeLanguages,
+    includeCountries,
+    excludeCountries,
+    includeServices,
+    excludeServices,
+  });
+  const isFiltered = activeFilterCount > 0;
+
+  const resetAllHomeFilters = useCallback(() => {
+    setHomeGenreIds([]);
+    setExcludeGenreIds([]);
+    setHomeMinRuntime('');
+    setHomeMaxRuntime('');
+    setIncludeLanguages([]);
+    setExcludeLanguages([]);
+    setIncludeCountries([]);
+    setExcludeCountries([]);
+    setIncludeServices([]);
+    setExcludeServices([]);
+  }, []);
 
   const [railSortPrefs, setRailSortPrefs] = useState({});
 
@@ -223,11 +311,6 @@ export function HomeScreen({
     return seen.size;
   }, [watchlist, mediaFilter]);
 
-  // Real provider logos for the service chip (the flag's counterpart), keyed by
-  // service. Fetched once, cached; the chip falls back to no icon until present.
-  const serviceLogos = useServiceLogos();
-  const serviceLogoUrl = homeServiceKey ? serviceLogos[homeServiceKey] || null : null;
-
   const whereScopeItems = useMemo(() => {
     const list = [...(watchlist || [])];
     const seen = new Set(list.map(watchlistEntryKey).filter(Boolean));
@@ -242,12 +325,19 @@ export function HomeScreen({
     return list;
   }, [watchlist]);
 
+  const availableGenres = useMemo(
+    () => getAvailableHomeGenres(whereScopeItems, mediaFilter),
+    [whereScopeItems, mediaFilter],
+  );
+
   const { matches: whereMatches, checking: whereChecking, scopeCount } =
     useWhereToWatchFilter({
       items: whereScopeItems,
       active: whereActive,
-      country: homeCountry,
-      serviceKey: homeServiceKey,
+      includeCountries,
+      excludeCountries,
+      includeServices,
+      excludeServices,
       collectionIds: null,
     });
 
@@ -274,16 +364,14 @@ export function HomeScreen({
         const items = (watchlist || []).filter((w) => {
           if (mediaFilter && w.mediaType !== mediaFilter) return false;
           if (matchedKeys && !matchedKeys.has(watchlistEntryKey(w))) return false;
-          if (homeLanguage) {
-            const langCode =
-              typeof w.originalLanguageCode === 'string'
-                ? w.originalLanguageCode.toLowerCase().trim()
-                : '';
-            if (homeLanguage.code === 'other') {
-              if (langCode) return false;
-            } else {
-              if (langCode !== homeLanguage.code) return false;
-            }
+          if (languageActive && !matchesHomeLanguageFilter(w, includeLanguages, excludeLanguages)) {
+            return false;
+          }
+          if (genreActive && !matchesHomeGenreFilter(w, homeGenreIds, excludeGenreIds)) {
+            return false;
+          }
+          if (runtimeActive && !matchesHomeRuntimeFilter(w, effectiveMinRuntime, effectiveMaxRuntime)) {
+            return false;
           }
           return w.collectionIds?.includes(collection.id);
         });
@@ -299,7 +387,22 @@ export function HomeScreen({
         };
       })
       .filter((row) => row.items.length > 0);
-  }, [collections, watchlist, mediaFilter, whereMatches, homeLanguage, railSortPrefs]);
+  }, [
+    collections,
+    watchlist,
+    mediaFilter,
+    whereMatches,
+    languageActive,
+    includeLanguages,
+    excludeLanguages,
+    genreActive,
+    homeGenreIds,
+    excludeGenreIds,
+    runtimeActive,
+    effectiveMinRuntime,
+    effectiveMaxRuntime,
+    railSortPrefs,
+  ]);
 
   const filterAndSortHonorsRows = useCallback(
     (rows) => {
@@ -310,16 +413,20 @@ export function HomeScreen({
           if (matchedKeys) {
             items = items.filter((item) => matchedKeys.has(watchlistEntryKey(item)));
           }
-          if (homeLanguage) {
-            items = items.filter((item) => {
-              const langCode = (item.originalLanguageCode || item.originalLanguage || '')
-                .toLowerCase()
-                .trim();
-              if (homeLanguage.code === 'other') {
-                return !langCode;
-              }
-              return langCode === homeLanguage.code;
-            });
+          if (languageActive) {
+            items = items.filter((item) =>
+              matchesHomeLanguageFilter(item, includeLanguages, excludeLanguages),
+            );
+          }
+          if (genreActive) {
+            items = items.filter((item) =>
+              matchesHomeGenreFilter(item, homeGenreIds, excludeGenreIds),
+            );
+          }
+          if (runtimeActive) {
+            items = items.filter((item) =>
+              matchesHomeRuntimeFilter(item, effectiveMinRuntime, effectiveMaxRuntime),
+            );
           }
           const ceremonyId = r.category.ceremonyId || r.category.id;
           const sortMode = railSortPrefs[ceremonyId] || 'rating';
@@ -331,7 +438,19 @@ export function HomeScreen({
         })
         .filter((r) => r.items.length > 0);
     },
-    [homeLanguage, railSortPrefs, whereMatches],
+    [
+      languageActive,
+      includeLanguages,
+      excludeLanguages,
+      genreActive,
+      homeGenreIds,
+      excludeGenreIds,
+      runtimeActive,
+      effectiveMinRuntime,
+      effectiveMaxRuntime,
+      railSortPrefs,
+      whereMatches,
+    ],
   );
 
   const awardCeremonyRows = useMemo(() => {
@@ -340,9 +459,9 @@ export function HomeScreen({
   }, [mediaFilter, filterAndSortHonorsRows]);
 
   const tvAwardCeremonyRows = useMemo(() => {
-    if (mediaFilter === 'movie') return [];
+    if (mediaFilter === 'movie' || runtimeActive) return [];
     return filterAndSortHonorsRows(getTvAwardCeremonyRows());
-  }, [mediaFilter, filterAndSortHonorsRows]);
+  }, [mediaFilter, runtimeActive, filterAndSortHonorsRows]);
 
   const {
     downloads,
@@ -488,22 +607,16 @@ export function HomeScreen({
 
   const hasHeroItems = heroPool.length > 0;
 
-  // Android back: close any open bottom sheet first, then peel the filter off
-  // before leaving Home — first the language, then the availability filter, then
-  // the media-type filter.
+  // Android back: close any open bottom sheet first, then clear all active Home
+  // filters in one press before clearing mediaFilter or leaving Home.
   useEffect(() => {
     if (Platform.OS !== 'android') return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (bottomSheet?.hasOpenSheet) {
         return bottomSheet.dismissTopSheet();
       }
-      if (homeLanguage) {
-        setHomeLanguage(null);
-        return true;
-      }
-      if (whereActive) {
-        setHomeCountry(null);
-        setHomeServiceKey(null);
+      if (activeFilterCount > 0) {
+        resetAllHomeFilters();
         return true;
       }
       if (mediaFilter) {
@@ -513,27 +626,81 @@ export function HomeScreen({
       return false;
     });
     return () => sub.remove();
-  }, [bottomSheet, homeLanguage, whereActive, mediaFilter, onMediaFilterChange]);
+  }, [bottomSheet, activeFilterCount, resetAllHomeFilters, mediaFilter, onMediaFilterChange]);
+
+  const filtersHubSheetIdRef = useRef(null);
+
+  const openGenreSheet = useCallback(() => {
+    Haptics.selectionAsync();
+    showBottomSheet(
+      (sheetId) => (
+        <HomeGenreSheet
+          genres={availableGenres}
+          initialIncludeIds={homeGenreIds}
+          initialExcludeIds={excludeGenreIds}
+          totalCount={totalLibraryTitlesCount}
+          onChange={(nextInc, nextExc) => {
+            setHomeGenreIds(nextInc);
+            setExcludeGenreIds(nextExc);
+          }}
+          onDone={() => dismissBottomSheet(sheetId)}
+        />
+      ),
+      {
+        title: 'Genre',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'large',
+        scrollable: true,
+      },
+    );
+  }, [
+    showBottomSheet,
+    dismissBottomSheet,
+    availableGenres,
+    homeGenreIds,
+    excludeGenreIds,
+    totalLibraryTitlesCount,
+  ]);
+
+  const openRuntimeSheet = useCallback(() => {
+    Haptics.selectionAsync();
+    showBottomSheet(
+      (sheetId) => (
+        <HomeRuntimeSheet
+          initialMinRuntime={effectiveMinRuntime}
+          initialMaxRuntime={effectiveMaxRuntime}
+          onChange={(nextMin, nextMax) => {
+            setHomeMinRuntime(nextMin || '');
+            setHomeMaxRuntime(nextMax || '');
+          }}
+          onDone={() => dismissBottomSheet(sheetId)}
+        />
+      ),
+      {
+        title: 'Runtime',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'medium',
+        scrollable: true,
+      },
+    );
+  }, [showBottomSheet, dismissBottomSheet, effectiveMinRuntime, effectiveMaxRuntime]);
 
   const openLanguageSheet = useCallback(() => {
     Haptics.selectionAsync();
-    bottomSheet.show(
+    showBottomSheet(
       (sheetId) => (
-        <WhereToWatchLanguageSheet
+        <HomeLanguageSheet
           languages={availableLanguages}
-          selectedCode={homeLanguage?.code || null}
+          initialIncludeCodes={includeLanguages}
+          initialExcludeCodes={excludeLanguages}
           totalCount={totalLibraryTitlesCount}
-          onSelect={(lang) => {
-            setHomeLanguage(
-              lang?.code
-                ? {
-                    code: lang.code,
-                    label: resolveLanguageLabel(lang.code) || lang.label,
-                  }
-                : null,
-            );
-            bottomSheet.dismiss(sheetId);
+          onChange={(nextInc, nextExc) => {
+            setIncludeLanguages(nextInc);
+            setExcludeLanguages(nextExc);
           }}
+          onDone={() => dismissBottomSheet(sheetId)}
         />
       ),
       {
@@ -544,19 +711,28 @@ export function HomeScreen({
         scrollable: true,
       },
     );
-  }, [bottomSheet, availableLanguages, homeLanguage, totalLibraryTitlesCount]);
+  }, [
+    showBottomSheet,
+    dismissBottomSheet,
+    availableLanguages,
+    includeLanguages,
+    excludeLanguages,
+    totalLibraryTitlesCount,
+  ]);
 
   const openCountrySheet = useCallback(() => {
     Haptics.selectionAsync();
-    bottomSheet.show(
+    showBottomSheet(
       (sheetId) => (
-        <WhereToWatchCountrySheet
-          selectedCode={homeCountry?.code || null}
-          allowAll
-          onSelect={(region) => {
-            setHomeCountry(region?.code ? { code: region.code, label: region.label } : null);
-            bottomSheet.dismiss(sheetId);
+        <HomeCountrySheet
+          initialIncludeCodes={includeCountries}
+          initialExcludeCodes={excludeCountries}
+          onRegionsLoaded={handleRegionsLoaded}
+          onChange={(nextInc, nextExc) => {
+            setIncludeCountries(nextInc);
+            setExcludeCountries(nextExc);
           }}
+          onDone={() => dismissBottomSheet(sheetId)}
         />
       ),
       {
@@ -567,23 +743,26 @@ export function HomeScreen({
         scrollable: true,
       },
     );
-  }, [bottomSheet, homeCountry]);
+  }, [
+    showBottomSheet,
+    dismissBottomSheet,
+    includeCountries,
+    excludeCountries,
+    handleRegionsLoaded,
+  ]);
 
   const openServiceSheet = useCallback(() => {
     Haptics.selectionAsync();
-    bottomSheet.show(
+    showBottomSheet(
       (sheetId) => (
-        <WhereToWatchServiceSheet
-          selectedKey={homeServiceKey}
-          onSelect={(serviceKey) => {
-            setHomeServiceKey(serviceKey);
-            bottomSheet.dismiss(sheetId);
-            // Nudge: a service without a country answers "on X somewhere", which
-            // is rarely what's meant. Steer straight into picking a country.
-            if (serviceKey && !homeCountry?.code) {
-              setTimeout(openCountrySheet, 220);
-            }
+        <HomeServiceSheet
+          initialIncludeKeys={includeServices}
+          initialExcludeKeys={excludeServices}
+          onChange={(nextInc, nextExc) => {
+            setIncludeServices(nextInc);
+            setExcludeServices(nextExc);
           }}
+          onDone={() => dismissBottomSheet(sheetId)}
         />
       ),
       {
@@ -594,7 +773,78 @@ export function HomeScreen({
         scrollable: true,
       },
     );
-  }, [bottomSheet, homeServiceKey, homeCountry, openCountrySheet]);
+  }, [showBottomSheet, dismissBottomSheet, includeServices, excludeServices]);
+
+  const renderFiltersHubContent = useCallback(
+    () => (
+      <HomeFiltersHubSheet
+        mediaFilter={mediaFilter}
+        includeGenreIds={homeGenreIds}
+        excludeGenreIds={excludeGenreIds}
+        minRuntime={effectiveMinRuntime}
+        maxRuntime={effectiveMaxRuntime}
+        includeLanguages={includeLanguages}
+        excludeLanguages={excludeLanguages}
+        includeCountries={includeCountries}
+        excludeCountries={excludeCountries}
+        countryLabelByCode={countryLabelByCode}
+        includeServices={includeServices}
+        excludeServices={excludeServices}
+        onOpenGenre={openGenreSheet}
+        onOpenRuntime={openRuntimeSheet}
+        onOpenLanguage={openLanguageSheet}
+        onOpenCountry={openCountrySheet}
+        onOpenService={openServiceSheet}
+        onResetAll={resetAllHomeFilters}
+      />
+    ),
+    [
+      mediaFilter,
+      homeGenreIds,
+      excludeGenreIds,
+      effectiveMinRuntime,
+      effectiveMaxRuntime,
+      includeLanguages,
+      excludeLanguages,
+      includeCountries,
+      excludeCountries,
+      countryLabelByCode,
+      includeServices,
+      excludeServices,
+      openGenreSheet,
+      openRuntimeSheet,
+      openLanguageSheet,
+      openCountrySheet,
+      openServiceSheet,
+      resetAllHomeFilters,
+    ],
+  );
+
+  // Keep the open Filters hub sheet live-synced as sub-sheets mutate filter state.
+  // Depends only on stable `updateBottomSheet` (NOT the full `bottomSheet` context
+  // object, which changes identity when sheets mutate).
+  useEffect(() => {
+    if (filtersHubSheetIdRef.current) {
+      updateBottomSheet(filtersHubSheetIdRef.current, renderFiltersHubContent());
+    }
+  }, [updateBottomSheet, renderFiltersHubContent]);
+
+  const openFiltersHubSheet = useCallback(() => {
+    Haptics.selectionAsync();
+    const id = showBottomSheet(() => renderFiltersHubContent(), {
+      title: 'Filters',
+      centerTitle: true,
+      showCloseButton: false,
+      size: 'medium',
+      scrollable: true,
+      onClose: () => {
+        if (filtersHubSheetIdRef.current === id) {
+          filtersHubSheetIdRef.current = null;
+        }
+      },
+    });
+    filtersHubSheetIdRef.current = id;
+  }, [showBottomSheet, renderFiltersHubContent]);
 
   const [ambientA, setAmbientA] = useState(GOLD_ACCENT);
   const [ambientB, setAmbientB] = useState(GOLD_ACCENT);
@@ -1164,18 +1414,42 @@ export function HomeScreen({
   const railKeyExtractor = useCallback((item) => item.category?.id || item.id, []);
 
   const filterParts = [];
-  if (homeLanguage?.label) {
-    const langLabel = resolveLanguageLabel(homeLanguage.code) || homeLanguage.label;
-    filterParts.push(`in ${langLabel}`);
+  if (genreActive) {
+    filterParts.push(formatHomeGenreSummary(homeGenreIds, excludeGenreIds));
   }
-  if (homeServiceKey) {
+  if (runtimeActive) {
+    filterParts.push(formatHomeRuntimeSummary(effectiveMinRuntime, effectiveMaxRuntime));
+  }
+  if (languageActive) {
+    const resolveLangName = (code) =>
+      code === 'other' ? 'Other' : resolveLanguageLabel(code) || code;
     filterParts.push(
-      `on ${getServiceLabel(homeServiceKey)}${homeCountry?.code ? ` in ${homeCountry.label}` : ''}`,
+      formatTriStateSummary(
+        includeLanguages.map(resolveLangName),
+        excludeLanguages.map(resolveLangName),
+        '',
+      ),
     );
-  } else if (homeCountry?.code) {
-    filterParts.push(`in ${homeCountry.label}`);
   }
-  const filterContext = filterParts.join(' ');
+  if (includeCountries.length > 0 || excludeCountries.length > 0) {
+    filterParts.push(
+      formatTriStateSummary(
+        includeCountries.map((c) => countryLabelByCode[c] || c),
+        excludeCountries.map((c) => countryLabelByCode[c] || c),
+        '',
+      ),
+    );
+  }
+  if (includeServices.length > 0 || excludeServices.length > 0) {
+    filterParts.push(
+      formatTriStateSummary(
+        includeServices.map(getServiceLabel),
+        excludeServices.map(getServiceLabel),
+        '',
+      ),
+    );
+  }
+  const filterContext = filterParts.filter(Boolean).join(' · ');
 
   // While a filter is crawling, show skeleton only if no cached matches exist yet.
   // As soon as matches are available, the feed renders immediately and updates smoothly.
@@ -1211,16 +1485,37 @@ export function HomeScreen({
         ]}
       >
         <Ionicons
-          name={homeLanguage && !whereActive ? 'language-outline' : 'eye-off-outline'}
+          name={whereActive ? 'eye-off-outline' : 'options-outline'}
           size={22}
           color={GOLD_ACCENT}
         />
         <Text style={[styles.whereEmptyTitle, { color: colors.onSurface, ...typography.titleMd }]}>
-          {homeLanguage && !whereActive ? 'No titles in this language' : 'Nothing to stream yet'}
+          No matching titles
         </Text>
         <Text style={[styles.whereEmptyText, { color: colors.onSurfaceVariant, ...typography.bodyMd }]}>
-          None of your {scopeCount || totalLibraryTitlesCount} saved titles match your current filters{filterContext ? ` (${filterContext})` : ''}. Try another language or streaming filter.
+          None of your {scopeCount || totalLibraryTitlesCount} titles match your current filters{filterContext ? ` (${filterContext})` : ''}.
         </Text>
+        <TouchableOpacity
+          style={{
+            marginTop: 10,
+            paddingHorizontal: 16,
+            paddingVertical: 8,
+            borderRadius: 999,
+            borderWidth: 1,
+            borderColor: GOLD_DIM,
+          }}
+          activeOpacity={0.75}
+          onPress={() => {
+            Haptics.selectionAsync();
+            resetAllHomeFilters();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Reset all home filters"
+        >
+          <Text style={[typography.labelMd, { color: GOLD_ACCENT, fontWeight: '700' }]}>
+            Reset filters
+          </Text>
+        </TouchableOpacity>
       </View>
     );
   };
@@ -1247,15 +1542,10 @@ export function HomeScreen({
       <HomeFilterBar
         headerScrolled={headerScrolled}
         mediaFilter={mediaFilter}
-        onMediaFilterChange={onMediaFilterChange}
+        onMediaFilterChange={handleMediaFilterChange}
         onOpenCollections={onOpenCollections}
-        language={homeLanguage}
-        onOpenLanguage={openLanguageSheet}
-        country={homeCountry}
-        serviceKey={homeServiceKey}
-        serviceLogoUrl={serviceLogoUrl}
-        onOpenCountry={openCountrySheet}
-        onOpenService={openServiceSheet}
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={openFiltersHubSheet}
       />
 
       <FlatList

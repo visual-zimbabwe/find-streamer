@@ -164,6 +164,18 @@ export function normalizeWatchlistItem(item) {
       ? undefined
       : String(item.originalLanguageCode).toLowerCase().trim();
 
+  const normalizedGenreIds = Array.isArray(item.genreIds)
+    ? [...new Set(item.genreIds.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0))]
+    : undefined;
+
+  const rawRuntime = item.runtime !== undefined ? item.runtime : item.runtimeMinutes;
+  const normalizedRuntime =
+    rawRuntime === undefined
+      ? undefined
+      : typeof rawRuntime === 'number' && Number.isFinite(rawRuntime) && rawRuntime > 0
+      ? Math.round(rawRuntime)
+      : null;
+
   return {
     ...item,
     mediaType: item.mediaType,
@@ -176,6 +188,8 @@ export function normalizeWatchlistItem(item) {
     ...(normalizedLanguageCode !== undefined
       ? { originalLanguageCode: normalizedLanguageCode }
       : {}),
+    ...(normalizedGenreIds !== undefined ? { genreIds: normalizedGenreIds } : {}),
+    ...(normalizedRuntime !== undefined ? { runtime: normalizedRuntime } : {}),
     schemaVersion: WATCHLIST_SCHEMA_VERSION,
   };
 }
