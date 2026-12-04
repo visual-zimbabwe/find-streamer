@@ -19,6 +19,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { watchlistEntryKey } from '../lib/watchlistModel';
 import { useBottomNavScroll, useBottomNavVisibility } from '../context/BottomNavVisibilityContext';
+import { useScrollToTop } from '../hooks/useScrollToTop';
+import { ScrollToTopButton } from './ScrollToTopButton';
 import { EmptyState } from './EmptyState';
 import {
   ResultsSkeleton,
@@ -543,8 +545,13 @@ export function DiscoverScreen({
   const { colors, typography, radii } = theme;
   const c = colors;
   const insets = useSafeAreaInsets();
-  const bottomNavScroll = useBottomNavScroll();
   const scrollRef = useRef(null);
+  const {
+    showScrollToTop,
+    onScroll: onScrollToTop,
+    scrollToTop,
+  } = useScrollToTop({ listRef: scrollRef, tabKey: 'discover' });
+  const bottomNavScroll = useBottomNavScroll(onScrollToTop);
 
   const bottomSheet = useBottomSheet();
 
@@ -1360,6 +1367,11 @@ export function DiscoverScreen({
       />
 
       {/* ── Sticky action bar: Reset + Search (with live count) ── */}
+      <ScrollToTopButton
+        visible={showScrollToTop}
+        onPress={scrollToTop}
+        navVisibleBottomOffset={footerH + scale(12)}
+      />
       <Animated.View
         style={[
           styles.stickyFooter,

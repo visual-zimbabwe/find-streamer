@@ -15,6 +15,7 @@ import { useStatus, useSearch, useNav } from '../context/domainContexts';
 import { RootTabs } from './RootTabs';
 import { navigationRef, getFocusedRouteName, getCurrentTabId, canStackPop } from './navigationRef';
 import { navigationTheme } from './navigationTheme';
+import { tabScrollToTopRegistry } from '../lib/scrollToTop';
 
 const IMMERSIVE_ROUTES = new Set(['Home', 'Collections', 'Detail', 'FullCast', 'Filmography']);
 /** Tool tabs use ProgrammeSectionHeader — no AppHeader wordmark on top. */
@@ -32,21 +33,33 @@ function AppShellInner({ rootNavState }) {
   const focusedRoute = getFocusedRouteName(rootNavState);
   const stackCanPop = canStackPop(rootNavState);
 
-  // Pressing Search while already on the Search root focuses the field instead
-  // of re-navigating to a screen the user is already looking at. From anywhere
-  // else — another tab, or a Detail inside this stack — it still just navigates.
+  // Re-tapping the active tab while on its root feed smoothly scrolls back to
+  // the top. On Search, if the user is scrolled down we scroll to top first;
+  // once at the top, tapping Search focuses the search field.
   const onTabPress = useCallback(
     (tab) => {
-      if (tab === 'search' && activeTab === 'search' && focusedRoute === 'Search') {
-        requestSearchFocus();
-        return;
+      if (tab === activeTab && !stackCanPop) {
+        if (tab === 'search' && focusedRoute === 'Search') {
+          const result = tabScrollToTopRegistry.trigger('search');
+          if (result !== 'scrolled') {
+            requestSearchFocus();
+          }
+          return;
+        }
+        if (
+          (tab === 'home' && focusedRoute === 'Home') ||
+          (tab === 'discover' && focusedRoute === 'Discover')
+        ) {
+          tabScrollToTopRegistry.trigger(tab);
+          return;
+        }
       }
       handleTabPress(tab);
       if (tab === 'search') {
         requestSearchFocus();
       }
     },
-    [activeTab, focusedRoute, handleTabPress, requestSearchFocus],
+    [activeTab, focusedRoute, stackCanPop, handleTabPress, requestSearchFocus],
   );
 
   const showAppHeader =

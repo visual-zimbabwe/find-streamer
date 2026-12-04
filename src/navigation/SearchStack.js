@@ -15,6 +15,8 @@ import { useSearch, useDetail, useWatchlist, useNav, usePeople } from '../contex
 import { useStackScreenOptions } from './useStackScreenOptions';
 import { DetailScreenRoute } from './DetailScreenRoute';
 import { useBottomNavScroll } from '../context/BottomNavVisibilityContext';
+import { useScrollToTop } from '../hooks/useScrollToTop';
+import { ScrollToTopButton } from '../components/ScrollToTopButton';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
 import { GRID_PAD, SCROLL_BOTTOM_PAD } from '../theme/programme';
@@ -26,7 +28,13 @@ function SearchMainScreen() {
   const navigation = useNavigation();
   const { theme } = useTheme();
   const { colors } = theme;
-  const bottomNavScroll = useBottomNavScroll();
+  const scrollRef = useRef(null);
+  const {
+    showScrollToTop,
+    onScroll: onScrollToTop,
+    scrollToTop,
+  } = useScrollToTop({ listRef: scrollRef, tabKey: 'search' });
+  const bottomNavScroll = useBottomNavScroll(onScrollToTop);
   const {
     query,
     handleQueryChange,
@@ -100,6 +108,7 @@ function SearchMainScreen() {
       </View>
 
       <ScrollView
+        ref={scrollRef}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         contentContainerStyle={[
@@ -182,6 +191,11 @@ function SearchMainScreen() {
           />
         )}
       </ScrollView>
+      <ScrollToTopButton
+        visible={showScrollToTop}
+        onPress={scrollToTop}
+        bottomNavFixed
+      />
     </View>
   );
 }

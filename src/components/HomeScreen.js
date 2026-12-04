@@ -24,6 +24,8 @@ import {
   watchlistEntryKey,
 } from '../lib/watchlistModel';
 import { useBottomNavScroll } from '../context/BottomNavVisibilityContext';
+import { useScrollToTop } from '../hooks/useScrollToTop';
+import { ScrollToTopButton } from './ScrollToTopButton';
 import { useWhereToWatchFilter } from '../hooks/useWhereToWatchFilter';
 import {
   FALLBACK_WATCH_REGIONS,
@@ -122,7 +124,14 @@ export function HomeScreen({
     bottomSheet;
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const headerScrolledRef = useRef(false);
+  const listRef = useRef(null);
+  const {
+    showScrollToTop,
+    onScroll: onScrollToTop,
+    scrollToTop,
+  } = useScrollToTop({ listRef, tabKey: 'home' });
   const bottomNavScroll = useBottomNavScroll((event) => {
+    onScrollToTop(event);
     const y = event?.nativeEvent?.contentOffset?.y ?? 0;
     const scrolled = y > 24;
     if (scrolled !== headerScrolledRef.current) {
@@ -1546,9 +1555,11 @@ export function HomeScreen({
         onOpenCollections={onOpenCollections}
         activeFilterCount={activeFilterCount}
         onOpenFilters={openFiltersHubSheet}
+        onWordmarkPress={scrollToTop}
       />
 
       <FlatList
+        ref={listRef}
         style={styles.scroll}
         data={isWhereInitialCrawl ? [] : feedRows}
         renderItem={renderRail}
@@ -1567,6 +1578,7 @@ export function HomeScreen({
         decelerationRate="normal"
         {...bottomNavScroll}
       />
+      <ScrollToTopButton visible={showScrollToTop} onPress={scrollToTop} />
     </View>
   );
 }

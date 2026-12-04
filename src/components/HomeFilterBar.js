@@ -66,6 +66,7 @@ export const HomeFilterBar = memo(function HomeFilterBar({
   onOpenCollections,
   activeFilterCount = 0,
   onOpenFilters,
+  onWordmarkPress,
 }) {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
@@ -101,9 +102,21 @@ export const HomeFilterBar = memo(function HomeFilterBar({
         />
       )}
 
-      <Text style={styles.wordmark} accessibilityRole="header">
-        Trova
-      </Text>
+      {onWordmarkPress ? (
+        <TouchableOpacity
+          activeOpacity={0.75}
+          onPress={onWordmarkPress}
+          hitSlop={{ top: 6, bottom: 4, left: 24, right: 24 }}
+          accessibilityRole="button"
+          accessibilityLabel="Trova, scroll to top"
+        >
+          <Text style={styles.wordmark}>Trova</Text>
+        </TouchableOpacity>
+      ) : (
+        <Text style={styles.wordmark} accessibilityRole="header">
+          Trova
+        </Text>
+      )}
 
       <View style={styles.navRow}>
         <View style={styles.centerNav}>
