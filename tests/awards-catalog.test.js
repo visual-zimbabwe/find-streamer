@@ -20,10 +20,10 @@ const {
   getPrestigeTopWinners,
 } = require('../src/lib/awardsCatalog.js');
 
-test('getAwardsCeremonies returns 47 prestigious ceremonies with metadata', () => {
+test('getAwardsCeremonies returns 63 prestigious ceremonies with metadata', () => {
   const ceremonies = getAwardsCeremonies();
   assert.ok(Array.isArray(ceremonies));
-  assert.equal(ceremonies.length, 47);
+  assert.equal(ceremonies.length, 63);
 
   const cannes = ceremonies.find((c) => c.id === 'cannes');
   assert.ok(cannes);
@@ -50,6 +50,32 @@ test('getAwardsCeremonies returns 47 prestigious ceremonies with metadata', () =
   assert.equal(csa.shortName, 'Canadian Screen');
   assert.equal(csa.country, 'Canada');
   assert.ok(csa.winnersCount >= 40);
+
+  // Verify newly added Global Cinema Honors expansion ceremonies
+  const expectedNewIds = [
+    'oscars_animated',
+    'oscars_documentary',
+    'golden_globe_drama',
+    'golden_globe_comedy',
+    'critics_choice_movie',
+    'sag_cast',
+    'pga_film',
+    'dga_film',
+    'bifa_film',
+    'lfcc_film',
+    'cahiers_du_cinema',
+    'kinema_junpo',
+    'asian_film_awards',
+    'baeksang_film',
+    'platino_film',
+    'fespaco',
+  ];
+  for (const id of expectedNewIds) {
+    const c = ceremonies.find((x) => x.id === id);
+    assert.ok(c, `Missing ceremony: ${id}`);
+    assert.ok(c.winnersCount >= 10, `Expected >=10 winners for ${id}, got ${c.winnersCount}`);
+    assert.ok(c.wikidataId, `Missing wikidataId for ${id}`);
+  }
 });
 
 test('getCeremonyById returns correct ceremony and winners', () => {
@@ -101,7 +127,7 @@ test('getAwardWinnerItem and getAwardsForMovie lookup by tmdbId', () => {
 test('getAwardCeremonyRows formats rows compatible with ContentRail', () => {
   const rows = getAwardCeremonyRows();
   assert.ok(Array.isArray(rows));
-  assert.equal(rows.length, 47);
+  assert.equal(rows.length, 63);
 
   const row = rows[0];
   assert.ok(row.category);
@@ -151,7 +177,7 @@ test('getTvAwardCeremonyRows and getAllTvAwardWinners format TV series with orig
   assert.ok(allTv.length >= 400);
 
   const allCombined = getAwardCeremonyRows('all');
-  assert.equal(allCombined.length, 87);
+  assert.equal(allCombined.length, 103);
 
   const allHonorsWinners = getAllHonorsWinners();
   assert.equal(allHonorsWinners.length, getAllAwardWinners().length + allTv.length);
