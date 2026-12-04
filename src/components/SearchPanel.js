@@ -1,9 +1,19 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { ContentRail } from './ContentRail';
 import { fetchHomeNowPlayingRail, fetchHomeTraktTrendingRail } from '../lib/homeFeed';
+import {
+  PICKED_FOR_YOU_MOVIES_RAIL_ID,
+  PICKED_FOR_YOU_RAIL_LIMIT,
+  PICKED_FOR_YOU_TV_RAIL_ID,
+  buildSeedSignature,
+  filterPickedForYouItems,
+  getHighlyRecommendSeeds,
+} from '../lib/pickedForYou';
+import { loadPickedForYouPool } from '../lib/pickedForYouService';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
 import { scale } from '../utils/responsive';
 import { hugLabel } from '../utils/labelText';
@@ -16,10 +26,94 @@ import {
   partitionSearchResults,
 } from '../lib/searchRanker';
 
+function usePickedForYouRail(watchlist, mediaType) {
+  const [state, setState] = useState({
+    status: 'idle',
+    items: [],
+    seedKeys: [],
+  });
+  const runRef = useRef(0);
+  const watchlistRef = useRef(watchlist);
+  useEffect(() => {
+    watchlistRef.current = watchlist;
+  }, [watchlist]);
+
+  const seeds = useMemo(() => getHighlyRecommendSeeds(watchlist, mediaType), [watchlist, mediaType]);
+  const hasSeeds = seeds.length > 0;
+  const signature = useMemo(() => buildSeedSignature(seeds), [seeds]);
+
+  const load = useCallback(
+    ({ forceShuffle = false, previousSeedKeys = [] } = {}) => {
+      if (!signature) {
+        setState({ status: 'idle', items: [], seedKeys: [] });
+        return;
+      }
+      const run = runRef.current + 1;
+      runRef.current = run;
+      setState((prev) => ({
+        status: 'loading',
+        items: prev.items,
+        seedKeys: prev.seedKeys,
+      }));
+      loadPickedForYouPool(watchlistRef.current, {
+        mediaType,
+        forceShuffle,
+        previousSeedKeys,
+      })
+        .then((result) => {
+          if (runRef.current !== run) return;
+          setState({
+            status: 'ready',
+            items: Array.isArray(result?.items) ? result.items : [],
+            seedKeys: Array.isArray(result?.seedKeys) ? result.seedKeys : [],
+          });
+        })
+        .catch(() => {
+          if (runRef.current !== run) return;
+          setState((prev) => ({
+            status: 'error',
+            items: prev.items,
+            seedKeys: prev.seedKeys,
+          }));
+        });
+    },
+    [signature, mediaType],
+  );
+
+  const shuffle = useCallback(() => {
+    if (state.status === 'loading') return;
+    Haptics.selectionAsync();
+    load({ forceShuffle: true, previousSeedKeys: state.seedKeys });
+  }, [state.status, state.seedKeys, load]);
+
+  useEffect(() => {
+    load();
+    return () => {
+      runRef.current += 1;
+    };
+  }, [load]);
+
+  const items = useMemo(
+    () =>
+      filterPickedForYouItems(state.items, watchlist)
+        .filter((item) => item.mediaType === mediaType)
+        .slice(0, PICKED_FOR_YOU_RAIL_LIMIT),
+    [state.items, watchlist, mediaType],
+  );
+
+  return {
+    hasSeeds,
+    status: state.status === 'idle' ? 'loading' : state.status,
+    items,
+    retry: () => load(),
+    shuffle,
+  };
+}
+
 /**
  * Everything under the query field: the live "Matches" panel, Recent, and the
- * two idle rails. The field itself is `SearchField`, docked above the scroll
- * view by `SearchStack`.
+ * idle discovery rails. The field itself is `SearchField`, docked above the
+ * scroll view by `SearchStack`.
  */
 export function SearchPanel({
   value,
@@ -34,6 +128,7 @@ export function SearchPanel({
   submittedQuery,
   onToggleWatchlist,
   savedWatchlistKeys,
+  watchlist = [],
   onSeeAllRail,
 }) {
   const { theme } = useTheme();
@@ -70,6 +165,8 @@ export function SearchPanel({
   const [traktTrending, setTraktTrending] = useState({ status: 'loading', items: [], source: null });
   const [nowPlaying, setNowPlaying] = useState({ status: 'loading', items: [], source: null });
   const railRunRef = useRef(0);
+  const pickedMovies = usePickedForYouRail(watchlist, 'movie');
+  const pickedTv = usePickedForYouRail(watchlist, 'tv');
 
   // Fetchers resolve either a bare array (Now Playing) or `{ items, source }`
   // (Trending, which cascades Trakt → TMDb). Normalise both so the state always
@@ -215,6 +312,106 @@ export function SearchPanel({
         />
       )}
 
+      {!hideHistory && pickedMovies.hasSeeds && (
+        <ContentRail
+          title="Movies picked for you"
+          data={pickedMovies.items}
+          status={pickedMovies.status}
+          onRetry={pickedMovies.retry}
+          colors={colors}
+          typography={typography}
+          radii={radii}
+          showCaption={false}
+          onSelectItem={onPickRecentViewed}
+          onToggleWatchlist={onToggleWatchlist}
+          savedKeys={savedWatchlistKeys}
+          headerRight={
+            <View style={styles.pickedHeaderActions}>
+              <TouchableOpacity
+                onPress={pickedMovies.shuffle}
+                disabled={pickedMovies.status === 'loading'}
+                accessibilityRole="button"
+                accessibilityLabel="Shuffle Movies picked for you"
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                style={[
+                  styles.shuffleButton,
+                  pickedMovies.status === 'loading' && styles.shuffleButtonDisabled,
+                ]}
+              >
+                <Ionicons name="shuffle-outline" size={scale(16)} color={GOLD_ACCENT} />
+              </TouchableOpacity>
+              {onSeeAllRail && pickedMovies.items.length > 0 ? (
+                <TouchableOpacity
+                  onPress={() =>
+                    onSeeAllRail({
+                      railId: PICKED_FOR_YOU_MOVIES_RAIL_ID,
+                      title: 'Movies picked for you',
+                    })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel="See all Movies picked for you"
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                >
+                  <Text style={[styles.clearHistory, { color: GOLD_ACCENT, ...typography.labelSm }]}>
+                    {hugLabel('See all')}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+            </View>
+          }
+        />
+      )}
+
+      {!hideHistory && pickedTv.hasSeeds && (
+        <ContentRail
+          title="TV shows picked for you"
+          data={pickedTv.items}
+          status={pickedTv.status}
+          onRetry={pickedTv.retry}
+          colors={colors}
+          typography={typography}
+          radii={radii}
+          showCaption={false}
+          onSelectItem={onPickRecentViewed}
+          onToggleWatchlist={onToggleWatchlist}
+          savedKeys={savedWatchlistKeys}
+          headerRight={
+            <View style={styles.pickedHeaderActions}>
+              <TouchableOpacity
+                onPress={pickedTv.shuffle}
+                disabled={pickedTv.status === 'loading'}
+                accessibilityRole="button"
+                accessibilityLabel="Shuffle TV shows picked for you"
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                style={[
+                  styles.shuffleButton,
+                  pickedTv.status === 'loading' && styles.shuffleButtonDisabled,
+                ]}
+              >
+                <Ionicons name="shuffle-outline" size={scale(16)} color={GOLD_ACCENT} />
+              </TouchableOpacity>
+              {onSeeAllRail && pickedTv.items.length > 0 ? (
+                <TouchableOpacity
+                  onPress={() =>
+                    onSeeAllRail({
+                      railId: PICKED_FOR_YOU_TV_RAIL_ID,
+                      title: 'TV shows picked for you',
+                    })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel="See all TV shows picked for you"
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                >
+                  <Text style={[styles.clearHistory, { color: GOLD_ACCENT, ...typography.labelSm }]}>
+                    {hugLabel('See all')}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+            </View>
+          }
+        />
+      )}
+
       {/*
         Numbered, because the rail is normally in Trakt's order rather than in
         TMDb rating order — the number is the content, and it would have been a
@@ -293,6 +490,19 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 1.2,
     textTransform: 'uppercase',
+  },
+  pickedHeaderActions: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: scale(12),
+  },
+  shuffleButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: scale(2),
+  },
+  shuffleButtonDisabled: {
+    opacity: 0.4,
   },
   liveResultsLabel: {
     fontWeight: '800',

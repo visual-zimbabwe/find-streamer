@@ -1,5 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../theme/ThemeProvider';
@@ -8,10 +10,16 @@ import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
 import { ResultsSkeleton } from './SkeletonLoaders';
 import { EmptyState } from './EmptyState';
 import { fetchSearchRailFull } from '../lib/homeFeed';
+import {
+  filterPickedForYouItems,
+  getPickedForYouMediaType,
+  isPickedForYouRailId,
+} from '../lib/pickedForYou';
+import { loadPickedForYouPool } from '../lib/pickedForYouService';
 import { formatWatchers } from '../lib/searchRails';
 import { watchlistEntryKey } from '../lib/watchlistModel';
 import { scale, verticalScale } from '../utils/responsive';
-import { SCROLL_BOTTOM_PAD } from '../theme/programme';
+import { GOLD_ACCENT, GRID_PAD, SCROLL_BOTTOM_PAD } from '../theme/programme';
 
 /**
  * The full list behind a rail's "See all".
@@ -24,6 +32,7 @@ export function RailListScreen({
   railId,
   title,
   eyebrow,
+  watchlist = [],
   onSelectItem,
   onToggleWatchlist,
   savedKeys,
@@ -31,30 +40,79 @@ export function RailListScreen({
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const { colors, typography, radii } = theme;
-  const [state, setState] = useState({ status: 'loading', items: [], source: null });
+  const [state, setState] = useState({
+    status: 'loading',
+    items: [],
+    source: null,
+    seedKeys: [],
+  });
+  const watchlistRef = useRef(watchlist);
+  const runRef = useRef(0);
+  useEffect(() => {
+    watchlistRef.current = watchlist;
+  }, [watchlist]);
 
-  const load = useCallback(() => {
-    let cancelled = false;
-    setState((prev) => ({ status: 'loading', items: prev.items, source: prev.source }));
-    fetchSearchRailFull(railId)
-      .then((result) => {
-        if (cancelled) return;
-        // Now Playing resolves an array; Trending resolves `{ items, source }`
-        // where source is 'tmdb' when Trakt was unreachable and the list fell
-        // back to popularity.
-        const items = Array.isArray(result) ? result : result?.items || [];
-        const source = Array.isArray(result) ? null : result?.source || null;
-        setState({ status: 'ready', items, source });
-      })
-      .catch(() => {
-        if (!cancelled) setState({ status: 'error', items: [], source: null });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [railId]);
+  const isPickedRail = isPickedForYouRailId(railId);
+
+  const load = useCallback(
+    ({ forceShuffle = false, previousSeedKeys = [] } = {}) => {
+      const run = runRef.current + 1;
+      runRef.current = run;
+      setState((prev) => ({
+        status: 'loading',
+        items: prev.items,
+        source: prev.source,
+        seedKeys: prev.seedKeys,
+      }));
+      const pickedMediaType = getPickedForYouMediaType(railId);
+      const fetcher = isPickedRail
+        ? () =>
+            loadPickedForYouPool(watchlistRef.current, {
+              mediaType: pickedMediaType,
+              forceShuffle,
+              previousSeedKeys,
+            })
+        : () => fetchSearchRailFull(railId);
+      fetcher()
+        .then((result) => {
+          if (runRef.current !== run) return;
+          // Now Playing resolves an array; Trending & Picked For You resolve `{ items, ... }`.
+          const items = Array.isArray(result) ? result : result?.items || [];
+          const source = Array.isArray(result) ? null : result?.source || null;
+          const seedKeys = Array.isArray(result?.seedKeys) ? result.seedKeys : [];
+          setState({ status: 'ready', items, source, seedKeys });
+        })
+        .catch(() => {
+          if (runRef.current !== run) return;
+          setState((prev) => ({
+            status: 'error',
+            items: prev.items,
+            source: prev.source,
+            seedKeys: prev.seedKeys,
+          }));
+        });
+      return () => {
+        runRef.current += 1;
+      };
+    },
+    [railId, isPickedRail],
+  );
+
+  const handleShuffle = useCallback(() => {
+    if (!isPickedRail || state.status === 'loading') return;
+    Haptics.selectionAsync();
+    load({ forceShuffle: true, previousSeedKeys: state.seedKeys });
+  }, [isPickedRail, state.status, state.seedKeys, load]);
 
   useEffect(() => load(), [load]);
+
+  const visibleItems = useMemo(() => {
+    if (!isPickedForYouRailId(railId)) return state.items;
+    const pickedMediaType = getPickedForYouMediaType(railId);
+    return filterPickedForYouItems(state.items, watchlist).filter(
+      (item) => !pickedMediaType || item.mediaType === pickedMediaType,
+    );
+  }, [railId, state.items, watchlist]);
 
   const savedSet = new Set(savedKeys || []);
   // The rank/watcher chrome belongs to Trakt's ordering only — a TMDb-popularity
@@ -75,11 +133,34 @@ export function RailListScreen({
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
       >
-        <ProgrammeSectionHeader eyebrow={eyebrow} title={displayTitle} titleVariant="titleMd" />
+        <View style={styles.headerWrap}>
+          <ProgrammeSectionHeader
+            eyebrow={eyebrow}
+            title={displayTitle}
+            titleVariant="titleMd"
+            style={isPickedRail ? styles.headerCenteredWithAction : undefined}
+          />
+          {isPickedRail ? (
+            <TouchableOpacity
+              onPress={handleShuffle}
+              disabled={state.status === 'loading'}
+              accessibilityRole="button"
+              accessibilityLabel={`Shuffle ${displayTitle}`}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+              style={[
+                styles.shuffleButton,
+                state.status === 'loading' && styles.shuffleButtonDisabled,
+              ]}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="shuffle-outline" size={scale(20)} color={GOLD_ACCENT} />
+            </TouchableOpacity>
+          ) : null}
+        </View>
 
-        {state.status === 'loading' && !state.items.length ? (
+        {state.status === 'loading' && !visibleItems.length ? (
           <ResultsSkeleton count={8} captions={false} />
-        ) : state.status === 'error' && !state.items.length ? (
+        ) : state.status === 'error' && !visibleItems.length ? (
           <EmptyState
             variant="offline"
             title="Couldn’t load this list"
@@ -94,10 +175,10 @@ export function RailListScreen({
           />
         ) : (
           <PosterGrid
-            items={state.items}
+            items={visibleItems}
             keyExtractor={(item) => `${item.mediaType || 'movie'}-${item.tmdbId}`}
             renderItem={(item) => {
-              const rank = state.items.indexOf(item) + 1;
+              const rank = visibleItems.indexOf(item) + 1;
               return (
                 <GridPosterCard
                   item={item}
@@ -135,5 +216,23 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingTop: scale(4),
+  },
+  headerWrap: {
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  headerCenteredWithAction: {
+    paddingHorizontal: scale(44),
+  },
+  shuffleButton: {
+    alignItems: 'center',
+    bottom: 0,
+    justifyContent: 'center',
+    position: 'absolute',
+    right: GRID_PAD,
+    top: 0,
+  },
+  shuffleButtonDisabled: {
+    opacity: 0.4,
   },
 });
