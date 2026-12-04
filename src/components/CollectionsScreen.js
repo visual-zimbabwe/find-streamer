@@ -4,6 +4,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { useBottomNavScroll } from '../context/BottomNavVisibilityContext';
+import { useScrollToTop } from '../hooks/useScrollToTop';
+import { ScrollToTopButton } from './ScrollToTopButton';
 import { fetchStaticCollectionRows, getStaticCollectionRows } from '../lib/collectionMovieRows';
 import { getImdbTop100Movies, getImdbTop100Tv } from '../lib/imdbTop100Catalog';
 import { watchlistEntryKey } from '../lib/watchlistModel';
@@ -188,8 +190,16 @@ export function CollectionsScreen({
     }
   };
 
+  const imdbListRef = useRef(null);
+  const {
+    showScrollToTop: showImdbScrollToTop,
+    onScroll: onImdbScrollToTop,
+    scrollToTop: scrollImdbToTop,
+  } = useScrollToTop({ listRef: imdbListRef });
+
   const bottomNavScroll = useBottomNavScroll((event) => {
     handleHeaderScroll(event);
+    onImdbScrollToTop(event);
   });
 
   const topNavSet = subView === 'imdb' ? 'imdbTop100' : 'collectionsRoot';
@@ -210,8 +220,10 @@ export function CollectionsScreen({
           onSelect={handleNavSelect}
           variant="programme"
           headerScrolled={headerScrolled}
+          onWordmarkPress={scrollImdbToTop}
         />
         <FlatList
+          ref={imdbListRef}
           data={imdbItems}
           keyExtractor={(item) => watchlistEntryKey(item) || String(item.tmdbId)}
           style={styles.scroll}
@@ -248,6 +260,7 @@ export function CollectionsScreen({
             />
           )}
         />
+        <ScrollToTopButton visible={showImdbScrollToTop} onPress={scrollImdbToTop} />
       </View>
     );
   }

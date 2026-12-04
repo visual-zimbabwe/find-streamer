@@ -66,6 +66,7 @@ const ProgrammeNav = memo(function ProgrammeNav({
   onSelect,
   navSet,
   headerScrolled = false,
+  onWordmarkPress,
 }) {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
@@ -93,15 +94,34 @@ const ProgrammeNav = memo(function ProgrammeNav({
         <View style={[StyleSheet.absoluteFillObject, styles.programmeHeaderScrim]} />
       )}
       <View style={styles.programmeHeaderInner}>
-        <Text
-          style={[
-            styles.programmeWordmark,
-            onLightBackdrop ? styles.programmeWordmarkLight : { color: colors.onSurface },
-          ]}
-          accessibilityRole="header"
-        >
-          Trova
-        </Text>
+        {onWordmarkPress ? (
+          <TouchableOpacity
+            activeOpacity={0.75}
+            onPress={onWordmarkPress}
+            hitSlop={{ top: 6, bottom: 4, left: 24, right: 24 }}
+            accessibilityRole="button"
+            accessibilityLabel="Trova, scroll to top"
+          >
+            <Text
+              style={[
+                styles.programmeWordmark,
+                onLightBackdrop ? styles.programmeWordmarkLight : { color: colors.onSurface },
+              ]}
+            >
+              Trova
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          <Text
+            style={[
+              styles.programmeWordmark,
+              onLightBackdrop ? styles.programmeWordmarkLight : { color: colors.onSurface },
+            ]}
+            accessibilityRole="header"
+          >
+            Trova
+          </Text>
+        )}
         <View style={styles.programmeTabRow}>
           {items.map((item) => {
             const selected = selectedKey === item.key;
@@ -158,6 +178,7 @@ export function HomeTopNav({
   navSet = 'home',
   variant = 'programme',
   headerScrolled = false,
+  onWordmarkPress,
 }) {
   if (variant === 'programme') {
     return (
@@ -166,6 +187,7 @@ export function HomeTopNav({
         onSelect={onSelect}
         navSet={navSet}
         headerScrolled={headerScrolled}
+        onWordmarkPress={onWordmarkPress}
       />
     );
   }
