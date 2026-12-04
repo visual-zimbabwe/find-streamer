@@ -21,6 +21,7 @@ const KEYS = {
   watchlistImdbMigrated: 'find-streamer/watchlist-imdb-migrated',
   homeSpotlightCache: 'find-streamer/home-spotlight-cache',
   railSortPrefs: 'find-streamer/rail-sort-prefs',
+  pickedForYouCache: 'find-streamer/picked-for-you-cache',
 };
 
 const EMPTY_HOME_SPOTLIGHT_CACHE = { all: [], movie: [], tv: [] };
@@ -336,6 +337,39 @@ export async function saveRailSortPrefs(prefs, storage = AsyncStorage) {
   try {
     if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) return;
     await storage.setItem(KEYS.railSortPrefs, JSON.stringify(prefs));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+function pickedForYouCacheKey(scope = 'all') {
+  if (scope === 'movie' || scope === 'tv') {
+    return `${KEYS.pickedForYouCache}/${scope}`;
+  }
+  return KEYS.pickedForYouCache;
+}
+
+export async function loadPickedForYouCache(scope = 'all', storage = AsyncStorage) {
+  try {
+    const raw = await storage.getItem(pickedForYouCacheKey(scope));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return {
+      seedSignature: typeof parsed.seedSignature === 'string' ? parsed.seedSignature : '',
+      fetchedAt: Number(parsed.fetchedAt) || 0,
+      seedKeys: Array.isArray(parsed.seedKeys) ? parsed.seedKeys : [],
+      items: Array.isArray(parsed.items) ? parsed.items : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function savePickedForYouCache(cache, scope = 'all', storage = AsyncStorage) {
+  try {
+    if (!cache || typeof cache !== 'object') return;
+    await storage.setItem(pickedForYouCacheKey(scope), JSON.stringify(cache));
   } catch {
     // Ignore storage write errors
   }

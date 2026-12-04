@@ -943,6 +943,43 @@ async function getSimilar(mediaType, tmdbId) {
   return rankSimilarTitles(data.results, mediaType, { currentTmdbId: tmdbId });
 }
 
+/**
+ * Fetch raw TMDB `/recommendations` results for a batch of seed items with
+ * bounded concurrency. Shares `tmdbGet`'s global concurrency limiter,
+ * in-memory promise cache, and 429 backoff.
+ *
+ * Per-seed errors degrade gracefully to `[]`; if every seed fails (e.g.
+ * offline), the last error is rethrown so callers can surface an error state.
+ */
+export async function fetchSeedRecommendationsBatch(seeds = [], { concurrency = 4 } = {}) {
+  if (!Array.isArray(seeds) || seeds.length === 0) return [];
+  let succeededCount = 0;
+  let lastError = null;
+
+  const batch = await mapWithConcurrency(seeds, concurrency, async (seed) => {
+    try {
+      const data = await tmdbGet(`/${seed.mediaType}/${seed.tmdbId}/recommendations`, {
+        language: 'en-US',
+        page: 1,
+      });
+      succeededCount += 1;
+      return {
+        seed,
+        results: Array.isArray(data?.results) ? data.results : [],
+      };
+    } catch (error) {
+      lastError = error;
+      return { seed, results: [] };
+    }
+  });
+
+  if (succeededCount === 0 && lastError) {
+    throw lastError;
+  }
+
+  return batch;
+}
+
 async function getProviderCountries(mediaType, tmdbId) {
   const cacheKey = `${mediaType}:${tmdbId}`;
   if (_providerCountryCache.has(cacheKey)) return _providerCountryCache.get(cacheKey);

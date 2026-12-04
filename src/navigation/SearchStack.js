@@ -18,6 +18,11 @@ import { useBottomNavScroll } from '../context/BottomNavVisibilityContext';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { ScrollToTopButton } from '../components/ScrollToTopButton';
 import { useTheme } from '../theme/ThemeProvider';
+import {
+  PICKED_FOR_YOU_MOVIES_RAIL_ID,
+  PICKED_FOR_YOU_TV_RAIL_ID,
+  isPickedForYouRailId,
+} from '../lib/pickedForYou';
 import { scale } from '../utils/responsive';
 import { GRID_PAD, SCROLL_BOTTOM_PAD } from '../theme/programme';
 
@@ -52,7 +57,7 @@ function SearchMainScreen() {
     searchFocusSignal,
   } = useSearch();
   const { recentViewed, removeRecentViewed, clearRecentViewed } = useDetail();
-  const { handleToggleWatchlist, savedWatchlistKeys } = useWatchlist();
+  const { watchlist, handleToggleWatchlist, savedWatchlistKeys } = useWatchlist();
   const { handleTabPress } = useNav();
   const searchInputRef = useRef(null);
 
@@ -135,6 +140,7 @@ function SearchMainScreen() {
           submittedQuery={submittedQuery}
           onToggleWatchlist={handleToggleWatchlist}
           savedWatchlistKeys={savedWatchlistKeys}
+          watchlist={watchlist}
           onSeeAllRail={(params) => navigation.navigate('RailList', params)}
         />
         {showLoadingState && <SearchResultsLoading query={submittedQuery} />}
@@ -221,16 +227,28 @@ function SearchFullCastScreen({ route }) {
 function SearchRailListScreen({ route }) {
   const navigation = useNavigation();
   const { handleSelectMatch } = useSearch();
-  const { handleToggleWatchlist, savedWatchlistKeys } = useWatchlist();
+  const { watchlist, handleToggleWatchlist, savedWatchlistKeys } = useWatchlist();
   const { railId, title } = route.params || {};
 
   if (!railId) return null;
+
+  const eyebrow =
+    railId === PICKED_FOR_YOU_MOVIES_RAIL_ID
+      ? 'Movies For You'
+      : railId === PICKED_FOR_YOU_TV_RAIL_ID
+        ? 'TV For You'
+        : isPickedForYouRailId(railId)
+          ? 'For You'
+          : railId === 'now-playing'
+            ? 'In Cinemas'
+            : 'Trending';
 
   return (
     <RailListScreen
       railId={railId}
       title={title}
-      eyebrow={railId === 'now-playing' ? 'In Cinemas' : 'Trending'}
+      eyebrow={eyebrow}
+      watchlist={watchlist}
       onSelectItem={(item) => handleSelectMatch(item, navigation)}
       onToggleWatchlist={handleToggleWatchlist}
       savedKeys={savedWatchlistKeys}
