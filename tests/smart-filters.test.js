@@ -293,3 +293,60 @@ test('tvStatus: buildDiscoverQueryParams sets with_status for TV shows and ignor
   const movieEnded = buildDiscoverQueryParams({ mediaType: 'movie', tvStatus: 'ended' });
   assert.equal(movieEnded.params.with_status, undefined);
 });
+
+test('combining European Union with English intersects EU origin countries with English language (TV and Movies)', () => {
+  for (const mediaType of ['tv', 'movie']) {
+    const built = buildDiscoverQueryParams({
+      mediaType,
+      includeSmartTags: ['eu'],
+      languageCodes: ['en'],
+    });
+    assert.equal(
+      built.params.with_original_language,
+      'en',
+      `${mediaType}: EU + English must filter to English language only`,
+    );
+    assert.equal(
+      built.params.with_origin_country,
+      EU_COUNTRY_CODES.join('|'),
+      `${mediaType}: EU + English must retain EU origin countries so US/global titles are excluded`,
+    );
+  }
+});
+
+test('combining Asian, Middle East, or African quick picks with English scopes with_origin_country (TV and Movies)', () => {
+  for (const [regionKey, expectedCountry] of [
+    ['asia', 'JP'],
+    ['middle_east', 'TR'],
+    ['africa', 'ZA'],
+  ]) {
+    for (const mediaType of ['tv', 'movie']) {
+      const built = buildDiscoverQueryParams({
+        mediaType,
+        includeSmartTags: [regionKey],
+        languageCodes: ['en'],
+      });
+      assert.equal(built.params.with_original_language, 'en');
+      const countries = (built.params.with_origin_country || '').split('|');
+      assert.ok(
+        countries.includes(expectedCountry),
+        `${mediaType}: ${regionKey} + English must scope with_origin_country to include ${expectedCountry}`,
+      );
+      assert.ok(
+        !countries.includes('US'),
+        `${mediaType}: ${regionKey} + English must not include US`,
+      );
+    }
+  }
+});
+
+test('manual originCountries takes precedence over broad region country expansion', () => {
+  const built = buildDiscoverQueryParams({
+    mediaType: 'movie',
+    includeSmartTags: ['eu'],
+    languageCodes: ['fr'],
+    originCountries: ['FR'],
+  });
+  assert.equal(built.params.with_original_language, 'fr');
+  assert.equal(built.params.with_origin_country, 'FR');
+});

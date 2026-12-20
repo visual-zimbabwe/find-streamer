@@ -1385,6 +1385,7 @@ export async function discoverTitles(filters = {}) {
       totalResults: adjustedTotal,
       totalPages,
       page: data.page || 1,
+      isEstimatedTotal: false,
     };
   }
 
@@ -1479,11 +1480,14 @@ export async function discoverTitles(filters = {}) {
   const logicalTotalPages =
     rawPagesScanned >= rawTotalPages ? 1 : Math.max(1, Math.ceil(rawTotalPages / 2));
 
+  const isEstimatedTotal = rawPagesScanned < rawTotalPages;
+
   return {
     results: matched,
     totalResults: estimatedTotal,
     totalPages: logicalTotalPages,
     page: requestedPage,
+    isEstimatedTotal,
   };
 }
 

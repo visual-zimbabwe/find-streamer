@@ -25,3 +25,28 @@ export function shouldPrefetchNextPage({
   if (!hasMore) return false;
   return true;
 }
+
+/**
+ * Reconcile `totalResults` and `isEstimated` after a paginated `loadMore()`
+ * finishes. For client-filtered queries (like TV Number-of-Seasons) where page 1
+ * only had a sample-extrapolated estimate:
+ *  - When the final page completes (`isLastPage`), lock to the exact loaded count
+ *    and clear the estimated flag.
+ *  - While more pages remain, never let `totalResults` stay below `loadedCount`.
+ */
+export function reconcilePaginatedTotal({
+  loadedCount = 0,
+  totalResults = 0,
+  isEstimated = false,
+  isLastPage = false,
+} = {}) {
+  const safeLoaded = Math.max(0, Number(loadedCount) || 0);
+  const safeTotal = Math.max(0, Number(totalResults) || 0);
+  if (isEstimated && isLastPage) {
+    return { totalResults: safeLoaded, isEstimated: false };
+  }
+  return {
+    totalResults: Math.max(safeTotal, safeLoaded),
+    isEstimated: Boolean(isEstimated),
+  };
+}

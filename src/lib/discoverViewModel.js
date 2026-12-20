@@ -25,6 +25,7 @@ import {
 import { REGION_QUICK_PICK_FILTERS } from './smartFilters';
 import { matchesSeasonsRange } from './discoverRanges';
 import { getProviderIdsForService } from './providerAvailability';
+import { reconcilePaginatedTotal } from './discoverPagination';
 
 const REGION_SMART_TAG_KEYS = new Set(REGION_QUICK_PICK_FILTERS.map((f) => f.key));
 
@@ -109,7 +110,10 @@ export function useDiscoverViewModel() {
   const [countriesLoading, setCountriesLoading] = useState(false);
 
   const [results, setResults] = useState([]);
+  const resultsRef = useRef([]);
+  resultsRef.current = results;
   const [totalResults, setTotalResults] = useState(0);
+  const [totalResultsEstimated, setTotalResultsEstimated] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(0); // 0 = not yet searched
 
@@ -119,6 +123,7 @@ export function useDiscoverViewModel() {
   // unknown (invalid range, in-flight, error, or the airing filter which has no
   // cheap count).
   const [previewCount, setPreviewCount] = useState(null);
+  const [previewCountEstimated, setPreviewCountEstimated] = useState(false);
   const [previewLoading, setPreviewLoading] = useState(false);
   const previewTokenRef = useRef(0);
   // Canonical count cache keyed by filterSignatureWithoutSort(filters) so
@@ -732,7 +737,7 @@ export function useDiscoverViewModel() {
     };
   }
 
-  function resolveCanonicalCount(f, rawTotalResults) {
+  function resolveCanonicalCount(f, rawTotalResults, isEstimated = false) {
     const sig = filterSignatureWithoutSort(f);
     const cache = canonicalCountBySignatureRef.current;
     if (cache.has(sig)) {
@@ -742,8 +747,9 @@ export function useDiscoverViewModel() {
       const oldestKey = cache.keys().next().value;
       cache.delete(oldestKey);
     }
-    cache.set(sig, rawTotalResults);
-    return rawTotalResults;
+    const entry = { count: rawTotalResults, estimated: Boolean(isEstimated) };
+    cache.set(sig, entry);
+    return entry;
   }
 
   function dedupeAppend(previous, incoming) {
@@ -851,10 +857,12 @@ export function useDiscoverViewModel() {
     try {
       const data = await discoverTitles({ ...buildDiscoverApiFilters(filters), page: 1 });
       if (token !== searchTokenRef.current) return; // stale
-      const canonicalTotal = resolveCanonicalCount(filters, data.totalResults);
+      const canonical = resolveCanonicalCount(filters, data.totalResults, data.isEstimatedTotal);
       setResults(data.results);
-      setTotalResults(canonicalTotal);
-      setPreviewCount(canonicalTotal);
+      setTotalResults(canonical.count);
+      setTotalResultsEstimated(canonical.estimated);
+      setPreviewCount(canonical.count);
+      setPreviewCountEstimated(canonical.estimated);
       setTotalPages(data.totalPages);
       setCurrentPage(1);
       enrichVisibleResults(data.results, token, filters);
@@ -883,6 +891,7 @@ export function useDiscoverViewModel() {
       previewTokenRef.current += 1; // cancel any in-flight preview
       setPreviewLoading(false);
       setPreviewCount(null);
+      setPreviewCountEstimated(false);
       return;
     }
 
@@ -890,7 +899,9 @@ export function useDiscoverViewModel() {
     if (canonicalCountBySignatureRef.current.has(sig)) {
       previewTokenRef.current += 1;
       setPreviewLoading(false);
-      setPreviewCount(canonicalCountBySignatureRef.current.get(sig));
+      const cached = canonicalCountBySignatureRef.current.get(sig);
+      setPreviewCount(cached.count);
+      setPreviewCountEstimated(cached.estimated);
       return;
     }
 
@@ -900,11 +911,13 @@ export function useDiscoverViewModel() {
       try {
         const data = await discoverTitles({ ...buildDiscoverApiFilters(filters), page: 1 });
         if (token !== previewTokenRef.current) return;
-        const canonicalTotal = resolveCanonicalCount(filters, data.totalResults);
-        setPreviewCount(canonicalTotal);
+        const canonical = resolveCanonicalCount(filters, data.totalResults, data.isEstimatedTotal);
+        setPreviewCount(canonical.count);
+        setPreviewCountEstimated(canonical.estimated);
       } catch {
         if (token !== previewTokenRef.current) return;
         setPreviewCount(null); // best-effort; never blocks the real search
+        setPreviewCountEstimated(false);
       } finally {
         if (token === previewTokenRef.current) setPreviewLoading(false);
       }
@@ -921,23 +934,60 @@ export function useDiscoverViewModel() {
   const loadMore = useCallback(async () => {
     if (loadingMore || loadMoreInFlightRef.current || currentPage >= totalPages) return;
 
+    const activeFilters = searchedFilters || filters;
+    const token = searchTokenRef.current;
     const nextPage = currentPage + 1;
     loadMoreInFlightRef.current = true;
     setLoadingMore(true);
     setLoadMoreError(null);
     try {
-      const data = await discoverTitles({ ...buildDiscoverApiFilters(filters), page: nextPage });
+      const data = await discoverTitles({ ...buildDiscoverApiFilters(activeFilters), page: nextPage });
+      if (token !== searchTokenRef.current) return;
+      const mergedLength = dedupeAppend(resultsRef.current, data.results).length;
       setResults((prev) => dedupeAppend(prev, data.results));
       setCurrentPage(nextPage);
-      enrichVisibleResults(data.results, searchTokenRef.current, filters);
-      enrichAirDays(data.results, searchTokenRef.current, filters);
+
+      const reconciled = reconcilePaginatedTotal({
+        loadedCount: mergedLength,
+        totalResults,
+        isEstimated: totalResultsEstimated,
+        isLastPage: nextPage >= totalPages,
+      });
+      setTotalResults(reconciled.totalResults);
+      setTotalResultsEstimated(reconciled.isEstimated);
+
+      // Keep the canonical count cache & live preview in sync when the user hasn't
+      // edited filters since this search (e.g. season-filtered total just finalized).
+      const sig = filterSignatureWithoutSort(activeFilters);
+      canonicalCountBySignatureRef.current.set(sig, {
+        count: reconciled.totalResults,
+        estimated: reconciled.isEstimated,
+      });
+      if (filtersEqual(filters, activeFilters)) {
+        setPreviewCount(reconciled.totalResults);
+        setPreviewCountEstimated(reconciled.isEstimated);
+      }
+
+      enrichVisibleResults(data.results, token, activeFilters);
+      enrichAirDays(data.results, token, activeFilters);
     } catch (e) {
+      if (token !== searchTokenRef.current) return;
       setLoadMoreError(classifyAppError(e).message || "Couldn't load more. Tap to retry.");
     } finally {
       loadMoreInFlightRef.current = false;
       setLoadingMore(false);
     }
-  }, [filters, currentPage, totalPages, loadingMore, enrichVisibleResults]);
+  }, [
+    filters,
+    searchedFilters,
+    currentPage,
+    totalPages,
+    totalResults,
+    totalResultsEstimated,
+    loadingMore,
+    enrichVisibleResults,
+    enrichAirDays,
+  ]);
 
   const hasMore = currentPage > 0 && currentPage < totalPages;
   const hasSearched = currentPage > 0;
@@ -983,11 +1033,13 @@ export function useDiscoverViewModel() {
 
     results,
     totalResults,
+    totalResultsEstimated,
     hasMore,
     hasSearched,
     resultsStale,
 
     previewCount,
+    previewCountEstimated,
     previewLoading,
 
     trendingResults,
