@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shouldPrefetchNextPage } from '../src/lib/discoverPagination.js';
+import { shouldPrefetchNextPage, reconcilePaginatedTotal } from '../src/lib/discoverPagination.js';
 
 const READY = {
   hasSearched: true,
@@ -40,4 +40,50 @@ test('prefetch: stops at the last page', () => {
 test('prefetch: a bare/empty call is safe and returns false', () => {
   assert.equal(shouldPrefetchNextPage(), false);
   assert.equal(shouldPrefetchNextPage({}), false);
+});
+
+test('reconcilePaginatedTotal: raises totalResults when loaded items exceed an underestimate', () => {
+  assert.deepEqual(
+    reconcilePaginatedTotal({
+      loadedCount: 24,
+      totalResults: 18,
+      isEstimated: true,
+      isLastPage: false,
+    }),
+    { totalResults: 24, isEstimated: true },
+  );
+});
+
+test('reconcilePaginatedTotal: locks to exact loaded count and clears estimated flag on last page', () => {
+  assert.deepEqual(
+    reconcilePaginatedTotal({
+      loadedCount: 27,
+      totalResults: 18,
+      isEstimated: true,
+      isLastPage: true,
+    }),
+    { totalResults: 27, isEstimated: false },
+  );
+  // Also handles overestimates cleanly once all pages are scanned
+  assert.deepEqual(
+    reconcilePaginatedTotal({
+      loadedCount: 12,
+      totalResults: 18,
+      isEstimated: true,
+      isLastPage: true,
+    }),
+    { totalResults: 12, isEstimated: false },
+  );
+});
+
+test('reconcilePaginatedTotal: preserves non-estimated totals', () => {
+  assert.deepEqual(
+    reconcilePaginatedTotal({
+      loadedCount: 40,
+      totalResults: 120,
+      isEstimated: false,
+      isLastPage: false,
+    }),
+    { totalResults: 120, isEstimated: false },
+  );
 });

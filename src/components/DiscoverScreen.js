@@ -936,7 +936,9 @@ export function DiscoverScreen({
   const hasPreview = previewCount != null;
   const zeroMatches = hasPreview && previewCount === 0;
   const searchDisabled = vm.loading || zeroMatches;
-  const countText = hasPreview ? previewCount.toLocaleString() : null;
+  const countText = hasPreview
+    ? `${vm.previewCountEstimated && previewCount > 0 ? '~' : ''}${previewCount.toLocaleString()}`
+    : null;
   const searchLabel = zeroMatches
     ? 'No matches'
     : vm.resultsStale
@@ -1334,9 +1336,7 @@ export function DiscoverScreen({
         allLabel="ALL LANGUAGES"
         onToggle={(code) => {
           if (!selectedLanguageCodes.includes(code)) rememberRecentLanguage(code);
-          vm.toggleFilterValue('languageCodes', code);
-          vm.updateFilter('activePreset', null);
-          vm.updateFilter('excludeEnglish', false);
+          vm.toggleIncludeLanguage(code);
         }}
         onClear={() => vm.clearPreset()}
         loading={vm.languagesLoading}
@@ -2293,6 +2293,7 @@ function buildResultsView({ vm, colors: c, typography, radii }) {
           ]}
         >
           <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700' }]}>
+            {vm.totalResultsEstimated && resultCount > 0 ? '~' : ''}
             {resultCount.toLocaleString()} found
           </Text>
         </View>

@@ -395,11 +395,20 @@ export function resolveEffectiveLanguageFilter({
   const wantsNonEnglish = Boolean(excludeEnglish) || incTags.includes('non_english');
   const excludesNonEnglish = excTags.includes('non_english');
 
-  // 1. Collect explicit positive language codes
+  // 1. Collect explicit positive language codes.
+  // When the user selects explicit language(s) (e.g. English) alongside a
+  // country-scoped regional quick pick (e.g. European Union, Nordic, Asian),
+  // intersect the explicit language(s) with the region's origin countries rather
+  // than unioning all regional languages into `with_original_language`.
   const explicitIncludeSet = new Set(incLangs);
+  const hasExplicitLanguages = incLangs.length > 0;
   for (const key of incTags) {
     const filter = BY_KEY.get(key);
     if (filter?.kind === 'language') {
+      const hasRegionCountryScope =
+        (Array.isArray(filter.originCountries) && filter.originCountries.length > 0) ||
+        Boolean(filter.countryPresetId);
+      if (hasExplicitLanguages && hasRegionCountryScope) continue;
       for (const code of filter.languageCodes || []) {
         explicitIncludeSet.add(code);
       }
@@ -510,12 +519,23 @@ export function resolveEffectiveOriginCountries({
     }
   }
 
-  // Check if any included smart filter carries an origin-country scope (e.g. 'eu', 'latin_america')
+  // Check if any included smart filter carries an origin-country scope.
+  // Filters with explicit `originCountries` (eu, nordic, latin_america) always
+  // scope `with_origin_country`; broader regional filters with `countryPresetId`
+  // (asia, middle_east, africa) also scope `with_origin_country` when combined
+  // with explicit `languageCodes` (e.g. Asian + English) so global English titles
+  // from outside the region are excluded.
   const regionFilters = incTags
     .map((key) => BY_KEY.get(key))
     .filter((f) => f && f.kind === 'language');
+  const hasExplicitLanguages = Array.isArray(languageCodes) && languageCodes.filter(Boolean).length > 0;
   const hasCountryScopedFilter = regionFilters.some(
     (f) => Array.isArray(f.originCountries) && f.originCountries.length > 0,
+  );
+  const hasAnyRegionCountryScope = regionFilters.some(
+    (f) =>
+      (Array.isArray(f.originCountries) && f.originCountries.length > 0) ||
+      Boolean(f.countryPresetId),
   );
 
   const countrySet = new Set(manualCountries);
@@ -526,7 +546,10 @@ export function resolveEffectiveOriginCountries({
     }
   }
 
-  if (hasCountryScopedFilter && languageCodes.length === 0) {
+  if (
+    manualCountries.length === 0 &&
+    (hasCountryScopedFilter || (hasExplicitLanguages && hasAnyRegionCountryScope))
+  ) {
     for (const f of regionFilters) {
       if (Array.isArray(f.originCountries) && f.originCountries.length > 0) {
         for (const c of f.originCountries) countrySet.add(c);
