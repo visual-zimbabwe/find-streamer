@@ -85,15 +85,16 @@ test('SBS On Demand and ABC iview are surfaced only for Australia', () => {
   assert.deepEqual(availability.abc_iview, ['AU']);
 });
 
-test('Kanopy is surfaced only for the US from the free bucket', () => {
+test('Kanopy is region-unlocked and surfaces in every region it appears in', () => {
   const results = providersByCountry({
     US: { free: ['Kanopy'] },
     CA: { free: ['Kanopy'] },
     GB: { free: ['Kanopy'] },
+    AU: { free: ['Kanopy'] },
   });
 
   const availability = availabilityFromResults(results);
-  assert.deepEqual(availability.kanopy, ['US']);
+  assert.deepEqual(availability.kanopy, ['AU', 'CA', 'GB', 'US']);
 });
 
 test('region-unlocked services surface in every region they appear in', () => {
@@ -113,11 +114,12 @@ test('isServiceAvailableInRegion gates locked services but allows global ones an
   assert.equal(isServiceAvailableInRegion('cbc_gem', 'US'), false);
   assert.equal(isServiceAvailableInRegion('bbc_iplayer', 'GB'), true);
   assert.equal(isServiceAvailableInRegion('bbc_iplayer', 'FR'), false);
-  assert.equal(isServiceAvailableInRegion('kanopy', 'US'), true);
-  assert.equal(isServiceAvailableInRegion('kanopy', 'CA'), false);
   // Global services have no region lock → available everywhere.
   assert.equal(isServiceAvailableInRegion('netflix', 'US'), true);
   assert.equal(isServiceAvailableInRegion('netflix', 'JP'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'US'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'CA'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'AU'), true);
 });
 
 // ─── Bucket collection (flatrate / free / ads, never rent / buy) ───────────────
