@@ -9,6 +9,7 @@ export const SERVICE_COLORS = {
   itvx: '#DE00FF',
   sbs_on_demand: '#00AEEF',
   abc_iview: '#00A3E0',
+  kanopy: '#F26522',
 };
 
 export const SERVICE_ICONS = {
@@ -22,6 +23,7 @@ export const SERVICE_ICONS = {
   itvx: 'tv-outline',
   sbs_on_demand: 'tv-outline',
   abc_iview: 'tv-outline',
+  kanopy: 'tv-outline',
 };
 
 // Ordered by streaming-market size – used when US/CA aren't available.

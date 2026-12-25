@@ -1167,6 +1167,7 @@ export const SERVICE_FALLBACK_COLORS = {
   itvx: '#DE00FF',
   sbs_on_demand: '#00AEEF',
   abc_iview: '#00A3E0',
+  kanopy: '#F26522',
 };
 
 function buildProviderSummary(rows, logos = {}) {
