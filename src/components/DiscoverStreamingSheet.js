@@ -42,6 +42,7 @@ const DISCOVER_SERVICES = [
   { key: 'itvx', label: 'ITVX', lockedCode: 'GB', lockedLabel: 'United Kingdom' },
   { key: 'sbs_on_demand', label: 'SBS On Demand', lockedCode: 'AU', lockedLabel: 'Australia' },
   { key: 'abc_iview', label: 'ABC iview', lockedCode: 'AU', lockedLabel: 'Australia' },
+  { key: 'kanopy', label: 'Kanopy', lockedCode: 'US', lockedLabel: 'United States' },
 ];
 
 export function DiscoverStreamingSheet({

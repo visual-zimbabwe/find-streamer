@@ -10,8 +10,8 @@ import {
 import { buildDiscoverQueryParams } from '../src/lib/smartFilters.js';
 
 test('providerAvailability: service definitions and provider ID mappings', () => {
-  // Exactly 10 streaming services
-  assert.equal(Object.keys(SERVICE_LABELS).length, 10);
+  // Exactly 11 streaming services
+  assert.equal(Object.keys(SERVICE_LABELS).length, 11);
   assert.equal(SERVICE_LABELS.paramount_plus, 'Paramount+');
   assert.equal(SERVICE_LABELS.cbc_gem, 'CBC Gem');
   assert.equal(SERVICE_LABELS.bbc_iplayer, 'BBC iPlayer');
@@ -19,11 +19,12 @@ test('providerAvailability: service definitions and provider ID mappings', () =>
   assert.equal(SERVICE_LABELS.itvx, 'ITVX');
   assert.equal(SERVICE_LABELS.sbs_on_demand, 'SBS On Demand');
   assert.equal(SERVICE_LABELS.abc_iview, 'ABC iview');
+  assert.equal(SERVICE_LABELS.kanopy, 'Kanopy');
   assert.equal(SERVICE_LABELS.netflix, 'Netflix');
   assert.equal(SERVICE_LABELS.amazon_prime_video, 'Prime Video');
   assert.equal(SERVICE_LABELS.max, 'Max');
 
-  // Verify provider IDs exist for all 10 services
+  // Verify provider IDs exist for all 11 services
   for (const key of Object.keys(SERVICE_LABELS)) {
     const ids = getProviderIdsForService(key);
     assert.ok(Array.isArray(ids), `Provider IDs for ${key} must be an array`);
@@ -35,6 +36,7 @@ test('providerAvailability: service definitions and provider ID mappings', () =>
   assert.ok(getProviderIdsForService('amazon_prime_video').includes(9));
   assert.ok(getProviderIdsForService('amazon_prime_video').includes(119));
   assert.ok(getProviderIdsForService('paramount_plus').includes(2303) || getProviderIdsForService('paramount_plus').includes(531));
+  assert.deepEqual(getProviderIdsForService('kanopy'), [191]);
 });
 
 test('providerAvailability: region-locking and automatic default region resolution', () => {
@@ -64,6 +66,13 @@ test('providerAvailability: region-locking and automatic default region resoluti
   assert.equal(isServiceAvailableInRegion('sbs_on_demand', 'US'), false);
   assert.equal(isServiceAvailableInRegion('abc_iview', 'AU'), true);
   assert.equal(isServiceAvailableInRegion('abc_iview', 'GB'), false);
+
+  // Kanopy is locked to US only
+  assert.equal(isRegionLockedService('kanopy'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'US'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'CA'), false);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'GB'), false);
+  assert.deepEqual(SERVICE_DEFAULT_REGION.kanopy, { code: 'US', label: 'United States' });
 
   // Multi-region services (Netflix, Prime, Max) are available globally
   assert.equal(isRegionLockedService('netflix'), false);
@@ -106,4 +115,16 @@ test('smartFilters: buildDiscoverQueryParams handles Paramount+ US locked query'
   assert.equal(queryParamount.params.watch_region, 'US');
   assert.equal(queryParamount.params.with_watch_providers, pplusIds.join('|'));
   assert.equal(queryParamount.params.with_watch_monetization_types, 'flatrate|free|ads');
+});
+
+test('smartFilters: buildDiscoverQueryParams handles Kanopy US locked query', () => {
+  const kanopyIds = getProviderIdsForService('kanopy');
+  const queryKanopy = buildDiscoverQueryParams({
+    mediaType: 'movie',
+    watchRegion: 'US',
+    watchProviders: kanopyIds,
+  });
+  assert.equal(queryKanopy.params.watch_region, 'US');
+  assert.equal(queryKanopy.params.with_watch_providers, '191');
+  assert.equal(queryKanopy.params.with_watch_monetization_types, 'flatrate|free|ads');
 });
