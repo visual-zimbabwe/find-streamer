@@ -41,7 +41,6 @@ const REGION_LOCKED_SERVICES = {
   itvx: new Set(['GB']),
   sbs_on_demand: new Set(['AU']),
   abc_iview: new Set(['AU']),
-  kanopy: new Set(['US']),
 };
 
 // TMDB groups providers by monetization type. We treat flat-rate subscription,
@@ -120,7 +119,6 @@ export const SERVICE_DEFAULT_REGION = {
   itvx: { code: 'GB', label: 'United Kingdom' },
   sbs_on_demand: { code: 'AU', label: 'Australia' },
   abc_iview: { code: 'AU', label: 'Australia' },
-  kanopy: { code: 'US', label: 'United States' },
 };
 
 export function isRegionLockedService(key) {

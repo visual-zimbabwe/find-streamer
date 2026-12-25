@@ -67,20 +67,19 @@ test('providerAvailability: region-locking and automatic default region resoluti
   assert.equal(isServiceAvailableInRegion('abc_iview', 'AU'), true);
   assert.equal(isServiceAvailableInRegion('abc_iview', 'GB'), false);
 
-  // Kanopy is locked to US only
-  assert.equal(isRegionLockedService('kanopy'), true);
-  assert.equal(isServiceAvailableInRegion('kanopy', 'US'), true);
-  assert.equal(isServiceAvailableInRegion('kanopy', 'CA'), false);
-  assert.equal(isServiceAvailableInRegion('kanopy', 'GB'), false);
-  assert.deepEqual(SERVICE_DEFAULT_REGION.kanopy, { code: 'US', label: 'United States' });
-
-  // Multi-region services (Netflix, Prime, Max) are available globally
+  // Multi-region services (Netflix, Prime, Max, Kanopy) are available globally
   assert.equal(isRegionLockedService('netflix'), false);
   assert.equal(isServiceAvailableInRegion('netflix', 'US'), true);
   assert.equal(isServiceAvailableInRegion('netflix', 'FR'), true);
   assert.equal(isServiceAvailableInRegion('netflix', 'JP'), true);
   assert.equal(isServiceAvailableInRegion('amazon_prime_video', 'CA'), true);
   assert.equal(isServiceAvailableInRegion('max', 'US'), true);
+  assert.equal(isRegionLockedService('kanopy'), false);
+  assert.equal(SERVICE_DEFAULT_REGION.kanopy, undefined);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'US'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'CA'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'GB'), true);
+  assert.equal(isServiceAvailableInRegion('kanopy', 'AU'), true);
 });
 
 test('smartFilters: buildDiscoverQueryParams includes monetization gating and providers', () => {
@@ -117,14 +116,14 @@ test('smartFilters: buildDiscoverQueryParams handles Paramount+ US locked query'
   assert.equal(queryParamount.params.with_watch_monetization_types, 'flatrate|free|ads');
 });
 
-test('smartFilters: buildDiscoverQueryParams handles Kanopy US locked query', () => {
+test('smartFilters: buildDiscoverQueryParams handles Kanopy multi-region query', () => {
   const kanopyIds = getProviderIdsForService('kanopy');
   const queryKanopy = buildDiscoverQueryParams({
     mediaType: 'movie',
-    watchRegion: 'US',
+    watchRegion: 'CA',
     watchProviders: kanopyIds,
   });
-  assert.equal(queryKanopy.params.watch_region, 'US');
+  assert.equal(queryKanopy.params.watch_region, 'CA');
   assert.equal(queryKanopy.params.with_watch_providers, '191');
   assert.equal(queryKanopy.params.with_watch_monetization_types, 'flatrate|free|ads');
 });
