@@ -98,6 +98,12 @@ export const FRANCHISE_REGIONS = [
     description: 'India, Pakistan & South Asian cinema',
   },
   {
+    key: 'Southeast Asia',
+    label: 'Southeast Asia',
+    shortLabel: 'SE Asia',
+    description: 'Thailand, Indonesia, Philippines, Vietnam & Malaysia',
+  },
+  {
     key: 'Latin America',
     label: 'Latin America',
     shortLabel: 'LatAm',
