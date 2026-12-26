@@ -19,17 +19,9 @@ const NAV_SETS = {
   home: [
     { key: 'movie', label: 'Movies' },
     { key: 'tv', label: 'Shows' },
-    { key: 'collections', label: 'Collections' },
+    { key: 'collections', label: 'Franchises' },
   ],
-  collectionsRoot: [
-    { key: 'collections', label: 'Universes' },
-    { key: 'imdb_top100', label: 'Top 100 IMDb' },
-  ],
-  imdbTop100: [
-    { key: 'collections', label: 'Universes' },
-    { key: 'movie', label: 'Movies' },
-    { key: 'tv', label: 'Shows' },
-  ],
+  collectionsRoot: [{ key: 'collections', label: 'Franchises' }],
 };
 
 function OverlayNav({ selectedKey, onSelect, navSet }) {

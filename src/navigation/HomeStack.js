@@ -39,13 +39,6 @@ function CollectionsScreenRoute() {
   const navigation = useNavigation();
   const { handleSelectDiscoverItem } = useSearch();
   const { handleToggleWatchlist, handleSaveWholeCollection, savedWatchlistKeys } = useWatchlist();
-  const {
-    collectionsSubView,
-    setCollectionsSubView,
-    collectionsImdbTab,
-    setCollectionsImdbTab,
-    openHomeFromCollections,
-  } = useNav();
 
   return (
     <CollectionsScreen
@@ -53,11 +46,7 @@ function CollectionsScreenRoute() {
       onToggleWatchlist={handleToggleWatchlist}
       onSaveCollection={handleSaveWholeCollection}
       watchlistIds={savedWatchlistKeys}
-      subView={collectionsSubView}
-      onSubViewChange={setCollectionsSubView}
-      imdbMediaTab={collectionsImdbTab}
-      onImdbMediaTabChange={setCollectionsImdbTab}
-      onOpenHomeFilter={openHomeFromCollections}
+      onBack={() => navigation.goBack()}
     />
   );
 }

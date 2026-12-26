@@ -60,7 +60,9 @@ test('core interactive surfaces expose accessibility roles and labels', () => {
     'src/components/AppHeader.js',
     'src/components/BottomNav.js',
     'src/components/DiscoverScreen.js',
-    'src/components/CollectionsScreen.js',
+    // CollectionsScreen delegates its interactive controls to FranchiseRailsView,
+    // so the guard follows the controls rather than the thin route wrapper.
+    'src/components/FranchiseRailsView.js',
     'src/components/HomeScreen.js',
     'src/components/HomeTopNav.js',
     // MatchResults used to own its controls inline; the search results are now

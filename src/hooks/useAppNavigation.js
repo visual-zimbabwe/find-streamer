@@ -9,9 +9,8 @@ import {
 import { useBottomSheet } from '../components/StackBottomSheet';
 
 /**
- * Owns navigation-adjacent UI state (home media filter, collections sub-view +
- * IMDb tab, navigation-ready flag) and the back-navigation logic, including the
- * Android hardware back handler.
+ * Owns navigation-adjacent UI state (home media filter, navigation-ready flag)
+ * and the back-navigation logic, including the Android hardware back handler.
  *
  * @param {{
  *   error: string | null,
@@ -32,13 +31,9 @@ export function useAppNavigation({
 }) {
   const [navigationReady, setNavigationReady] = useState(false);
   const [homeMediaFilter, setHomeMediaFilter] = useState(null); // 'movie' | 'tv' | null
-  const [collectionsSubView, setCollectionsSubView] = useState('franchises');
-  const [collectionsImdbTab, setCollectionsImdbTab] = useState('movie');
   const bottomSheet = useBottomSheet();
 
-  const openCollections = useCallback((initialSubView = 'franchises') => {
-    setCollectionsSubView(initialSubView || 'franchises');
-    setCollectionsImdbTab('movie');
+  const openCollections = useCallback(() => {
     if (navigationRef.isReady()) {
       navigationRef.navigate('home', { screen: 'Collections' });
     }
@@ -57,11 +52,6 @@ export function useAppNavigation({
     const tabId = getCurrentTabId(rootState);
     const tabRoute = rootState.routes.find((r) => r.name === tabId);
     const stackCanPop = Boolean(tabRoute?.state && tabRoute.state.index > 0);
-
-    if (focusedRoute === 'Collections' && collectionsSubView === 'imdb') {
-      setCollectionsSubView('franchises');
-      return;
-    }
 
     if (error) {
       setError(null);
@@ -85,7 +75,6 @@ export function useAppNavigation({
   }, [
     error,
     results.length,
-    collectionsSubView,
     clearSearchResults,
     setError,
     setErrorInfo,
@@ -139,10 +128,6 @@ export function useAppNavigation({
     navigationReady,
     homeMediaFilter,
     setHomeMediaFilter,
-    collectionsSubView,
-    setCollectionsSubView,
-    collectionsImdbTab,
-    setCollectionsImdbTab,
     goBack,
     handleTabPress,
     openCollections,

@@ -260,10 +260,6 @@ function MobileApp() {
     () => ({
       homeMediaFilter: nav.homeMediaFilter,
       setHomeMediaFilter: nav.setHomeMediaFilter,
-      collectionsSubView: nav.collectionsSubView,
-      setCollectionsSubView: nav.setCollectionsSubView,
-      collectionsImdbTab: nav.collectionsImdbTab,
-      setCollectionsImdbTab: nav.setCollectionsImdbTab,
       goBack: nav.goBack,
       handleTabPress: nav.handleTabPress,
       openCollections: nav.openCollections,
@@ -275,10 +271,6 @@ function MobileApp() {
     [
       nav.homeMediaFilter,
       nav.setHomeMediaFilter,
-      nav.collectionsSubView,
-      nav.setCollectionsSubView,
-      nav.collectionsImdbTab,
-      nav.setCollectionsImdbTab,
       nav.goBack,
       nav.handleTabPress,
       nav.openCollections,

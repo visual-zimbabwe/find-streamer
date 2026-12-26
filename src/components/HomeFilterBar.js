@@ -19,7 +19,7 @@ const ACTIVE_BADGE_GRADIENT = ['#F2CF83', '#D4A853'];
 
 /**
  * Home's browse header: the wordmark over a single navigation row with
- *   Movies · Shows · Collections ›  — centered on screen
+ *   Movies · Shows · Franchises ›  — centered on screen
  *   [options icon + optional badge] — bare icon pinned to the far right
  */
 const Chip = memo(function Chip({
@@ -167,10 +167,10 @@ export const HomeFilterBar = memo(function HomeFilterBar({
             accessibilityLabel="Show TV shows"
           />
           <Chip
-            label="Collections"
+            label="Franchises"
             trailingIcon="chevron-forward"
             onPress={onOpenCollections}
-            accessibilityLabel="Open Collections"
+            accessibilityLabel="Open Franchises"
           />
         </View>
 
