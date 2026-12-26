@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { memo, useState, useEffect, useMemo, useCallback, useDeferredValue } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   ScrollView,
+  FlatList,
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,10 +16,16 @@ import {
 import { codesForCountryPreset } from '../lib/countryPresets';
 import {
   SERVICE_DEFAULT_REGION,
-  isServiceAvailableInRegion,
 } from '../lib/providerAvailability';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+} from './StackBottomSheet';
 
-const GOLD_ACCENT = '#D4AF37';
+const GOLD_ACCENT = '#D4A853';
+const COUNTRY_ROW_HEIGHT = 50;
+let cachedDiscoverRegions = null;
 
 const CONTINENT_OPTIONS = [
   { id: 'all', label: 'All Continents' },
@@ -45,6 +51,97 @@ const DISCOVER_SERVICES = [
   { key: 'kanopy', label: 'Kanopy' },
 ];
 
+const CountryRow = memo(function CountryRow({
+  region,
+  isSelected,
+  onSelect,
+  textColor,
+  typography,
+}) {
+  const handlePress = useCallback(() => onSelect(region), [onSelect, region]);
+  return (
+    <TouchableOpacity
+      onPress={handlePress}
+      style={styles.countryRow}
+      activeOpacity={0.72}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isSelected }}
+      accessibilityLabel={`Select ${region.label}`}
+    >
+      {isSelected ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+      <Text
+        style={[
+          styles.countryLabel,
+          {
+            color: isSelected ? SHEET_GRADIENTS.selectedRow.textColor : textColor,
+            fontWeight: isSelected ? '700' : '500',
+            ...typography.bodyMd,
+          },
+        ]}
+        numberOfLines={1}
+      >
+        {region.label}
+      </Text>
+      {isSelected ? (
+        <Ionicons name="checkmark" size={18} color={SHEET_GRADIENTS.selectedRow.iconColor} />
+      ) : null}
+    </TouchableOpacity>
+  );
+});
+
+const ServiceRow = memo(function ServiceRow({
+  label,
+  subtext,
+  isSelected,
+  onPress,
+  colors,
+  typography,
+  accessibilityLabel,
+}) {
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      style={styles.serviceRow}
+      activeOpacity={0.72}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isSelected }}
+      accessibilityLabel={accessibilityLabel}
+    >
+      {isSelected ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+      <View style={styles.serviceCopy}>
+        <Text
+          style={[
+            styles.serviceLabel,
+            {
+              color: isSelected ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+              fontWeight: isSelected ? '700' : '500',
+              ...typography.bodyLg,
+            },
+          ]}
+        >
+          {label}
+        </Text>
+        {subtext ? (
+          <Text
+            style={[
+              styles.serviceSublabel,
+              {
+                color: isSelected ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
+                ...typography.labelSm,
+              },
+            ]}
+          >
+            {subtext}
+          </Text>
+        ) : null}
+      </View>
+      {isSelected ? (
+        <Ionicons name="checkmark" size={20} color={SHEET_GRADIENTS.selectedRow.iconColor} />
+      ) : null}
+    </TouchableOpacity>
+  );
+});
+
 export function DiscoverStreamingSheet({
   selectedServiceKey = null,
   selectedRegionCode = null,
@@ -59,16 +156,19 @@ export function DiscoverStreamingSheet({
   const [pendingService, setPendingService] = useState(selectedServiceKey);
 
   // Region picker states
-  const [regions, setRegions] = useState(null);
+  const [regions, setRegions] = useState(() => cachedDiscoverRegions);
   const [selectedContinent, setSelectedContinent] = useState('all');
   const [countryQuery, setCountryQuery] = useState('');
+  const deferredCountryQuery = useDeferredValue(countryQuery);
 
   useEffect(() => {
+    if (cachedDiscoverRegions) return undefined;
     let alive = true;
     fetchWatchProviderRegions()
       .then((fetched) => {
-        if (alive && fetched && fetched.length) {
-          setRegions(fetched);
+        if (fetched && fetched.length) {
+          cachedDiscoverRegions = fetched;
+          if (alive) setRegions(fetched);
         }
       })
       .catch(() => {
@@ -93,7 +193,7 @@ export function DiscoverStreamingSheet({
     }
 
     // Filter by country name search query
-    const q = countryQuery.trim().toLowerCase();
+    const q = deferredCountryQuery.trim().toLowerCase();
     if (q) {
       list = list.filter(
         (r) => r.label.toLowerCase().includes(q) || r.code.toLowerCase() === q,
@@ -101,7 +201,7 @@ export function DiscoverStreamingSheet({
     }
 
     return list;
-  }, [allRegions, selectedContinent, countryQuery]);
+  }, [allRegions, selectedContinent, deferredCountryQuery]);
 
   const handleSelectService = useCallback(
     (service) => {
@@ -141,6 +241,29 @@ export function DiscoverStreamingSheet({
     [pendingService, onSelect],
   );
 
+  const renderCountryRow = useCallback(
+    ({ item: region }) => (
+      <CountryRow
+        region={region}
+        isSelected={region.code === selectedRegionCode}
+        onSelect={handleSelectCountry}
+        textColor={colors.onSurface}
+        typography={typography}
+      />
+    ),
+    [selectedRegionCode, handleSelectCountry, colors.onSurface, typography],
+  );
+
+  const countryKeyExtractor = useCallback((item) => item.code, []);
+  const getCountryItemLayout = useCallback(
+    (_data, index) => ({
+      length: COUNTRY_ROW_HEIGHT,
+      offset: COUNTRY_ROW_HEIGHT * index,
+      index,
+    }),
+    [],
+  );
+
   if (step === 2) {
     const serviceObj = DISCOVER_SERVICES.find((s) => s.key === pendingService);
     const serviceTitle = serviceObj ? serviceObj.label : 'Streaming';
@@ -170,6 +293,7 @@ export function DiscoverStreamingSheet({
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.continentsBar}
         >
           {CONTINENT_OPTIONS.map((continent) => {
@@ -182,15 +306,20 @@ export function DiscoverStreamingSheet({
                   styles.continentTab,
                   isSelected && styles.continentTabActive,
                 ]}
-                activeOpacity={0.7}
+                activeOpacity={0.75}
                 accessibilityRole="button"
+                accessibilityState={{ selected: isSelected }}
                 accessibilityLabel={`Filter by continent: ${continent.label}`}
               >
+                {isSelected ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
                 <Text
                   style={[
                     styles.continentTabText,
                     {
-                      color: isSelected ? GOLD_ACCENT : colors.onSurfaceVariant,
+                      color: isSelected
+                        ? SHEET_GRADIENTS.selectedPill.textColor
+                        : colors.onSurfaceVariant,
+                      fontWeight: isSelected ? '800' : '600',
                       ...typography.labelSm,
                     },
                   ]}
@@ -203,66 +332,34 @@ export function DiscoverStreamingSheet({
         </ScrollView>
 
         {/* Search Countries */}
-        <View style={[styles.searchBox, { borderColor: colors.outlineVariant || '#333333' }]}>
-          <TextInput
-            value={countryQuery}
-            onChangeText={setCountryQuery}
-            placeholder="Search full country name"
-            placeholderTextColor={colors.onSurfaceVariant}
-            style={[styles.searchInput, { color: colors.onSurface, ...typography.bodyMd }]}
-            autoCorrect={false}
-            accessibilityLabel="Search full country name"
-          />
-          {countryQuery.length > 0 && (
-            <TouchableOpacity
-              onPress={() => setCountryQuery('')}
-              accessibilityRole="button"
-              accessibilityLabel="Clear country search"
-            >
-              <Text style={{ color: colors.onSurfaceVariant, ...typography.labelSm, paddingHorizontal: 6 }}>
-                Clear
-              </Text>
-            </TouchableOpacity>
-          )}
-        </View>
+        <SheetSearchInput
+          value={countryQuery}
+          onChangeText={setCountryQuery}
+          placeholder="Search full country name"
+          accessibilityLabel="Search full country name"
+          clearAccessibilityLabel="Clear country search"
+          style={styles.searchWrap}
+        />
 
-        {/* Countries List */}
-        <ScrollView style={styles.countryList} keyboardShouldPersistTaps="handled">
-          {visibleRegions.map((region) => {
-            const isSelected = region.code === selectedRegionCode;
-            return (
-              <TouchableOpacity
-                key={region.code}
-                onPress={() => handleSelectCountry(region)}
-                style={styles.countryRow}
-                activeOpacity={0.7}
-                accessibilityRole="button"
-                accessibilityLabel={`Select ${region.label}`}
-              >
-                <Text
-                  style={[
-                    styles.countryLabel,
-                    {
-                      color: isSelected ? GOLD_ACCENT : colors.onSurface,
-                      fontWeight: isSelected ? '700' : '500',
-                      ...typography.bodyMd,
-                    },
-                  ]}
-                >
-                  {region.label}
-                </Text>
-                {isSelected ? (
-                  <Ionicons name="checkmark" size={18} color={GOLD_ACCENT} />
-                ) : null}
-              </TouchableOpacity>
-            );
-          })}
-          {visibleRegions.length === 0 && (
+        {/* Countries List (virtualized for smooth scroll & fast search filtering) */}
+        <FlatList
+          data={visibleRegions}
+          keyExtractor={countryKeyExtractor}
+          renderItem={renderCountryRow}
+          getItemLayout={getCountryItemLayout}
+          style={styles.countryList}
+          nestedScrollEnabled
+          removeClippedSubviews
+          keyboardShouldPersistTaps="handled"
+          initialNumToRender={14}
+          maxToRenderPerBatch={14}
+          windowSize={5}
+          ListEmptyComponent={
             <Text style={[styles.emptyText, { color: colors.onSurfaceVariant, ...typography.bodyMd }]}>
               No countries found.
             </Text>
-          )}
-        </ScrollView>
+          }
+        />
       </View>
     );
   }
@@ -271,89 +368,33 @@ export function DiscoverStreamingSheet({
   return (
     <View style={styles.sheetContent}>
       {/* Clear / All Services */}
-      <TouchableOpacity
+      <ServiceRow
+        label="All Services"
+        subtext="Browse full catalog without streaming provider filter"
+        isSelected={!selectedServiceKey}
         onPress={() => handleSelectService(null)}
-        style={styles.serviceRow}
-        activeOpacity={0.7}
-        accessibilityRole="button"
+        colors={colors}
+        typography={typography}
         accessibilityLabel="Show all streaming services"
-      >
-        <View style={styles.serviceCopy}>
-          <Text
-            style={[
-              styles.serviceLabel,
-              {
-                color: !selectedServiceKey ? GOLD_ACCENT : colors.onSurface,
-                fontWeight: !selectedServiceKey ? '700' : '500',
-                ...typography.bodyLg,
-              },
-            ]}
-          >
-            All Services
-          </Text>
-          <Text style={[styles.serviceSublabel, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-            Browse full catalog without streaming provider filter
-          </Text>
-        </View>
-        {!selectedServiceKey ? (
-          <Ionicons name="checkmark" size={20} color={GOLD_ACCENT} />
-        ) : null}
-      </TouchableOpacity>
+      />
 
-      {/* 10 Services */}
+      {/* 11 Services — all services remain selectable so switching between
+          region-locked services (e.g. CBC Gem -> BBC iPlayer) works in one tap. */}
       {DISCOVER_SERVICES.map((service) => {
         const isSelected = service.key === selectedServiceKey;
-
-        // Check availability if a service and region are already actively chosen
-        const availableInActiveRegion = (selectedServiceKey && selectedRegionCode)
-          ? isServiceAvailableInRegion(service.key, selectedRegionCode)
-          : true;
-
-        let subtext = null;
-        if (service.lockedLabel) {
-          subtext = `Available in ${service.lockedLabel} only`;
-        }
+        const subtext = service.lockedLabel ? `Available in ${service.lockedLabel} only` : null;
 
         return (
-          <TouchableOpacity
+          <ServiceRow
             key={service.key}
-            onPress={() => {
-              if (availableInActiveRegion) {
-                handleSelectService(service);
-              }
-            }}
-            disabled={!availableInActiveRegion}
-            style={[
-              styles.serviceRow,
-              !availableInActiveRegion && { opacity: 0.35 },
-            ]}
-            activeOpacity={0.7}
-            accessibilityRole="button"
+            label={service.label}
+            subtext={subtext}
+            isSelected={isSelected}
+            onPress={() => handleSelectService(service)}
+            colors={colors}
+            typography={typography}
             accessibilityLabel={`${service.label}${subtext ? `, ${subtext}` : ''}`}
-          >
-            <View style={styles.serviceCopy}>
-              <Text
-                style={[
-                  styles.serviceLabel,
-                  {
-                    color: isSelected ? GOLD_ACCENT : colors.onSurface,
-                    fontWeight: isSelected ? '700' : '500',
-                    ...typography.bodyLg,
-                  },
-                ]}
-              >
-                {service.label}
-              </Text>
-              {subtext ? (
-                <Text style={[styles.serviceSublabel, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-                  {subtext}
-                </Text>
-              ) : null}
-            </View>
-            {isSelected ? (
-              <Ionicons name="checkmark" size={20} color={GOLD_ACCENT} />
-            ) : null}
-          </TouchableOpacity>
+          />
         );
       })}
 
@@ -394,41 +435,44 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   continentTab: {
-    paddingVertical: 6,
-    paddingHorizontal: 10,
+    paddingVertical: 7,
+    paddingHorizontal: 13,
+    borderRadius: 999,
+    overflow: 'hidden',
   },
   continentTabActive: {},
   continentTabText: {
     letterSpacing: 0.2,
   },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    paddingVertical: 6,
-    marginBottom: 10,
-  },
-  searchInput: {
-    flex: 1,
-    paddingVertical: 4,
+  searchWrap: {
+    marginBottom: 12,
   },
   countryList: {
-    maxHeight: 320,
+    maxHeight: 360,
   },
   countryRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 12,
+    height: COUNTRY_ROW_HEIGHT,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    overflow: 'hidden',
   },
   countryLabel: {
+    flex: 1,
     letterSpacing: 0.2,
+    marginRight: 8,
   },
   serviceRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    overflow: 'hidden',
+    marginBottom: 2,
   },
   serviceCopy: {
     flex: 1,

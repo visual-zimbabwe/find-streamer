@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Reanimated, {
@@ -27,7 +27,7 @@ import { scale } from '../utils/responsive';
  * - Supports arbitrary step resolutions, including 0.1 for custom ratings.
  * - Emits tactile haptic ticks as values cross the gold reticle.
  */
-export function RulerScrubber({
+export const RulerScrubber = memo(function RulerScrubber({
   min,
   max,
   step = 1,
@@ -246,8 +246,6 @@ export function RulerScrubber({
       const rounded = Math.round(raw * precision) / precision;
       const next = Math.max(min, Math.min(max, rounded));
       if (next !== current) {
-        lastEmittedRef.current = next;
-        setLiveVal(next);
         emitValue(next);
         if (wrapWidth > 0) {
           cancelAnimation(translateX);
@@ -278,6 +276,54 @@ export function RulerScrubber({
   const bg = colors?.background || '#0e0e0e';
   const onSurfaceVar = colors?.onSurfaceVariant || '#8a8a8e';
 
+  // Memoize the static tick cells so updating `liveVal` during pan drags only
+  // re-renders the center readout <Text> instead of reconciling 70-130 tick views.
+  const tickNodes = useMemo(
+    () =>
+      ticks.map((t) => (
+        <View
+          key={t.index}
+          style={[
+            styles.tickCell,
+            {
+              left: t.index * tickSpacing,
+              width: tickSpacing,
+            },
+          ]}
+        >
+          {/* Tick Mark Line */}
+          <View
+            style={[
+              styles.tickMark,
+              t.major
+                ? [styles.tickMajor, { backgroundColor: GOLD_ACCENT }]
+                : t.medium
+                  ? [styles.tickMedium, { backgroundColor: GOLD_ACCENT + '80' }]
+                  : [styles.tickMinor, { backgroundColor: GOLD_DIM }],
+            ]}
+          />
+
+          {/* Tick Label (for major intervals, rendered below ticks with full width) */}
+          {t.label != null && (
+            <Text
+              style={[
+                styles.tickLabel,
+                {
+                  left: (tickSpacing - scale(72)) / 2,
+                  color: onSurfaceVar,
+                  ...typography?.labelSm,
+                },
+              ]}
+              numberOfLines={1}
+            >
+              {t.label}
+            </Text>
+          )}
+        </View>
+      )),
+    [ticks, tickSpacing, onSurfaceVar, typography],
+  );
+
   return (
     <View
       style={styles.container}
@@ -307,47 +353,7 @@ export function RulerScrubber({
         <View style={styles.gestureSurface}>
           {wrapWidth > 0 && (
             <Reanimated.View style={[styles.track, { width: trackWidth }, animatedTrackStyle]}>
-              {ticks.map((t) => (
-                <View
-                  key={t.index}
-                  style={[
-                    styles.tickCell,
-                    {
-                      left: t.index * tickSpacing,
-                      width: tickSpacing,
-                    },
-                  ]}
-                >
-                  {/* Tick Mark Line */}
-                  <View
-                    style={[
-                      styles.tickMark,
-                      t.major
-                        ? [styles.tickMajor, { backgroundColor: GOLD_ACCENT }]
-                        : t.medium
-                          ? [styles.tickMedium, { backgroundColor: GOLD_ACCENT + '80' }]
-                          : [styles.tickMinor, { backgroundColor: GOLD_DIM }],
-                    ]}
-                  />
-
-                  {/* Tick Label (for major intervals, rendered below ticks with full width) */}
-                  {t.label != null && (
-                    <Text
-                      style={[
-                        styles.tickLabel,
-                        {
-                          left: (tickSpacing - scale(72)) / 2,
-                          color: onSurfaceVar,
-                          ...typography?.labelSm,
-                        },
-                      ]}
-                      numberOfLines={1}
-                    >
-                      {t.label}
-                    </Text>
-                  )}
-                </View>
-              ))}
+              {tickNodes}
             </Reanimated.View>
           )}
         </View>
@@ -393,7 +399,7 @@ export function RulerScrubber({
       </TouchableOpacity>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {

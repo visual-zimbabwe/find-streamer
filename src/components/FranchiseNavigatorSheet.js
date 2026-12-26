@@ -1,9 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  FlatList,
   Keyboard,
   Modal,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -20,24 +18,26 @@ import {
   DECADE_PRESETS,
   SIZE_BUCKETS,
   SIZE_FILTER_KEYS,
-  buildJumpToNames,
-  findRowIndexForLetter,
   getLetterCounts,
-  sortCollectionRows,
   validateCustomDecadeRange,
 } from '../lib/collectionFilters';
-import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
-import { moderateScale, scale, verticalScale } from '../utils/responsive';
+import { GOLD_ACCENT } from '../theme/programme';
+import { scale, verticalScale } from '../utils/responsive';
+import {
+  SHEET_GRADIENTS,
+  SheetSelectionSurface,
+  computeEffectiveKeyboardInset,
+} from './StackBottomSheet';
 
 const ALL_LETTERS = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
-function HubChip({ label, active, onPress, colors, typography, radii }) {
+const HubChip = memo(function HubChip({ label, active, onPress, colors, typography, radii }) {
   return (
     <TouchableOpacity
       style={[
         styles.hubChip,
         {
-          backgroundColor: active ? GOLD_ACCENT : colors.surfaceContainerHigh,
+          backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
           borderRadius: radii.full,
         },
       ]}
@@ -50,11 +50,12 @@ function HubChip({ label, active, onPress, colors, typography, radii }) {
       accessibilityState={{ selected: active }}
       accessibilityLabel={label}
     >
+      {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
       <Text
         style={[
           styles.hubChipText,
           {
-            color: active ? '#0c0c0e' : colors.onSurface,
+            color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
             ...typography.labelSm,
             fontWeight: active ? '800' : '600',
           },
@@ -64,9 +65,17 @@ function HubChip({ label, active, onPress, colors, typography, radii }) {
       </Text>
     </TouchableOpacity>
   );
-}
+});
 
-function LetterTile({ letter, count, active, onPress, colors, typography, radii }) {
+const LetterTile = memo(function LetterTile({
+  letter,
+  count,
+  active,
+  onPress,
+  colors,
+  typography,
+  radii,
+}) {
   const disabled = count === 0;
   return (
     <TouchableOpacity
@@ -74,7 +83,7 @@ function LetterTile({ letter, count, active, onPress, colors, typography, radii 
         styles.letterTile,
         {
           backgroundColor: active
-            ? GOLD_ACCENT
+            ? 'transparent'
             : disabled
             ? 'rgba(255,255,255,0.03)'
             : colors.surfaceContainerHigh,
@@ -93,11 +102,16 @@ function LetterTile({ letter, count, active, onPress, colors, typography, radii 
       accessibilityState={{ selected: active }}
       accessibilityLabel={`Letter ${letter}, ${count} collections`}
     >
+      {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={radii.md} /> : null}
       <Text
         style={[
           styles.letterTileChar,
           {
-            color: active ? '#0c0c0e' : disabled ? colors.onSurfaceVariant : GOLD_ACCENT,
+            color: active
+              ? SHEET_GRADIENTS.selectedPill.textColor
+              : disabled
+              ? colors.onSurfaceVariant
+              : GOLD_ACCENT,
             ...typography.titleMd,
           },
         ]}
@@ -108,7 +122,7 @@ function LetterTile({ letter, count, active, onPress, colors, typography, radii 
         style={[
           styles.letterTileCount,
           {
-            color: active ? '#0c0c0e' : colors.onSurfaceVariant,
+            color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurfaceVariant,
             ...typography.labelSm,
             fontWeight: active ? '800' : '600',
           },
@@ -118,7 +132,7 @@ function LetterTile({ letter, count, active, onPress, colors, typography, radii 
       </Text>
     </TouchableOpacity>
   );
-}
+});
 
 export function FranchiseNavigatorSheet({
   visible,
@@ -151,9 +165,40 @@ export function FranchiseNavigatorSheet({
   const customDecadeRef = useRef(null);
   const minInputRef = useRef(null);
   const maxInputRef = useRef(null);
+  const baseWindowHeightRef = useRef(windowHeight);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
   const [activeTab, setActiveTab] = useState('universes'); // 'universes' | 'alphabet' | 'filters'
   const [showCustomDecade, setShowCustomDecade] = useState(
     customDecadeRange?.min != null || customDecadeRange?.max != null,
+  );
+
+  useEffect(() => {
+    if (keyboardHeight === 0 && windowHeight > 0) {
+      baseWindowHeightRef.current = windowHeight;
+    }
+  }, [keyboardHeight, windowHeight]);
+
+  useEffect(() => {
+    if (!visible) {
+      setKeyboardHeight(0);
+      return undefined;
+    }
+    const showSub = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardHeight(Math.round(e?.endCoordinates?.height || 0));
+    });
+    const hideSub = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardHeight(0);
+    });
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, [visible]);
+
+  const effectiveKeyboardInset = computeEffectiveKeyboardInset(
+    baseWindowHeightRef.current,
+    windowHeight,
+    keyboardHeight,
   );
 
   const sheetMaxHeight = Math.round(windowHeight * 0.9);
@@ -248,11 +293,20 @@ export function FranchiseNavigatorSheet({
                 <TouchableOpacity
                   onPress={handleClose}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                  style={[styles.doneButton, { backgroundColor: GOLD_ACCENT, borderRadius: radii.full }]}
+                  style={[styles.doneButton, { borderRadius: radii.full }]}
                   accessibilityRole="button"
                   accessibilityLabel="Close explorer"
                 >
-                  <Text style={[{ color: '#0c0c0e', ...typography.labelSm, fontWeight: '800' }]}>
+                  <SheetSelectionSurface variant="selectedPill" borderRadius={999} />
+                  <Text
+                    style={[
+                      {
+                        color: SHEET_GRADIENTS.selectedPill.textColor,
+                        ...typography.labelSm,
+                        fontWeight: '800',
+                      },
+                    ]}
+                  >
                     Done
                   </Text>
                 </TouchableOpacity>
@@ -277,7 +331,6 @@ export function FranchiseNavigatorSheet({
                     key={tab.key}
                     style={[
                       styles.segmentTab,
-                      active && { backgroundColor: GOLD_ACCENT },
                       { borderRadius: radii.full },
                     ]}
                     onPress={() => {
@@ -287,11 +340,14 @@ export function FranchiseNavigatorSheet({
                     accessibilityRole="tab"
                     accessibilityState={{ selected: active }}
                   >
+                    {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
                     <Text
                       style={[
                         styles.segmentLabel,
                         {
-                          color: active ? '#0c0c0e' : colors.onSurfaceVariant,
+                          color: active
+                            ? SHEET_GRADIENTS.selectedPill.textColor
+                            : colors.onSurfaceVariant,
                           ...typography.labelSm,
                           fontWeight: active ? '800' : '600',
                         },
@@ -312,7 +368,12 @@ export function FranchiseNavigatorSheet({
               keyboardDismissMode="on-drag"
               nestedScrollEnabled
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={styles.sheetBody}
+              contentContainerStyle={[
+                styles.sheetBody,
+                effectiveKeyboardInset > 0
+                  ? { paddingBottom: effectiveKeyboardInset + scale(24) }
+                  : null,
+              ]}
             >
               {/* TAB 1: CURATED UNIVERSES */}
               {activeTab === 'universes' && (
@@ -355,7 +416,7 @@ export function FranchiseNavigatorSheet({
                             style={[
                               styles.sortCard,
                               {
-                                backgroundColor: active ? GOLD_ACCENT + '20' : colors.surfaceContainerHigh,
+                                backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
                                 borderRadius: radii.md,
                               },
                             ]}
@@ -366,11 +427,12 @@ export function FranchiseNavigatorSheet({
                             accessibilityRole="button"
                             accessibilityState={{ selected: active }}
                           >
+                            {active ? <SheetSelectionSurface variant="selectedRow" borderRadius={radii.md} /> : null}
                             <Text
                               style={[
                                 styles.sortCardText,
                                 {
-                                  color: active ? GOLD_ACCENT : colors.onSurface,
+                                  color: active ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
                                   ...typography.labelSm,
                                   fontWeight: active ? '800' : '600',
                                 },
@@ -378,7 +440,13 @@ export function FranchiseNavigatorSheet({
                             >
                               {mode.label}
                             </Text>
-                            {active && <Ionicons name="checkmark-circle" size={16} color={GOLD_ACCENT} />}
+                            {active && (
+                              <Ionicons
+                                name="checkmark-circle"
+                                size={16}
+                                color={SHEET_GRADIENTS.selectedRow.iconColor}
+                              />
+                            )}
                           </TouchableOpacity>
                         );
                       })}
@@ -441,7 +509,7 @@ export function FranchiseNavigatorSheet({
                             style={[
                               styles.filterPill,
                               {
-                                backgroundColor: active ? GOLD_ACCENT : colors.surfaceContainerHigh,
+                                backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
                                 borderRadius: radii.full,
                               },
                             ]}
@@ -452,11 +520,12 @@ export function FranchiseNavigatorSheet({
                             accessibilityRole="button"
                             accessibilityState={{ selected: active }}
                           >
+                            {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
                             <Text
                               style={[
                                 styles.filterPillText,
                                 {
-                                  color: active ? '#0c0c0e' : colors.onSurface,
+                                  color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
                                   ...typography.labelSm,
                                   fontWeight: active ? '800' : '600',
                                 },
@@ -484,7 +553,7 @@ export function FranchiseNavigatorSheet({
                             style={[
                               styles.filterPill,
                               {
-                                backgroundColor: active ? GOLD_ACCENT : colors.surfaceContainerHigh,
+                                backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
                                 borderRadius: radii.full,
                               },
                             ]}
@@ -495,11 +564,12 @@ export function FranchiseNavigatorSheet({
                             accessibilityRole="button"
                             accessibilityState={{ selected: active }}
                           >
+                            {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
                             <Text
                               style={[
                                 styles.filterPillText,
                                 {
-                                  color: active ? '#0c0c0e' : colors.onSurface,
+                                  color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
                                   ...typography.labelSm,
                                   fontWeight: active ? '800' : '600',
                                 },
@@ -514,18 +584,23 @@ export function FranchiseNavigatorSheet({
                         style={[
                           styles.filterPill,
                           {
-                            backgroundColor: showCustomDecade ? GOLD_ACCENT : colors.surfaceContainerHigh,
+                            backgroundColor: showCustomDecade ? 'transparent' : colors.surfaceContainerHigh,
                             borderRadius: radii.full,
                           },
                         ]}
                         onPress={() => setShowCustomDecade((prev) => !prev)}
                         accessibilityRole="button"
                       >
+                        {showCustomDecade ? (
+                          <SheetSelectionSurface variant="selectedPill" borderRadius={999} />
+                        ) : null}
                         <Text
                           style={[
                             styles.filterPillText,
                             {
-                              color: showCustomDecade ? '#0c0c0e' : colors.onSurface,
+                              color: showCustomDecade
+                                ? SHEET_GRADIENTS.selectedPill.textColor
+                                : colors.onSurface,
                               ...typography.labelSm,
                               fontWeight: showCustomDecade ? '800' : '600',
                             },
@@ -544,13 +619,15 @@ export function FranchiseNavigatorSheet({
                             style={[
                               styles.yearInput,
                               {
-                                color: colors.onSurface,
                                 borderRadius: radii.md,
-                                backgroundColor: colors.surfaceContainerHigh,
                               },
                             ]}
-                            placeholder="From Year (e.g. 1970)"
-                            placeholderTextColor={colors.onSurfaceVariant}
+                            placeholder="From (e.g. 1970)"
+                            placeholderTextColor="#9E988E"
+                            selectionColor={GOLD_ACCENT}
+                            cursorColor={GOLD_ACCENT}
+                            underlineColorAndroid="transparent"
+                            textAlignVertical="center"
                             keyboardType="number-pad"
                             maxLength={4}
                             value={customDecadeRange?.min != null ? String(customDecadeRange.min) : ''}
@@ -563,13 +640,15 @@ export function FranchiseNavigatorSheet({
                             style={[
                               styles.yearInput,
                               {
-                                color: colors.onSurface,
                                 borderRadius: radii.md,
-                                backgroundColor: colors.surfaceContainerHigh,
                               },
                             ]}
-                            placeholder="To Year (e.g. 2024)"
-                            placeholderTextColor={colors.onSurfaceVariant}
+                            placeholder="To (e.g. 2024)"
+                            placeholderTextColor="#9E988E"
+                            selectionColor={GOLD_ACCENT}
+                            cursorColor={GOLD_ACCENT}
+                            underlineColorAndroid="transparent"
+                            textAlignVertical="center"
                             keyboardType="number-pad"
                             maxLength={4}
                             value={customDecadeRange?.max != null ? String(customDecadeRange.max) : ''}
@@ -646,6 +725,7 @@ const styles = StyleSheet.create({
   doneButton: {
     paddingHorizontal: 16,
     paddingVertical: 7,
+    overflow: 'hidden',
   },
   segmentBar: {
     flexDirection: 'row',
@@ -660,6 +740,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 8,
     gap: 5,
+    overflow: 'hidden',
   },
   segmentLabel: {
     fontSize: scale(11),
@@ -692,6 +773,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 14,
     paddingVertical: 9,
+    overflow: 'hidden',
   },
   hubChipText: {
     fontSize: scale(12),
@@ -709,6 +791,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 14,
     paddingVertical: 12,
+    overflow: 'hidden',
   },
   sortCardText: {
     fontSize: scale(12.5),
@@ -725,6 +808,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 4,
+    overflow: 'hidden',
   },
   letterTileChar: {
     fontWeight: '900',
@@ -747,6 +831,7 @@ const styles = StyleSheet.create({
   filterPill: {
     paddingHorizontal: 12,
     paddingVertical: 8,
+    overflow: 'hidden',
   },
   filterPillText: {
     fontSize: scale(11.5),
@@ -762,9 +847,17 @@ const styles = StyleSheet.create({
   },
   yearInput: {
     flex: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: scale(12),
+    minHeight: 46,
+    backgroundColor: '#14110C',
+    borderWidth: 1,
+    borderColor: 'rgba(212, 168, 83, 0.28)',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    fontSize: 16,
+    lineHeight: 22,
+    color: '#FEFBF6',
+    fontWeight: '600',
+    includeFontPadding: false,
   },
   validationBanner: {
     flexDirection: 'row',

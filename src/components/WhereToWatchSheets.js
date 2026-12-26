@@ -3,39 +3,51 @@
 // UI state and reports the final choice through a callback, so the sheets stay
 // correct even though StackBottomSheet snapshots its content when shown.
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeProvider';
-import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
+import { GOLD_ACCENT } from '../theme/programme';
 import { ProgrammeBadge } from './ProgrammeBadge';
-import { fetchWatchProviderRegions, SERVICE_FALLBACK_COLORS } from '../lib/tmdb';
+import { fetchWatchProviderRegions } from '../lib/tmdb';
 import { FALLBACK_WATCH_REGIONS, WHERE_TO_WATCH_SERVICES } from '../lib/whereToWatch';
 import { resolveLanguageLabel } from '../lib/languages';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+} from './StackBottomSheet';
 
-function OptionRow({ label, sublabel, selected, onPress, leading, accessibilityLabel }) {
+let cachedWhereRegions = null;
+
+const OptionRow = memo(function OptionRow({
+  label,
+  sublabel,
+  selected,
+  onPress,
+  leading,
+  accessibilityLabel,
+}) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
 
   return (
     <TouchableOpacity
-      style={[
-        styles.optionRow,
-        selected && styles.optionRowSelected,
-      ]}
+      style={styles.optionRow}
       activeOpacity={0.72}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || label}
       accessibilityState={{ selected }}
     >
+      {selected ? <SheetSelectionSurface variant="selectedRow" borderRadius={14} /> : null}
       {leading}
       <View style={styles.optionCopy}>
         <Text
           style={[
             styles.optionLabel,
             {
-              color: selected ? GOLD_ACCENT : colors.onSurface,
+              color: selected ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
               ...typography.bodyLg,
               fontWeight: selected ? '700' : '500',
             },
@@ -46,7 +58,13 @@ function OptionRow({ label, sublabel, selected, onPress, leading, accessibilityL
         </Text>
         {!!sublabel && (
           <Text
-            style={[styles.optionSublabel, { color: colors.onSurfaceVariant, ...typography.labelSm }]}
+            style={[
+              styles.optionSublabel,
+              {
+                color: selected ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
+                ...typography.labelSm,
+              },
+            ]}
             numberOfLines={1}
           >
             {sublabel}
@@ -54,23 +72,28 @@ function OptionRow({ label, sublabel, selected, onPress, leading, accessibilityL
         )}
       </View>
       {selected ? (
-        <Ionicons name="checkmark" size={20} color={GOLD_ACCENT} />
+        <Ionicons name="checkmark" size={20} color={SHEET_GRADIENTS.selectedRow.iconColor} />
       ) : null}
     </TouchableOpacity>
   );
-}
+});
 
 export function WhereToWatchCountrySheet({ selectedCode, onSelect, allowAll = false }) {
   const { theme } = useTheme();
-  const { colors, typography, radii } = theme;
-  const [regions, setRegions] = useState(null);
+  const { colors, typography } = theme;
+  const [regions, setRegions] = useState(() => cachedWhereRegions);
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
 
   useEffect(() => {
+    if (cachedWhereRegions) return undefined;
     let alive = true;
     fetchWatchProviderRegions()
       .then((fetched) => {
-        if (alive && fetched.length) setRegions(fetched);
+        if (fetched.length) {
+          cachedWhereRegions = fetched;
+          if (alive) setRegions(fetched);
+        }
       })
       .catch(() => {
         // Fallback list is already on screen; nothing to do.
@@ -82,38 +105,24 @@ export function WhereToWatchCountrySheet({ selectedCode, onSelect, allowAll = fa
 
   const visibleRegions = useMemo(() => {
     const base = regions || FALLBACK_WATCH_REGIONS;
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = deferredQuery.trim().toLowerCase();
     if (!trimmed) return base;
     return base.filter(
       (region) =>
         region.label.toLowerCase().includes(trimmed) || region.code.toLowerCase() === trimmed,
     );
-  }, [regions, query]);
+  }, [regions, deferredQuery]);
 
   return (
     <View style={styles.sheetContent}>
-      <View style={styles.searchBox}>
-        <Ionicons name="search-outline" size={18} color={colors.onSurfaceVariant} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder="Search countries"
-          placeholderTextColor={colors.onSurfaceVariant}
-          style={[styles.searchInput, { color: colors.onSurface, ...typography.bodyLg }]}
-          autoCorrect={false}
-          accessibilityLabel="Search countries"
-        />
-        {query.length > 0 && (
-          <TouchableOpacity
-            onPress={() => setQuery('')}
-            accessibilityRole="button"
-            accessibilityLabel="Clear country search"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <Ionicons name="close-circle" size={18} color={colors.onSurfaceVariant} />
-          </TouchableOpacity>
-        )}
-      </View>
+      <SheetSearchInput
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Search countries"
+        accessibilityLabel="Search countries"
+        clearAccessibilityLabel="Clear country search"
+        style={styles.searchWrap}
+      />
 
       {allowAll && !query.trim() ? (
         <OptionRow
@@ -182,6 +191,7 @@ export function WhereToWatchLanguageSheet({
   const { theme } = useTheme();
   const { colors, typography } = theme;
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
 
   const normalizedLanguages = useMemo(() => {
     return (languages || []).map((lang) => {
@@ -197,40 +207,26 @@ export function WhereToWatchLanguageSheet({
   }, [languages]);
 
   const visibleLanguages = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = deferredQuery.trim().toLowerCase();
     if (!trimmed) return normalizedLanguages;
     return normalizedLanguages.filter(
       (lang) =>
         lang.label.toLowerCase().includes(trimmed) ||
         lang.code.toLowerCase().includes(trimmed),
     );
-  }, [normalizedLanguages, query]);
+  }, [normalizedLanguages, deferredQuery]);
 
   return (
     <View style={styles.sheetContent}>
       {languages.length > 5 && (
-        <View style={styles.searchBox}>
-          <Ionicons name="search-outline" size={18} color={colors.onSurfaceVariant} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Search languages"
-            placeholderTextColor={colors.onSurfaceVariant}
-            style={[styles.searchInput, { color: colors.onSurface, ...typography.bodyLg }]}
-            autoCorrect={false}
-            accessibilityLabel="Search languages"
-          />
-          {query.length > 0 && (
-            <TouchableOpacity
-              onPress={() => setQuery('')}
-              accessibilityRole="button"
-              accessibilityLabel="Clear language search"
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            >
-              <Ionicons name="close-circle" size={18} color={colors.onSurfaceVariant} />
-            </TouchableOpacity>
-          )}
-        </View>
+        <SheetSearchInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Search languages"
+          accessibilityLabel="Search languages"
+          clearAccessibilityLabel="Clear language search"
+          style={styles.searchWrap}
+        />
       )}
 
       {!query.trim() && (
@@ -347,7 +343,7 @@ export function WhereToWatchCollectionsSheet({ collections, selectedIds, onApply
         style={[
           styles.applyButton,
           {
-            backgroundColor: selected.size ? GOLD_ACCENT : colors.surfaceContainerHigh,
+            backgroundColor: selected.size ? 'transparent' : colors.surfaceContainerHigh,
             borderRadius: radii.full,
           },
         ]}
@@ -357,10 +353,14 @@ export function WhereToWatchCollectionsSheet({ collections, selectedIds, onApply
         accessibilityLabel="Apply collection selection"
         accessibilityState={{ disabled: !selected.size }}
       >
+        {selected.size ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
         <Text
           style={[
             styles.applyButtonText,
-            { color: selected.size ? '#1C1710' : colors.onSurfaceVariant, ...typography.labelSm },
+            {
+              color: selected.size ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurfaceVariant,
+              ...typography.labelSm,
+            },
           ]}
         >
           {selected.size ? `Search ${allSelected ? 'All' : selected.size} Collection${allSelected || selected.size !== 1 ? 's' : ''}` : 'Pick at least one'}
@@ -375,20 +375,8 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingBottom: 8,
   },
-  searchBox: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 22,
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 4,
-  },
-  searchInput: {
-    flex: 1,
-    minHeight: 40,
-    padding: 0,
+  searchWrap: {
+    marginBottom: 8,
   },
   optionRow: {
     alignItems: 'center',
@@ -398,9 +386,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     paddingHorizontal: 12,
     paddingVertical: 10,
-  },
-  optionRowSelected: {
-    backgroundColor: 'rgba(212, 175, 55, 0.10)',
+    overflow: 'hidden',
   },
   optionCopy: {
     flex: 1,
@@ -446,6 +432,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 12,
     minHeight: 50,
+    overflow: 'hidden',
   },
   applyButtonText: {
     fontWeight: '900',

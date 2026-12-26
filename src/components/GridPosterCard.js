@@ -13,7 +13,6 @@ import {
   GRID_POSTER_H,
   buildGridRows,
 } from '../theme/programme';
-import { resolveRatingValue } from '../lib/ratings';
 import { tmdbImageAtSize } from '../lib/tmdbImages';
 
 /**
@@ -103,22 +102,26 @@ export const GridPosterCard = memo(function GridPosterCard({
     });
   };
 
+  const PosterContainer = posterScale != null ? Animated.View : View;
+  const posterRadius = radii.xl;
+  const needsClip = posterOverlay != null;
+
   const cardBody = (
     <>
-      <Animated.View
-        ref={posterWrapRef}
-        collapsable={false}
+      <PosterContainer
+        ref={enableHeroTransition && pressable ? posterWrapRef : undefined}
+        collapsable={enableHeroTransition && pressable ? false : undefined}
         style={[
           styles.gridPosterWrap,
-          { backgroundColor: colors.surfaceContainerHigh, borderRadius: radii.xl },
+          needsClip && styles.gridPosterClip,
+          { backgroundColor: colors.surfaceContainerHigh, borderRadius: posterRadius },
           posterStyle,
           posterScale != null ? { transform: [{ scale: posterScale }] } : null,
         ]}
       >
         <MediaArtwork
           uri={posterUri}
-          placeholder={tmdbImageAtSize(item.posterUrl, 'w92')}
-          style={styles.gridPosterImg}
+          style={[styles.gridPosterImg, { borderRadius: posterRadius }]}
           resizeMode="cover"
           accessibilityLabel={`${item.title} poster`}
           title={item.title}
@@ -129,7 +132,7 @@ export const GridPosterCard = memo(function GridPosterCard({
             style={[
               StyleSheet.absoluteFillObject,
               styles.depthScrim,
-              { opacity: depthScrimOpacity },
+              { borderRadius: posterRadius, opacity: depthScrimOpacity },
             ]}
             pointerEvents="none"
           />
@@ -201,7 +204,7 @@ export const GridPosterCard = memo(function GridPosterCard({
           </TouchableOpacity>
         ) : null}
         {posterOverlay}
-      </Animated.View>
+      </PosterContainer>
       {!showCaption ? null : (
         <>
           {showTitle && item.title ? (
@@ -311,8 +314,10 @@ const styles = StyleSheet.create({
   gridPosterWrap: {
     width: GRID_COL_W,
     height: GRID_POSTER_H,
-    overflow: 'hidden',
     position: 'relative',
+  },
+  gridPosterClip: {
+    overflow: 'hidden',
   },
   gridPosterImg: { width: '100%', height: '100%' },
   depthScrim: {

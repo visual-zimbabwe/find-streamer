@@ -350,3 +350,29 @@ test('manual originCountries takes precedence over broad region country expansio
   assert.equal(built.params.with_original_language, 'fr');
   assert.equal(built.params.with_origin_country, 'FR');
 });
+
+test('buildDiscoverQueryParams defaults release/air date ceiling to today unless toYear or airingThisWeek is set', () => {
+  const fixedNow = new Date(2026, 4, 15); // 2026-05-15
+
+  const defaultMovie = buildDiscoverQueryParams({ mediaType: 'movie' }, fixedNow);
+  assert.equal(defaultMovie.params['primary_release_date.lte'], '2026-05-15');
+
+  const explicitFutureMovie = buildDiscoverQueryParams(
+    { mediaType: 'movie', toYear: '2027' },
+    fixedNow,
+  );
+  assert.equal(explicitFutureMovie.params['primary_release_date.lte'], '2027-12-31');
+
+  const futureFromOnly = buildDiscoverQueryParams(
+    { mediaType: 'movie', fromYear: '2027' },
+    fixedNow,
+  );
+  assert.equal(futureFromOnly.params['primary_release_date.gte'], '2027-01-01');
+  assert.equal(futureFromOnly.params['primary_release_date.lte'], undefined);
+
+  const defaultTv = buildDiscoverQueryParams({ mediaType: 'tv' }, fixedNow);
+  assert.equal(defaultTv.params['first_air_date.lte'], '2026-05-15');
+
+  const airingTv = buildDiscoverQueryParams({ mediaType: 'tv', airingThisWeek: true }, fixedNow);
+  assert.equal(airingTv.params['first_air_date.lte'], undefined);
+});

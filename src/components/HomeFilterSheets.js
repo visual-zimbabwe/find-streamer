@@ -4,8 +4,8 @@
 //   consistent multi-select tri-state sheets (tap to include, hold to exclude)
 // - HomeRuntimeSheet: wraps Discover's RuntimeFilterControl (ANY / UNDER / OVER / BETWEEN)
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
@@ -25,20 +25,24 @@ import {
   formatHomeRuntimeSummary,
   formatTriStateSummary,
   isRuntimeFilterActive,
-  triStateOf,
 } from '../lib/homeFilters';
 import { RuntimeFilterControl } from './RuntimeFilterControl';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+} from './StackBottomSheet';
 
-const EXCLUDE_ACCENT = '#E57373';
-const EXCLUDE_BG = 'rgba(229, 115, 115, 0.12)';
+const EXCLUDE_ACCENT = '#FF8A8A';
+let cachedWatchRegions = null;
 
-function HubRow({ icon, label, value, active, onPress, accessibilityLabel }) {
+const HubRow = memo(function HubRow({ icon, label, value, active, onPress, accessibilityLabel }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
 
   return (
     <TouchableOpacity
-      style={[styles.hubRow, active && styles.hubRowActive]}
+      style={styles.hubRow}
       activeOpacity={0.72}
       onPress={() => {
         Haptics.selectionAsync();
@@ -47,11 +51,12 @@ function HubRow({ icon, label, value, active, onPress, accessibilityLabel }) {
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || `${label}: ${value}`}
     >
+      {active ? <SheetSelectionSurface variant="activeHubRow" borderRadius={12} /> : null}
       <View style={[styles.hubIconWrap, active && styles.hubIconWrapActive]}>
         <Ionicons
           name={icon}
           size={18}
-          color={active ? GOLD_ACCENT : colors.onSurfaceVariant}
+          color={active ? SHEET_GRADIENTS.activeHubRow.iconColor : colors.onSurfaceVariant}
         />
       </View>
       <View style={styles.hubCopy}>
@@ -68,7 +73,7 @@ function HubRow({ icon, label, value, active, onPress, accessibilityLabel }) {
           style={[
             styles.hubValue,
             {
-              color: active ? GOLD_ACCENT : colors.onSurfaceVariant,
+              color: active ? SHEET_GRADIENTS.activeHubRow.textColor : colors.onSurfaceVariant,
               ...typography.labelSm,
               fontWeight: active ? '700' : '500',
             },
@@ -81,11 +86,11 @@ function HubRow({ icon, label, value, active, onPress, accessibilityLabel }) {
       <Ionicons
         name="chevron-forward"
         size={18}
-        color={active ? GOLD_ACCENT : colors.onSurfaceVariant}
+        color={active ? SHEET_GRADIENTS.activeHubRow.iconColor : colors.onSurfaceVariant}
       />
     </TouchableOpacity>
   );
-}
+});
 
 export function HomeFiltersHubSheet({
   mediaFilter = null,
@@ -238,6 +243,78 @@ function TriStateLegend({ colors, typography }) {
   );
 }
 
+const TriStateOptionRow = memo(function TriStateOptionRow({
+  value,
+  label,
+  sublabel,
+  state,
+  colors,
+  typography,
+  onGesture,
+}) {
+  const isInc = state === GENRE_STATE.INCLUDE;
+  const isExc = state === GENRE_STATE.EXCLUDE;
+
+  const handleTap = useCallback(() => onGesture(value, 'tap'), [onGesture, value]);
+  const handleHold = useCallback(() => onGesture(value, 'hold'), [onGesture, value]);
+
+  return (
+    <TouchableOpacity
+      style={styles.optionRow}
+      activeOpacity={0.72}
+      delayLongPress={260}
+      onPress={handleTap}
+      onLongPress={handleHold}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isInc }}
+      accessibilityLabel={`${label}${isInc ? ', included' : isExc ? ', excluded' : ''}`}
+    >
+      {isInc ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+      {isExc ? <SheetSelectionSurface variant="excludedRow" borderRadius={12} /> : null}
+      <View style={styles.optionCopy}>
+        <Text
+          style={[
+            styles.optionLabel,
+            {
+              color: isInc
+                ? SHEET_GRADIENTS.selectedRow.textColor
+                : isExc
+                  ? SHEET_GRADIENTS.excludedRow.textColor
+                  : colors.onSurface,
+              ...typography.bodyLg,
+              fontWeight: isInc || isExc ? '700' : '500',
+            },
+            isExc && styles.optionLabelExcluded,
+          ]}
+          numberOfLines={1}
+        >
+          {label}
+        </Text>
+        {!!sublabel && (
+          <Text
+            style={[
+              styles.optionSublabel,
+              {
+                color: isExc
+                  ? 'rgba(255, 164, 164, 0.80)'
+                  : isInc
+                    ? 'rgba(248, 222, 149, 0.82)'
+                    : colors.onSurfaceVariant,
+                ...typography.labelSm,
+              },
+            ]}
+            numberOfLines={1}
+          >
+            {sublabel}
+          </Text>
+        )}
+      </View>
+      {isInc ? <Ionicons name="checkmark" size={20} color={SHEET_GRADIENTS.selectedRow.iconColor} /> : null}
+      {isExc ? <Ionicons name="close" size={20} color={SHEET_GRADIENTS.excludedRow.iconColor} /> : null}
+    </TouchableOpacity>
+  );
+});
+
 function TriStateOptionList({
   options = [],
   initialInclude = [],
@@ -252,42 +329,48 @@ function TriStateOptionList({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
-  const [include, setInclude] = useState(() =>
-    Array.isArray(initialInclude) ? [...initialInclude] : [],
-  );
-  const [exclude, setExclude] = useState(() =>
-    Array.isArray(initialExclude) ? [...initialExclude] : [],
-  );
+  const [selection, setSelection] = useState(() => ({
+    include: Array.isArray(initialInclude) ? [...initialInclude] : [],
+    exclude: Array.isArray(initialExclude) ? [...initialExclude] : [],
+  }));
+  const { include, exclude } = selection;
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
+
+  const includeSet = useMemo(() => new Set(include), [include]);
+  const excludeSet = useMemo(() => new Set(exclude), [exclude]);
 
   const visibleOptions = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = deferredQuery.trim().toLowerCase();
     if (!trimmed) return options;
     return options.filter(
       (opt) =>
         opt.label.toLowerCase().includes(trimmed) ||
         String(opt.searchKey || '').toLowerCase().includes(trimmed),
     );
-  }, [options, query]);
+  }, [options, deferredQuery]);
 
-  const handleGesture = (value, gesture) => {
-    if (gesture === 'hold') {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    } else {
-      Haptics.selectionAsync();
-    }
-    const next = applyTriStateSelection(include, exclude, value, gesture);
-    setInclude(next.include);
-    setExclude(next.exclude);
-    onChange?.(next.include, next.exclude);
-  };
+  const handleGesture = useCallback(
+    (value, gesture) => {
+      if (gesture === 'hold') {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      } else {
+        Haptics.selectionAsync();
+      }
+      setSelection((prev) => {
+        const next = applyTriStateSelection(prev.include, prev.exclude, value, gesture);
+        onChange?.(next.include, next.exclude);
+        return { include: next.include, exclude: next.exclude };
+      });
+    },
+    [onChange],
+  );
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     Haptics.selectionAsync();
-    setInclude([]);
-    setExclude([]);
+    setSelection({ include: [], exclude: [] });
     onChange?.([], []);
-  };
+  }, [onChange]);
 
   const totalActive = include.length + exclude.length;
   const isAll = totalActive === 0;
@@ -297,45 +380,32 @@ function TriStateOptionList({
       <TriStateLegend colors={colors} typography={typography} />
 
       {Boolean(searchPlaceholder) && options.length > 6 && (
-        <View style={styles.searchBox}>
-          <Ionicons name="search-outline" size={18} color={colors.onSurfaceVariant} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder={searchPlaceholder}
-            placeholderTextColor={colors.onSurfaceVariant}
-            style={[styles.searchInput, { color: colors.onSurface, ...typography.bodyLg }]}
-            autoCorrect={false}
-            accessibilityLabel={searchPlaceholder}
-          />
-          {query.length > 0 && (
-            <TouchableOpacity
-              onPress={() => setQuery('')}
-              accessibilityRole="button"
-              accessibilityLabel="Clear search"
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            >
-              <Ionicons name="close-circle" size={18} color={colors.onSurfaceVariant} />
-            </TouchableOpacity>
-          )}
-        </View>
+        <SheetSearchInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder={searchPlaceholder}
+          accessibilityLabel={searchPlaceholder}
+          clearAccessibilityLabel="Clear search"
+          style={styles.searchWrap}
+        />
       )}
 
       {!query.trim() && (
         <TouchableOpacity
-          style={[styles.optionRow, isAll && styles.optionRowSelected]}
+          style={styles.optionRow}
           activeOpacity={0.72}
           onPress={handleReset}
           accessibilityRole="button"
           accessibilityState={{ selected: isAll }}
           accessibilityLabel={allLabel}
         >
+          {isAll ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
           <View style={styles.optionCopy}>
             <Text
               style={[
                 styles.optionLabel,
                 {
-                  color: isAll ? GOLD_ACCENT : colors.onSurface,
+                  color: isAll ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
                   ...typography.bodyLg,
                   fontWeight: isAll ? '700' : '500',
                 },
@@ -347,70 +417,37 @@ function TriStateOptionList({
               <Text
                 style={[
                   styles.optionSublabel,
-                  { color: colors.onSurfaceVariant, ...typography.labelSm },
+                  {
+                    color: isAll ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
+                    ...typography.labelSm,
+                  },
                 ]}
               >
                 {allSublabel}
               </Text>
             )}
           </View>
-          {isAll ? <Ionicons name="checkmark" size={20} color={GOLD_ACCENT} /> : null}
+          {isAll ? <Ionicons name="checkmark" size={20} color={SHEET_GRADIENTS.selectedRow.iconColor} /> : null}
         </TouchableOpacity>
       )}
 
       {visibleOptions.map((opt) => {
-        const state = triStateOf(opt.value, include, exclude);
-        const isInc = state === GENRE_STATE.INCLUDE;
-        const isExc = state === GENRE_STATE.EXCLUDE;
+        const state = includeSet.has(opt.value)
+          ? GENRE_STATE.INCLUDE
+          : excludeSet.has(opt.value)
+            ? GENRE_STATE.EXCLUDE
+            : GENRE_STATE.NEUTRAL;
         return (
-          <TouchableOpacity
+          <TriStateOptionRow
             key={String(opt.value)}
-            style={[
-              styles.optionRow,
-              isInc && styles.optionRowSelected,
-              isExc && styles.optionRowExcluded,
-            ]}
-            activeOpacity={0.72}
-            delayLongPress={260}
-            onPress={() => handleGesture(opt.value, 'tap')}
-            onLongPress={() => handleGesture(opt.value, 'hold')}
-            accessibilityRole="button"
-            accessibilityState={{ selected: isInc }}
-            accessibilityLabel={`${opt.label}${isInc ? ', included' : isExc ? ', excluded' : ''}`}
-          >
-            <View style={styles.optionCopy}>
-              <Text
-                style={[
-                  styles.optionLabel,
-                  {
-                    color: isInc ? GOLD_ACCENT : isExc ? EXCLUDE_ACCENT : colors.onSurface,
-                    ...typography.bodyLg,
-                    fontWeight: isInc || isExc ? '700' : '500',
-                  },
-                  isExc && styles.optionLabelExcluded,
-                ]}
-                numberOfLines={1}
-              >
-                {opt.label}
-              </Text>
-              {!!opt.sublabel && (
-                <Text
-                  style={[
-                    styles.optionSublabel,
-                    {
-                      color: isExc ? 'rgba(229, 115, 115, 0.72)' : colors.onSurfaceVariant,
-                      ...typography.labelSm,
-                    },
-                  ]}
-                  numberOfLines={1}
-                >
-                  {opt.sublabel}
-                </Text>
-              )}
-            </View>
-            {isInc ? <Ionicons name="checkmark" size={20} color={GOLD_ACCENT} /> : null}
-            {isExc ? <Ionicons name="close" size={20} color={EXCLUDE_ACCENT} /> : null}
-          </TouchableOpacity>
+            value={opt.value}
+            label={opt.label}
+            sublabel={opt.sublabel}
+            state={state}
+            colors={colors}
+            typography={typography}
+            onGesture={handleGesture}
+          />
         );
       })}
 
@@ -428,8 +465,8 @@ function TriStateOptionList({
 
       {onDone ? (
         <TouchableOpacity
-          style={[styles.doneButton, { borderColor: GOLD_DIM }]}
-          activeOpacity={0.78}
+          style={styles.doneButton}
+          activeOpacity={0.82}
           onPress={() => {
             Haptics.selectionAsync();
             onDone();
@@ -437,7 +474,13 @@ function TriStateOptionList({
           accessibilityRole="button"
           accessibilityLabel="Done"
         >
-          <Text style={[styles.doneText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
+          <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
+          <Text
+            style={[
+              styles.doneText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelMd },
+            ]}
+          >
             {totalActive > 0 ? `Done (${totalActive} active)` : 'Done'}
           </Text>
         </TouchableOpacity>
@@ -534,15 +577,22 @@ export function HomeCountrySheet({
   onChange,
   onDone,
 }) {
-  const [regions, setRegions] = useState(null);
+  const [regions, setRegions] = useState(() => cachedWatchRegions);
 
   useEffect(() => {
+    if (cachedWatchRegions) {
+      onRegionsLoaded?.(cachedWatchRegions);
+      return undefined;
+    }
     let alive = true;
     fetchWatchProviderRegions()
       .then((fetched) => {
-        if (alive && fetched.length) {
-          setRegions(fetched);
-          onRegionsLoaded?.(fetched);
+        if (fetched.length) {
+          cachedWatchRegions = fetched;
+          if (alive) {
+            setRegions(fetched);
+            onRegionsLoaded?.(fetched);
+          }
         }
       })
       .catch(() => {});
@@ -638,8 +688,8 @@ export function HomeRuntimeSheet({
       </Text>
       {onDone ? (
         <TouchableOpacity
-          style={[styles.doneButton, { borderColor: GOLD_DIM }]}
-          activeOpacity={0.78}
+          style={styles.doneButton}
+          activeOpacity={0.82}
           onPress={() => {
             Haptics.selectionAsync();
             onDone();
@@ -647,7 +697,13 @@ export function HomeRuntimeSheet({
           accessibilityRole="button"
           accessibilityLabel="Done setting runtime"
         >
-          <Text style={[styles.doneText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
+          <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
+          <Text
+            style={[
+              styles.doneText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelMd },
+            ]}
+          >
             Done
           </Text>
         </TouchableOpacity>
@@ -687,9 +743,7 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     borderRadius: 12,
     minHeight: 58,
-  },
-  hubRowActive: {
-    backgroundColor: 'rgba(212, 168, 83, 0.10)',
+    overflow: 'hidden',
   },
   hubIconWrap: {
     width: 34,
@@ -700,7 +754,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.06)',
   },
   hubIconWrapActive: {
-    backgroundColor: 'rgba(212, 168, 83, 0.16)',
+    backgroundColor: 'rgba(212, 168, 83, 0.22)',
   },
   hubCopy: {
     flex: 1,
@@ -731,28 +785,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 12,
-    paddingVertical: 12,
+    paddingVertical: 13,
     borderRadius: 12,
-    borderWidth: 1,
-    backgroundColor: 'rgba(212, 168, 83, 0.10)',
+    overflow: 'hidden',
   },
   doneText: {
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: 0.3,
   },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.06)',
+  searchWrap: {
     marginBottom: 8,
-  },
-  searchInput: {
-    flex: 1,
-    paddingVertical: 0,
   },
   optionRow: {
     flexDirection: 'row',
@@ -762,12 +804,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 12,
     minHeight: 50,
-  },
-  optionRowSelected: {
-    backgroundColor: 'rgba(212, 168, 83, 0.12)',
-  },
-  optionRowExcluded: {
-    backgroundColor: EXCLUDE_BG,
+    overflow: 'hidden',
   },
   optionCopy: {
     flex: 1,

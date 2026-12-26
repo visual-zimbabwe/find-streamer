@@ -1,13 +1,13 @@
-import { recordRateQuota429, recordRateQuotaFromResponse } from './apiRateQuota';
-import { fetchOmdbRatings } from './omdb';
+import { recordRateQuota429, recordRateQuotaFromResponse } from './apiRateQuota.js';
+import { fetchOmdbRatings } from './omdb.js';
 import {
   buildDiscoverQueryParams,
   isExcludedBySmartFilters,
-} from './smartFilters';
-import { matchesSeasonsRange } from './discoverRanges';
-import { createAppError, isRetryableStatus, retryWithBackoff } from './errors';
-import { rankTrailerCandidates } from './trailerPicker';
-import { hasAdaptationKeyword, hasSourceMaterialCredit } from './basedOn';
+} from './smartFilters.js';
+import { matchesSeasonsRange } from './discoverRanges.js';
+import { createAppError, isRetryableStatus, retryWithBackoff } from './errors.js';
+import { rankTrailerCandidates } from './trailerPicker.js';
+import { hasAdaptationKeyword, hasSourceMaterialCredit } from './basedOn.js';
 import {
   SEARCH_PANEL_MAX_ROWS,
   SEARCH_RESULTS_MAX,
@@ -17,7 +17,7 @@ import {
   parseCompoundSearchQuery,
   rankSearchCandidates,
   searchMatchTier,
-} from './searchRanker';
+} from './searchRanker.js';
 import {
   ABSOLUTE_MIN_RAIL_VOTES,
   RAIL_SIZE,
@@ -26,7 +26,7 @@ import {
   rankPeopleTitles,
   rankSimilarTitles,
   selectRailPeople,
-} from './railPicker';
+} from './railPicker.js';
 import {
   SERVICE_LABELS,
   availabilityBySeason,
@@ -34,10 +34,10 @@ import {
   emptyServiceMap,
   intersectSeasonAvailability,
   serviceKey,
-} from './providerAvailability';
-import { partitionFilmographyCredits } from './actorFilmographyModel';
-import { getAnthologyCreditsForPerson, findAnthologyMatchForQuery } from './anthologyCatalog';
-import { getOffsetDateYmd, interleaveByPopularity, dedupeRailItems } from './searchRails';
+} from './providerAvailability.js';
+import { partitionFilmographyCredits } from './actorFilmographyModel.js';
+import { getAnthologyCreditsForPerson, findAnthologyMatchForQuery } from './anthologyCatalog.js';
+import { getOffsetDateYmd, interleaveByPopularity, dedupeRailItems } from './searchRails.js';
 
 export { SERVICE_LABELS };
 
@@ -116,15 +116,40 @@ const _tmdbPromiseCache = new Map();
  * dedupe/short-circuit, never a correctness guarantee — so plain insertion-order
  * eviction is safe. Map preserves insertion order, so the first key is oldest.
  */
-const TMDB_PROMISE_CACHE_MAX = 200;
+const TMDB_PROMISE_CACHE_MAX = 300;
+const TMDB_PROMISE_CACHE_TTL_MS = 10 * 60 * 1000;
+const TMDB_AUX_CACHE_MAX = 500;
+
+function rememberBoundedMap(map, key, value, maxSize = TMDB_AUX_CACHE_MAX) {
+  map.delete(key);
+  map.set(key, value);
+  while (map.size > maxSize) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey === undefined || oldestKey === key) break;
+    map.delete(oldestKey);
+  }
+}
+
+function getCachedTmdbPromise(cacheKey) {
+  const entry = _tmdbPromiseCache.get(cacheKey);
+  if (!entry) return null;
+  if (Date.now() - entry.timestamp >= TMDB_PROMISE_CACHE_TTL_MS) {
+    _tmdbPromiseCache.delete(cacheKey);
+    return null;
+  }
+  // Refresh LRU recency so hot endpoints stay warm.
+  _tmdbPromiseCache.delete(cacheKey);
+  _tmdbPromiseCache.set(cacheKey, entry);
+  return entry.promise;
+}
 
 function rememberTmdbPromise(cacheKey, promise) {
-  _tmdbPromiseCache.set(cacheKey, promise);
-  while (_tmdbPromiseCache.size > TMDB_PROMISE_CACHE_MAX) {
-    const oldestKey = _tmdbPromiseCache.keys().next().value;
-    if (oldestKey === undefined || oldestKey === cacheKey) break;
-    _tmdbPromiseCache.delete(oldestKey);
-  }
+  rememberBoundedMap(
+    _tmdbPromiseCache,
+    cacheKey,
+    { promise, timestamp: Date.now() },
+    TMDB_PROMISE_CACHE_MAX,
+  );
 }
 
 async function tmdbGet(pathname, params = {}) {
@@ -138,8 +163,9 @@ async function tmdbGet(pathname, params = {}) {
 
   const cacheKey = JSON.stringify({ pathname, params: sortedParams });
 
-  if (_tmdbPromiseCache.has(cacheKey)) {
-    return _tmdbPromiseCache.get(cacheKey);
+  const cachedPromise = getCachedTmdbPromise(cacheKey);
+  if (cachedPromise) {
+    return cachedPromise;
   }
 
   const promise = (async () => {
@@ -226,7 +252,9 @@ async function tmdbGet(pathname, params = {}) {
 
   // If the request fails, remove it from the cache to allow future retries
   promise.catch(() => {
-    _tmdbPromiseCache.delete(cacheKey);
+    if (_tmdbPromiseCache.get(cacheKey)?.promise === promise) {
+      _tmdbPromiseCache.delete(cacheKey);
+    }
   });
 
   return promise;
@@ -678,7 +706,7 @@ async function getTitleMetadata(mediaType, tmdbId) {
             overview: (season.overview || '').trim() || null,
             ratingValue: typeof season.vote_average === 'number' ? season.vote_average : null,
             posterUrl: season.poster_path
-              ? `https://image.tmdb.org/t/p/w300${season.poster_path}`
+              ? `https://image.tmdb.org/t/p/w500${season.poster_path}`
               : null,
           }))
       : [];
@@ -775,7 +803,7 @@ async function getTitleMetadata(mediaType, tmdbId) {
 }
 
 function personProfileUrl(profilePath) {
-  return profilePath ? `https://image.tmdb.org/t/p/w185${profilePath}` : null;
+  return profilePath ? `https://image.tmdb.org/t/p/h632${profilePath}` : null;
 }
 
 /**
@@ -992,7 +1020,7 @@ async function getProviderCountries(mediaType, tmdbId) {
     availability = availabilityFromResults(data.results || {});
   }
 
-  _providerCountryCache.set(cacheKey, availability);
+  rememberBoundedMap(_providerCountryCache, cacheKey, availability);
   return availability;
 }
 
@@ -1045,7 +1073,7 @@ export async function fetchServiceLogos() {
   (data.results || []).forEach((provider) => {
     const key = serviceKey(provider.provider_name || '');
     if (key && !logos[key] && provider.logo_path) {
-      logos[key] = `https://image.tmdb.org/t/p/original${provider.logo_path}`;
+      logos[key] = `https://image.tmdb.org/t/p/w154${provider.logo_path}`;
     }
   });
   if (Object.keys(logos).length) _serviceLogosCache = logos;
@@ -1175,7 +1203,7 @@ function buildProviderSummary(rows, logos = {}) {
     key,
     label,
     count: rows.filter((row) => row.providers[key]).length,
-    logoUrl: logos[key] ? `https://image.tmdb.org/t/p/original${logos[key]}` : null,
+    logoUrl: logos[key] ? `https://image.tmdb.org/t/p/w154${logos[key]}` : null,
     fallbackColor: SERVICE_FALLBACK_COLORS[key],
   }));
 }
@@ -1251,11 +1279,11 @@ async function getDiscoverDetails(mediaType, tmdbId) {
         : null;
     const numberOfSeasons = rawSeasons && rawSeasons > 0 ? rawSeasons : null;
     const details = { imdbId, runtimeMinutes, numberOfSeasons };
-    _discoverDetailsCache.set(cacheKey, details);
+    rememberBoundedMap(_discoverDetailsCache, cacheKey, details);
     return details;
   } catch {
     const fallback = { imdbId: null, runtimeMinutes: null, numberOfSeasons: null };
-    _discoverDetailsCache.set(cacheKey, fallback);
+    rememberBoundedMap(_discoverDetailsCache, cacheKey, fallback);
     return fallback;
   }
 }
@@ -1933,16 +1961,21 @@ export async function getTitleMatchById(mediaType, tmdbId) {
 }
 
 export async function resolveMatch(query, match) {
-  // Execute detail requests sequentially to prevent OkHttp / Cloudflare from dropping concurrent sockets
-  const metadata = await getTitleMetadata(match.mediaType, match.tmdbId);
-  const countryNames = await getCountryNames();
-  const credits = await getCredits(match.mediaType, match.tmdbId);
-  const availability = await getProviderCountries(match.mediaType, match.tmdbId);
+  // Run independent TMDb legs concurrently through `tmdbLimiter` (max 6 in-flight,
+  // HTTP/2 multiplexed) and start OMDb as soon as an imdbId is available — cutting
+  // detail resolution from 5 serial round trips down to ~1 TMDb RTT + OMDb RTT.
+  const metadataPromise = getTitleMetadata(match.mediaType, match.tmdbId);
+  const omdbPromise = match.imdbId
+    ? fetchOmdbRatings(match.imdbId)
+    : metadataPromise.then((meta) => fetchOmdbRatings(meta.imdbId || null));
 
-  // The two foot-of-page rails are NOT awaited here — `fetchTitleRails` runs
-  // from the screen after first paint. They are the last thing the user scrolls
-  // to and used to gate the availability answer the app exists to give.
-  const omdbRatings = await fetchOmdbRatings(metadata.imdbId || null);
+  const [metadata, countryNames, credits, availability, omdbRatings] = await Promise.all([
+    metadataPromise,
+    getCountryNames(),
+    getCredits(match.mediaType, match.tmdbId),
+    getProviderCountries(match.mediaType, match.tmdbId),
+    omdbPromise,
+  ]);
 
   const rows = toRows(availability, countryNames);
   const serviceLogos = availability.logos || {};
@@ -1963,7 +1996,7 @@ export async function resolveMatch(query, match) {
     serviceLogos: Object.fromEntries(
       Object.entries(serviceLogos).map(([key, path]) => [
         key,
-        path ? `https://image.tmdb.org/t/p/original${path}` : null,
+        path ? `https://image.tmdb.org/t/p/w154${path}` : null,
       ]),
     ),
     providerAvailabilityConfidence: availability.confidence || 'show',
@@ -1991,7 +2024,7 @@ export async function fetchPersonFilmography(personId, personName, role) {
   ]);
 
   const profileUrl = personData?.profile_path
-    ? `https://image.tmdb.org/t/p/w185${personData.profile_path}`
+    ? `https://image.tmdb.org/t/p/h632${personData.profile_path}`
     : null;
 
   // Enrich with known upcoming or anthology-specific credits
@@ -2052,7 +2085,7 @@ export async function fetchPersonCombinedCredits(personId, personName) {
   try {
     const personData = await tmdbGet(`/person/${personId}`, { language: 'en-US' });
     profileUrl = personData?.profile_path
-      ? `https://image.tmdb.org/t/p/w185${personData.profile_path}`
+      ? `https://image.tmdb.org/t/p/h632${personData.profile_path}`
       : null;
   } catch {
     // Non-fatal if person profile endpoint fails

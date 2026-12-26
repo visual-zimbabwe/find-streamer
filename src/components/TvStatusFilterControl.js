@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { TV_STATUS_PRESETS, getTvStatusMode } from '../lib/discoverRanges';
@@ -11,7 +11,7 @@ import { scale } from '../utils/responsive';
  * Provides instant one-tap presets: Any, Returning, Ended (pure text buttons,
  * no button backgrounds or borders, matching Trova Discover aesthetic).
  */
-export function TvStatusFilterControl({ tvStatus, onChange, colors, typography }) {
+export const TvStatusFilterControl = memo(function TvStatusFilterControl({ tvStatus, onChange, colors, typography }) {
   const currentMode = getTvStatusMode(tvStatus);
   const onSurfaceVar = colors?.onSurfaceVariant || '#8a8a8e';
 
@@ -51,7 +51,7 @@ export function TvStatusFilterControl({ tvStatus, onChange, colors, typography }
       </View>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   root: {

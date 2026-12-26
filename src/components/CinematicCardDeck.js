@@ -303,7 +303,7 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
       const p = it?.posterUrl || it?.backdropUrl;
       if (p) {
         try {
-          Image.prefetch(tmdbImageAtSize(p, 'w780'));
+          Image.prefetch(tmdbImageAtSize(p, 'w780'), 'disk');
         } catch (_) {}
       }
     });

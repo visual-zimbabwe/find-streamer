@@ -1,4 +1,13 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  forwardRef,
+  memo,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   Animated,
   BackHandler,
@@ -17,7 +26,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { HomeFilterBar } from './HomeFilterBar';
 import {
-  getAvailableWatchlistLanguages,
   getUserWatchlistCollections,
   isDefaultCollectionId,
   resolveLanguageLabel,
@@ -42,19 +50,23 @@ import {
   HomeServiceSheet,
 } from './HomeFilterSheets';
 import {
+  buildAtmosphereGradientColors,
+  buildHomeWhereScopeItems,
   countActiveHomeFilters,
   formatHomeGenreSummary,
   formatHomeRuntimeSummary,
   formatTriStateSummary,
   getAvailableHomeGenres,
+  getAvailableHomeLanguages,
   isRuntimeFilterActive,
   matchesHomeGenreFilter,
   matchesHomeLanguageFilter,
   matchesHomeRuntimeFilter,
+  selectFilteredHeroPool,
+  sortFilteredRailItems,
 } from '../lib/homeFilters';
 import { ContentRail } from './ContentRail';
 import { scale, verticalScale } from '../utils/responsive';
-import { resolveRatingValue } from '../lib/ratings';
 import { loadRailSortPrefs, saveRailSortPrefs } from '../lib/storage';
 import { sortRailItems, toggleRailSortMode } from '../lib/railSort';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
@@ -73,41 +85,163 @@ import { useDownloads } from '../lib/downloadManager';
 
 const HEADER_BODY_H = scale(96);
 const FILTERED_HERO_MAX = 12;
+const HERO_ATMOSPHERE_HIDE_Y = verticalScale(460);
+const EMPTY_FEED_ROWS = [];
 
 export { ContentRail } from './ContentRail';
 export { CinematicCardDeck } from './CinematicCardDeck';
 
-const sortByRatingDesc = (arr) =>
-  [...arr].sort((a, b) => resolveRatingValue(b) - resolveRatingValue(a));
+const getAwardRankBadge = (film) => film.awardYear || null;
 
-function hexWithAlpha(hex, alpha) {
-  if (!hex || typeof hex !== 'string') return `rgba(212, 168, 83, ${alpha})`;
-  const clean = hex.replace('#', '');
-  let r = 212;
-  let g = 168;
-  let b = 83;
-  if (clean.length === 3) {
-    r = parseInt(clean[0] + clean[0], 16);
-    g = parseInt(clean[1] + clean[1], 16);
-    b = parseInt(clean[2] + clean[2], 16);
-  } else if (clean.length === 6) {
-    r = parseInt(clean.slice(0, 2), 16);
-    g = parseInt(clean.slice(2, 4), 16);
-    b = parseInt(clean.slice(4, 6), 16);
+const getDownloadRankBadge = (film) => {
+  const entries = film.downloadEntries;
+  if (Array.isArray(entries) && entries.length > 1) {
+    const done = entries.filter((e) => e.state === 'completed').length;
+    if (done === entries.length) return `${entries.length} Eps`;
+    return `${done}/${entries.length} Eps`;
   }
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
+  const dl = film.downloadEntry;
+  if (!dl) return null;
+  if (dl.state === 'completed') return 'Ready';
+  return `${Math.round((dl.progress || 0) * 100)}%`;
+};
 
-function makeAtmosphereGradient(hex) {
-  return [
-    hexWithAlpha(hex, 0.45),
-    hexWithAlpha(hex, 0.22),
-    hexWithAlpha(hex, 0.07),
-    'transparent',
-  ];
-}
+/**
+ * Isolated ambient gradient header so hero card color crossfades never
+ * re-render HomeScreen or its 100+ rails, only mounts the second
+ * LinearGradient layer during active 700ms transitions, and unmounts the
+ * gradient entirely once scrolled past the hero (eliminating full-width
+ * translucent GPU overdraw during vertical rail scrolling).
+ */
+const AmbientAtmosphere = memo(
+  forwardRef(function AmbientAtmosphere(_props, ref) {
+    const [ambientA, setAmbientA] = useState(GOLD_ACCENT);
+    const [ambientB, setAmbientB] = useState(null);
+    const [visible, setVisible] = useState(true);
+    const ambientFade = useRef(new Animated.Value(0)).current;
+    const currentAmbientRef = useRef(GOLD_ACCENT);
+    const visibleRef = useRef(true);
 
-export function HomeScreen({
+    useImperativeHandle(
+      ref,
+      () => ({
+        setColor(newHex) {
+          if (!newHex || newHex === currentAmbientRef.current) return;
+          setAmbientB(newHex);
+          ambientFade.setValue(0);
+          Animated.timing(ambientFade, {
+            toValue: 1,
+            duration: 700,
+            easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+            useNativeDriver: true,
+          }).start(({ finished }) => {
+            if (finished) {
+              currentAmbientRef.current = newHex;
+              setAmbientA(newHex);
+              setAmbientB(null);
+              ambientFade.setValue(0);
+            }
+          });
+        },
+        setScrolledPastHero(pastHero) {
+          const nextVisible = !pastHero;
+          if (nextVisible !== visibleRef.current) {
+            visibleRef.current = nextVisible;
+            setVisible(nextVisible);
+          }
+        },
+      }),
+      [ambientFade],
+    );
+
+    const gradientA = useMemo(() => buildAtmosphereGradientColors(ambientA), [ambientA]);
+    const gradientB = useMemo(
+      () => (ambientB ? buildAtmosphereGradientColors(ambientB) : null),
+      [ambientB],
+    );
+
+    if (!visible) return null;
+
+    return (
+      <View style={styles.atmosphereContainer} pointerEvents="none">
+        <LinearGradient
+          colors={gradientA.colors}
+          locations={gradientA.locations}
+          style={styles.atmosphereLayer}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+        />
+        {gradientB ? (
+          <Animated.View style={[styles.atmosphereLayer, { opacity: ambientFade }]}>
+            <LinearGradient
+              colors={gradientB.colors}
+              locations={gradientB.locations}
+              style={StyleSheet.absoluteFillObject}
+              start={{ x: 0.5, y: 0 }}
+              end={{ x: 0.5, y: 1 }}
+            />
+          </Animated.View>
+        ) : null}
+      </View>
+    );
+  }),
+);
+
+/**
+ * Memoized rail row wrapper so each ContentRail receives stable callback
+ * references (avoiding per-render inline arrow functions in FlatList renderItem).
+ */
+const HomeRailRow = memo(function HomeRailRow({
+  category,
+  items,
+  isFirstAwardRail,
+  colors,
+  typography,
+  radii,
+  onToggleRailSort,
+  onSelectItem,
+  onOpenDownloadedItem,
+}) {
+  const isSortable = !category.isDownloadedRail;
+  const sortId = category.ceremonyId || category.id;
+
+  const handleSortPress = useCallback(() => {
+    onToggleRailSort(sortId);
+  }, [onToggleRailSort, sortId]);
+
+  const subtitle =
+    category.subtitle ||
+    (category.awardName
+      ? `${category.awardName}${category.country ? ` · ${category.country}` : ''}`
+      : null);
+
+  return (
+    <ContentRail
+      title={category.fullName || category.label}
+      subtitle={subtitle}
+      data={items}
+      colors={colors}
+      typography={typography}
+      radii={radii}
+      showMediaType={false}
+      showCaption={false}
+      showHairline={false}
+      titleCase
+      style={isFirstAwardRail ? styles.firstAwardRail : undefined}
+      onPress={isSortable ? handleSortPress : undefined}
+      onSelectItem={category.isDownloadedRail ? onOpenDownloadedItem : onSelectItem}
+      getItemRankBadge={
+        category.isAwardCeremony
+          ? getAwardRankBadge
+          : category.isDownloadedRail
+            ? getDownloadRankBadge
+            : undefined
+      }
+    />
+  );
+});
+
+export const HomeScreen = memo(function HomeScreen({
   watchlist = [],
   collections = [],
   spotlight = [],
@@ -125,20 +259,26 @@ export function HomeScreen({
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const headerScrolledRef = useRef(false);
   const listRef = useRef(null);
+  const atmosphereRef = useRef(null);
   const {
     showScrollToTop,
     onScroll: onScrollToTop,
     scrollToTop,
   } = useScrollToTop({ listRef, tabKey: 'home' });
-  const bottomNavScroll = useBottomNavScroll((event) => {
-    onScrollToTop(event);
-    const y = event?.nativeEvent?.contentOffset?.y ?? 0;
-    const scrolled = y > 24;
-    if (scrolled !== headerScrolledRef.current) {
-      headerScrolledRef.current = scrolled;
-      setHeaderScrolled(scrolled);
-    }
-  });
+  const handleHomeScroll = useCallback(
+    (event) => {
+      onScrollToTop(event);
+      const y = event?.nativeEvent?.contentOffset?.y ?? 0;
+      const scrolled = y > 24;
+      if (scrolled !== headerScrolledRef.current) {
+        headerScrolledRef.current = scrolled;
+        setHeaderScrolled(scrolled);
+      }
+      atmosphereRef.current?.setScrolledPastHero(y > HERO_ATMOSPHERE_HIDE_Y);
+    },
+    [onScrollToTop],
+  );
+  const bottomNavScroll = useBottomNavScroll(handleHomeScroll);
   const headerOffset = insets.top + HEADER_BODY_H;
 
   // ─── Home filters (Genre, Runtime, Language, Country, Service).
@@ -244,95 +384,23 @@ export function HomeScreen({
     });
   }, []);
 
-  const availableLanguages = useMemo(() => {
-    const base = getAvailableWatchlistLanguages(watchlist, collections);
-    const byCode = new Map();
-    let otherCount = 0;
-    base.forEach((entry) => {
-      if (entry.isOther || entry.code === 'other') {
-        otherCount += entry.count || 0;
-      } else if (entry.code) {
-        byCode.set(entry.code, (byCode.get(entry.code) || 0) + (entry.count || 0));
-      }
-    });
+  const honorsPool = useMemo(() => {
+    if (mediaFilter === 'movie') return getAllAwardWinners();
+    if (mediaFilter === 'tv') return getAllTvAwardWinners();
+    return getAllHonorsWinners();
+  }, [mediaFilter]);
 
-    const seenKeys = new Set(
-      (watchlist || []).map(watchlistEntryKey).filter(Boolean),
-    );
-    const honorsPool =
-      mediaFilter === 'movie'
-        ? getAllAwardWinners()
-        : mediaFilter === 'tv'
-        ? getAllTvAwardWinners()
-        : getAllHonorsWinners();
+  const availableLanguages = useMemo(
+    () => getAvailableHomeLanguages(watchlist, collections, honorsPool, mediaFilter),
+    [watchlist, collections, honorsPool, mediaFilter],
+  );
 
-    honorsPool.forEach((item) => {
-      const key = watchlistEntryKey(item);
-      if (!key || seenKeys.has(key)) return;
-      seenKeys.add(key);
-      const code = (item.originalLanguageCode || item.originalLanguage || '')
-        .toLowerCase()
-        .trim();
-      if (!code) {
-        otherCount += 1;
-      } else {
-        byCode.set(code, (byCode.get(code) || 0) + 1);
-      }
-    });
+  const whereScopeItems = useMemo(
+    () => buildHomeWhereScopeItems(watchlist, honorsPool, mediaFilter),
+    [watchlist, honorsPool, mediaFilter],
+  );
 
-    const results = [];
-    for (const [code, count] of byCode.entries()) {
-      results.push({
-        code,
-        label: resolveLanguageLabel(code),
-        count,
-      });
-    }
-    results.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-    if (otherCount > 0) {
-      results.push({
-        code: 'other',
-        label: 'Other',
-        count: otherCount,
-        isOther: true,
-      });
-    }
-    return results;
-  }, [watchlist, collections, mediaFilter]);
-
-  const totalLibraryTitlesCount = useMemo(() => {
-    const seen = new Set();
-    (watchlist || []).forEach((w) => {
-      if (mediaFilter && w.mediaType !== mediaFilter) return;
-      const key = watchlistEntryKey(w);
-      if (key && !seen.has(key)) seen.add(key);
-    });
-    const honorsPool =
-      mediaFilter === 'movie'
-        ? getAllAwardWinners()
-        : mediaFilter === 'tv'
-        ? getAllTvAwardWinners()
-        : getAllHonorsWinners();
-    honorsPool.forEach((w) => {
-      const key = watchlistEntryKey(w);
-      if (key && !seen.has(key)) seen.add(key);
-    });
-    return seen.size;
-  }, [watchlist, mediaFilter]);
-
-  const whereScopeItems = useMemo(() => {
-    const list = [...(watchlist || [])];
-    const seen = new Set(list.map(watchlistEntryKey).filter(Boolean));
-    const allWinners = getAllHonorsWinners();
-    allWinners.forEach((w) => {
-      const key = watchlistEntryKey(w);
-      if (key && !seen.has(key)) {
-        seen.add(key);
-        list.push(w);
-      }
-    });
-    return list;
-  }, [watchlist]);
+  const totalLibraryTitlesCount = whereScopeItems.length;
 
   const availableGenres = useMemo(
     () => getAvailableHomeGenres(whereScopeItems, mediaFilter),
@@ -349,6 +417,32 @@ export function HomeScreen({
       excludeServices,
       collectionIds: null,
     });
+
+  // Per-rail sort cache so toggling sort on one rail keeps every other rail's
+  // `items` array reference identical (preventing 100+ redundant re-renders).
+  const sortedRailCacheRef = useRef(new Map());
+
+  const getCachedSortedItems = useCallback(
+    (railId, items, sortMode) => {
+      const cache = sortedRailCacheRef.current;
+      const prev = cache.get(railId);
+      if (
+        prev &&
+        prev.sortMode === sortMode &&
+        prev.filtered === isFiltered &&
+        prev.items.length === items.length &&
+        prev.items.every((it, idx) => it === items[idx])
+      ) {
+        return prev.sorted;
+      }
+      const sorted = isFiltered
+        ? sortFilteredRailItems(items, sortMode)
+        : sortRailItems(items, sortMode);
+      cache.set(railId, { sortMode, filtered: isFiltered, items, sorted });
+      return sorted;
+    },
+    [isFiltered],
+  );
 
   const watchlistRows = useMemo(() => {
     const matchedKeys = whereMatches?.keys || null;
@@ -368,34 +462,47 @@ export function HomeScreen({
 
     const orderedCollections = [...systemCollections, ...customCollections];
 
-    return orderedCollections
-      .map((collection) => {
-        const items = (watchlist || []).filter((w) => {
-          if (mediaFilter && w.mediaType !== mediaFilter) return false;
-          if (matchedKeys && !matchedKeys.has(watchlistEntryKey(w))) return false;
-          if (languageActive && !matchesHomeLanguageFilter(w, includeLanguages, excludeLanguages)) {
-            return false;
-          }
-          if (genreActive && !matchesHomeGenreFilter(w, homeGenreIds, excludeGenreIds)) {
-            return false;
-          }
-          if (runtimeActive && !matchesHomeRuntimeFilter(w, effectiveMinRuntime, effectiveMaxRuntime)) {
-            return false;
-          }
-          return w.collectionIds?.includes(collection.id);
-        });
-        const sortMode = railSortPrefs[collection.id] || 'rating';
-        const sorted = sortRailItems(items, sortMode);
-        return {
-          category: {
-            id: collection.id,
-            label: collection.name,
-            icon: collection.icon,
-          },
-          items: sorted,
-        };
-      })
-      .filter((row) => row.items.length > 0);
+    // Single O(N) pass over watchlist to bucket filtered items by collectionId.
+    const byCollectionId = new Map();
+    for (const w of watchlist || []) {
+      if (!w || !Array.isArray(w.collectionIds) || w.collectionIds.length === 0) continue;
+      if (mediaFilter && w.mediaType !== mediaFilter) continue;
+      if (matchedKeys && !matchedKeys.has(watchlistEntryKey(w))) continue;
+      if (languageActive && !matchesHomeLanguageFilter(w, includeLanguages, excludeLanguages)) {
+        continue;
+      }
+      if (genreActive && !matchesHomeGenreFilter(w, homeGenreIds, excludeGenreIds)) {
+        continue;
+      }
+      if (runtimeActive && !matchesHomeRuntimeFilter(w, effectiveMinRuntime, effectiveMaxRuntime)) {
+        continue;
+      }
+      for (const colId of w.collectionIds) {
+        let bucket = byCollectionId.get(colId);
+        if (!bucket) {
+          bucket = [];
+          byCollectionId.set(colId, bucket);
+        }
+        bucket.push(w);
+      }
+    }
+
+    const rows = [];
+    for (const collection of orderedCollections) {
+      const items = byCollectionId.get(collection.id);
+      if (!items || items.length === 0) continue;
+      const sortMode = railSortPrefs[collection.id] || 'rating';
+      const sorted = getCachedSortedItems(collection.id, items, sortMode);
+      rows.push({
+        category: {
+          id: collection.id,
+          label: collection.name,
+          icon: collection.icon,
+        },
+        items: sorted,
+      });
+    }
+    return rows;
   }, [
     collections,
     watchlist,
@@ -411,6 +518,7 @@ export function HomeScreen({
     effectiveMinRuntime,
     effectiveMaxRuntime,
     railSortPrefs,
+    getCachedSortedItems,
   ]);
 
   const filterAndSortHonorsRows = useCallback(
@@ -437,15 +545,16 @@ export function HomeScreen({
               matchesHomeRuntimeFilter(item, effectiveMinRuntime, effectiveMaxRuntime),
             );
           }
+          if (items.length === 0) return null;
           const ceremonyId = r.category.ceremonyId || r.category.id;
           const sortMode = railSortPrefs[ceremonyId] || 'rating';
-          const sorted = sortRailItems(items, sortMode);
+          const sorted = getCachedSortedItems(ceremonyId, items, sortMode);
           return {
             ...r,
             items: sorted,
           };
         })
-        .filter((r) => r.items.length > 0);
+        .filter(Boolean);
     },
     [
       languageActive,
@@ -459,6 +568,7 @@ export function HomeScreen({
       effectiveMaxRuntime,
       railSortPrefs,
       whereMatches,
+      getCachedSortedItems,
     ],
   );
 
@@ -544,7 +654,7 @@ export function HomeScreen({
 
   const feedRows = useMemo(() => {
     const list = [];
-    if (downloadedRow && !whereActive) {
+    if (downloadedRow && !isFiltered) {
       list.push(downloadedRow);
     }
     list.push(...watchlistRows);
@@ -557,8 +667,8 @@ export function HomeScreen({
         headerEyebrow: 'GLOBAL CINEMA HONORS',
         items: [],
       });
-      awardCeremonyRows.forEach((r) => {
-        list.push(r);
+      awardCeremonyRows.forEach((r, idx) => {
+        list.push(idx === 0 ? { ...r, isFirstAwardRail: true } : r);
       });
     }
     // If we have TV award ceremony rails
@@ -570,48 +680,24 @@ export function HomeScreen({
         headerEyebrow: 'GLOBAL TELEVISION HONORS',
         items: [],
       });
-      tvAwardCeremonyRows.forEach((r) => {
-        list.push(r);
+      tvAwardCeremonyRows.forEach((r, idx) => {
+        list.push(idx === 0 ? { ...r, isFirstAwardRail: true } : r);
       });
     }
     return list;
-  }, [downloadedRow, watchlistRows, awardCeremonyRows, tvAwardCeremonyRows, whereActive]);
+  }, [downloadedRow, watchlistRows, awardCeremonyRows, tvAwardCeremonyRows, isFiltered]);
 
   // The hero pool: the curated rotating spotlight when unfiltered; the matched
-  // library titles themselves when a filter is on (so the hero can never feature
-  // something the rails below it just filtered out).
+  // library titles themselves when a filter is on (ranked by Bayesian credibility
+  // and guaranteed never to duplicate the first rail's #1 card as Hero #1).
   const heroPool = useMemo(() => {
     if (!isFiltered) return spotlight;
-    const seen = new Set();
-    const pool = [];
-    watchlistRows.forEach((row) =>
-      row.items.forEach((item) => {
-        const key = watchlistEntryKey(item);
-        if (!seen.has(key)) {
-          seen.add(key);
-          pool.push(item);
-        }
-      }),
+    return selectFilteredHeroPool(
+      watchlistRows,
+      awardCeremonyRows,
+      tvAwardCeremonyRows,
+      FILTERED_HERO_MAX,
     );
-    awardCeremonyRows.forEach((row) =>
-      row.items.forEach((item) => {
-        const key = watchlistEntryKey(item);
-        if (!seen.has(key)) {
-          seen.add(key);
-          pool.push(item);
-        }
-      }),
-    );
-    tvAwardCeremonyRows.forEach((row) =>
-      row.items.forEach((item) => {
-        const key = watchlistEntryKey(item);
-        if (!seen.has(key)) {
-          seen.add(key);
-          pool.push(item);
-        }
-      }),
-    );
-    return sortByRatingDesc(pool).slice(0, FILTERED_HERO_MAX);
   }, [isFiltered, spotlight, watchlistRows, awardCeremonyRows, tvAwardCeremonyRows]);
 
   const hasHeroItems = heroPool.length > 0;
@@ -855,31 +941,9 @@ export function HomeScreen({
     filtersHubSheetIdRef.current = id;
   }, [showBottomSheet, renderFiltersHubContent]);
 
-  const [ambientA, setAmbientA] = useState(GOLD_ACCENT);
-  const [ambientB, setAmbientB] = useState(GOLD_ACCENT);
-  const ambientFade = useRef(new Animated.Value(0)).current;
-  const currentAmbientRef = useRef(GOLD_ACCENT);
-
-  const handleHeroColorChange = useCallback(
-    (newHex) => {
-      if (!newHex || newHex === currentAmbientRef.current) return;
-      setAmbientB(newHex);
-      ambientFade.setValue(0);
-      Animated.timing(ambientFade, {
-        toValue: 1,
-        duration: 700,
-        easing: Easing.bezier(0.25, 0.1, 0.25, 1),
-        useNativeDriver: true,
-      }).start(({ finished }) => {
-        if (finished) {
-          currentAmbientRef.current = newHex;
-          setAmbientA(newHex);
-          ambientFade.setValue(0);
-        }
-      });
-    },
-    [ambientFade],
-  );
+  const handleHeroColorChange = useCallback((newHex) => {
+    atmosphereRef.current?.setColor(newHex);
+  }, []);
 
   const openDownloadedItemSheet = useCallback(
     (railItem) => {
@@ -1357,53 +1421,17 @@ export function HomeScreen({
         );
       }
 
-      const { category, items } = item;
-      const isFirstAwardRail =
-        category.isAwardCeremony &&
-        (awardCeremonyRows[0]?.category?.id === category.id ||
-          tvAwardCeremonyRows[0]?.category?.id === category.id);
-      const subtitle =
-        category.subtitle ||
-        (category.awardName
-          ? `${category.awardName}${category.country ? ` · ${category.country}` : ''}`
-          : null);
-
-      const isSortable = !category.isDownloadedRail;
-      const sortId = category.ceremonyId || category.id;
-
       return (
-        <ContentRail
-          title={category.fullName || category.label}
-          subtitle={subtitle}
-          data={items}
+        <HomeRailRow
+          category={item.category}
+          items={item.items}
+          isFirstAwardRail={Boolean(item.isFirstAwardRail)}
           colors={colors}
           typography={typography}
           radii={radii}
-          showMediaType={false}
-          showCaption={false}
-          showHairline={false}
-          titleCase
-          style={isFirstAwardRail ? styles.firstAwardRail : undefined}
-          onPress={isSortable ? () => handleToggleRailSort(sortId) : undefined}
-          onSelectItem={category.isDownloadedRail ? openDownloadedItemSheet : onSelectItem}
-          getItemRankBadge={
-            category.isAwardCeremony
-              ? (film) => film.awardYear || null
-              : category.isDownloadedRail
-              ? (film) => {
-                  const entries = film.downloadEntries;
-                  if (Array.isArray(entries) && entries.length > 1) {
-                    const done = entries.filter((e) => e.state === 'completed').length;
-                    if (done === entries.length) return `${entries.length} Eps`;
-                    return `${done}/${entries.length} Eps`;
-                  }
-                  const dl = film.downloadEntry;
-                  if (!dl) return null;
-                  if (dl.state === 'completed') return 'Ready';
-                  return `${Math.round((dl.progress || 0) * 100)}%`;
-                }
-              : undefined
-          }
+          onToggleRailSort={handleToggleRailSort}
+          onSelectItem={onSelectItem}
+          onOpenDownloadedItem={openDownloadedItemSheet}
         />
       );
     },
@@ -1412,11 +1440,8 @@ export function HomeScreen({
       typography,
       radii,
       onSelectItem,
-      onOpenCollections,
       openDownloadedItemSheet,
       handleToggleRailSort,
-      awardCeremonyRows,
-      tvAwardCeremonyRows,
     ],
   );
 
@@ -1464,27 +1489,30 @@ export function HomeScreen({
   // As soon as matches are available, the feed renders immediately and updates smoothly.
   const isWhereInitialCrawl = whereChecking && !whereMatches?.keys?.size;
   const showFeedSkeleton = isWhereInitialCrawl || (!hasHeroItems && !isFiltered);
-  const listHeader = (
-    <View
-      style={styles.spotlightSection}
-      accessibilityRole="region"
-      accessibilityLabel="Spotlight titles"
-    >
-      {showFeedSkeleton ? (
-        <View style={styles.skeletonWrap}>
-          <HomeFeedSkeleton />
-        </View>
-      ) : hasHeroItems ? (
-        <CinematicCardDeck
-          items={heroPool}
-          onSelectItem={onSelectItem}
-          onActiveColorChange={handleHeroColorChange}
-        />
-      ) : null}
-    </View>
+  const listHeader = useMemo(
+    () => (
+      <View
+        style={styles.spotlightSection}
+        accessibilityRole="region"
+        accessibilityLabel="Spotlight titles"
+      >
+        {showFeedSkeleton ? (
+          <View style={styles.skeletonWrap}>
+            <HomeFeedSkeleton />
+          </View>
+        ) : hasHeroItems ? (
+          <CinematicCardDeck
+            items={heroPool}
+            onSelectItem={onSelectItem}
+            onActiveColorChange={handleHeroColorChange}
+          />
+        ) : null}
+      </View>
+    ),
+    [showFeedSkeleton, hasHeroItems, heroPool, onSelectItem, handleHeroColorChange],
   );
 
-  const renderWhereEmpty = () => {
+  const renderWhereEmpty = useCallback(() => {
     if (!isFiltered || whereChecking) return null;
     return (
       <View
@@ -1527,26 +1555,33 @@ export function HomeScreen({
         </TouchableOpacity>
       </View>
     );
-  };
+  }, [
+    isFiltered,
+    whereChecking,
+    colors.glass,
+    colors.onSurface,
+    colors.onSurfaceVariant,
+    radii.lg,
+    whereActive,
+    typography.titleMd,
+    typography.bodyMd,
+    typography.labelMd,
+    scopeCount,
+    totalLibraryTitlesCount,
+    filterContext,
+    resetAllHomeFilters,
+  ]);
+
+  const listContentContainerStyle = useMemo(
+    () => [styles.scrollInner, { paddingTop: headerOffset, paddingBottom: insets.bottom + 112 }],
+    [headerOffset, insets.bottom],
+  );
+
+  const feedData = isWhereInitialCrawl ? EMPTY_FEED_ROWS : feedRows;
 
   return (
     <View style={[styles.rootWrap, { backgroundColor: colors.background }]}>
-      <View style={styles.atmosphereContainer} pointerEvents="none">
-        <LinearGradient
-          colors={makeAtmosphereGradient(ambientA)}
-          style={styles.atmosphereLayer}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-        />
-        <Animated.View style={[styles.atmosphereLayer, { opacity: ambientFade }]}>
-          <LinearGradient
-            colors={makeAtmosphereGradient(ambientB)}
-            style={StyleSheet.absoluteFillObject}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-          />
-        </Animated.View>
-      </View>
+      <AmbientAtmosphere ref={atmosphereRef} />
 
       <HomeFilterBar
         headerScrolled={headerScrolled}
@@ -1561,18 +1596,18 @@ export function HomeScreen({
       <FlatList
         ref={listRef}
         style={styles.scroll}
-        data={isWhereInitialCrawl ? [] : feedRows}
+        data={feedData}
         renderItem={renderRail}
         keyExtractor={railKeyExtractor}
-        extraData={theme}
         ListHeaderComponent={listHeader}
         ListEmptyComponent={renderWhereEmpty}
-        contentContainerStyle={[
-          styles.scrollInner,
-          { paddingTop: headerOffset, paddingBottom: insets.bottom + 112 },
-        ]}
+        contentContainerStyle={listContentContainerStyle}
         showsVerticalScrollIndicator={false}
         removeClippedSubviews={Platform.OS === 'android'}
+        initialNumToRender={3}
+        maxToRenderPerBatch={2}
+        updateCellsBatchingPeriod={50}
+        windowSize={3}
         nestedScrollEnabled
         overScrollMode="never"
         decelerationRate="normal"
@@ -1581,7 +1616,7 @@ export function HomeScreen({
       <ScrollToTopButton visible={showScrollToTop} onPress={scrollToTop} />
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   rootWrap: { flex: 1 },
@@ -1590,7 +1625,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: verticalScale(560),
+    height: HERO_ATMOSPHERE_HIDE_Y,
     overflow: 'hidden',
   },
   atmosphereLayer: {

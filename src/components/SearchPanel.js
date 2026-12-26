@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -115,7 +115,7 @@ function usePickedForYouRail(watchlist, mediaType) {
  * idle discovery rails. The field itself is `SearchField`, docked above the
  * scroll view by `SearchStack`.
  */
-export function SearchPanel({
+export const SearchPanel = memo(function SearchPanel({
   value,
   recentViewed,
   onPickRecentViewed,
@@ -473,7 +473,7 @@ export function SearchPanel({
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {

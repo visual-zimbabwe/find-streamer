@@ -3,7 +3,13 @@
 
 import { formatRuntimeRange } from './discoverRanges.js';
 import { GENRE_STATE, reduceTriState } from './genreTriState.js';
-import { watchlistEntryKey } from './watchlistModel.js';
+import { resolveRatingValue } from './ratings.js';
+import { resolveYearValue, sortRailItems } from './railSort.js';
+import {
+  getAvailableWatchlistLanguages,
+  resolveLanguageLabel,
+  watchlistEntryKey,
+} from './watchlistModel.js';
 
 export const TMDB_GENRE_LABELS = {
   // Movie genres
@@ -49,6 +55,19 @@ export function isRuntimeFilterActive(minRuntime, maxRuntime) {
   return (Number.isFinite(min) && min > 0) || (Number.isFinite(max) && max > 0);
 }
 
+function extractItemGenreIds(item) {
+  if (!item) return [];
+  if (Array.isArray(item.genreIds)) {
+    return item.genreIds.map((id) => Number(id)).filter((id) => Number.isFinite(id));
+  }
+  if (Array.isArray(item.genres)) {
+    return item.genres
+      .map((g) => Number(typeof g === 'object' && g !== null ? g.id : g))
+      .filter((id) => Number.isFinite(id));
+  }
+  return [];
+}
+
 /**
  * Derive all distinct genres present in the given deduplicated items pool,
  * optionally scoped to `mediaFilter` ('movie' | 'tv' | null).
@@ -68,11 +87,10 @@ export function getAvailableHomeGenres(items = [], mediaFilter = null) {
       if (seen.has(key)) continue;
       seen.add(key);
     }
-    const genreIds = Array.isArray(item.genreIds) ? item.genreIds : [];
+    const genreIds = extractItemGenreIds(item);
     const perItemSeen = new Set();
-    for (const rawId of genreIds) {
-      const id = Number(rawId);
-      if (!Number.isFinite(id) || perItemSeen.has(id)) continue;
+    for (const id of genreIds) {
+      if (perItemSeen.has(id)) continue;
       if (!TMDB_GENRE_LABELS[id]) continue;
       perItemSeen.add(id);
       counts.set(id, (counts.get(id) || 0) + 1);
@@ -86,6 +104,118 @@ export function getAvailableHomeGenres(items = [], mediaFilter = null) {
       count,
     }))
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+}
+
+function extractItemLanguageCode(item) {
+  const raw =
+    item?.originalLanguageCode || item?.original_language || item?.originalLanguage || '';
+  return typeof raw === 'string' ? raw.toLowerCase().trim() : '';
+}
+
+/**
+ * Derive all distinct original languages present across the user's active
+ * watchlist collections and honors pool, properly scoped to `mediaFilter`
+ * ('movie' | 'tv' | null) so Movies/Shows tabs never leak cross-media counts.
+ *
+ * @param {Array<object>} watchlist
+ * @param {Array<object>} collections
+ * @param {Array<object>} honorsPool
+ * @param {'movie'|'tv'|null} [mediaFilter]
+ * @returns {Array<{ code: string, label: string, count: number, isOther?: boolean }>}
+ */
+export function getAvailableHomeLanguages(
+  watchlist = [],
+  collections = [],
+  honorsPool = [],
+  mediaFilter = null,
+) {
+  const scopedWatchlist = mediaFilter
+    ? (watchlist || []).filter((item) => item?.mediaType === mediaFilter)
+    : watchlist || [];
+  const base = getAvailableWatchlistLanguages(scopedWatchlist, collections);
+  const byCode = new Map();
+  let otherCount = 0;
+
+  base.forEach((entry) => {
+    if (entry.isOther || entry.code === 'other') {
+      otherCount += entry.count || 0;
+    } else if (entry.code) {
+      byCode.set(entry.code, (byCode.get(entry.code) || 0) + (entry.count || 0));
+    }
+  });
+
+  const seenKeys = new Set(scopedWatchlist.map(watchlistEntryKey).filter(Boolean));
+  for (const item of honorsPool || []) {
+    if (!item) continue;
+    if (mediaFilter && item.mediaType !== mediaFilter) continue;
+    const key = watchlistEntryKey(item);
+    if (!key || seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    const code = extractItemLanguageCode(item);
+    if (!code) {
+      otherCount += 1;
+    } else {
+      byCode.set(code, (byCode.get(code) || 0) + 1);
+    }
+  }
+
+  const results = [];
+  for (const [code, count] of byCode.entries()) {
+    results.push({
+      code,
+      label: resolveLanguageLabel(code),
+      count,
+    });
+  }
+  results.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  if (otherCount > 0) {
+    results.push({
+      code: 'other',
+      label: 'Other',
+      count: otherCount,
+      isOther: true,
+    });
+  }
+  return results;
+}
+
+/**
+ * Build the deduplicated pool of Home items (watchlist + honors) scoped to
+ * `mediaFilter`, so Where-to-Watch availability scans and genre/count derivation
+ * only touch titles visible under the current Movies / Shows / All view.
+ *
+ * @param {Array<object>} watchlist
+ * @param {Array<object>} honorsPool
+ * @param {'movie'|'tv'|null} [mediaFilter]
+ * @returns {Array<object>}
+ */
+export function buildHomeWhereScopeItems(watchlist = [], honorsPool = [], mediaFilter = null) {
+  const list = [];
+  const seen = new Set();
+
+  for (const item of watchlist || []) {
+    if (!item) continue;
+    if (mediaFilter && item.mediaType !== mediaFilter) continue;
+    const key = watchlistEntryKey(item);
+    if (key) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+    }
+    list.push(item);
+  }
+
+  for (const item of honorsPool || []) {
+    if (!item) continue;
+    if (mediaFilter && item.mediaType !== mediaFilter) continue;
+    const key = watchlistEntryKey(item);
+    if (key) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+    }
+    list.push(item);
+  }
+
+  return list;
 }
 
 export function triStateOf(value, includeList = [], excludeList = []) {
@@ -119,21 +249,24 @@ export function applyTriStateSelection(includeList = [], excludeList = [], value
  * @returns {boolean}
  */
 export function matchesHomeGenreFilter(item, includeGenreIds = [], excludeGenreIds = []) {
-  const hasIncludes = Array.isArray(includeGenreIds) && includeGenreIds.length > 0;
-  const hasExcludes = Array.isArray(excludeGenreIds) && excludeGenreIds.length > 0;
+  const incIds = Array.isArray(includeGenreIds)
+    ? includeGenreIds.map((id) => Number(id)).filter((id) => Number.isFinite(id))
+    : [];
+  const excIds = Array.isArray(excludeGenreIds)
+    ? excludeGenreIds.map((id) => Number(id)).filter((id) => Number.isFinite(id))
+    : [];
+  const hasIncludes = incIds.length > 0;
+  const hasExcludes = excIds.length > 0;
   if (!hasIncludes && !hasExcludes) return true;
 
-  const itemGenres =
-    item && Array.isArray(item.genreIds)
-      ? item.genreIds.map((id) => Number(id)).filter((id) => Number.isFinite(id))
-      : [];
+  const itemGenres = extractItemGenreIds(item);
 
   if (hasIncludes) {
     if (itemGenres.length === 0) return false;
-    if (!itemGenres.some((id) => includeGenreIds.includes(id))) return false;
+    if (!itemGenres.some((id) => incIds.includes(id))) return false;
   }
   if (hasExcludes) {
-    if (itemGenres.some((id) => excludeGenreIds.includes(id))) return false;
+    if (itemGenres.some((id) => excIds.includes(id))) return false;
   }
   return true;
 }
@@ -150,17 +283,20 @@ export function matchesHomeLanguageFilter(
   includeLanguageCodes = [],
   excludeLanguageCodes = [],
 ) {
-  const hasIncludes = Array.isArray(includeLanguageCodes) && includeLanguageCodes.length > 0;
-  const hasExcludes = Array.isArray(excludeLanguageCodes) && excludeLanguageCodes.length > 0;
+  const incCodes = Array.isArray(includeLanguageCodes)
+    ? includeLanguageCodes.map((c) => String(c || '').toLowerCase().trim()).filter(Boolean)
+    : [];
+  const excCodes = Array.isArray(excludeLanguageCodes)
+    ? excludeLanguageCodes.map((c) => String(c || '').toLowerCase().trim()).filter(Boolean)
+    : [];
+  const hasIncludes = incCodes.length > 0;
+  const hasExcludes = excCodes.length > 0;
   if (!hasIncludes && !hasExcludes) return true;
 
-  const rawCode = (item?.originalLanguageCode || item?.originalLanguage || '')
-    .toLowerCase()
-    .trim();
-  const code = rawCode || 'other';
+  const code = extractItemLanguageCode(item) || 'other';
 
-  if (hasIncludes && !includeLanguageCodes.includes(code)) return false;
-  if (hasExcludes && excludeLanguageCodes.includes(code)) return false;
+  if (hasIncludes && !incCodes.includes(code)) return false;
+  if (hasExcludes && excCodes.includes(code)) return false;
   return true;
 }
 
@@ -176,8 +312,14 @@ export function matchesHomeLanguageFilter(
 export function matchesHomeRuntimeFilter(item, minRuntime = '', maxRuntime = '') {
   if (!isRuntimeFilterActive(minRuntime, maxRuntime)) return true;
   if (!item || item.mediaType !== 'movie') return false;
-  const rt = item.runtime ?? item.runtimeMinutes;
-  if (typeof rt !== 'number' || !Number.isFinite(rt) || rt <= 0) return false;
+  const rawRt = item.runtime ?? item.runtimeMinutes;
+  const rt =
+    typeof rawRt === 'number'
+      ? rawRt
+      : typeof rawRt === 'string' && rawRt.trim() !== ''
+        ? Number(rawRt)
+        : NaN;
+  if (!Number.isFinite(rt) || rt <= 0) return false;
 
   const min = parseInt(minRuntime, 10);
   const max = parseInt(maxRuntime, 10);
@@ -267,4 +409,173 @@ export function formatHomeGenreSummary(genreIds = [], excludeGenreIds = []) {
 export function formatHomeRuntimeSummary(minRuntime = '', maxRuntime = '') {
   if (!isRuntimeFilterActive(minRuntime, maxRuntime)) return 'Any runtime';
   return formatRuntimeRange(minRuntime, maxRuntime) || 'Any runtime';
+}
+
+const BAYESIAN_PRIOR_VOTES = 100;
+const BAYESIAN_PRIOR_MEAN = 6.5;
+
+/**
+ * Bayesian credibility-adjusted rating score for ranking filtered Home rails
+ * and Hero candidates. Prevents obscure 1-vote 10.0 entries (e.g. unverified
+ * festival shorts) from outranking widely acclaimed films like Parasite or
+ * The Godfather, while keeping unrated (0) items at the bottom.
+ *
+ * @param {object} item
+ * @returns {number}
+ */
+export function resolveCredibleRatingScore(item) {
+  const rating = resolveRatingValue(item);
+  if (rating <= 0) return 0;
+
+  const rawVotes = item?.voteCount ?? item?.vote_count;
+  const votes = typeof rawVotes === 'number' ? rawVotes : Number(rawVotes);
+  if (Number.isFinite(votes) && votes >= 0) {
+    return (
+      (votes / (votes + BAYESIAN_PRIOR_VOTES)) * rating +
+      (BAYESIAN_PRIOR_VOTES / (votes + BAYESIAN_PRIOR_VOTES)) * BAYESIAN_PRIOR_MEAN
+    );
+  }
+
+  // When voteCount is absent (legacy watchlist entries), trust normal ratings
+  // up to 9.5 and gently dampen implausible >9.5 outliers.
+  return rating > 9.5 ? 7.0 : rating;
+}
+
+/**
+ * Sort filtered rail items: delegates 'year' mode directly to `sortRailItems`,
+ * and uses Bayesian credibility ranking for 'rating' mode so recognizable,
+ * high-quality titles lead filtered rails over 1-vote 10.0 or unrated entries.
+ *
+ * @param {Array<object>} items
+ * @param {'rating'|'year'} [sortMode='rating']
+ * @returns {Array<object>}
+ */
+export function sortFilteredRailItems(items, sortMode = 'rating') {
+  if (!Array.isArray(items)) return [];
+  if (sortMode === 'year') {
+    return sortRailItems(items, 'year');
+  }
+  return [...items].sort((a, b) => {
+    const scoreDiff = resolveCredibleRatingScore(b) - resolveCredibleRatingScore(a);
+    if (Math.abs(scoreDiff) > 1e-6) return scoreDiff;
+    const ratingDiff = resolveRatingValue(b) - resolveRatingValue(a);
+    if (ratingDiff !== 0) return ratingDiff;
+    return resolveYearValue(b) - resolveYearValue(a);
+  });
+}
+
+/**
+ * Build the filtered Hero deck pool from matched rails:
+ * - Deduplicates across watchlist + movie/TV honors rails.
+ * - Prioritizes titles with poster artwork and highest Bayesian credibility
+ *   rating (preventing 1-vote 10.0 or unrated obscure titles from hijacking Hero).
+ * - Guarantees Hero #1 is never a duplicate of the first visible rail's #1 card
+ *   (e.g., Watch Next #1) whenever at least 2 distinct matched titles exist.
+ *
+ * @param {Array<{ items: Array<object> }>} watchlistRows
+ * @param {Array<{ items: Array<object> }>} awardCeremonyRows
+ * @param {Array<{ items: Array<object> }>} tvAwardCeremonyRows
+ * @param {number} [maxCount=12]
+ * @returns {Array<object>}
+ */
+export function selectFilteredHeroPool(
+  watchlistRows = [],
+  awardCeremonyRows = [],
+  tvAwardCeremonyRows = [],
+  maxCount = 12,
+) {
+  const seen = new Set();
+  const pool = [];
+  const collect = (rows) => {
+    for (const row of rows || []) {
+      for (const item of row?.items || []) {
+        const key = watchlistEntryKey(item);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        pool.push(item);
+      }
+    }
+  };
+
+  collect(watchlistRows);
+  collect(awardCeremonyRows);
+  collect(tvAwardCeremonyRows);
+
+  if (pool.length <= 1) return pool.slice(0, maxCount);
+
+  pool.sort((a, b) => {
+    const artDiff = (b?.posterUrl ? 1 : 0) - (a?.posterUrl ? 1 : 0);
+    if (artDiff !== 0) return artDiff;
+    const scoreDiff = resolveCredibleRatingScore(b) - resolveCredibleRatingScore(a);
+    if (Math.abs(scoreDiff) > 1e-6) return scoreDiff;
+    return resolveYearValue(b) - resolveYearValue(a);
+  });
+
+  const firstRail =
+    (watchlistRows && watchlistRows[0]) ||
+    (awardCeremonyRows && awardCeremonyRows[0]) ||
+    (tvAwardCeremonyRows && tvAwardCeremonyRows[0]) ||
+    null;
+  const firstRailLeadKey = firstRail?.items?.[0] ? watchlistEntryKey(firstRail.items[0]) : null;
+
+  if (firstRailLeadKey && watchlistEntryKey(pool[0]) === firstRailLeadKey) {
+    const altIndex = pool.findIndex((item) => watchlistEntryKey(item) !== firstRailLeadKey);
+    if (altIndex > 0) {
+      const [promoted] = pool.splice(altIndex, 1);
+      pool.unshift(promoted);
+    }
+  }
+
+  return pool.slice(0, maxCount);
+}
+
+/**
+ * Compute a smooth 5-stop ambient gradient from a poster accent hex,
+ * gently lifting overly dark/muddy hues for OLED clarity and fading into
+ * cinema-black transparent (`rgba(4, 3, 1, 0)`) to avoid grey banding.
+ *
+ * @param {string} hex
+ * @returns {{ colors: string[], locations: number[] }}
+ */
+export function buildAtmosphereGradientColors(hex) {
+  let r = 212;
+  let g = 168;
+  let b = 83;
+  if (typeof hex === 'string' && hex.trim()) {
+    const clean = hex.trim().replace('#', '');
+    if (clean.length === 3) {
+      r = parseInt(clean[0] + clean[0], 16);
+      g = parseInt(clean[1] + clean[1], 16);
+      b = parseInt(clean[2] + clean[2], 16);
+    } else if (clean.length === 6) {
+      r = parseInt(clean.slice(0, 2), 16);
+      g = parseInt(clean.slice(2, 4), 16);
+      b = parseInt(clean.slice(4, 6), 16);
+    }
+    if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) {
+      r = 212;
+      g = 168;
+      b = 83;
+    }
+  }
+
+  // Lift very dark accent colors so they emit a rich glow rather than muddy grey.
+  const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+  if (luminance < 72) {
+    const boost = luminance > 8 ? Math.min(2.2, 82 / luminance) : 1;
+    r = Math.min(255, Math.round(r * boost + 18));
+    g = Math.min(255, Math.round(g * boost + 14));
+    b = Math.min(255, Math.round(b * boost + 8));
+  }
+
+  return {
+    colors: [
+      `rgba(${r}, ${g}, ${b}, 0.50)`,
+      `rgba(${r}, ${g}, ${b}, 0.30)`,
+      `rgba(${r}, ${g}, ${b}, 0.14)`,
+      `rgba(${r}, ${g}, ${b}, 0.04)`,
+      'rgba(4, 3, 1, 0)',
+    ],
+    locations: [0, 0.24, 0.52, 0.78, 1],
+  };
 }

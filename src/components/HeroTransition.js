@@ -93,10 +93,11 @@ function HeroClone({ flight, progress }) {
   return (
     <Reanimated.View pointerEvents="none" style={[styles.clone, animatedStyle]}>
       <Image
-        source={{ uri }}
+        source={uri}
         style={StyleSheet.absoluteFill}
         contentFit="cover"
         cachePolicy="memory-disk"
+        allowDownscaling
       />
     </Reanimated.View>
   );

@@ -1,13 +1,99 @@
-import React, { useMemo, useState } from 'react';
-import { StyleSheet, View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
+import React, { memo, useDeferredValue, useMemo, useState } from 'react';
+import { StyleSheet, View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { ProgrammeBadge } from './ProgrammeBadge';
 import { WATCHLIST_STATUSES } from '../lib/watchlistModel';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+} from './StackBottomSheet';
 
 // Show the filter field only once the list is long enough to warrant hunting.
 const SEARCH_THRESHOLD = 6;
+
+const CollectionRow = memo(function CollectionRow({
+  collection,
+  isSelected,
+  locked,
+  onToggle,
+  onEdit,
+  colors,
+  typography,
+}) {
+  return (
+    <TouchableOpacity
+      style={styles.categoryOption}
+      activeOpacity={locked ? 1 : 0.72}
+      onPress={() => {
+        if (!locked) onToggle(collection.id);
+      }}
+      onLongPress={() => {
+        if (!collection.immutable && onEdit) {
+          Haptics.selectionAsync();
+          onEdit(collection);
+        }
+      }}
+      delayLongPress={380}
+      accessibilityRole="checkbox"
+      accessibilityLabel={`${isSelected ? 'Remove from' : 'Add to'} ${collection.name}${!collection.immutable ? ', long-press to edit' : ''}`}
+      accessibilityState={{ checked: isSelected, disabled: locked }}
+    >
+      {isSelected ? <SheetSelectionSurface variant="selectedRow" borderRadius={14} /> : null}
+      <View style={styles.categoryCopy}>
+        <View style={styles.categoryLabelRow}>
+          <Text
+            style={[
+              styles.categoryOptionTitle,
+              {
+                color: isSelected ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                ...typography.bodyLg,
+                fontWeight: isSelected ? '700' : '500',
+              },
+            ]}
+          >
+            {collection.name}
+          </Text>
+          {locked && (
+            <ProgrammeBadge
+              label="Default"
+              variant="solid"
+              size="xs"
+              shape="rounded"
+              backgroundColor="rgba(212, 168, 83, 0.24)"
+              textColor={SHEET_GRADIENTS.selectedRow.textColor}
+              style={styles.currentBadge}
+              textStyle={styles.currentBadgeText}
+            />
+          )}
+        </View>
+        {!!collection.description && (
+          <Text
+            style={[
+              styles.categoryOptionDescription,
+              {
+                color: isSelected ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
+                ...typography.bodyMd,
+              },
+            ]}
+            numberOfLines={2}
+          >
+            {collection.description}
+          </Text>
+        )}
+      </View>
+      {isSelected ? (
+        <Ionicons
+          name="checkmark"
+          size={22}
+          color={SHEET_GRADIENTS.selectedRow.iconColor}
+        />
+      ) : null}
+    </TouchableOpacity>
+  );
+});
 
 /**
  * The destination picker behind the bookmark. Every save flows through here —
@@ -33,15 +119,16 @@ export function WatchlistCollectionsSheet({
   const { colors, typography, radii, spacing } = theme;
   const [name, setName] = useState('');
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const selectedCollectionIds = new Set(item?.collectionIds || []);
 
   const showSearch = collections.length > SEARCH_THRESHOLD;
 
   const filteredCollections = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return collections;
     return collections.filter((collection) => collection.name.toLowerCase().includes(q));
-  }, [collections, query]);
+  }, [collections, deferredQuery]);
 
   // Recent lists the user hasn't already filed this title into — a one-tap path
   // pre-commit so "pick every time" doesn't mean "scroll every time".
@@ -125,27 +212,14 @@ export function WatchlistCollectionsSheet({
           </Text>
 
           {showSearch && (
-            <View style={styles.searchBox}>
-              <Ionicons name="search" size={16} color={colors.onSurfaceVariant} />
-              <TextInput
-                value={query}
-                onChangeText={setQuery}
-                placeholder="Search lists"
-                placeholderTextColor={colors.onSurfaceVariant}
-                style={[styles.searchInput, { color: colors.onSurface, ...typography.bodyMd }]}
-                returnKeyType="search"
-              />
-              {query.length > 0 && (
-                <TouchableOpacity
-                  onPress={() => setQuery('')}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  accessibilityRole="button"
-                  accessibilityLabel="Clear search"
-                >
-                  <Ionicons name="close-circle" size={16} color={colors.onSurfaceVariant} />
-                </TouchableOpacity>
-              )}
-            </View>
+            <SheetSearchInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder="Search lists"
+              accessibilityLabel="Search lists"
+              clearAccessibilityLabel="Clear search"
+              style={styles.searchWrap}
+            />
           )}
 
           <View style={styles.categoryList}>
@@ -153,74 +227,16 @@ export function WatchlistCollectionsSheet({
               const isSelected = selectedCollectionIds.has(collection.id);
               const locked = collection.immutable && isSelected;
               return (
-                <TouchableOpacity
+                <CollectionRow
                   key={collection.id}
-                  style={[
-                    styles.categoryOption,
-                    isSelected && styles.categoryOptionSelected,
-                  ]}
-                  activeOpacity={locked ? 1 : 0.72}
-                  onPress={() => {
-                    if (!locked) onToggleCollection(collection.id);
-                  }}
-                  onLongPress={() => {
-                    if (!collection.immutable && onEditCollection) {
-                      Haptics.selectionAsync();
-                      onEditCollection(collection);
-                    }
-                  }}
-                  delayLongPress={380}
-                  accessibilityRole="checkbox"
-                  accessibilityLabel={`${isSelected ? 'Remove from' : 'Add to'} ${collection.name}${!collection.immutable ? ', long-press to edit' : ''}`}
-                  accessibilityState={{ checked: isSelected, disabled: locked }}
-                >
-                  <View style={styles.categoryCopy}>
-                    <View style={styles.categoryLabelRow}>
-                      <Text
-                        style={[
-                          styles.categoryOptionTitle,
-                          {
-                            color: isSelected ? colors.primary : colors.onSurface,
-                            ...typography.bodyLg,
-                            fontWeight: isSelected ? '700' : '500',
-                          },
-                        ]}
-                      >
-                        {collection.name}
-                      </Text>
-                      {locked && (
-                        <ProgrammeBadge
-                          label="Default"
-                          variant="solid"
-                          size="xs"
-                          shape="rounded"
-                          backgroundColor={colors.primary + '22'}
-                          textColor={colors.primary}
-                          style={styles.currentBadge}
-                          textStyle={styles.currentBadgeText}
-                        />
-                      )}
-                    </View>
-                    {!!collection.description && (
-                      <Text
-                        style={[
-                          styles.categoryOptionDescription,
-                          { color: colors.onSurfaceVariant, ...typography.bodyMd },
-                        ]}
-                        numberOfLines={2}
-                      >
-                        {collection.description}
-                      </Text>
-                    )}
-                  </View>
-                  {isSelected ? (
-                    <Ionicons
-                      name="checkmark"
-                      size={22}
-                      color={colors.primary}
-                    />
-                  ) : null}
-                </TouchableOpacity>
+                  collection={collection}
+                  isSelected={isSelected}
+                  locked={locked}
+                  onToggle={onToggleCollection}
+                  onEdit={onEditCollection}
+                  colors={colors}
+                  typography={typography}
+                />
               );
             })}
 
@@ -237,34 +253,41 @@ export function WatchlistCollectionsSheet({
           </View>
 
           {/* Create a new list */}
-          <View style={styles.createCollectionBox}>
-            <TextInput
-              value={name}
-              onChangeText={setName}
-              placeholder="New list name"
-              placeholderTextColor={colors.onSurfaceVariant}
-              style={[styles.collectionInput, { color: colors.onSurface, ...typography.bodyLg }]}
-              returnKeyType="done"
-              onSubmitEditing={handleCreate}
-            />
-            <TouchableOpacity
-              style={[
-                styles.createCollectionButton,
-                {
-                  backgroundColor: colors.primary,
-                  borderRadius: radii.full,
-                  opacity: name.trim() ? 1 : 0.5,
-                },
-              ]}
-              onPress={handleCreate}
-              disabled={!name.trim()}
-              accessibilityRole="button"
-              accessibilityLabel="Create list"
-              accessibilityState={{ disabled: !name.trim() }}
-            >
-              <Ionicons name="add" size={20} color={colors.onPrimary} />
-            </TouchableOpacity>
-          </View>
+          <SheetSearchInput
+            value={name}
+            onChangeText={setName}
+            placeholder="New list name"
+            accessibilityLabel="New list name"
+            clearAccessibilityLabel="Clear new list name"
+            icon={null}
+            returnKeyType="done"
+            autoCapitalize="sentences"
+            onSubmitEditing={handleCreate}
+            style={styles.createWrap}
+            rightAction={
+              <TouchableOpacity
+                style={[
+                  styles.createCollectionButton,
+                  {
+                    backgroundColor: name.trim() ? 'transparent' : 'rgba(212, 168, 83, 0.30)',
+                    borderRadius: radii.full,
+                  },
+                ]}
+                onPress={handleCreate}
+                disabled={!name.trim()}
+                accessibilityRole="button"
+                accessibilityLabel="Create list"
+                accessibilityState={{ disabled: !name.trim() }}
+              >
+                {name.trim() ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
+                <Ionicons
+                  name="add"
+                  size={20}
+                  color={name.trim() ? SHEET_GRADIENTS.selectedPill.iconColor : colors.onSurfaceVariant}
+                />
+              </TouchableOpacity>
+            }
+          />
         </View>
 
         {/* Status — secondary detail */}
@@ -283,7 +306,7 @@ export function WatchlistCollectionsSheet({
                   style={[
                     styles.statusChip,
                     {
-                      backgroundColor: selected ? colors.primary : 'rgba(255, 255, 255, 0.08)',
+                      backgroundColor: selected ? 'transparent' : 'rgba(255, 255, 255, 0.08)',
                       borderRadius: radii.full,
                     },
                   ]}
@@ -293,10 +316,14 @@ export function WatchlistCollectionsSheet({
                   accessibilityLabel={`Set status to ${status.label}`}
                   accessibilityState={{ selected }}
                 >
+                  {selected ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
                   <Text
                     style={[
                       styles.statusChipText,
-                      { color: selected ? colors.onPrimary : colors.onSurface, ...typography.labelSm },
+                      {
+                        color: selected ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
+                        ...typography.labelSm,
+                      },
                     ]}
                   >
                     {status.label}
@@ -332,14 +359,18 @@ export function WatchlistCollectionsSheet({
         <TouchableOpacity
           style={[
             styles.primaryButton,
-            { backgroundColor: colors.primary, borderRadius: radii.full, marginTop: spacing[1] },
+            { borderRadius: radii.full, marginTop: spacing[1] },
           ]}
           onPress={committed ? onClose : onSave}
           accessibilityRole="button"
           accessibilityLabel={committed ? 'Done' : 'Save to library'}
         >
+          <SheetSelectionSurface variant="selectedPill" borderRadius={999} />
           <Text
-            style={[styles.primaryButtonText, { color: colors.onPrimary, ...typography.labelLg }]}
+            style={[
+              styles.primaryButtonText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelLg },
+            ]}
           >
             {committed ? 'Done' : 'Save to Library'}
           </Text>
@@ -391,20 +422,11 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     fontWeight: '800',
   },
-  searchBox: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 22,
-    flexDirection: 'row',
-    gap: 10,
+  searchWrap: {
     marginBottom: 4,
-    paddingHorizontal: 14,
-    paddingVertical: 4,
   },
-  searchInput: {
-    flex: 1,
-    minHeight: 40,
-    padding: 0,
+  createWrap: {
+    marginTop: 6,
   },
   categoryList: {
     gap: 4,
@@ -417,9 +439,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     paddingHorizontal: 16,
     paddingVertical: 12,
-  },
-  categoryOptionSelected: {
-    backgroundColor: 'rgba(212, 175, 55, 0.10)',
+    overflow: 'hidden',
   },
   categoryCopy: {
     flex: 1,
@@ -449,26 +469,12 @@ const styles = StyleSheet.create({
   emptyHint: {
     paddingVertical: 8,
   },
-  createCollectionBox: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 22,
-    flexDirection: 'row',
-    gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 4,
-    marginTop: 6,
-  },
-  collectionInput: {
-    flex: 1,
-    minHeight: 40,
-    padding: 0,
-  },
   createCollectionButton: {
     alignItems: 'center',
     height: 36,
     justifyContent: 'center',
     width: 36,
+    overflow: 'hidden',
   },
   statusRow: {
     flexDirection: 'row',
@@ -480,6 +486,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 9,
+    overflow: 'hidden',
   },
   statusChipText: {
     fontWeight: '800',
@@ -509,6 +516,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 15,
+    overflow: 'hidden',
   },
   primaryButtonText: {
     fontWeight: '900',
@@ -543,6 +551,7 @@ const styles = StyleSheet.create({
     minHeight: 46,
     paddingHorizontal: 22,
     flex: 1,
+    overflow: 'hidden',
   },
   saveButtonText: {
     fontWeight: '900',
@@ -580,18 +589,18 @@ export function EditCollectionSheet({
         <Text style={[styles.groupLabel, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
           Watchlist Name
         </Text>
-        <View style={styles.createCollectionBox}>
-          <TextInput
-            value={name}
-            onChangeText={setName}
-            placeholder="Watchlist name"
-            placeholderTextColor={colors.onSurfaceVariant}
-            style={[styles.collectionInput, { color: colors.onSurface, ...typography.bodyLg }]}
-            returnKeyType="done"
-            onSubmitEditing={handleSave}
-            autoFocus
-          />
-        </View>
+        <SheetSearchInput
+          value={name}
+          onChangeText={setName}
+          placeholder="Watchlist name"
+          accessibilityLabel="Watchlist name"
+          clearAccessibilityLabel="Clear watchlist name"
+          icon={null}
+          returnKeyType="done"
+          autoCapitalize="sentences"
+          onSubmitEditing={handleSave}
+          autoFocus
+        />
       </View>
 
       <View style={styles.editActionsRow}>
@@ -655,7 +664,7 @@ export function EditCollectionSheet({
           style={[
             styles.saveButton,
             {
-              backgroundColor: name.trim() ? colors.primary : colors.surfaceContainerHigh,
+              backgroundColor: name.trim() ? 'transparent' : colors.surfaceContainerHigh,
               borderRadius: radii.lg,
               opacity: name.trim() ? 1 : 0.6,
             },
@@ -669,11 +678,12 @@ export function EditCollectionSheet({
           accessibilityRole="button"
           accessibilityLabel="Save watchlist name"
         >
+          {name.trim() ? <SheetSelectionSurface variant="selectedPill" borderRadius={radii.lg} /> : null}
           <Text
             style={[
               styles.saveButtonText,
               {
-                color: name.trim() ? colors.onPrimary : colors.onSurfaceVariant,
+                color: name.trim() ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurfaceVariant,
                 ...typography.labelSm,
               },
             ]}

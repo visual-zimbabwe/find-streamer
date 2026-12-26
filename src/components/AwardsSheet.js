@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -10,9 +10,19 @@ import { GOLD_ACCENT } from '../theme/programme';
  * ceremony; this is where the categories behind each tile live, plus the handoff
  * to IMDb's full awards page for the long tail we don't carry.
  */
-export function AwardsSheetContent({ ceremonies, colors, typography, onOpenImdb, onDismiss }) {
+export const AwardsSheetContent = memo(function AwardsSheetContent({
+  ceremonies,
+  colors,
+  typography,
+  onOpenImdb,
+  onDismiss,
+}) {
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={styles.scroll}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      style={styles.scroll}
+    >
       {ceremonies.map((ceremony, index) => (
         <View
           key={ceremony.key}
@@ -79,7 +89,7 @@ export function AwardsSheetContent({ ceremonies, colors, typography, onOpenImdb,
       ) : null}
     </ScrollView>
   );
-}
+});
 
 const styles = StyleSheet.create({
   scroll: {

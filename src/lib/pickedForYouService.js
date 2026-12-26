@@ -16,6 +16,9 @@ import {
   sampleDiverseSeeds,
 } from './pickedForYou.js';
 
+const memoryCacheByScope = new Map();
+const inFlightByKey = new Map();
+
 /**
  * Load a personalized "Picked for you" pool (up to 40 ranked items) driven
  * strictly by the user's Highly Recommend list, optionally scoped to
@@ -39,7 +42,16 @@ export async function loadPickedForYouPool(
   }
 
   const seedSignature = buildSeedSignature(allSeeds);
-  const cached = await loadPickedForYouCache(scope);
+
+  // Fast path: check in-memory cache first to avoid AsyncStorage disk reads on
+  // repeat opens / "See all" transitions.
+  let cached = memoryCacheByScope.get(scope) || null;
+  if (!cached || cached.seedSignature !== seedSignature) {
+    cached = await loadPickedForYouCache(scope);
+    if (cached && typeof cached === 'object') {
+      memoryCacheByScope.set(scope, cached);
+    }
+  }
 
   if (!forceShuffle && isPickedForYouCacheValid(cached, seedSignature, now)) {
     const filtered = filterPickedForYouItems(cached.items, watchlist).filter(
@@ -55,48 +67,72 @@ export async function loadPickedForYouPool(
     }
   }
 
-  const prevKeys =
-    forceShuffle && previousSeedKeys.length > 0
-      ? previousSeedKeys
-      : forceShuffle && cached?.seedKeys?.length > 0
-        ? cached.seedKeys
-        : [];
+  const inFlightKey = `${scope}:${seedSignature}`;
+  if (!forceShuffle && inFlightByKey.has(inFlightKey)) {
+    const shared = await inFlightByKey.get(inFlightKey);
+    return {
+      ...shared,
+      items: filterPickedForYouItems(shared.items, watchlist).filter(
+        (item) => !mediaType || item.mediaType === mediaType,
+      ),
+    };
+  }
 
-  const seedLimit = mediaType ? PICKED_FOR_YOU_MEDIA_SEED_LIMIT : PICKED_FOR_YOU_SEED_LIMIT;
-  const sampledSeeds = sampleDiverseSeeds(allSeeds, {
-    limit: seedLimit,
-    previousSeedKeys: prevKeys,
-  });
+  const runFetch = async () => {
+    const prevKeys =
+      forceShuffle && previousSeedKeys.length > 0
+        ? previousSeedKeys
+        : forceShuffle && cached?.seedKeys?.length > 0
+          ? cached.seedKeys
+          : [];
 
-  const seedResults = await fetchSeedRecommendationsBatch(sampledSeeds, {
-    concurrency: PICKED_FOR_YOU_CONCURRENCY,
-  });
+    const seedLimit = mediaType ? PICKED_FOR_YOU_MEDIA_SEED_LIMIT : PICKED_FOR_YOU_SEED_LIMIT;
+    const sampledSeeds = sampleDiverseSeeds(allSeeds, {
+      limit: seedLimit,
+      previousSeedKeys: prevKeys,
+    });
 
-  const excludedKeys = buildExcludedKeySet(watchlist);
-  const rankedItems = rankCollaborativeRecommendations(seedResults, {
-    excludedKeys,
-    limit: PICKED_FOR_YOU_POOL_LIMIT,
-    mediaType,
-  });
+    const seedResults = await fetchSeedRecommendationsBatch(sampledSeeds, {
+      concurrency: PICKED_FOR_YOU_CONCURRENCY,
+    });
 
-  const seedKeys = sampledSeeds.map((s) => watchlistEntryKey(s)).filter(Boolean);
+    const excludedKeys = buildExcludedKeySet(watchlist);
+    const rankedItems = rankCollaborativeRecommendations(seedResults, {
+      excludedKeys,
+      limit: PICKED_FOR_YOU_POOL_LIMIT,
+      mediaType,
+    });
 
-  if (rankedItems.length > 0) {
-    await savePickedForYouCache(
-      {
+    const seedKeys = sampledSeeds.map((s) => watchlistEntryKey(s)).filter(Boolean);
+
+    if (rankedItems.length > 0) {
+      const nextCache = {
         seedSignature,
         fetchedAt: now,
         seedKeys,
         items: rankedItems,
-      },
-      scope,
-    );
+      };
+      memoryCacheByScope.set(scope, nextCache);
+      await savePickedForYouCache(nextCache, scope);
+    }
+
+    return {
+      items: rankedItems,
+      seedKeys,
+      hasSeeds: true,
+      fromCache: false,
+    };
+  };
+
+  if (forceShuffle) {
+    return runFetch();
   }
 
-  return {
-    items: rankedItems,
-    seedKeys,
-    hasSeeds: true,
-    fromCache: false,
-  };
+  const promise = runFetch().finally(() => {
+    if (inFlightByKey.get(inFlightKey) === promise) {
+      inFlightByKey.delete(inFlightKey);
+    }
+  });
+  inFlightByKey.set(inFlightKey, promise);
+  return promise;
 }

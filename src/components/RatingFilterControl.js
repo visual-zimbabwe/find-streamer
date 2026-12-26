@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import {
@@ -31,11 +31,18 @@ const CUSTOM_SUB_MODES = [
  * - Custom mode supporting 0.1 precision increments (e.g. 7.3+, 8.2+).
  * - Exact and Between rating sub-modes.
  */
-export function RatingFilterControl({ minRating, maxRating, onChange, colors, typography }) {
+export const RatingFilterControl = memo(function RatingFilterControl({ minRating, maxRating, onChange, colors, typography }) {
   const detectedMode = useMemo(() => getRatingMode(minRating, maxRating), [minRating, maxRating]);
   const [explicitCustom, setExplicitCustom] = useState(false);
   const [customSubMode, setCustomSubMode] = useState('MIN'); // 'MIN', 'MAX', 'BETWEEN', 'EXACT'
   const [activeBound, setActiveBound] = useState('low'); // 'low' or 'high' for BETWEEN
+
+  // Clear explicitCustom when filters are reset externally back to default (7+) or Any.
+  useEffect(() => {
+    if ((minRating === '7' && maxRating === '10.0') || (minRating === '0' && maxRating === '10.0')) {
+      setExplicitCustom(false);
+    }
+  }, [minRating, maxRating]);
 
   const isCustom = explicitCustom || detectedMode === 'CUSTOM';
   const currentMode = isCustom ? 'CUSTOM' : detectedMode;
@@ -284,7 +291,7 @@ export function RatingFilterControl({ minRating, maxRating, onChange, colors, ty
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   root: {

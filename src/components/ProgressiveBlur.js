@@ -15,10 +15,11 @@
  */
 
 import React from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import MaskedView from '@react-native-masked-view/masked-view';
+import { hexToRgb, hexWithAlpha } from '../theme/gradients';
 
 const DIRECTION_COLORS = {
   bottom: ['transparent', 'black'],
@@ -58,21 +59,32 @@ export function ProgressiveBlur({
   const gradStart = DIRECTION_START[direction] || DIRECTION_START.bottom;
   const gradEnd = DIRECTION_END[direction] || DIRECTION_END.bottom;
 
-  // Android: MaskedView doesn't clip BlurView correctly — use a gradient scrim instead.
-  // Map the direction's color pattern: 'transparent' stays transparent,
-  // 'black' becomes the overlayColor (or a tint-based fallback).
+  // Android: MaskedView doesn't clip BlurView correctly — use a smooth 4-stop
+  // eased scrim instead of a harsh 2-stop linear ramp to avoid banding.
   if (Platform.OS === 'android') {
-    const opaqueColor =
-      overlayColor || (tint === 'dark' ? 'rgba(0,0,0,0.88)' : 'rgba(255,255,255,0.88)');
-    const androidColors = gradColors.map((c) =>
-      c === 'transparent' ? 'transparent' : opaqueColor,
-    );
+    const isOpaqueFirst = gradColors[0] !== 'transparent';
+    const baseHex =
+      overlayColor && hexToRgb(overlayColor)
+        ? overlayColor
+        : tint === 'dark'
+          ? '#040301'
+          : '#FEFBF6';
+    const easedStops =
+      overlayColor && !hexToRgb(overlayColor)
+        ? isOpaqueFirst
+          ? [overlayColor, 'transparent']
+          : ['transparent', overlayColor]
+        : isOpaqueFirst
+          ? [hexWithAlpha(baseHex, 0.92), hexWithAlpha(baseHex, 0.62), hexWithAlpha(baseHex, 0.22), 'transparent']
+          : ['transparent', hexWithAlpha(baseHex, 0.22), hexWithAlpha(baseHex, 0.62), hexWithAlpha(baseHex, 0.92)];
+    const easedLocations = easedStops.length === 4 ? [0, 0.32, 0.68, 1] : locations;
+
     return (
       <LinearGradient
-        colors={androidColors}
+        colors={easedStops}
         start={gradStart}
         end={gradEnd}
-        locations={locations}
+        locations={easedLocations}
         style={[styles.absoluteFill, style]}
       />
     );

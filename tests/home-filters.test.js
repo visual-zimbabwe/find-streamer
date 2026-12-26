@@ -3,16 +3,22 @@ import assert from 'node:assert/strict';
 
 import {
   applyTriStateSelection,
+  buildAtmosphereGradientColors,
+  buildHomeWhereScopeItems,
   countActiveHomeFilters,
   formatHomeGenreSummary,
   formatHomeRuntimeSummary,
   formatTriStateSummary,
   getAvailableHomeGenres,
+  getAvailableHomeLanguages,
   isRuntimeFilterActive,
   matchesHomeGenreFilter,
   matchesHomeLanguageFilter,
   matchesHomeRuntimeFilter,
+  resolveCredibleRatingScore,
   resolveGenreLabel,
+  selectFilteredHeroPool,
+  sortFilteredRailItems,
 } from '../src/lib/homeFilters.js';
 import {
   isWhereTriStateNarrowing,
@@ -278,4 +284,175 @@ test('formatTriStateSummary and countActiveHomeFilters handle tri-state selectio
     }),
     5,
   );
+});
+
+test('getAvailableHomeLanguages scopes watchlist and honors by mediaFilter without cross-media leakage', () => {
+  const collections = [{ id: 'watch_next', name: 'Watch Next' }];
+  const watchlist = [
+    {
+      mediaType: 'movie',
+      tmdbId: 1,
+      collectionIds: ['watch_next'],
+      originalLanguageCode: 'fr',
+    },
+    {
+      mediaType: 'tv',
+      tmdbId: 2,
+      collectionIds: ['watch_next'],
+      originalLanguageCode: 'ko',
+    },
+  ];
+  const honors = [
+    { mediaType: 'movie', tmdbId: 1, originalLanguageCode: 'fr' }, // duplicate of watchlist movie
+    { mediaType: 'movie', tmdbId: 3, original_language: 'ja' }, // raw TMDb field
+    { mediaType: 'tv', tmdbId: 4, originalLanguageCode: 'es' },
+  ];
+
+  const moviesOnly = getAvailableHomeLanguages(watchlist, collections, honors, 'movie');
+  assert.deepEqual(
+    moviesOnly.map((l) => [l.code, l.count]),
+    [
+      ['fr', 1],
+      ['ja', 1],
+    ],
+  );
+
+  const tvOnly = getAvailableHomeLanguages(watchlist, collections, honors, 'tv');
+  assert.deepEqual(
+    tvOnly.map((l) => [l.code, l.count]),
+    [
+      ['ko', 1],
+      ['es', 1],
+    ],
+  );
+});
+
+test('buildHomeWhereScopeItems deduplicates and scopes watchlist + honors by mediaFilter', () => {
+  const watchlist = [
+    { mediaType: 'movie', tmdbId: 10, title: 'M1' },
+    { mediaType: 'tv', tmdbId: 20, title: 'T1' },
+  ];
+  const honors = [
+    { mediaType: 'movie', tmdbId: 10, title: 'M1' }, // duplicate
+    { mediaType: 'movie', tmdbId: 11, title: 'M2' },
+    { mediaType: 'tv', tmdbId: 21, title: 'T2' },
+  ];
+
+  const movieScope = buildHomeWhereScopeItems(watchlist, honors, 'movie');
+  assert.deepEqual(
+    movieScope.map((i) => `${i.mediaType}:${i.tmdbId}`),
+    ['movie:10', 'movie:11'],
+  );
+
+  const tvScope = buildHomeWhereScopeItems(watchlist, honors, 'tv');
+  assert.deepEqual(
+    tvScope.map((i) => `${i.mediaType}:${i.tmdbId}`),
+    ['tv:20', 'tv:21'],
+  );
+
+  const allScope = buildHomeWhereScopeItems(watchlist, honors, null);
+  assert.equal(allScope.length, 4);
+});
+
+test('Home filter matchers handle genres objects, raw original_language, case insensitivity, and string runtimes', () => {
+  const rawTmdbMovie = {
+    mediaType: 'movie',
+    genres: [{ id: 18, name: 'Drama' }, { id: 53, name: 'Thriller' }],
+    original_language: 'FR',
+    runtime: '112',
+  };
+
+  assert.equal(matchesHomeGenreFilter(rawTmdbMovie, ['18'], []), true);
+  assert.equal(matchesHomeGenreFilter(rawTmdbMovie, [18], ['53']), false);
+  assert.equal(matchesHomeLanguageFilter(rawTmdbMovie, ['fr'], []), true);
+  assert.equal(matchesHomeLanguageFilter(rawTmdbMovie, [], ['FR']), false);
+  assert.equal(matchesHomeRuntimeFilter(rawTmdbMovie, '90', '120'), true);
+  assert.equal(matchesHomeRuntimeFilter(rawTmdbMovie, '', '100'), false);
+});
+
+test('resolveCredibleRatingScore and sortFilteredRailItems demote 1-vote 10.0 and unrated obscure titles below acclaimed hits', () => {
+  const obscureOneVote = {
+    mediaType: 'movie',
+    tmdbId: 848700,
+    title: 'Minotaur',
+    ratingValue: 10.0,
+    voteCount: 1,
+    year: '2026',
+  };
+  const parasite = {
+    mediaType: 'movie',
+    tmdbId: 496243,
+    title: 'Parasite',
+    ratingValue: 8.5,
+    voteCount: 18000,
+    year: '2019',
+  };
+  const unrated = {
+    mediaType: 'movie',
+    tmdbId: 999999,
+    title: 'Unrated Short',
+    ratingValue: 0,
+    voteCount: 0,
+    year: '2025',
+  };
+
+  assert.ok(resolveCredibleRatingScore(parasite) > resolveCredibleRatingScore(obscureOneVote));
+  assert.equal(resolveCredibleRatingScore(unrated), 0);
+
+  const sortedByRating = sortFilteredRailItems([obscureOneVote, unrated, parasite], 'rating');
+  assert.deepEqual(
+    sortedByRating.map((i) => i.title),
+    ['Parasite', 'Minotaur', 'Unrated Short'],
+  );
+
+  const sortedByYear = sortFilteredRailItems([parasite, obscureOneVote, unrated], 'year');
+  assert.deepEqual(
+    sortedByYear.map((i) => i.title),
+    ['Minotaur', 'Unrated Short', 'Parasite'],
+  );
+});
+
+test('selectFilteredHeroPool prevents Hero #1 from duplicating Watch Next #1 and ranks acclaimed titles first', () => {
+  const godfather = {
+    mediaType: 'movie',
+    tmdbId: 238,
+    title: 'The Godfather',
+    ratingValue: 8.7,
+    voteCount: 20000,
+    posterUrl: 'https://image.tmdb.org/t/p/w500/godfather.jpg',
+  };
+  const parasite = {
+    mediaType: 'movie',
+    tmdbId: 496243,
+    title: 'Parasite',
+    ratingValue: 8.5,
+    voteCount: 18000,
+    posterUrl: 'https://image.tmdb.org/t/p/w500/parasite.jpg',
+  };
+  const obscure = {
+    mediaType: 'movie',
+    tmdbId: 848700,
+    title: 'Pure Scum',
+    ratingValue: 10.0,
+    voteCount: 1,
+    posterUrl: 'https://image.tmdb.org/t/p/w500/scum.jpg',
+  };
+
+  const watchlistRows = [{ category: { id: 'watch_next' }, items: [godfather, obscure] }];
+  const awardRows = [{ category: { id: 'award_cannes' }, items: [parasite, obscure] }];
+
+  const hero = selectFilteredHeroPool(watchlistRows, awardRows, [], 12);
+  // Hero #1 must NOT duplicate Watch Next #1 (The Godfather)
+  assert.equal(hero[0].tmdbId, parasite.tmdbId);
+  assert.equal(hero[1].tmdbId, godfather.tmdbId);
+  assert.equal(hero[2].tmdbId, obscure.tmdbId);
+});
+
+test('buildAtmosphereGradientColors produces 5 smooth stops ending in cinema-black transparent', () => {
+  const { colors, locations } = buildAtmosphereGradientColors('#100c08');
+  assert.equal(colors.length, 5);
+  assert.equal(locations.length, 5);
+  assert.equal(colors[4], 'rgba(4, 3, 1, 0)');
+  assert.equal(locations[0], 0);
+  assert.equal(locations[4], 1);
 });

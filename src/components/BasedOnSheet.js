@@ -42,7 +42,10 @@ export function SourceCoverImage({ uri, style, fallbackStyle, iconSize = 16, ico
 
   return (
     <ExpoImage
-      source={{ uri }}
+      source={uri}
+      recyclingKey={uri}
+      cachePolicy="memory-disk"
+      allowDownscaling
       style={style}
       contentFit="cover"
       transition={150}

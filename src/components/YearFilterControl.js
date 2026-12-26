@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import {
@@ -22,7 +22,7 @@ import { scale } from '../utils/responsive';
  * - Sub-bound selector for BETWEEN (toggle which bound the ruler adjusts).
  * - 1-year precision haptic scrolling tape with decade labels.
  */
-export function YearFilterControl({ fromYear, toYear, onChange, colors, typography }) {
+export const YearFilterControl = memo(function YearFilterControl({ fromYear, toYear, onChange, colors, typography }) {
   const detectedMode = useMemo(() => getYearMode(fromYear, toYear), [fromYear, toYear]);
   const [explicitMode, setExplicitMode] = useState(null);
   const [activeBound, setActiveBound] = useState('low'); // 'low' or 'high' for BETWEEN
@@ -236,7 +236,7 @@ export function YearFilterControl({ fromYear, toYear, onChange, colors, typograp
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   root: {

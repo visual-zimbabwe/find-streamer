@@ -1,11 +1,43 @@
-import React, { useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../theme/ThemeProvider';
 
-export function MediaArtwork({
+const PREFETCH_TRACK_MAX = 400;
+const _prefetchedUris = new Set();
+const LOW_RES_TMDB_PLACEHOLDER_RE = /^https:\/\/image\.tmdb\.org\/t\/p\/w92\//;
+
+/**
+ * Prefetch one or more image URIs into expo-image's cache with bounded session
+ * deduplication so callers never spam native prefetch queues.
+ *
+ * Defaults to `'disk'` rather than `'memory-disk'`: on Android/Glide, memory
+ * prefetching decodes at `SIZE_ORIGINAL` which bloats the GPU texture cache
+ * and still misses Glide's view-sized memory cache key when the card mounts.
+ * Disk prefetching eliminates network latency with zero GPU texture bloat.
+ *
+ * @param {string | Array<string | null | undefined>} uris
+ * @param {'disk' | 'memory-disk' | 'memory'} [cachePolicy='disk']
+ */
+export function prefetchMediaArtwork(uris, cachePolicy = 'disk') {
+  const list = Array.isArray(uris) ? uris : [uris];
+  const pending = [];
+  for (const uri of list) {
+    if (!uri || typeof uri !== 'string' || _prefetchedUris.has(uri)) continue;
+    _prefetchedUris.add(uri);
+    pending.push(uri);
+    if (_prefetchedUris.size > PREFETCH_TRACK_MAX) {
+      const oldest = _prefetchedUris.values().next().value;
+      if (oldest !== undefined) _prefetchedUris.delete(oldest);
+    }
+  }
+  if (!pending.length) return Promise.resolve(false);
+  return Image.prefetch(pending, cachePolicy).catch(() => false);
+}
+
+export const MediaArtwork = memo(function MediaArtwork({
   uri,
   style,
   resizeMode = 'cover',
@@ -14,6 +46,7 @@ export function MediaArtwork({
   title,
   compactFallback = false,
   instant = false,
+  priority = 'normal',
   /**
    * Artwork to hold the frame while `uri` loads — normally a URL the app has
    * already decoded elsewhere. The detail hero prefers a clean textless still
@@ -50,19 +83,30 @@ export function MediaArtwork({
   }, [failedUri]);
 
   if (shouldLoadImage) {
+    // Skip uncached TMDB `w92` remote placeholders: on high-DPI phones (560dpi)
+    // they upscale 6x, look blurry, and double every card's Glide decode count.
+    // Real already-decoded placeholders (e.g. a tapped card's `w500` poster held
+    // while the Detail hero backdrop loads) are preserved.
+    const effectivePlaceholder =
+      placeholder &&
+      placeholder !== uri &&
+      !LOW_RES_TMDB_PLACEHOLDER_RE.test(placeholder)
+        ? placeholder
+        : undefined;
+    const fit =
+      resizeMode === 'stretch' ? 'fill' : resizeMode === 'center' ? 'none' : resizeMode;
+
     return (
       <Image
-        source={{ uri }}
-        style={style}
-        contentFit={
-          resizeMode === 'stretch' ? 'fill' : resizeMode === 'center' ? 'none' : resizeMode
-        }
-        placeholder={placeholder && placeholder !== uri ? { uri: placeholder } : undefined}
-        placeholderContentFit={
-          resizeMode === 'stretch' ? 'fill' : resizeMode === 'center' ? 'none' : resizeMode
-        }
-        transition={instant ? 0 : 250}
+        source={uri}
+        style={[{ backgroundColor: colors.surfaceContainerLow }, style]}
+        contentFit={fit}
+        placeholder={effectivePlaceholder}
+        placeholderContentFit={fit}
+        transition={instant ? 0 : 180}
         cachePolicy="memory-disk"
+        allowDownscaling
+        priority={priority}
         recyclingKey={uri}
         onError={() => setFailedUri(uri)}
         accessible={Boolean(accessibilityLabel)}
@@ -106,7 +150,7 @@ export function MediaArtwork({
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   fallback: {

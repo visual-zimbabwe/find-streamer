@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   View,
   Linking,
-  Image,
   Share,
   Platform,
 } from 'react-native';
@@ -29,7 +28,9 @@ import { trovaToast as toastiva } from '../lib/trovaToast';
 import { trovaAlert } from '../context/AlertContext';
 import { useTheme } from '../theme/ThemeProvider';
 import { usePosterTheme } from '../lib/usePosterTheme';
-import { MediaArtwork } from './MediaArtwork';
+import { MediaArtwork, prefetchMediaArtwork } from './MediaArtwork';
+import { tmdbLogoUrl, tmdbPosterUrl } from '../lib/tmdbImages';
+import { buildCinemaScrim, SELECTION_GRADIENT } from '../theme/gradients';
 import { ShareCard, CARD_FORMATS } from './ShareCard';
 import { ShareOptionsSheetContent } from './ShareOptionsSheet';
 import { TrailerModal } from './TrailerModal';
@@ -186,10 +187,13 @@ function AwardLogoImage({ uri, label, style, fallbackStyle, iconColor }) {
 
   return (
     <ExpoImage
-      source={{ uri }}
+      source={uri}
       style={style}
       contentFit="contain"
       transition={150}
+      cachePolicy="memory-disk"
+      allowDownscaling
+      recyclingKey={uri}
       onError={() => setFailed(true)}
       accessibilityLabel={`${label} logo`}
     />
@@ -228,10 +232,13 @@ function CompanyLogoImage({ uri, name, iconColor }) {
   return (
     <View style={styles.productionLogoPlate}>
       <ExpoImage
-        source={{ uri }}
+        source={uri}
         style={styles.productionLogo}
         contentFit="contain"
         transition={150}
+        cachePolicy="memory-disk"
+        allowDownscaling
+        recyclingKey={uri}
         onError={() => setFailed(true)}
         accessibilityLabel={`${name} logo`}
       />
@@ -635,7 +642,7 @@ export function ResultView({
       height = maxHeight;
       width = maxWidth;
     }
-    return { url: logo.url, width, height };
+    return { url: tmdbLogoUrl(logo.url, 'hero') || logo.url, width, height };
   }, [result?.titleLogo]);
 
   // Text-title size, tiered by length. `numberOfLines={3}` caps a title at three
@@ -1200,11 +1207,10 @@ export function ResultView({
   }, [meshShift, reduceMotion, isFocused]);
 
   useEffect(() => {
-    const heroUri = result?.heroBackdropUrl || result?.backdropUrl || result?.posterUrl;
-    if (heroUri) {
-      Image.prefetch(heroUri).catch(() => {});
-    }
-  }, [result?.heroBackdropUrl, result?.backdropUrl, result?.posterUrl]);
+    const heroBackdrop = result?.heroBackdropUrl || result?.backdropUrl;
+    const heroUri = heroBackdrop || tmdbPosterUrl(result?.posterUrl, 'hero');
+    prefetchMediaArtwork([heroUri, heroLogo?.url]);
+  }, [result?.heroBackdropUrl, result?.backdropUrl, result?.posterUrl, heroLogo?.url]);
 
   /**
    * The card reports when its images have settled. Capture used to fire on a
@@ -1503,7 +1509,7 @@ export function ResultView({
   // poster (which always carries the title) is the hero — in which case we suppress
   // our own title overlay below to avoid double-titling.
   const heroBackdrop = result.heroBackdropUrl || result.backdropUrl;
-  const heroArtUri = heroBackdrop || result.posterUrl;
+  const heroArtUri = heroBackdrop || tmdbPosterUrl(result.posterUrl, 'hero');
   const usingPoster = !heroBackdrop && !!result.posterUrl;
   // No pull-to-zoom leg: the old `-HERO_HEIGHT` stop (translate down, scale to
   // 2.0) was unreachable here. Android's ScrollView clamps `getScrollY()` at 0 —
@@ -1683,27 +1689,23 @@ export function ResultView({
               uri={heroArtUri}
               style={[styles.backdrop, StyleSheet.absoluteFill]}
               resizeMode={heroBackdrop ? 'cover' : 'contain'}
-              // The row the user tapped already decoded this artwork, so it
-              // holds the frame while the chosen clean still loads instead of
-              // leaving the hero black behind a fully composed page.
-              placeholder={result.backdropUrl || result.posterUrl || null}
+              priority="high"
+              // The row the user tapped already decoded `result.posterUrl`, so
+              // it holds the frame immediately while the clean hero still loads
+              // instead of requesting a second uncached backdrop as placeholder.
+              placeholder={result.posterUrl || null}
               accessibilityLabel={`${result.title} artwork`}
               title={result.title}
             />
           </Animated.View>
-          {/* Gradient scrim — fades smoothly so the image doesn't look cut in two */}
+          {/* Smooth 4-stop top scrim for crisp floating controls over bright stills */}
           <LinearGradient
-            colors={['rgba(0,0,0,0.25)', 'transparent']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
+            {...buildCinemaScrim(colors.background, { direction: 'top', strength: 'hero' })}
             style={[StyleSheet.absoluteFill, styles.scrimTop]}
           />
-          {/* Strong bottom gradient to completely obscure the poster's native text and hard lines */}
+          {/* Smooth 5-stop cubic-eased bottom scrim — zero banding, superior text contrast */}
           <LinearGradient
-            colors={['transparent', colors.background + 'B3', colors.background]}
-            locations={[0, 0.4, 0.8]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
+            {...buildCinemaScrim(colors.background, { direction: 'bottom', strength: 'hero' })}
             style={styles.scrimBottom}
           />
 
@@ -1755,7 +1757,7 @@ export function ResultView({
                     text → logo art rather than text → nothing → logo art. */}
                 {heroLogo && !logoFailed ? (
                   <ExpoImage
-                    source={{ uri: heroLogo.url }}
+                    source={heroLogo.url}
                     style={[
                       styles.titleLogo,
                       { width: heroLogo.width, height: heroLogo.height },
@@ -1764,6 +1766,10 @@ export function ResultView({
                     contentFit="contain"
                     contentPosition="left"
                     transition={180}
+                    cachePolicy="memory-disk"
+                    allowDownscaling
+                    priority="high"
+                    recyclingKey={heroLogo.url}
                     onLoad={() => setLogoReady(true)}
                     onError={() => setLogoFailed(true)}
                     accessible={logoReady}
@@ -2058,7 +2064,17 @@ export function ResultView({
                       {tab.label}
                     </Text>
                     {isActive ? (
-                      <View style={[styles.tabUnderline, { backgroundColor: GOLD_ACCENT }]} />
+                      <LinearGradient
+                        colors={
+                          colors.selectionGradient?.colors || SELECTION_GRADIENT.colors
+                        }
+                        locations={
+                          colors.selectionGradient?.locations || SELECTION_GRADIENT.locations
+                        }
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 0 }}
+                        style={styles.tabUnderline}
+                      />
                     ) : null}
                   </TouchableOpacity>
                 );

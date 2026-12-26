@@ -1,12 +1,19 @@
 import React, { memo } from 'react';
 import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
-import { GOLD_ACCENT } from '../theme/programme';
 import { fonts, goldScale } from '../theme/tokens';
+
+const TAB_UNDERLINE_GRADIENT = [
+  'rgba(212, 168, 83, 0.20)',
+  '#F2CF83',
+  '#D4A853',
+  'rgba(212, 168, 83, 0.20)',
+];
 
 const NAV_SETS = {
   home: [
@@ -154,11 +161,11 @@ const ProgrammeNav = memo(function ProgrammeNav({
                   {item.label}
                 </Text>
                 {selected ? (
-                  <View
-                    style={[
-                      styles.programmeTabUnderline,
-                      { backgroundColor: GOLD_ACCENT },
-                    ]}
+                  <LinearGradient
+                    colors={TAB_UNDERLINE_GRADIENT}
+                    start={{ x: 0, y: 0.5 }}
+                    end={{ x: 1, y: 0.5 }}
+                    style={styles.programmeTabUnderline}
                   />
                 ) : (
                   <View style={styles.programmeTabUnderlineSpacer} />
@@ -300,7 +307,7 @@ const styles = StyleSheet.create({
     fontSize: scale(11),
   },
   programmeTabTextLight: {
-    color: 'rgba(254, 251, 246, 0.72)',
+    color: 'rgba(254, 251, 246, 0.80)',
   },
   programmeTabTextSelectedLight: {
     color: goldScale[1],

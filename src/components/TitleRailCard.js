@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { MediaArtwork } from './MediaArtwork';
 import { scale } from '../utils/responsive';
@@ -16,7 +16,7 @@ import { scale } from '../utils/responsive';
  * `via` is the attribution line: which person connects this title to the one
  * being viewed. Only the cast-and-crew rail passes it.
  */
-export function TitleRailCard({ item, colors, typography, radii, onPress }) {
+export const TitleRailCard = memo(function TitleRailCard({ item, colors, typography, radii, onPress }) {
   const score = typeof item.ratingValue === 'number' && item.ratingValue > 0
     ? item.ratingValue.toFixed(1)
     : null;
@@ -87,7 +87,7 @@ export function TitleRailCard({ item, colors, typography, radii, onPress }) {
       ) : null}
     </TouchableOpacity>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: {
