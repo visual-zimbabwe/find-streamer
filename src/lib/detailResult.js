@@ -25,6 +25,8 @@ const CARRIED_FROM_MATCH = [
   'backdropUrl',
   'ratingValue',
   'releaseDate',
+  'originalLanguageCode',
+  'genreIds',
 ];
 
 /**
@@ -52,6 +54,18 @@ export function seedDetailResult(query, match) {
     if (match?.[key] !== undefined) carried[key] = match[key];
   });
 
+  const seededGenres =
+    typeof match?.genres === 'string' && match.genres.trim() && match.genres !== 'N/A'
+      ? match.genres
+      : 'N/A';
+  const seededRuntime =
+    typeof match?.runtimeMinutes === 'number' && match.runtimeMinutes > 0
+      ? match.runtimeMinutes
+      : null;
+  const seededImdbId = typeof match?.imdbId === 'string' && match.imdbId.trim() ? match.imdbId : null;
+  const seededOmdbRatings =
+    match?.omdbRatings && typeof match.omdbRatings === 'object' ? match.omdbRatings : null;
+
   return {
     query,
     ...carried,
@@ -60,10 +74,10 @@ export function seedDetailResult(query, match) {
     isSeed: true,
 
     // ── getTitleMetadata ──
-    genres: 'N/A',
+    genres: seededGenres,
     rating: seedRating(match?.ratingValue),
-    runtimeMinutes: null,
-    imdbId: null,
+    runtimeMinutes: seededRuntime,
+    imdbId: seededImdbId,
     collectionSeed: null,
     numberOfSeasons: null,
     numberOfEpisodes: null,
@@ -100,7 +114,7 @@ export function seedDetailResult(query, match) {
     providerAvailabilityConfidence: 'show',
 
     isAdaptation: false,
-    omdbRatings: null,
+    omdbRatings: seededOmdbRatings,
   };
 }
 

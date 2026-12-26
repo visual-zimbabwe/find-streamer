@@ -25,6 +25,7 @@
 
 import React, {
   createContext,
+  memo,
   useCallback,
   useContext,
   useEffect,
@@ -42,17 +43,23 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
   PanResponder,
   useWindowDimensions,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
-import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
-import { GlassIconButton } from './GlassIconButton';
+import { GOLD_ACCENT } from '../theme/programme';
+import {
+  EXCLUDE_GRADIENT,
+  SELECTION_GRADIENT,
+  SELECTION_SUBTLE_GRADIENT,
+} from '../theme/gradients';
 
 const SIZE_HEIGHT_RATIO = {
   compact: 0.42,
@@ -72,6 +79,208 @@ const EXIT_MS = 300;
 const STACK_MS = 280;
 
 const EASE_OUT = Easing.out(Easing.cubic);
+
+/**
+ * Compute extra bottom inset needed for the soft keyboard without double-counting
+ * when Android's `windowSoftInputMode="adjustResize"` has already shrunk `windowHeight`.
+ */
+export function computeEffectiveKeyboardInset(
+  baseWindowHeight,
+  currentWindowHeight,
+  keyboardHeight,
+) {
+  const kh = Math.max(0, Math.round(Number(keyboardHeight) || 0));
+  if (kh === 0) return 0;
+  const baseH = Number(baseWindowHeight) || 0;
+  const curH = Number(currentWindowHeight) || 0;
+  if (baseH <= 0 || curH <= 0) return kh;
+  const windowShrunkBy = Math.max(0, Math.round(baseH - curH));
+  return Math.max(0, kh - windowShrunkBy);
+}
+
+/**
+ * Shared selection gradient palettes for all Trova bottom sheets.
+ * Tuned to Trova's warm gold brand scale with WCAG-compliant text contrast.
+ */
+export const SHEET_GRADIENTS = {
+  selectedRow: {
+    colors: SELECTION_SUBTLE_GRADIENT.colors,
+    locations: SELECTION_SUBTLE_GRADIENT.locations,
+    start: SELECTION_SUBTLE_GRADIENT.start,
+    end: SELECTION_SUBTLE_GRADIENT.end,
+    textColor: '#F8DE95',
+    iconColor: '#E6C16E',
+  },
+  excludedRow: {
+    colors: EXCLUDE_GRADIENT.colors,
+    locations: EXCLUDE_GRADIENT.locations,
+    start: EXCLUDE_GRADIENT.start,
+    end: EXCLUDE_GRADIENT.end,
+    textColor: EXCLUDE_GRADIENT.textColor,
+    iconColor: '#FF8A8A',
+  },
+  selectedPill: {
+    colors: SELECTION_GRADIENT.colors,
+    locations: SELECTION_GRADIENT.locations,
+    start: SELECTION_GRADIENT.start,
+    end: SELECTION_GRADIENT.end,
+    textColor: SELECTION_GRADIENT.textColor,
+    iconColor: SELECTION_GRADIENT.textColor,
+  },
+  activeHubRow: {
+    colors: SELECTION_SUBTLE_GRADIENT.colors,
+    locations: SELECTION_SUBTLE_GRADIENT.locations,
+    start: SELECTION_SUBTLE_GRADIENT.start,
+    end: SELECTION_SUBTLE_GRADIENT.end,
+    textColor: '#F8DE95',
+    iconColor: '#E6C16E',
+  },
+};
+
+/**
+ * Lightweight gradient background for active/selected sheet rows & pills.
+ * Only mount when active so idle rows incur zero gradient draw cost.
+ *
+ * When rendered with `children`, wraps children directly inside `LinearGradient`
+ * (physically guaranteeing foreground content draws above the gradient on Android Fabric).
+ * When rendered as an absolute-fill sibling, sets `zIndex: -1` so Android Fabric
+ * always sorts it behind foreground siblings even when conditionally mounted.
+ */
+export const SheetSelectionSurface = memo(function SheetSelectionSurface({
+  variant = 'selectedRow',
+  colors: customColors,
+  locations: customLocations,
+  start,
+  end,
+  borderRadius = 12,
+  style,
+  children,
+}) {
+  const preset = SHEET_GRADIENTS[variant] || SHEET_GRADIENTS.selectedRow;
+  if (children !== undefined) {
+    return (
+      <LinearGradient
+        colors={customColors || preset.colors}
+        locations={customLocations || preset.locations}
+        start={start || preset.start}
+        end={end || preset.end}
+        style={[{ borderRadius }, style]}
+      >
+        {children}
+      </LinearGradient>
+    );
+  }
+  return (
+    <LinearGradient
+      colors={customColors || preset.colors}
+      locations={customLocations || preset.locations}
+      start={start || preset.start}
+      end={end || preset.end}
+      style={[StyleSheet.absoluteFill, { borderRadius, zIndex: -1 }, style]}
+      pointerEvents="none"
+    />
+  );
+});
+
+/**
+ * High-contrast, Android-safe TextInput bar for all bottom sheets.
+ * Guarantees zero vertical clipping, crisp warm-white text, visible cursor,
+ * clear (x) button, and focus-ring feedback.
+ */
+export const SheetSearchInput = memo(function SheetSearchInput({
+  value,
+  onChangeText,
+  placeholder,
+  accessibilityLabel,
+  clearAccessibilityLabel = 'Clear input',
+  icon = 'search-outline',
+  returnKeyType = 'search',
+  onSubmitEditing,
+  onFocus,
+  onBlur,
+  autoFocus = false,
+  autoCapitalize = 'none',
+  keyboardType,
+  maxLength,
+  inputRef,
+  rightAction,
+  style,
+}) {
+  const [focused, setFocused] = useState(false);
+
+  const handleFocus = useCallback(
+    (e) => {
+      setFocused(true);
+      onFocus?.(e);
+    },
+    [onFocus],
+  );
+
+  const handleBlur = useCallback(
+    (e) => {
+      setFocused(false);
+      onBlur?.(e);
+    },
+    [onBlur],
+  );
+
+  const handleClear = useCallback(() => {
+    onChangeText?.('');
+  }, [onChangeText]);
+
+  return (
+    <View
+      style={[
+        sheetStyles.searchBox,
+        focused && sheetStyles.searchBoxFocused,
+        style,
+      ]}
+    >
+      {icon ? (
+        <Ionicons
+          name={icon}
+          size={18}
+          color={focused ? GOLD_ACCENT : '#B5AEA2'}
+          style={sheetStyles.searchIcon}
+        />
+      ) : null}
+      <TextInput
+        ref={inputRef}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor="#9E988E"
+        selectionColor={GOLD_ACCENT}
+        cursorColor={GOLD_ACCENT}
+        underlineColorAndroid="transparent"
+        textAlignVertical="center"
+        autoCorrect={false}
+        autoCapitalize={autoCapitalize}
+        autoFocus={autoFocus}
+        returnKeyType={returnKeyType}
+        keyboardType={keyboardType}
+        maxLength={maxLength}
+        onSubmitEditing={onSubmitEditing}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        style={sheetStyles.searchInput}
+        accessibilityLabel={accessibilityLabel || placeholder}
+      />
+      {Boolean(value) && String(value).length > 0 ? (
+        <TouchableOpacity
+          onPress={handleClear}
+          accessibilityRole="button"
+          accessibilityLabel={clearAccessibilityLabel}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          style={sheetStyles.searchClearBtn}
+        >
+          <Ionicons name="close-circle" size={19} color="#C7C1B6" />
+        </TouchableOpacity>
+      ) : null}
+      {rightAction}
+    </View>
+  );
+});
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 const BottomSheetCtx = createContext(undefined);
@@ -207,9 +416,16 @@ export function BottomSheetProvider({ children }) {
 }
 
 // ─── Individual Sheet ─────────────────────────────────────────────────────────
-function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, registerDismissHandler }) {
+const Sheet = memo(function Sheet({
+  sheet,
+  index,
+  totalSheets,
+  backdropOpacity,
+  onDismiss,
+  registerDismissHandler,
+}) {
   const { theme } = useTheme();
-  const { colors, typography, radii } = theme;
+  const { colors, typography } = theme;
   const { height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const effectiveBottomInset = Math.max(
@@ -218,7 +434,29 @@ function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, register
   );
 
   const [keyboardHeight, setKeyboardHeight] = useState(0);
-  const animatedKeyboardHeight = useRef(new Animated.Value(0)).current;
+  const baseWindowHeightRef = useRef(windowHeight);
+  const animatedKeyboardInset = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (keyboardHeight === 0 && windowHeight > 0) {
+      baseWindowHeightRef.current = windowHeight;
+    }
+  }, [keyboardHeight, windowHeight]);
+
+  const effectiveKeyboardInset = computeEffectiveKeyboardInset(
+    baseWindowHeightRef.current,
+    windowHeight,
+    keyboardHeight,
+  );
+
+  useEffect(() => {
+    Animated.timing(animatedKeyboardInset, {
+      toValue: effectiveKeyboardInset,
+      duration: effectiveKeyboardInset > 0 ? 180 : 160,
+      easing: EASE_OUT,
+      useNativeDriver: false,
+    }).start();
+  }, [effectiveKeyboardInset, animatedKeyboardInset]);
 
   useEffect(() => {
     const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
@@ -227,22 +465,10 @@ function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, register
     const onShow = (e) => {
       const kh = Math.round(e?.endCoordinates?.height || 0);
       setKeyboardHeight(kh);
-      Animated.timing(animatedKeyboardHeight, {
-        toValue: kh,
-        duration: Platform.OS === 'ios' ? (e?.duration || 250) : 200,
-        easing: EASE_OUT,
-        useNativeDriver: false,
-      }).start();
     };
 
-    const onHide = (e) => {
+    const onHide = () => {
       setKeyboardHeight(0);
-      Animated.timing(animatedKeyboardHeight, {
-        toValue: 0,
-        duration: Platform.OS === 'ios' ? (e?.duration || 200) : 180,
-        easing: EASE_OUT,
-        useNativeDriver: false,
-      }).start();
     };
 
     const subShow = Keyboard.addListener(showEvent, onShow);
@@ -252,7 +478,7 @@ function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, register
       subShow.remove();
       subHide.remove();
     };
-  }, [animatedKeyboardHeight]);
+  }, []);
 
   const translateY = useRef(new Animated.Value(windowHeight)).current;
   const opacityAnim = useRef(new Animated.Value(0)).current;
@@ -477,7 +703,7 @@ function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, register
           backgroundColor: sheetSurface,
           borderTopLeftRadius: scale(28),
           borderTopRightRadius: scale(28),
-          borderTopColor: 'rgba(255, 255, 255, 0.08)',
+          borderTopColor: 'rgba(212, 168, 83, 0.22)',
         },
       ]}
       {...pan.panHandlers}
@@ -591,10 +817,13 @@ function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, register
           {
             paddingHorizontal: H_PAD,
             paddingBottom: isScrollable
-              ? animatedKeyboardHeight
-              : animatedKeyboardHeight.interpolate({
+              ? animatedKeyboardInset
+              : animatedKeyboardInset.interpolate({
                   inputRange: [0, 1000],
-                  outputRange: [effectiveBottomInset + CONTENT_BOTTOM_GAP, 1000 + scale(16)],
+                  outputRange: [
+                    isKeyboardVisible ? scale(12) : effectiveBottomInset + CONTENT_BOTTOM_GAP,
+                    1000 + scale(12),
+                  ],
                 }),
           },
         ]}
@@ -639,7 +868,7 @@ function Sheet({ sheet, index, totalSheets, backdropOpacity, onDismiss, register
       </Animated.View>
     </Animated.View>
   );
-}
+});
 
 // ─── Portal (renders all sheets + shared backdrop) ────────────────────────────
 export function BottomSheetPortal() {
@@ -717,11 +946,42 @@ const sheetStyles = StyleSheet.create({
     bottom: 0,
     borderTopWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -8 },
-    shadowOpacity: 0.35,
-    shadowRadius: 22,
-    elevation: 24,
+    elevation: Platform.OS === 'android' ? 6 : 0,
+  },
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#14110C',
+    borderWidth: 1,
+    borderColor: 'rgba(212, 168, 83, 0.24)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    minHeight: 48,
+    gap: 10,
+  },
+  searchBoxFocused: {
+    backgroundColor: '#18140E',
+    borderColor: GOLD_ACCENT,
+  },
+  searchIcon: {
+    flexShrink: 0,
+  },
+  searchInput: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 44,
+    paddingVertical: Platform.OS === 'android' ? 6 : 8,
+    paddingHorizontal: 0,
+    fontSize: 16,
+    lineHeight: 22,
+    color: '#FEFBF6',
+    fontWeight: '500',
+    includeFontPadding: false,
+  },
+  searchClearBtn: {
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   handleRow: {
     alignItems: 'center',

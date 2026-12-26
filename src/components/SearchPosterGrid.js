@@ -43,7 +43,7 @@ export function SearchPosterGrid({ items, colors, typography, radii, onSelect })
           showTitle={true}
           showMediaType={false}
           yearBadge={null}
-          posterSize="w342"
+          posterSize="w500"
           style={styles.cell}
           posterStyle={styles.cellPoster}
           onPress={() => onSelect && onSelect(item)}

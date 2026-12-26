@@ -101,3 +101,26 @@ test('the open guard and the resolve deadline are ordered sanely', () => {
   assert.ok(DETAIL_RESOLVE_DEADLINE_MS > OPEN_DETAIL_DEBOUNCE_MS);
   assert.ok(DETAIL_RESOLVE_DEADLINE_MS <= 30000);
 });
+
+test('seedDetailResult carries already-known metadata from enriched/watchlist rows without faking availability', () => {
+  const enrichedRow = {
+    ...ROW,
+    imdbId: 'tt1856101',
+    genres: 'Drama, Science Fiction',
+    runtimeMinutes: 164,
+    omdbRatings: { imdbRating: '8.0/10', rottenTomatoes: '88%', metascore: '81' },
+    originalLanguageCode: 'en',
+    genreIds: [18, 878],
+  };
+
+  const seed = seedDetailResult('blade runner', enrichedRow);
+  assert.equal(seed.isSeed, true);
+  assert.equal(seed.imdbId, 'tt1856101');
+  assert.equal(seed.genres, 'Drama, Science Fiction');
+  assert.equal(seed.runtimeMinutes, 164);
+  assert.deepEqual(seed.omdbRatings, enrichedRow.omdbRatings);
+  assert.equal(seed.originalLanguageCode, 'en');
+  assert.deepEqual(seed.genreIds, [18, 878]);
+  // Availability still stays null until real watch/providers resolve.
+  assert.equal(seed.rows, null);
+});

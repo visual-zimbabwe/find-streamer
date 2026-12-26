@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   Keyboard,
@@ -23,17 +23,23 @@ import {
 import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
 import { scale } from '../utils/responsive';
 import { MediaListRow } from './MediaListRow';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+  computeEffectiveKeyboardInset,
+} from './StackBottomSheet';
 
 const SHEET_HEADER_HEIGHT = 52;
 
-function FilterChip({ label, active, onPress, colors, typography, radii }) {
+const FilterChip = memo(function FilterChip({ label, active, onPress, colors, typography, radii }) {
   return (
     <TouchableOpacity
       style={[
         styles.chip,
         {
-          backgroundColor: active ? GOLD_ACCENT + '18' : colors.surfaceContainerHigh,
-          borderColor: active ? GOLD_ACCENT : GOLD_DIM,
+          backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
+          borderColor: active ? 'transparent' : GOLD_DIM,
           borderRadius: radii.full,
         },
       ]}
@@ -42,12 +48,13 @@ function FilterChip({ label, active, onPress, colors, typography, radii }) {
       accessibilityState={{ selected: active }}
       accessibilityLabel={label}
     >
+      {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
       <Text
         style={[
           {
-            color: active ? GOLD_ACCENT : colors.onSurface,
+            color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
             ...typography.labelSm,
-            fontWeight: '700',
+            fontWeight: active ? '800' : '700',
           },
         ]}
       >
@@ -55,7 +62,7 @@ function FilterChip({ label, active, onPress, colors, typography, radii }) {
       </Text>
     </TouchableOpacity>
   );
-}
+});
 
 export function CollectionFindSheet({
   visible,
@@ -83,10 +90,22 @@ export function CollectionFindSheet({
   const minInputRef = useRef(null);
   const maxInputRef = useRef(null);
   const scrollTimerRef = useRef(null);
+  const baseWindowHeightRef = useRef(windowHeight);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
-  const [yearFieldFocused, setYearFieldFocused] = useState(false);
   const [showCustomDecade, setShowCustomDecade] = useState(
     customDecadeRange?.min != null || customDecadeRange?.max != null,
+  );
+
+  useEffect(() => {
+    if (keyboardHeight === 0 && windowHeight > 0) {
+      baseWindowHeightRef.current = windowHeight;
+    }
+  }, [keyboardHeight, windowHeight]);
+
+  const effectiveKeyboardInset = computeEffectiveKeyboardInset(
+    baseWindowHeightRef.current,
+    windowHeight,
+    keyboardHeight,
   );
 
   const sheetMaxHeight = Math.round(windowHeight * 0.88);
@@ -95,7 +114,6 @@ export function CollectionFindSheet({
   useEffect(() => {
     if (!visible) {
       setKeyboardHeight(0);
-      setYearFieldFocused(false);
       return undefined;
     }
 
@@ -108,7 +126,6 @@ export function CollectionFindSheet({
     });
     const hideSub = Keyboard.addListener('keyboardDidHide', () => {
       setKeyboardHeight(0);
-      setYearFieldFocused(false);
     });
 
     return () => {
@@ -160,7 +177,6 @@ export function CollectionFindSheet({
   }, []);
 
   const handleYearFocus = useCallback(() => {
-    setYearFieldFocused(true);
     scrollToCustomDecade();
   }, [scrollToCustomDecade]);
 
@@ -260,51 +276,19 @@ export function CollectionFindSheet({
               showsVerticalScrollIndicator={false}
               contentContainerStyle={[
                 styles.sheetBody,
-                yearFieldFocused && keyboardHeight > 0
-                  ? { paddingBottom: keyboardHeight + 16 }
+                effectiveKeyboardInset > 0
+                  ? { paddingBottom: effectiveKeyboardInset + 20 }
                   : null,
               ]}
             >
               <View ref={scrollContentRef} collapsable={false}>
-                <View
-                  style={[
-                    styles.searchBox,
-                    {
-                      backgroundColor: colors.surfaceContainerHigh,
-                      borderColor: GOLD_DIM,
-                      borderRadius: radii.md,
-                    },
-                  ]}
-                >
-                  <Ionicons
-                    name="search-outline"
-                    size={16}
-                    color={GOLD_ACCENT}
-                    style={styles.searchIcon}
-                  />
-                  <TextInput
-                    style={[{ flex: 1, color: colors.onSurface, ...typography.bodyMd }]}
-                    placeholder="Search franchises…"
-                    placeholderTextColor={colors.onSurfaceVariant}
-                    value={searchQuery}
-                    onChangeText={onSearchQueryChange}
-                    autoCorrect={false}
-                    accessibilityLabel="Search franchise collections"
-                  />
-                  {searchQuery.length > 0 && (
-                    <TouchableOpacity
-                      onPress={() => onSearchQueryChange('')}
-                      accessibilityRole="button"
-                      accessibilityLabel="Clear franchise search"
-                    >
-                      <Ionicons
-                        name="close-circle-outline"
-                        size={16}
-                        color={colors.onSurfaceVariant}
-                      />
-                    </TouchableOpacity>
-                  )}
-                </View>
+                <SheetSearchInput
+                  value={searchQuery}
+                  onChangeText={onSearchQueryChange}
+                  placeholder="Search franchises…"
+                  accessibilityLabel="Search franchise collections"
+                  clearAccessibilityLabel="Clear franchise search"
+                />
 
                 <View style={styles.filterSection}>
                   <View style={styles.filterHeaderRow}>
@@ -381,13 +365,15 @@ export function CollectionFindSheet({
                           style={[
                             styles.yearInput,
                             {
-                              color: colors.onSurface,
-                              borderColor: GOLD_DIM,
                               borderRadius: radii.md,
                             },
                           ]}
                           placeholder="From"
-                          placeholderTextColor={colors.onSurfaceVariant}
+                          placeholderTextColor="#9E988E"
+                          selectionColor={GOLD_ACCENT}
+                          cursorColor={GOLD_ACCENT}
+                          underlineColorAndroid="transparent"
+                          textAlignVertical="center"
                           keyboardType="number-pad"
                           maxLength={4}
                           value={
@@ -405,13 +391,15 @@ export function CollectionFindSheet({
                           style={[
                             styles.yearInput,
                             {
-                              color: colors.onSurface,
-                              borderColor: GOLD_DIM,
                               borderRadius: radii.md,
                             },
                           ]}
                           placeholder="To"
-                          placeholderTextColor={colors.onSurfaceVariant}
+                          placeholderTextColor="#9E988E"
+                          selectionColor={GOLD_ACCENT}
+                          cursorColor={GOLD_ACCENT}
+                          underlineColorAndroid="transparent"
+                          textAlignVertical="center"
                           keyboardType="number-pad"
                           maxLength={4}
                           value={
@@ -552,6 +540,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 12,
     paddingVertical: 8,
+    overflow: 'hidden',
   },
   customRangeRow: {
     flexDirection: 'row',
@@ -560,9 +549,17 @@ const styles = StyleSheet.create({
   },
   yearInput: {
     flex: 1,
-    borderWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    minHeight: 46,
+    backgroundColor: '#14110C',
+    borderWidth: 1,
+    borderColor: 'rgba(212, 168, 83, 0.28)',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    fontSize: 16,
+    lineHeight: 22,
+    color: '#FEFBF6',
+    fontWeight: '600',
+    includeFontPadding: false,
   },
   validationBanner: {
     flexDirection: 'row',

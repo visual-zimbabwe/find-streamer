@@ -7,7 +7,6 @@ import {
   StyleSheet,
   Image,
   ActivityIndicator,
-  TextInput,
   Keyboard,
   useWindowDimensions,
 } from 'react-native';
@@ -15,6 +14,11 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { ShareCard, CARD_FORMATS } from './ShareCard';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+} from './StackBottomSheet';
 import {
   SERVICE_COLORS,
   SERVICE_ICONS,
@@ -227,7 +231,7 @@ export function ShareOptionsSheetContent({ result, cardColors, onShare, onDraftC
         style={styles.body}
         contentContainerStyle={[
           styles.bodyContent,
-          isTyping && { paddingBottom: keyboardHeight },
+          isTyping && { paddingBottom: 24 },
         ]}
         nestedScrollEnabled
         keyboardShouldPersistTaps="handled"
@@ -280,23 +284,25 @@ export function ShareOptionsSheetContent({ result, cardColors, onShare, onDraftC
                 style={[
                   styles.segment,
                   { borderRadius: radii.md },
-                  isActive && { backgroundColor: colors.primary + '26' },
                 ]}
                 activeOpacity={0.8}
                 accessibilityRole="button"
                 accessibilityState={{ selected: isActive }}
                 accessibilityLabel={`${option.label} format`}
               >
+                {isActive ? <SheetSelectionSurface variant="selectedPill" borderRadius={radii.md} /> : null}
                 <Ionicons
                   name={option.key === 'story' ? 'phone-portrait-outline' : 'albums-outline'}
                   size={15}
-                  color={isActive ? colors.primary : colors.onSurfaceVariant}
+                  color={isActive ? SHEET_GRADIENTS.selectedPill.iconColor : colors.onSurfaceVariant}
                 />
                 <Text
                   style={[
                     styles.segmentText,
                     {
-                      color: isActive ? colors.primary : colors.onSurfaceVariant,
+                      color: isActive
+                        ? SHEET_GRADIENTS.selectedPill.textColor
+                        : colors.onSurfaceVariant,
                       ...typography.labelSm,
                     },
                   ]}
@@ -357,36 +363,15 @@ export function ShareOptionsSheetContent({ result, cardColors, onShare, onDraftC
                 onLayout={(e) => {
                   searchAnchorRef.current = e.nativeEvent.layout.y;
                 }}
-                style={[
-                  styles.searchBox,
-                  {
-                    backgroundColor: colors.surfaceContainerHigh,
-                    borderColor: colors.outlineVariant + '35',
-                    borderRadius: radii.lg,
-                  },
-                ]}
+                style={styles.searchWrap}
               >
-                <Ionicons name="search-outline" size={17} color={colors.onSurfaceVariant} />
-                <TextInput
+                <SheetSearchInput
                   value={countryQuery}
                   onChangeText={setCountryQuery}
                   placeholder="Search countries"
-                  placeholderTextColor={colors.onSurfaceVariant}
-                  style={[styles.searchInput, { color: colors.onSurface, ...typography.bodyMd }]}
-                  autoCorrect={false}
-                  autoCapitalize="none"
                   accessibilityLabel="Search countries"
+                  clearAccessibilityLabel="Clear country search"
                 />
-                {countryQuery.length > 0 && (
-                  <TouchableOpacity
-                    onPress={() => setCountryQuery('')}
-                    accessibilityRole="button"
-                    accessibilityLabel="Clear country search"
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  >
-                    <Ionicons name="close-circle" size={17} color={colors.onSurfaceVariant} />
-                  </TouchableOpacity>
-                )}
               </View>
             )}
 
@@ -585,7 +570,6 @@ export function ShareOptionsSheetContent({ result, cardColors, onShare, onDraftC
         style={[
           styles.shareBtn,
           {
-            backgroundColor: colors.primary,
             borderRadius: radii.lg,
             opacity: isSharing || blockedByEmptySelection ? 0.55 : 1,
           },
@@ -597,12 +581,22 @@ export function ShareOptionsSheetContent({ result, cardColors, onShare, onDraftC
         accessibilityState={{ disabled: isSharing || blockedByEmptySelection, busy: isSharing }}
         accessibilityLabel={isSharing ? 'Preparing card' : 'Generate and share card'}
       >
+        <SheetSelectionSurface variant="selectedPill" borderRadius={radii.lg} />
         {isSharing ? (
-          <ActivityIndicator size="small" color={colors.onPrimary} />
+          <ActivityIndicator size="small" color={SHEET_GRADIENTS.selectedPill.iconColor} />
         ) : (
-          <Ionicons name="share-social-outline" size={18} color={colors.onPrimary} />
+          <Ionicons
+            name="share-social-outline"
+            size={18}
+            color={SHEET_GRADIENTS.selectedPill.iconColor}
+          />
         )}
-        <Text style={[styles.shareBtnText, { color: colors.onPrimary, ...typography.labelSm }]}>
+        <Text
+          style={[
+            styles.shareBtnText,
+            { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelSm },
+          ]}
+        >
           {isSharing ? 'PREPARING…' : 'GENERATE & SHARE'}
         </Text>
       </TouchableOpacity>
@@ -643,6 +637,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 9,
+    overflow: 'hidden',
   },
   segmentText: {
     fontWeight: '800',
@@ -678,19 +673,8 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     overflow: 'hidden',
   },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderWidth: 1,
+  searchWrap: {
     marginTop: 10,
-  },
-  searchInput: {
-    flex: 1,
-    minWidth: 0,
-    paddingVertical: 8,
   },
   serviceSection: {
     paddingVertical: 16,
@@ -757,6 +741,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 10,
     flexShrink: 0,
+    overflow: 'hidden',
   },
   shareBtnText: {
     fontWeight: '900',

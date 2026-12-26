@@ -769,9 +769,16 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
   }
 
   // ── Media-type specific filters ─────────────────────────────────────────────
+  const fromYearNum = fromYear ? Number(fromYear) : NaN;
+  const isFutureFromYear = Number.isFinite(fromYearNum) && fromYearNum > now.getFullYear();
+
   if (mediaType === 'movie') {
     if (fromYear) params['primary_release_date.gte'] = `${fromYear}-01-01`;
-    if (toYear) params['primary_release_date.lte'] = `${toYear}-12-31`;
+    if (toYear) {
+      params['primary_release_date.lte'] = `${toYear}-12-31`;
+    } else if (!isFutureFromYear) {
+      params['primary_release_date.lte'] = formatLocalYmd(now);
+    }
 
     const parsedMinRt = parseInt(minRuntime, 10);
     const parsedMaxRt = parseInt(maxRuntime, 10);
@@ -798,7 +805,11 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
     }
   } else {
     if (fromYear) params['first_air_date.gte'] = `${fromYear}-01-01`;
-    if (toYear) params['first_air_date.lte'] = `${toYear}-12-31`;
+    if (toYear) {
+      params['first_air_date.lte'] = `${toYear}-12-31`;
+    } else if (!airingThisWeek && !isFutureFromYear) {
+      params['first_air_date.lte'] = formatLocalYmd(now);
+    }
 
     const statusNorm = String(tvStatus || '').toLowerCase();
     if (statusNorm === 'ended' || statusNorm === '3') {

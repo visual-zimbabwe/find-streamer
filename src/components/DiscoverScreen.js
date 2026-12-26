@@ -30,7 +30,6 @@ import {
   SkeletonBlock,
 } from './SkeletonLoaders';
 import { resolveLanguageLabel } from '../lib/languages';
-import { translateSortByForMediaType } from '../lib/tvAiringFilter';
 import {
   REGION_QUICK_PICK_FILTERS,
   VIBE_QUICK_PICK_FILTERS,
@@ -121,6 +120,21 @@ const AIR_DATE_SORT_OPTION = { value: 'air_date.asc', label: 'Air Date' };
 // ensuring English, French, and Danish are always one tap/hold away.
 const DEFAULT_QUICK_PICK_LANGUAGE_CODES = ['en', 'fr', 'da'];
 const DOCUMENTARY_GENRE_ID = 99;
+const ACTIVE_GOLD_GRADIENT = ['#ECCB7D', '#D4A853', '#B5842D'];
+const ACTIVE_GOLD_INK = '#110E08';
+const PICKER_ROW_GRADIENT = ['rgba(212, 168, 83, 0.22)', 'rgba(212, 168, 83, 0.04)'];
+const EXCLUDED_CHIP_BG = 'rgba(217, 107, 107, 0.14)';
+const EXCLUDED_CHIP_BORDER = 'rgba(217, 107, 107, 0.48)';
+const EXCLUDED_CHIP_TEXT = '#E6A8A8';
+const GRADIENT_START = { x: 0, y: 0 };
+const GRADIENT_END = { x: 1, y: 1 };
+const HORIZONTAL_GRADIENT_END = { x: 1, y: 0 };
+const COUNTRY_SCOPED_SMART_TAG_KEYS = new Set(
+  REGION_QUICK_PICK_FILTERS.filter(
+    (f) => Array.isArray(f.originCountries) && f.originCountries.length > 0,
+  ).map((f) => f.key),
+);
+const discoverKeyExtractor = (item) => `${item.tmdbId}-${item.mediaType}`;
 
 // Resolve an ISO 639-1 code to a human label using the TMDB language list the vm
 // already loads; falls back to the resolved language name before that list arrives.
@@ -144,7 +158,7 @@ function FilterDivider() {
   return <ProgrammeHairline style={styles.filterHairline} />;
 }
 
-function MediaTypeTabs({ mediaType, onChange, colors, typography }) {
+const MediaTypeTabs = React.memo(function MediaTypeTabs({ mediaType, onChange, colors, typography }) {
   const tabs = [
     { key: 'movie', label: 'Movies', icon: 'film-outline' },
     { key: 'tv', label: 'Shows', icon: 'tv-outline' },
@@ -188,25 +202,24 @@ function MediaTypeTabs({ mediaType, onChange, colors, typography }) {
               {tab.label}
             </Text>
             {active && (
-              <View style={[styles.mediaTabUnderline, { backgroundColor: GOLD_ACCENT }]} />
+              <LinearGradient
+                colors={ACTIVE_GOLD_GRADIENT}
+                start={GRADIENT_START}
+                end={HORIZONTAL_GRADIENT_END}
+                style={styles.mediaTabUnderline}
+              />
             )}
           </TouchableOpacity>
         );
       })}
     </View>
   );
-}
+});
 
 // ─── Searchable Picker Modal ───────────────────────────────────────────────────
 const PickerItem = React.memo(({ item, active, onPress, colors, typography }) => {
-  return (
-    <TouchableOpacity
-      style={[pickerStyles.pickerRow, active && { backgroundColor: GOLD_ACCENT + '18' }]}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={item.label}
-      accessibilityState={{ selected: active }}
-    >
+  const rowContent = (
+    <>
       <Text
         numberOfLines={1}
         style={[
@@ -221,6 +234,28 @@ const PickerItem = React.memo(({ item, active, onPress, colors, typography }) =>
         {item.label}
       </Text>
       {active && <Ionicons name="checkmark" size={18} color={GOLD_ACCENT} />}
+    </>
+  );
+
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={item.label}
+      accessibilityState={{ selected: active }}
+    >
+      {active ? (
+        <LinearGradient
+          colors={PICKER_ROW_GRADIENT}
+          start={GRADIENT_START}
+          end={HORIZONTAL_GRADIENT_END}
+          style={pickerStyles.pickerRow}
+        >
+          {rowContent}
+        </LinearGradient>
+      ) : (
+        <View style={pickerStyles.pickerRow}>{rowContent}</View>
+      )}
     </TouchableOpacity>
   );
 });
@@ -249,19 +284,25 @@ const PickerSectionHeader = React.memo(({ label, colors, typography }) => (
 // checkmarks down the list. Tapping the × drops it.
 const SelectedChip = React.memo(({ label, onRemove, colors, typography, radii }) => (
   <TouchableOpacity
-    style={[pickerStyles.selectedChip, { backgroundColor: GOLD_ACCENT, borderRadius: radii.full }]}
     onPress={onRemove}
     activeOpacity={0.8}
     accessibilityRole="button"
     accessibilityLabel={`Remove ${label}`}
   >
-    <Text
-      style={[{ color: '#141414', ...typography.labelSm, fontWeight: '800' }]}
-      numberOfLines={1}
+    <LinearGradient
+      colors={ACTIVE_GOLD_GRADIENT}
+      start={GRADIENT_START}
+      end={GRADIENT_END}
+      style={[pickerStyles.selectedChip, { borderRadius: radii.full }]}
     >
-      {label}
-    </Text>
-    <Ionicons name="close" size={13} color="#141414" style={{ marginLeft: 5 }} />
+      <Text
+        style={[{ color: ACTIVE_GOLD_INK, ...typography.labelSm, fontWeight: '800' }]}
+        numberOfLines={1}
+      >
+        {label}
+      </Text>
+      <Ionicons name="close" size={13} color={ACTIVE_GOLD_INK} style={{ marginLeft: 5 }} />
+    </LinearGradient>
   </TouchableOpacity>
 ));
 
@@ -467,19 +508,30 @@ function SearchablePickerModal({
             <View
               style={[
                 pickerStyles.searchBox,
-                { backgroundColor: colors.surfaceContainerHigh, borderRadius: radii.md },
+                {
+                  backgroundColor: colors.surfaceContainerHigh,
+                  borderColor: GOLD_DIM,
+                  borderWidth: StyleSheet.hairlineWidth,
+                  borderRadius: radii.md,
+                },
               ]}
             >
               <Ionicons
                 name="search-outline"
                 size={16}
-                color={colors.onSurfaceVariant}
+                color={GOLD_ACCENT}
                 style={{ marginRight: 8 }}
               />
               <TextInput
-                style={[{ flex: 1, color: colors.onSurface, ...typography.bodyMd }]}
+                style={[
+                  pickerStyles.searchInput,
+                  { color: colors.onSurface, ...typography.bodyMd },
+                ]}
                 placeholder="Search…"
                 placeholderTextColor={colors.onSurfaceVariant}
+                selectionColor={GOLD_ACCENT}
+                cursorColor={GOLD_ACCENT}
+                textAlignVertical="center"
                 value={query}
                 onChangeText={setQuery}
                 autoFocus
@@ -488,10 +540,11 @@ function SearchablePickerModal({
               {query.length > 0 && (
                 <TouchableOpacity
                   onPress={() => setQuery('')}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   accessibilityRole="button"
                   accessibilityLabel="Clear picker search"
                 >
-                  <Ionicons name="close-circle-outline" size={16} color={colors.onSurfaceVariant} />
+                  <Ionicons name="close-circle-outline" size={18} color={colors.onSurfaceVariant} />
                 </TouchableOpacity>
               )}
             </View>
@@ -558,7 +611,7 @@ export function DiscoverScreen({
   const [langModalVisible, setLangModalVisible] = useState(false);
   const [countryModalVisible, setCountryModalVisible] = useState(false);
   const [advancedExpanded, setAdvancedExpanded] = useState(false);
-  const previousMediaTypeRef = useRef(vm.filters.mediaType);
+  const watchlistIdSet = useMemo(() => new Set(watchlistIds), [watchlistIds]);
 
   // Recent language / country picks, persisted so a returning user sees what they
   // chose last time instead of a cold alphabetical scroll (see
@@ -728,9 +781,11 @@ export function DiscoverScreen({
           selectedRegionCode={vm.filters.watchRegion || defaultCountry?.code}
           selectedRegionLabel={vm.filters.watchRegionLabel || defaultCountry?.label}
           onSelect={({ serviceKey, regionCode, regionLabel }) => {
-            vm.updateFilter('watchServiceKey', serviceKey);
-            vm.updateFilter('watchRegion', regionCode);
-            vm.updateFilter('watchRegionLabel', regionLabel);
+            vm.updateFilters({
+              watchServiceKey: serviceKey,
+              watchRegion: regionCode,
+              watchRegionLabel: regionLabel,
+            });
             if (regionCode && regionLabel) {
               saveWhereToWatchPrefs({
                 countryCode: regionCode,
@@ -750,7 +805,14 @@ export function DiscoverScreen({
         scrollable: true,
       },
     );
-  }, [bottomSheet, vm]);
+  }, [
+    bottomSheet,
+    vm.filters.watchServiceKey,
+    vm.filters.watchRegion,
+    vm.filters.watchRegionLabel,
+    vm.updateFilters,
+    defaultCountry,
+  ]);
 
   const advancedCriteriaActive =
     !!vm.filters.fromYear ||
@@ -759,51 +821,10 @@ export function DiscoverScreen({
     !!vm.filters.maxRuntime ||
     vm.filters.sortBy !== 'popularity.desc';
 
-  // Load genres when mediaType changes; reset genre selections that use disjoint
-  // Movie/TV IDs while preserving universal Quick Picks (languages, regions,
-  // anime, books, true story, stand-up, hidden gems) and translating sortBy.
+  // Load genres whenever mediaType changes (filter cleanup on switch happens
+  // atomically inside vm.setMediaType so preview never sees half-migrated state).
   useEffect(() => {
     vm.loadGenres(vm.filters.mediaType);
-    const previousMediaType = previousMediaTypeRef.current;
-    if (previousMediaType !== vm.filters.mediaType) {
-      const nextMediaType = vm.filters.mediaType;
-      // Preserve Documentary (id 99 is identical on both Movie and TV in TMDB)
-      vm.updateFilter(
-        'genreIds',
-        (vm.filters.genreIds || []).filter((id) => id === DOCUMENTARY_GENRE_ID),
-      );
-      vm.updateFilter(
-        'excludeGenreIds',
-        (vm.filters.excludeGenreIds || []).filter((id) => id === DOCUMENTARY_GENRE_ID),
-      );
-      vm.updateFilter(
-        'includeSmartTags',
-        (vm.filters.includeSmartTags || []).filter((key) =>
-          isSmartFilterApplicableToMediaType(key, nextMediaType),
-        ),
-      );
-      vm.updateFilter(
-        'excludeSmartTags',
-        (vm.filters.excludeSmartTags || []).filter((key) =>
-          isSmartFilterApplicableToMediaType(key, nextMediaType),
-        ),
-      );
-      if (nextMediaType === 'tv') {
-        vm.updateFilter('minRuntime', '');
-        vm.updateFilter('maxRuntime', '');
-      } else {
-        vm.updateFilter('airingThisWeek', false);
-        vm.updateFilter('excludeAiringThisWeek', false);
-        vm.updateFilter('minSeasons', '');
-        vm.updateFilter('maxSeasons', '');
-        vm.updateFilter('tvStatus', '');
-      }
-      const nextSort = translateSortByForMediaType(vm.filters.sortBy, nextMediaType);
-      if (nextSort !== vm.filters.sortBy) {
-        vm.updateFilter('sortBy', nextSort);
-      }
-      previousMediaTypeRef.current = nextMediaType;
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vm.filters.mediaType]);
 
@@ -863,73 +884,134 @@ export function DiscoverScreen({
   // include / exclude toggles that also clear the opposite group, so driving the
   // chip to the reducer's target is a direct call \u2014 exclude is never routed
   // through a transient include of the genre being rejected.
-  const applyGenre = (id, gesture) => {
-    const current = genreStateFor(id, vm.filters);
-    const target = reduceTriState(current, gesture);
-    if (target === current) return;
-    if (target === GENRE_STATE.INCLUDE) {
-      vm.toggleGenre(id); // neutral \u2192 include
-    } else if (target === GENRE_STATE.EXCLUDE) {
-      vm.toggleExcludeGenre(id); // neutral / include \u2192 exclude
-    } else if (current === GENRE_STATE.INCLUDE) {
-      vm.toggleGenre(id); // include \u2192 neutral
-    } else {
-      vm.toggleExcludeGenre(id); // exclude \u2192 neutral
-    }
-  };
+  const filtersRef = useRef(vm.filters);
+  filtersRef.current = vm.filters;
+
+  const applyGenre = useCallback(
+    (id, gesture) => {
+      const current = genreStateFor(id, filtersRef.current);
+      const target = reduceTriState(current, gesture);
+      if (target === current) return;
+      if (target === GENRE_STATE.INCLUDE) {
+        vm.toggleGenre(id);
+      } else if (target === GENRE_STATE.EXCLUDE) {
+        vm.toggleExcludeGenre(id);
+      } else if (current === GENRE_STATE.INCLUDE) {
+        vm.toggleGenre(id);
+      } else {
+        vm.toggleExcludeGenre(id);
+      }
+    },
+    [vm.toggleGenre, vm.toggleExcludeGenre],
+  );
 
   // Same two-gesture grammar for a smart filter, over its include / exclude groups.
-  const applySmartTag = (key, gesture) => {
-    const current = smartTagStateFor(key, vm.filters);
-    const target = reduceTriState(current, gesture);
-    if (target === current) return;
-    if (target === GENRE_STATE.INCLUDE) {
-      vm.toggleIncludeSmartTag(key); // neutral -> include
-    } else if (target === GENRE_STATE.EXCLUDE) {
-      vm.toggleSmartTag(key); // neutral / include -> exclude
-    } else if (current === GENRE_STATE.INCLUDE) {
-      vm.toggleIncludeSmartTag(key); // include -> neutral
-    } else {
-      vm.toggleSmartTag(key); // exclude -> neutral
-    }
-  };
+  const applySmartTag = useCallback(
+    (key, gesture) => {
+      const current = smartTagStateFor(key, filtersRef.current);
+      const target = reduceTriState(current, gesture);
+      if (target === current) return;
+      if (target === GENRE_STATE.INCLUDE) {
+        vm.toggleIncludeSmartTag(key);
+      } else if (target === GENRE_STATE.EXCLUDE) {
+        vm.toggleSmartTag(key);
+      } else if (current === GENRE_STATE.INCLUDE) {
+        vm.toggleIncludeSmartTag(key);
+      } else {
+        vm.toggleSmartTag(key);
+      }
+    },
+    [vm.toggleIncludeSmartTag, vm.toggleSmartTag],
+  );
 
   // Same two-gesture grammar for individual Quick Pick languages (English, French, Danish, …).
-  const applyLanguageQuickPick = (code, gesture) => {
-    const current = languageStateFor(code, vm.filters);
-    const target = reduceTriState(current, gesture);
-    if (target === current) return;
-    if (target === GENRE_STATE.INCLUDE) {
-      rememberRecentLanguage(code);
-      vm.toggleIncludeLanguage(code);
-    } else if (target === GENRE_STATE.EXCLUDE) {
-      vm.toggleExcludeLanguage(code);
-    } else if (current === GENRE_STATE.INCLUDE) {
-      vm.toggleIncludeLanguage(code);
-    } else {
-      vm.toggleExcludeLanguage(code);
-    }
-  };
+  const applyLanguageQuickPick = useCallback(
+    (code, gesture) => {
+      const current = languageStateFor(code, filtersRef.current);
+      const target = reduceTriState(current, gesture);
+      if (target === current) return;
+      if (target === GENRE_STATE.INCLUDE) {
+        rememberRecentLanguage(code);
+        vm.toggleIncludeLanguage(code);
+      } else if (target === GENRE_STATE.EXCLUDE) {
+        vm.toggleExcludeLanguage(code);
+      } else if (current === GENRE_STATE.INCLUDE) {
+        vm.toggleIncludeLanguage(code);
+      } else {
+        vm.toggleExcludeLanguage(code);
+      }
+    },
+    [rememberRecentLanguage, vm.toggleIncludeLanguage, vm.toggleExcludeLanguage],
+  );
 
   // Same two-gesture grammar for "Airing this week" schedule Quick Pick.
-  const applyAiringQuickPick = (gesture) => {
-    const current = airingStateFor(vm.filters);
-    const target = reduceTriState(current, gesture);
-    if (target === current) return;
-    vm.setAiringState(target);
-  };
+  const applyAiringQuickPick = useCallback(
+    (gesture) => {
+      const current = airingStateFor(filtersRef.current);
+      const target = reduceTriState(current, gesture);
+      if (target === current) return;
+      vm.setAiringState(target);
+    },
+    [vm.setAiringState],
+  );
 
-  const clearGenreFilters = () => {
-    vm.updateFilter('genreIds', []);
-    vm.updateFilter('excludeGenreIds', []);
-  };
+  const clearGenreFilters = useCallback(() => {
+    vm.updateFilters({ genreIds: [], excludeGenreIds: [] });
+  }, [vm.updateFilters]);
+
+  const handleUpdateGenreLogic = useCallback(
+    (v) => vm.updateFilter('genreLogic', v),
+    [vm.updateFilter],
+  );
+  const handleRatingChange = useCallback(
+    (lo, hi) => vm.updateFilters({ minRating: lo, maxRating: hi }),
+    [vm.updateFilters],
+  );
+  const handleTvStatusChange = useCallback(
+    (status) => vm.updateFilter('tvStatus', status),
+    [vm.updateFilter],
+  );
+  const handleSeasonsChange = useCallback(
+    (minS, maxS) => vm.updateFilters({ minSeasons: minS, maxSeasons: maxS }),
+    [vm.updateFilters],
+  );
+  const handleYearChange = useCallback(
+    (fromY, toY) => vm.updateFilters({ fromYear: fromY, toYear: toY }),
+    [vm.updateFilters],
+  );
+  const handleRuntimeChange = useCallback(
+    (minR, maxR) => vm.updateFilters({ minRuntime: minR, maxRuntime: maxR }),
+    [vm.updateFilters],
+  );
+  const handleSortChange = useCallback(
+    (value) => vm.updateFilter('sortBy', value),
+    [vm.updateFilter],
+  );
+  const handleOpenLangModal = useCallback(() => setLangModalVisible(true), []);
+  const handleOpenCountryModal = useCallback(() => setCountryModalVisible(true), []);
+  const handleClearCountry = useCallback(() => {
+    const f = filtersRef.current;
+    vm.updateFilters({
+      originCountries: [],
+      excludeOriginCountries: [],
+      activeCountryPreset: null,
+      includeSmartTags: (f.includeSmartTags || []).filter(
+        (key) => !COUNTRY_SCOPED_SMART_TAG_KEYS.has(key),
+      ),
+      excludeSmartTags: (f.excludeSmartTags || []).filter(
+        (key) => !COUNTRY_SCOPED_SMART_TAG_KEYS.has(key),
+      ),
+    });
+  }, [vm.updateFilters]);
+  const handleClearStreaming = useCallback(() => {
+    vm.updateFilters({
+      watchServiceKey: null,
+      watchRegion: null,
+      watchRegionLabel: null,
+    });
+  }, [vm.updateFilters]);
 
   const filterSurface = colors.glass;
-
-  const atmosphereColors = useMemo(
-    () => [colors.surfaceContainerHigh, colors.background],
-    [colors.surfaceContainerHigh, colors.background],
-  );
 
   // ── Search button: live count + stale-aware label ──────────────────────────
   const previewCount = vm.previewCount;
@@ -979,342 +1061,377 @@ export function DiscoverScreen({
 
   const rv = buildResultsView({ vm, colors: c, typography, radii });
 
-  const renderGridItem = ({ item }) => (
-    <DiscoverCard
-      item={item}
-      colors={c}
-      typography={typography}
-      radii={radii}
-      onPress={() => onSelectItem(item)}
-      onQuickSave={() => onToggleWatchlist?.(item)}
-      isSaved={watchlistIds.includes(watchlistEntryKey(item))}
-      showAirDay={rv.showAirDay}
-    />
-  );
-
-  // The filter stack + the results/trending section header. Built as an element
-  // (not an inline component) so React reconciles it in place across renders —
-  // remounting it would tear down an in-progress RangeSlider drag.
-  const listHeader = (
-    <>
-      <ProgrammeSectionHeader
-        eyebrow="DISCOVER"
-        title="Find something to watch"
-        subtitle="Start with a vibe, or fine-tune below"
-      />
-
-      <MediaTypeTabs
-        mediaType={vm.filters.mediaType}
-        onChange={(type) => vm.updateFilter('mediaType', type)}
+  const renderGridItem = useCallback(
+    ({ item }) => (
+      <DiscoverCard
+        item={item}
         colors={c}
         typography={typography}
+        radii={radii}
+        onSelectItem={onSelectItem}
+        onToggleWatchlist={onToggleWatchlist}
+        isSaved={watchlistIdSet.has(watchlistEntryKey(item))}
+        showAirDay={rv.showAirDay}
       />
+    ),
+    [c, typography, radii, onSelectItem, onToggleWatchlist, watchlistIdSet, rv.showAirDay],
+  );
 
-      <View style={styles.filterBand}>
-        <QuickPicksSection
-          languages={quickPickLanguages}
-          regionFilters={REGION_QUICK_PICK_FILTERS}
-          vibeFilters={vibeQuickPicks}
-          filters={vm.filters}
-          onApplyLanguage={applyLanguageQuickPick}
-          onApplySmartTag={applySmartTag}
-          onApplyAiring={applyAiringQuickPick}
-          onApplyGenre={applyGenre}
-          onClearAll={vm.clearQuickPicks}
-          colors={c}
-          typography={typography}
-          radii={radii}
+  // The filter stack + the results/trending section header. Memoized so
+  // scroll-driven state changes (showScrollToTop, navVisible, footerH) and
+  // watchlist toggles never re-render the entire filter tree during scrolling.
+  const listHeader = useMemo(
+    () => (
+      <>
+        <ProgrammeSectionHeader
+          eyebrow="DISCOVER"
+          title="Find something to watch"
+          subtitle="Start with a vibe, or fine-tune below"
         />
-      </View>
 
-      <FilterDivider />
-
-      <View style={styles.filterBand}>
-        <GenreFilterSection
-          genres={vm.genres}
-          genresLoading={vm.genresLoading}
-          genreIds={vm.filters.genreIds}
-          genreLogic={vm.filters.genreLogic}
-          excludeGenreIds={vm.filters.excludeGenreIds}
-          onApplyGenre={applyGenre}
-          onUpdateGenreLogic={(v) => vm.updateFilter('genreLogic', v)}
-          onClearAll={clearGenreFilters}
-          colors={c}
-          typography={typography}
-          radii={radii}
-        />
-      </View>
-
-      <FilterDivider />
-
-      <View style={styles.filterBand}>
-        <SectionLabel
-          label="Rating"
-          value={formatRatingRange(vm.filters.minRating, vm.filters.maxRating)}
+        <MediaTypeTabs
+          mediaType={vm.filters.mediaType}
+          onChange={vm.setMediaType}
           colors={c}
           typography={typography}
         />
-        <RatingFilterControl
-          minRating={vm.filters.minRating}
-          maxRating={vm.filters.maxRating}
-          onChange={(lo, hi) => {
-            vm.updateFilter('minRating', lo);
-            vm.updateFilter('maxRating', hi);
-          }}
-          colors={c}
-          typography={typography}
-        />
-      </View>
 
-      {vm.filters.mediaType === 'tv' && (
-        <>
-          <FilterDivider />
+        <View style={styles.filterBand}>
+          <QuickPicksSection
+            languages={quickPickLanguages}
+            regionFilters={REGION_QUICK_PICK_FILTERS}
+            vibeFilters={vibeQuickPicks}
+            filters={vm.filters}
+            onApplyLanguage={applyLanguageQuickPick}
+            onApplySmartTag={applySmartTag}
+            onApplyAiring={applyAiringQuickPick}
+            onApplyGenre={applyGenre}
+            onClearAll={vm.clearQuickPicks}
+            colors={c}
+            typography={typography}
+            radii={radii}
+          />
+        </View>
 
-          <View style={styles.filterBand}>
-            <SectionLabel
-              label="Status"
-              value={formatTvStatus(vm.filters.tvStatus)}
-              colors={c}
-              typography={typography}
-            />
-            <TvStatusFilterControl
-              tvStatus={vm.filters.tvStatus}
-              onChange={(status) => vm.updateFilter('tvStatus', status)}
-              colors={c}
-              typography={typography}
-            />
-          </View>
+        <FilterDivider />
 
-          <FilterDivider />
+        <View style={styles.filterBand}>
+          <GenreFilterSection
+            genres={vm.genres}
+            genresLoading={vm.genresLoading}
+            genreIds={vm.filters.genreIds}
+            genreLogic={vm.filters.genreLogic}
+            excludeGenreIds={vm.filters.excludeGenreIds}
+            onApplyGenre={applyGenre}
+            onUpdateGenreLogic={handleUpdateGenreLogic}
+            onClearAll={clearGenreFilters}
+            colors={c}
+            typography={typography}
+            radii={radii}
+          />
+        </View>
 
-          <View style={styles.filterBand}>
-            <SectionLabel
-              label="Seasons"
-              value={formatSeasonsRange(vm.filters.minSeasons, vm.filters.maxSeasons)}
-              colors={c}
-              typography={typography}
-            />
-            <SeasonsFilterControl
-              minSeasons={vm.filters.minSeasons}
-              maxSeasons={vm.filters.maxSeasons}
-              onChange={(minS, maxS) => {
-                vm.updateFilter('minSeasons', minS);
-                vm.updateFilter('maxSeasons', maxS);
-              }}
-              colors={c}
-              typography={typography}
-            />
-          </View>
-        </>
-      )}
+        <FilterDivider />
 
-      <FilterDivider />
+        <View style={styles.filterBand}>
+          <SectionLabel
+            label="Rating"
+            value={formatRatingRange(vm.filters.minRating, vm.filters.maxRating)}
+            colors={c}
+            typography={typography}
+          />
+          <RatingFilterControl
+            minRating={vm.filters.minRating}
+            maxRating={vm.filters.maxRating}
+            onChange={handleRatingChange}
+            colors={c}
+            typography={typography}
+          />
+        </View>
 
-      <View style={styles.filterBand}>
-        <SectionLabel label="Language" colors={c} typography={typography} />
-        <InlinePickerButton
-          icon="language-outline"
-          label={languageLabel}
-          active={languageActive}
-          onOpen={() => setLangModalVisible(true)}
-          onClear={() => vm.clearPreset()}
-          accessibilityLabel={`Language, ${languageLabel}`}
-          clearAccessibilityLabel="Clear language filter"
-          surface={filterSurface}
-          colors={c}
-          typography={typography}
-          radii={radii}
-        />
-      </View>
+        {vm.filters.mediaType === 'tv' && (
+          <>
+            <FilterDivider />
 
-      {/* Country (origin) — now offered for movies and TV alike. */}
-      <FilterDivider />
-      <View style={styles.filterBand}>
-        <SectionLabel label="Country" colors={c} typography={typography} />
-        <InlinePickerButton
-          icon="globe-outline"
-          label={countryLabel}
-          active={countryActive}
-          onOpen={() => setCountryModalVisible(true)}
-          onClear={() => vm.updateFilter('originCountries', [])}
-          accessibilityLabel={`Country, ${countryLabel}`}
-          clearAccessibilityLabel="Clear country filter"
-          surface={filterSurface}
-          colors={c}
-          typography={typography}
-          radii={radii}
-        />
-      </View>
+            <View style={styles.filterBand}>
+              <SectionLabel
+                label="Status"
+                value={formatTvStatus(vm.filters.tvStatus)}
+                colors={c}
+                typography={typography}
+              />
+              <TvStatusFilterControl
+                tvStatus={vm.filters.tvStatus}
+                onChange={handleTvStatusChange}
+                colors={c}
+                typography={typography}
+              />
+            </View>
 
-      {/* Streaming Service & Region */}
-      <FilterDivider />
-      <View style={styles.filterBand}>
-        <SectionLabel
-          label="Streaming"
-          value={streamingActive ? (vm.filters.watchRegionLabel || vm.filters.watchRegion) : null}
-          colors={c}
-          typography={typography}
-        />
-        <View style={styles.streamingTextButton}>
-          <TouchableOpacity
-            onPress={openStreamingSheet}
-            activeOpacity={0.7}
-            accessibilityRole="button"
-            accessibilityLabel={`Streaming service, ${streamingLabel}`}
-            style={{ flex: 1 }}
-          >
-            <Text
-              style={[
-                styles.streamingTextLabel,
-                {
-                  color: streamingActive ? GOLD_ACCENT : c.onSurfaceVariant,
-                  ...typography.bodyMd,
-                  fontWeight: streamingActive ? '600' : '400',
-                },
-              ]}
-              numberOfLines={1}
-            >
-              {streamingLabel}
-            </Text>
-          </TouchableOpacity>
-          {streamingActive ? (
+            <FilterDivider />
+
+            <View style={styles.filterBand}>
+              <SectionLabel
+                label="Seasons"
+                value={formatSeasonsRange(vm.filters.minSeasons, vm.filters.maxSeasons)}
+                colors={c}
+                typography={typography}
+              />
+              <SeasonsFilterControl
+                minSeasons={vm.filters.minSeasons}
+                maxSeasons={vm.filters.maxSeasons}
+                onChange={handleSeasonsChange}
+                colors={c}
+                typography={typography}
+              />
+            </View>
+          </>
+        )}
+
+        <FilterDivider />
+
+        <View style={styles.filterBand}>
+          <SectionLabel label="Language" colors={c} typography={typography} />
+          <InlinePickerButton
+            icon="language-outline"
+            label={languageLabel}
+            active={languageActive}
+            onOpen={handleOpenLangModal}
+            onClear={vm.clearPreset}
+            accessibilityLabel={`Language, ${languageLabel}`}
+            clearAccessibilityLabel="Clear language filter"
+            surface={filterSurface}
+            colors={c}
+            typography={typography}
+            radii={radii}
+          />
+        </View>
+
+        {/* Country (origin) — now offered for movies and TV alike. */}
+        <FilterDivider />
+        <View style={styles.filterBand}>
+          <SectionLabel label="Country" colors={c} typography={typography} />
+          <InlinePickerButton
+            icon="globe-outline"
+            label={countryLabel}
+            active={countryActive}
+            onOpen={handleOpenCountryModal}
+            onClear={handleClearCountry}
+            accessibilityLabel={`Country, ${countryLabel}`}
+            clearAccessibilityLabel="Clear country filter"
+            surface={filterSurface}
+            colors={c}
+            typography={typography}
+            radii={radii}
+          />
+        </View>
+
+        {/* Streaming Service & Region */}
+        <FilterDivider />
+        <View style={styles.filterBand}>
+          <SectionLabel
+            label="Streaming"
+            value={streamingActive ? vm.filters.watchRegionLabel || vm.filters.watchRegion : null}
+            colors={c}
+            typography={typography}
+          />
+          <View style={styles.streamingTextButton}>
             <TouchableOpacity
-              onPress={() => {
-                vm.updateFilter('watchServiceKey', null);
-              }}
-              style={styles.streamingClearButton}
+              onPress={openStreamingSheet}
+              activeOpacity={0.7}
               accessibilityRole="button"
-              accessibilityLabel="Clear streaming filter"
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityLabel={`Streaming service, ${streamingLabel}`}
+              style={{ flex: 1 }}
             >
-              <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm }]}>
-                Clear
+              <Text
+                style={[
+                  styles.streamingTextLabel,
+                  {
+                    color: streamingActive ? GOLD_ACCENT : c.onSurfaceVariant,
+                    ...typography.bodyMd,
+                    fontWeight: streamingActive ? '600' : '400',
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {streamingLabel}
               </Text>
             </TouchableOpacity>
-          ) : null}
+            {streamingActive ? (
+              <TouchableOpacity
+                onPress={handleClearStreaming}
+                style={styles.streamingClearButton}
+                accessibilityRole="button"
+                accessibilityLabel="Clear streaming filter"
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm }]}>Clear</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
         </View>
-      </View>
 
-      <FilterDivider />
+        <FilterDivider />
 
-      <View style={styles.filterBand}>
-        <TouchableOpacity
-          style={styles.advancedToggle}
-          onPress={() => {
-            Haptics.selectionAsync();
-            setAdvancedExpanded((open) => !open);
-          }}
-          activeOpacity={0.78}
-          accessibilityRole="button"
-          accessibilityLabel={`${advancedExpanded ? 'Collapse' : 'Expand'} advanced filters`}
-          accessibilityState={{ expanded: advancedExpanded }}
-        >
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.sectionLabel, { color: c.onSurface, ...typography.labelSm }]}>
-              Advanced
-            </Text>
-            {advancedCriteriaActive ? (
-              <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, marginTop: 2 }]}>
-                Year, runtime, or sort customized
+        <View style={styles.filterBand}>
+          <TouchableOpacity
+            style={styles.advancedToggle}
+            onPress={() => {
+              Haptics.selectionAsync();
+              setAdvancedExpanded((open) => !open);
+            }}
+            activeOpacity={0.78}
+            accessibilityRole="button"
+            accessibilityLabel={`${advancedExpanded ? 'Collapse' : 'Expand'} advanced filters`}
+            accessibilityState={{ expanded: advancedExpanded }}
+          >
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.sectionLabel, { color: c.onSurface, ...typography.labelSm }]}>
+                Advanced
               </Text>
-            ) : (
-              <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginTop: 2 }]}>
-                Release year, runtime, sort order
-              </Text>
+              {advancedCriteriaActive ? (
+                <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, marginTop: 2 }]}>
+                  Year, runtime, or sort customized
+                </Text>
+              ) : (
+                <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginTop: 2 }]}>
+                  Release year, runtime, sort order
+                </Text>
+              )}
+            </View>
+            <Ionicons
+              name={advancedExpanded ? 'chevron-up-outline' : 'chevron-down-outline'}
+              size={16}
+              color={advancedCriteriaActive ? GOLD_ACCENT : c.onSurfaceVariant}
+            />
+          </TouchableOpacity>
+        </View>
+
+        {advancedExpanded && (
+          <>
+            <View style={styles.filterBand}>
+              <SectionLabel
+                label="Release Year"
+                value={formatYearRange(vm.filters.fromYear, vm.filters.toYear)}
+                colors={c}
+                typography={typography}
+              />
+              <YearFilterControl
+                fromYear={vm.filters.fromYear}
+                toYear={vm.filters.toYear}
+                onChange={handleYearChange}
+                colors={c}
+                typography={typography}
+              />
+            </View>
+
+            {vm.filters.mediaType === 'movie' && (
+              <>
+                <FilterDivider />
+
+                <View style={styles.filterBand}>
+                  <SectionLabel
+                    label="Runtime"
+                    value={formatRuntimeRange(vm.filters.minRuntime, vm.filters.maxRuntime)}
+                    colors={c}
+                    typography={typography}
+                  />
+                  <RuntimeFilterControl
+                    minRuntime={vm.filters.minRuntime}
+                    maxRuntime={vm.filters.maxRuntime}
+                    onChange={handleRuntimeChange}
+                    colors={c}
+                    typography={typography}
+                  />
+                </View>
+              </>
             )}
-          </View>
-          <Ionicons
-            name={advancedExpanded ? 'chevron-up-outline' : 'chevron-down-outline'}
-            size={16}
-            color={advancedCriteriaActive ? GOLD_ACCENT : c.onSurfaceVariant}
-          />
-        </TouchableOpacity>
-      </View>
 
-      {advancedExpanded && (
-        <>
-          <View style={styles.filterBand}>
-            <SectionLabel
-              label="Release Year"
-              value={formatYearRange(vm.filters.fromYear, vm.filters.toYear)}
-              colors={c}
-              typography={typography}
-            />
-            <YearFilterControl
-              fromYear={vm.filters.fromYear}
-              toYear={vm.filters.toYear}
-              onChange={(fromY, toY) => {
-                vm.updateFilter('fromYear', fromY);
-                vm.updateFilter('toYear', toY);
-              }}
-              colors={c}
-              typography={typography}
-            />
-          </View>
+            <FilterDivider />
 
-          {vm.filters.mediaType === 'movie' && (
-            <>
-              <FilterDivider />
+            <View style={styles.filterBand}>
+              <SectionLabel label="Sort" colors={c} typography={typography} />
+              <SortByControl
+                sortOptions={sortOptions}
+                displayedSortBy={displayedSortBy}
+                onChange={handleSortChange}
+                colors={c}
+                typography={typography}
+                radii={radii}
+              />
+            </View>
+          </>
+        )}
 
-              <View style={styles.filterBand}>
-                <SectionLabel
-                  label="Runtime"
-                  value={formatRuntimeRange(vm.filters.minRuntime, vm.filters.maxRuntime)}
-                  colors={c}
-                  typography={typography}
-                />
-                <RuntimeFilterControl
-                  minRuntime={vm.filters.minRuntime}
-                  maxRuntime={vm.filters.maxRuntime}
-                  onChange={(minR, maxR) => {
-                    vm.updateFilter('minRuntime', minR);
-                    vm.updateFilter('maxRuntime', maxR);
-                  }}
-                  colors={c}
-                  typography={typography}
-                />
-              </View>
-            </>
-          )}
+        <ProgrammeHairline style={styles.resultsHairline} />
 
-          <FilterDivider />
-
-          <View style={styles.filterBand}>
-            <SectionLabel label="Sort" colors={c} typography={typography} />
-            <SortByControl
-              sortOptions={sortOptions}
-              displayedSortBy={displayedSortBy}
-              onChange={(value) => vm.updateFilter('sortBy', value)}
-              colors={c}
-              typography={typography}
-              radii={radii}
-            />
-          </View>
-        </>
-      )}
-
-      <ProgrammeHairline style={styles.resultsHairline} />
-
-      {rv.headerNode}
-    </>
+        {rv.headerNode}
+      </>
+    ),
+    [
+      vm.filters,
+      vm.setMediaType,
+      vm.clearQuickPicks,
+      vm.genres,
+      vm.genresLoading,
+      vm.clearPreset,
+      c,
+      typography,
+      radii,
+      quickPickLanguages,
+      vibeQuickPicks,
+      applyLanguageQuickPick,
+      applySmartTag,
+      applyAiringQuickPick,
+      applyGenre,
+      handleUpdateGenreLogic,
+      clearGenreFilters,
+      handleRatingChange,
+      handleTvStatusChange,
+      handleSeasonsChange,
+      languageLabel,
+      languageActive,
+      handleOpenLangModal,
+      filterSurface,
+      countryLabel,
+      countryActive,
+      handleOpenCountryModal,
+      handleClearCountry,
+      streamingActive,
+      streamingLabel,
+      openStreamingSheet,
+      handleClearStreaming,
+      advancedExpanded,
+      advancedCriteriaActive,
+      handleYearChange,
+      handleRuntimeChange,
+      sortOptions,
+      displayedSortBy,
+      handleSortChange,
+      rv.headerNode,
+    ],
   );
 
   return (
     <View style={[styles.root, { backgroundColor: c.background }]}>
-      <LinearGradient colors={atmosphereColors} style={styles.atmosphereTop} pointerEvents="none" />
       <FlatList
         ref={scrollRef}
-        style={styles.root}
+        style={[styles.root, { backgroundColor: c.background }]}
         data={rv.gridData}
         numColumns={2}
         columnWrapperStyle={rv.gridData.length ? styles.gridColumnWrapper : undefined}
-        keyExtractor={(item) => `${item.tmdbId}-${item.mediaType}`}
+        keyExtractor={discoverKeyExtractor}
         renderItem={renderGridItem}
         ListHeaderComponent={listHeader}
         ListEmptyComponent={rv.emptyNode}
         ListFooterComponent={rv.footerNode}
         onEndReached={handleEndReached}
         onEndReachedThreshold={1}
+        removeClippedSubviews={Platform.OS === 'android'}
+        initialNumToRender={4}
+        maxToRenderPerBatch={6}
+        windowSize={5}
+        updateCellsBatchingPeriod={50}
         contentContainerStyle={[
           styles.content,
           { paddingTop: insets.top + scale(12), paddingBottom: footerH + scale(16) },
@@ -1412,15 +1529,7 @@ export function DiscoverScreen({
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[
-              styles.searchBtn,
-              {
-                backgroundColor: zeroMatches && !vm.loading ? c.surfaceContainerHigh : GOLD_ACCENT,
-                borderRadius: radii.md,
-                borderWidth: zeroMatches && !vm.loading ? StyleSheet.hairlineWidth : 0,
-                borderColor: GOLD_DIM,
-              },
-            ]}
+            style={{ flex: 2 }}
             onPress={vm.search}
             activeOpacity={0.85}
             disabled={searchDisabled}
@@ -1428,22 +1537,55 @@ export function DiscoverScreen({
             accessibilityLabel={searchAccessibilityLabel}
             accessibilityState={{ disabled: searchDisabled }}
           >
-            {vm.loading ? (
-              <View style={styles.searchBtnLoader}>
-                <SkeletonBlock style={StyleSheet.absoluteFill} />
-              </View>
+            {!zeroMatches || vm.loading ? (
+              <LinearGradient
+                colors={ACTIVE_GOLD_GRADIENT}
+                start={GRADIENT_START}
+                end={GRADIENT_END}
+                style={[styles.searchBtn, { borderRadius: radii.md }]}
+              >
+                {vm.loading ? (
+                  <View style={styles.searchBtnLoader}>
+                    <SkeletonBlock style={StyleSheet.absoluteFill} />
+                  </View>
+                ) : (
+                  <Text
+                    style={[
+                      styles.actionBtnText,
+                      {
+                        color: ACTIVE_GOLD_INK,
+                        ...typography.labelSm,
+                      },
+                    ]}
+                  >
+                    {searchLabel}
+                  </Text>
+                )}
+              </LinearGradient>
             ) : (
-              <Text
+              <View
                 style={[
-                  styles.actionBtnText,
+                  styles.searchBtn,
                   {
-                    color: zeroMatches ? c.onSurfaceVariant : '#141414',
-                    ...typography.labelSm,
+                    backgroundColor: c.surfaceContainerHigh,
+                    borderRadius: radii.md,
+                    borderWidth: StyleSheet.hairlineWidth,
+                    borderColor: GOLD_DIM,
                   },
                 ]}
               >
-                {searchLabel}
-              </Text>
+                <Text
+                  style={[
+                    styles.actionBtnText,
+                    {
+                      color: c.onSurfaceVariant,
+                      ...typography.labelSm,
+                    },
+                  ]}
+                >
+                  {searchLabel}
+                </Text>
+              </View>
             )}
           </TouchableOpacity>
         </View>
@@ -1460,14 +1602,14 @@ export function DiscoverScreen({
 function GestureLegendRow({ colors: c, typography, radii }) {
   return (
     <View style={genreStyles.legendRow}>
-      <View
-        style={[
-          genreStyles.legendSwatch,
-          { backgroundColor: GOLD_ACCENT, borderRadius: radii.full },
-        ]}
+      <LinearGradient
+        colors={ACTIVE_GOLD_GRADIENT}
+        start={GRADIENT_START}
+        end={GRADIENT_END}
+        style={[genreStyles.legendSwatch, { borderRadius: radii.full }]}
       >
-        <Ionicons name="checkmark" size={11} color="#141414" />
-      </View>
+        <Ionicons name="checkmark" size={11} color={ACTIVE_GOLD_INK} />
+      </LinearGradient>
       <Text style={[genreStyles.legendText, { color: c.onSurfaceVariant, ...typography.labelSm }]}>
         Tap to include
       </Text>
@@ -1475,15 +1617,15 @@ function GestureLegendRow({ colors: c, typography, radii }) {
         style={[
           genreStyles.legendSwatch,
           {
-            backgroundColor: c.onSurfaceVariant + '22',
+            backgroundColor: EXCLUDED_CHIP_BG,
             borderRadius: radii.full,
             borderWidth: 1,
-            borderColor: c.onSurfaceVariant + '66',
+            borderColor: EXCLUDED_CHIP_BORDER,
             marginLeft: 18,
           },
         ]}
       >
-        <Ionicons name="close" size={11} color={c.onSurfaceVariant} />
+        <Ionicons name="close" size={11} color={EXCLUDED_CHIP_TEXT} />
       </View>
       <Text style={[genreStyles.legendText, { color: c.onSurfaceVariant, ...typography.labelSm }]}>
         Hold to exclude
@@ -1492,7 +1634,7 @@ function GestureLegendRow({ colors: c, typography, radii }) {
   );
 }
 
-function TriStateQuickPickChip({
+const TriStateQuickPickChip = React.memo(function TriStateQuickPickChip({
   label,
   state,
   onGesture,
@@ -1512,25 +1654,37 @@ function TriStateQuickPickChip({
 
   if (included) {
     chipBg = GOLD_ACCENT;
-    chipBorder = {};
-    textColor = '#141414';
+    chipBorder = { overflow: 'hidden' };
+    textColor = ACTIVE_GOLD_INK;
     icon = 'checkmark';
-    iconColor = '#141414';
+    iconColor = ACTIVE_GOLD_INK;
   } else if (excluded) {
-    chipBg = c.onSurfaceVariant + '22';
-    chipBorder = { borderWidth: 1, borderColor: c.onSurfaceVariant + '66' };
-    textColor = c.onSurfaceVariant;
+    chipBg = EXCLUDED_CHIP_BG;
+    chipBorder = { borderWidth: 1, borderColor: EXCLUDED_CHIP_BORDER };
+    textColor = EXCLUDED_CHIP_TEXT;
     icon = 'close';
-    iconColor = c.onSurfaceVariant;
+    iconColor = EXCLUDED_CHIP_TEXT;
   }
+
+  const chipInner = (
+    <>
+      {icon && (
+        <Ionicons name={icon} size={12} color={iconColor} style={{ marginRight: 3 }} />
+      )}
+      <Text
+        style={[
+          styles.chipText,
+          { color: textColor, ...typography.labelSm },
+          excluded && styles.chipTextExcluded,
+        ]}
+      >
+        {label}
+      </Text>
+    </>
+  );
 
   return (
     <TouchableOpacity
-      style={[
-        styles.chip,
-        { borderRadius: radii.full, backgroundColor: chipBg },
-        chipBorder,
-      ]}
       onPress={() => {
         Haptics.selectionAsync();
         onGesture('tap');
@@ -1552,21 +1706,29 @@ function TriStateQuickPickChip({
         if (e.nativeEvent.actionName === 'longpress') onGesture('hold');
       }}
     >
-      {icon && (
-        <Ionicons name={icon} size={12} color={iconColor} style={{ marginRight: 3 }} />
+      {included ? (
+        <LinearGradient
+          colors={ACTIVE_GOLD_GRADIENT}
+          start={GRADIENT_START}
+          end={GRADIENT_END}
+          style={[styles.chip, { borderRadius: radii.full }]}
+        >
+          {chipInner}
+        </LinearGradient>
+      ) : (
+        <View
+          style={[
+            styles.chip,
+            { borderRadius: radii.full, backgroundColor: chipBg },
+            chipBorder,
+          ]}
+        >
+          {chipInner}
+        </View>
       )}
-      <Text
-        style={[
-          styles.chipText,
-          { color: textColor, ...typography.labelSm },
-          excluded && styles.chipTextExcluded,
-        ]}
-      >
-        {label}
-      </Text>
     </TouchableOpacity>
   );
-}
+});
 
 // ─── Quick Picks Section ───────────────────────────────────────────────────────
 // Unified two-gesture tri-state grammar across:
@@ -1575,7 +1737,7 @@ function TriStateQuickPickChip({
 //   2. Vibes & Formats (Airing this week, Miniseries / Under 100m, Anime,
 //      Based on a Book, True Story, Stand-Up, Hidden Gems, Documentary)
 
-function QuickPicksSection({
+const QuickPicksSection = React.memo(function QuickPicksSection({
   languages,
   regionFilters,
   vibeFilters,
@@ -1755,14 +1917,14 @@ function QuickPicksSection({
       )}
     </View>
   );
-}
+});
 
 // ─── Inline Picker Button ──────────────────────────────────────────────────────
 // The Language / Country control: opens a searchable value picker, shows the
 // current selection, and offers an inline clear. Replaces the old nested
 // "Language & Country" sheet-that-opened-another-sheet.
 
-function InlinePickerButton({
+const InlinePickerButton = React.memo(function InlinePickerButton({
   icon,
   label,
   active,
@@ -1822,11 +1984,11 @@ function InlinePickerButton({
       />
     </TouchableOpacity>
   );
-}
+});
 
 // ─── More Filters Bottom Sheet ───────────────────────────────────────────────
 
-function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typography, radii }) {
+const SortByControl = React.memo(function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typography, radii }) {
   return (
     <ScrollView
       horizontal
@@ -1839,17 +2001,6 @@ function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typo
           return (
             <TouchableOpacity
               key={opt.value}
-              style={[
-                styles.chip,
-                { borderRadius: radii.md },
-                active
-                  ? { backgroundColor: GOLD_ACCENT }
-                  : {
-                      backgroundColor: c.surfaceContainerHigh,
-                      borderWidth: 1,
-                      borderColor: GOLD_DIM,
-                    },
-              ]}
               onPress={() => {
                 Haptics.selectionAsync();
                 onChange(opt.value);
@@ -1859,21 +2010,51 @@ function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typo
               accessibilityLabel={`Sort by ${opt.label}`}
               accessibilityState={{ selected: active }}
             >
-              <Text
-                style={[
-                  styles.chipTextUpper,
-                  { color: active ? '#141414' : c.onSurfaceVariant, ...typography.labelSm },
-                ]}
-              >
-                {opt.label}
-              </Text>
+              {active ? (
+                <LinearGradient
+                  colors={ACTIVE_GOLD_GRADIENT}
+                  start={GRADIENT_START}
+                  end={GRADIENT_END}
+                  style={[styles.chip, { borderRadius: radii.md }]}
+                >
+                  <Text
+                    style={[
+                      styles.chipTextUpper,
+                      { color: ACTIVE_GOLD_INK, ...typography.labelSm },
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </LinearGradient>
+              ) : (
+                <View
+                  style={[
+                    styles.chip,
+                    {
+                      borderRadius: radii.md,
+                      backgroundColor: c.surfaceContainerHigh,
+                      borderWidth: 1,
+                      borderColor: GOLD_DIM,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.chipTextUpper,
+                      { color: c.onSurfaceVariant, ...typography.labelSm },
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </View>
+              )}
             </TouchableOpacity>
           );
         })}
       </View>
     </ScrollView>
   );
-}
+});
 
 // ─── Genre Filter Section ─────────────────────────────────────────────────────
 // One two-gesture grammar for the whole section: TAP a genre (or smart filter)
@@ -1882,7 +2063,7 @@ function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typo
 // a chip means exactly one thing at all times, and exclude is always one gesture
 // away instead of routed through a transient include.
 
-function GenreFilterSection({
+const GenreFilterSection = React.memo(function GenreFilterSection({
   genres,
   genresLoading,
   genreIds,
@@ -1935,10 +2116,6 @@ function GenreFilterSection({
               return (
                 <TouchableOpacity
                   key={mode}
-                  style={[
-                    styles.logicOption,
-                    active && { backgroundColor: GOLD_ACCENT, borderRadius: radii.full },
-                  ]}
                   onPress={() => {
                     if (genreLogic !== mode) {
                       Haptics.selectionAsync();
@@ -1949,17 +2126,40 @@ function GenreFilterSection({
                   accessibilityLabel={`Use ${mode} genre matching`}
                   accessibilityState={{ selected: active }}
                 >
-                  <Text
-                    style={[
-                      {
-                        color: active ? '#141414' : c.onSurfaceVariant,
-                        ...typography.labelSm,
-                        fontWeight: '700',
-                      },
-                    ]}
-                  >
-                    {mode}
-                  </Text>
+                  {active ? (
+                    <LinearGradient
+                      colors={ACTIVE_GOLD_GRADIENT}
+                      start={GRADIENT_START}
+                      end={GRADIENT_END}
+                      style={[styles.logicOption, { borderRadius: radii.full }]}
+                    >
+                      <Text
+                        style={[
+                          {
+                            color: ACTIVE_GOLD_INK,
+                            ...typography.labelSm,
+                            fontWeight: '700',
+                          },
+                        ]}
+                      >
+                        {mode}
+                      </Text>
+                    </LinearGradient>
+                  ) : (
+                    <View style={styles.logicOption}>
+                      <Text
+                        style={[
+                          {
+                            color: c.onSurfaceVariant,
+                            ...typography.labelSm,
+                            fontWeight: '700',
+                          },
+                        ]}
+                      >
+                        {mode}
+                      </Text>
+                    </View>
+                  )}
                 </TouchableOpacity>
               );
             })}
@@ -1988,29 +2188,38 @@ function GenreFilterSection({
             let iconColor = null;
             if (included) {
               chipBg = GOLD_ACCENT;
-              chipBorder = {};
-              textColor = '#141414';
+              chipBorder = { overflow: 'hidden' };
+              textColor = ACTIVE_GOLD_INK;
               icon = 'checkmark';
-              iconColor = '#141414';
+              iconColor = ACTIVE_GOLD_INK;
             } else if (excluded) {
-              // Excluded reads as a struck-out grey chip, NOT an error-red one —
-              // it's a deliberate choice, not a fault (c.error is reserved for
-              // validation / offline states elsewhere on this screen).
-              chipBg = c.onSurfaceVariant + '22';
-              chipBorder = { borderWidth: 1, borderColor: c.onSurfaceVariant + '66' };
-              textColor = c.onSurfaceVariant;
+              chipBg = EXCLUDED_CHIP_BG;
+              chipBorder = { borderWidth: 1, borderColor: EXCLUDED_CHIP_BORDER };
+              textColor = EXCLUDED_CHIP_TEXT;
               icon = 'close';
-              iconColor = c.onSurfaceVariant;
+              iconColor = EXCLUDED_CHIP_TEXT;
             }
+
+            const genreChipInner = (
+              <>
+                {icon && (
+                  <Ionicons name={icon} size={12} color={iconColor} style={{ marginRight: 3 }} />
+                )}
+                <Text
+                  style={[
+                    styles.chipText,
+                    { color: textColor, ...typography.labelSm },
+                    excluded && styles.chipTextExcluded,
+                  ]}
+                >
+                  {genre.name}
+                </Text>
+              </>
+            );
 
             return (
               <TouchableOpacity
                 key={genre.id}
-                style={[
-                  styles.chip,
-                  { borderRadius: radii.full, backgroundColor: chipBg },
-                  chipBorder,
-                ]}
                 onPress={() => {
                   Haptics.selectionAsync();
                   onApplyGenre(genre.id, 'tap');
@@ -2034,18 +2243,26 @@ function GenreFilterSection({
                   if (e.nativeEvent.actionName === 'longpress') onApplyGenre(genre.id, 'hold');
                 }}
               >
-                {icon && (
-                  <Ionicons name={icon} size={12} color={iconColor} style={{ marginRight: 3 }} />
+                {included ? (
+                  <LinearGradient
+                    colors={ACTIVE_GOLD_GRADIENT}
+                    start={GRADIENT_START}
+                    end={GRADIENT_END}
+                    style={[styles.chip, { borderRadius: radii.full }]}
+                  >
+                    {genreChipInner}
+                  </LinearGradient>
+                ) : (
+                  <View
+                    style={[
+                      styles.chip,
+                      { borderRadius: radii.full, backgroundColor: chipBg },
+                      chipBorder,
+                    ]}
+                  >
+                    {genreChipInner}
+                  </View>
                 )}
-                <Text
-                  style={[
-                    styles.chipText,
-                    { color: textColor, ...typography.labelSm },
-                    excluded && styles.chipTextExcluded,
-                  ]}
-                >
-                  {genre.name}
-                </Text>
               </TouchableOpacity>
             );
           })}
@@ -2053,7 +2270,7 @@ function GenreFilterSection({
       )}
     </View>
   );
-}
+});
 
 // ─── Results View ─────────────────────────────────────────────────────────────
 // Computes the four FlatList slots — the grid data, the section header (rides in
@@ -2387,16 +2604,21 @@ function buildResultsView({ vm, colors: c, typography, radii }) {
 // the poster — there is no hidden swipe gesture; a swipe-action is a list-row
 // idiom that only fought the grid's own vertical scroll here.
 
-function DiscoverCard({
+const DiscoverCard = React.memo(function DiscoverCard({
   item,
   colors: c,
   typography,
   radii,
-  onPress,
-  onQuickSave,
+  onSelectItem,
+  onToggleWatchlist,
   isSaved,
   showAirDay = false,
 }) {
+  const handlePress = useCallback(() => onSelectItem?.(item), [onSelectItem, item]);
+  const handleToggle = useCallback(
+    () => onToggleWatchlist?.(item),
+    [onToggleWatchlist, item],
+  );
   const omdb = item.omdbRatings || {};
   const imdbRating = omdb.imdbRating ? omdb.imdbRating.replace('/10', '') : null;
   const rottenTomatoes = omdb.rottenTomatoes || null;
@@ -2425,7 +2647,7 @@ function DiscoverCard({
   return (
     <TouchableOpacity
       style={styles.gridCard}
-      onPress={onPress}
+      onPress={handlePress}
       activeOpacity={0.85}
       accessibilityRole="button"
       accessibilityLabel={`Open details for ${item.title}`}
@@ -2437,8 +2659,9 @@ function DiscoverCard({
         radii={radii}
         pressable={false}
         showCaption={false}
+        posterSize="w780"
         saved={isSaved}
-        onToggleWatchlist={onQuickSave ? () => onQuickSave() : undefined}
+        onToggleWatchlist={onToggleWatchlist ? handleToggle : undefined}
       />
       {(leadMeta || restParts.length > 0) && (
         <Text
@@ -2458,11 +2681,11 @@ function DiscoverCard({
       )}
     </TouchableOpacity>
   );
-}
+});
 
 // ─── Micro Components ──────────────────────────────────────────────────────────
 
-function SectionLabel({ label, value, colors, typography }) {
+const SectionLabel = React.memo(function SectionLabel({ label, value, colors, typography }) {
   // With a `value`, the label carries a live readout on the right — the current
   // range made legible (e.g. "RATING · 7+"), so a bound like the default 7.0 floor
   // announces itself instead of hiding inside a control.
@@ -2488,7 +2711,7 @@ function SectionLabel({ label, value, colors, typography }) {
       {label}
     </Text>
   );
-}
+});
 
 // ─── Picker Sheet Styles ───────────────────────────────────────────────────────
 
@@ -2512,8 +2735,17 @@ const pickerStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 6,
+    minHeight: 46,
     marginBottom: 8,
+  },
+  searchInput: {
+    flex: 1,
+    minHeight: 36,
+    fontSize: 16,
+    lineHeight: 20,
+    paddingVertical: 4,
+    includeFontPadding: false,
   },
   // Fixed height (not minHeight) so the getItemLayout offset table stays exact;
   // labels are numberOfLines={1} so a long name can't grow the row.
@@ -2820,12 +3052,12 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   searchBtn: {
-    flex: 2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 14,
     minHeight: 48,
+    width: '100%',
   },
   // Shared label styling for the two footer actions (Reset / Search). Now that
   // both are text-only, the button's own justifyContent centres the label — no

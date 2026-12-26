@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useCallback } from 'react';
 import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -9,12 +9,20 @@ import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
 import { GOLD_ACCENT } from '../theme/programme';
 
+const ACTIVE_UNDERLINE_GRADIENT = [
+  'rgba(212, 168, 83, 0.15)',
+  '#F0C97A',
+  '#D4A853',
+  'rgba(212, 168, 83, 0.15)',
+];
+const ACTIVE_BADGE_GRADIENT = ['#F2CF83', '#D4A853'];
+
 /**
  * Home's browse header: the wordmark over a single navigation row with
  *   Movies · Shows · Collections ›  — centered on screen
  *   [options icon + optional badge] — bare icon pinned to the far right
  */
-function Chip({
+const Chip = memo(function Chip({
   label,
   active,
   trailingIcon,
@@ -25,39 +33,52 @@ function Chip({
 }) {
   const { theme } = useTheme();
   const { typography } = theme;
+  const handlePress = useCallback(() => {
+    Haptics.selectionAsync();
+    onPress?.();
+  }, [onPress]);
   return (
     <TouchableOpacity
       style={styles.chip}
       activeOpacity={0.78}
-      onPress={() => {
-        Haptics.selectionAsync();
-        onPress?.();
-      }}
+      onPress={handlePress}
       accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityRole === 'tab' ? { selected } : undefined}
       accessibilityLabel={accessibilityLabel}
     >
-      <Text
-        style={[
-          styles.chipText,
-          typography.labelSm,
-          { color: active ? GOLD_ACCENT : 'rgba(255,255,255,0.86)' },
-          active && styles.chipTextActive,
-        ]}
-        numberOfLines={1}
-      >
-        {label}
-      </Text>
-      {trailingIcon ? (
-        <Ionicons
-          name={trailingIcon}
-          size={12}
-          color={active ? GOLD_ACCENT : 'rgba(255,255,255,0.6)'}
+      <View style={styles.chipRow}>
+        <Text
+          style={[
+            styles.chipText,
+            typography.labelSm,
+            { color: active ? '#F2CF83' : 'rgba(254,251,246,0.88)' },
+            active && styles.chipTextActive,
+          ]}
+          numberOfLines={1}
+        >
+          {label}
+        </Text>
+        {trailingIcon ? (
+          <Ionicons
+            name={trailingIcon}
+            size={12}
+            color={active ? '#F2CF83' : 'rgba(254,251,246,0.65)'}
+          />
+        ) : null}
+      </View>
+      {active ? (
+        <LinearGradient
+          colors={ACTIVE_UNDERLINE_GRADIENT}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={styles.chipUnderline}
         />
-      ) : null}
+      ) : (
+        <View style={styles.chipUnderlineSpacer} />
+      )}
     </TouchableOpacity>
   );
-}
+});
 
 export const HomeFilterBar = memo(function HomeFilterBar({
   headerScrolled = false,
@@ -74,9 +95,18 @@ export const HomeFilterBar = memo(function HomeFilterBar({
 
   const filtersActive = activeFilterCount > 0;
 
-  const toggleMedia = (key) => {
-    onMediaFilterChange?.(mediaFilter === key ? null : key);
-  };
+  const toggleMovies = useCallback(() => {
+    onMediaFilterChange?.(mediaFilter === 'movie' ? null : 'movie');
+  }, [mediaFilter, onMediaFilterChange]);
+
+  const toggleShows = useCallback(() => {
+    onMediaFilterChange?.(mediaFilter === 'tv' ? null : 'tv');
+  }, [mediaFilter, onMediaFilterChange]);
+
+  const handleOpenFilters = useCallback(() => {
+    Haptics.selectionAsync();
+    onOpenFilters?.();
+  }, [onOpenFilters]);
 
   return (
     <View style={[styles.header, { paddingTop: insets.top + scale(10) }]} pointerEvents="box-none">
@@ -125,7 +155,7 @@ export const HomeFilterBar = memo(function HomeFilterBar({
             accessibilityRole="tab"
             selected={mediaFilter === 'movie'}
             active={mediaFilter === 'movie'}
-            onPress={() => toggleMedia('movie')}
+            onPress={toggleMovies}
             accessibilityLabel="Show movies"
           />
           <Chip
@@ -133,7 +163,7 @@ export const HomeFilterBar = memo(function HomeFilterBar({
             accessibilityRole="tab"
             selected={mediaFilter === 'tv'}
             active={mediaFilter === 'tv'}
-            onPress={() => toggleMedia('tv')}
+            onPress={toggleShows}
             accessibilityLabel="Show TV shows"
           />
           <Chip
@@ -147,10 +177,7 @@ export const HomeFilterBar = memo(function HomeFilterBar({
         <TouchableOpacity
           style={styles.filterIconButton}
           activeOpacity={0.75}
-          onPress={() => {
-            Haptics.selectionAsync();
-            onOpenFilters?.();
-          }}
+          onPress={handleOpenFilters}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           accessibilityRole="button"
           accessibilityLabel={
@@ -165,9 +192,15 @@ export const HomeFilterBar = memo(function HomeFilterBar({
             color={filtersActive ? GOLD_ACCENT : 'rgba(255,255,255,0.82)'}
           />
           {filtersActive ? (
-            <View style={styles.filterBadge} pointerEvents="none">
+            <LinearGradient
+              colors={ACTIVE_BADGE_GRADIENT}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.filterBadge}
+              pointerEvents="none"
+            >
               <Text style={styles.filterBadgeText}>{activeFilterCount}</Text>
-            </View>
+            </LinearGradient>
           ) : null}
         </TouchableOpacity>
       </View>
@@ -218,12 +251,26 @@ const styles = StyleSheet.create({
   // weight, so nothing pops out of the surface. The padding that remains is
   // touch target, not decoration.
   chip: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 36,
+    paddingHorizontal: scale(4),
+    paddingVertical: 5,
+  },
+  chipRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    minHeight: 36,
-    paddingHorizontal: scale(4),
-    paddingVertical: 6,
+  },
+  chipUnderline: {
+    alignSelf: 'stretch',
+    height: 2,
+    marginTop: 4,
+    borderRadius: 1,
+  },
+  chipUnderlineSpacer: {
+    height: 2,
+    marginTop: 4,
   },
   chipText: {
     fontWeight: '600',

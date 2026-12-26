@@ -20,6 +20,8 @@ import { scale } from '../utils/responsive';
 export { GridPosterCard, PosterGrid } from './GridPosterCard';
 export { GRID_COL_W, GRID_POSTER_H, FOCAL_CARD_W, FOCAL_CARD_H, FOCAL_STEP } from '../theme/programme';
 
+const EMPTY_SAVED_SET = new Set();
+
 /**
  * FocalRailItem
  *
@@ -104,11 +106,21 @@ const FocalRailItem = memo(function FocalRailItem({
     ? getItemAccessibilityLabel(item, index)
     : undefined;
 
+  const handlePress = useCallback(() => {
+    onSelectItem?.(item);
+  }, [onSelectItem, item]);
+
+  const cardWidthStyle = useMemo(() => ({ width: cardWidth }), [cardWidth]);
+  const resolvedPosterStyle = useMemo(
+    () => (customPosterStyle ? [{ width: cardWidth, height: cardHeight }, customPosterStyle] : { width: cardWidth, height: cardHeight }),
+    [cardWidth, cardHeight, customPosterStyle],
+  );
+
   return (
     <View
       style={[
         styles.focalCardWrap,
-        { width: cardWidth },
+        cardWidthStyle,
         index > 0 && styles.railItemGap,
       ]}
     >
@@ -126,18 +138,15 @@ const FocalRailItem = memo(function FocalRailItem({
         onRemove={onRemoveItem}
         onToggleWatchlist={onRemoveItem ? null : onToggleWatchlist}
         saved={saved}
-        onPress={onSelectItem && !disabled ? () => onSelectItem(item) : undefined}
+        onPress={onSelectItem && !disabled ? handlePress : undefined}
         pressable={!disabled && Boolean(onSelectItem)}
         accessibilityLabel={a11yLabel}
         metaText={metaText}
         posterOverlay={posterOverlay}
         posterScale={posterScale}
         depthScrimOpacity={depthScrimOpacity}
-        style={{ width: cardWidth }}
-        posterStyle={[
-          { width: cardWidth, height: cardHeight },
-          customPosterStyle,
-        ]}
+        style={cardWidthStyle}
+        posterStyle={resolvedPosterStyle}
       />
     </View>
   );
@@ -153,7 +162,7 @@ const FocalRailItem = memo(function FocalRailItem({
  * - Pure studio poster artwork (rating badges removed)
  * - Instant image decode handoff to prevent blank flashes
  */
-export function ContentRail({
+export const ContentRail = memo(function ContentRail({
   title = null,
   subtitle = null,
   icon = null,
@@ -193,10 +202,21 @@ export function ContentRail({
   listRef = null,
   initialScrollIndex = null,
 }) {
-  const savedSet = useMemo(() => new Set(savedKeys || []), [savedKeys]);
+  const savedSet = useMemo(
+    () => (savedKeys && savedKeys.length ? new Set(savedKeys) : EMPTY_SAVED_SET),
+    [savedKeys],
+  );
   const scrollX = useRef(new Animated.Value(0)).current;
   const internalListRef = useRef(null);
   const activeListRef = listRef || internalListRef;
+  const handleScroll = useMemo(
+    () =>
+      Animated.event(
+        [{ nativeEvent: { contentOffset: { x: scrollX } } }],
+        { useNativeDriver: true },
+      ),
+    [scrollX],
+  );
 
   const handleTitlePress = useCallback(
     (event) => {
@@ -279,6 +299,30 @@ export function ContentRail({
     [],
   );
 
+  const handleScrollToIndexFailed = useCallback(
+    (info) => {
+      setTimeout(() => {
+        activeListRef?.current?.scrollToIndex?.({ index: info.index, animated: false });
+      }, 100);
+    },
+    [activeListRef],
+  );
+
+  const railBlockStyle = useMemo(
+    () => [
+      styles.railBlock,
+      variant === 'inline' && styles.railBlockInline,
+      bleed && styles.railBleed,
+      style,
+    ],
+    [variant, bleed, style],
+  );
+
+  const railListStyle = useMemo(
+    () => [styles.railList, bleed && styles.railListBleed, contentContainerStyle],
+    [bleed, contentContainerStyle],
+  );
+
   const isLoading = status === 'loading';
   const isError = status === 'error';
   const hasData = Boolean(data?.length);
@@ -304,14 +348,7 @@ export function ContentRail({
   const hasHeader = Boolean(title || subtitle || icon || trailing);
 
   return (
-    <View
-      style={[
-        styles.railBlock,
-        variant === 'inline' && styles.railBlockInline,
-        bleed && styles.railBleed,
-        style,
-      ]}
-    >
+    <View style={railBlockStyle}>
       {showHairline ? (
         <ProgrammeHairline style={[styles.railHairline, bleed && styles.railHairlineBleed]} />
       ) : null}
@@ -389,38 +426,28 @@ export function ContentRail({
           keyExtractor={keyExtractor}
           getItemLayout={getItemLayout}
           initialScrollIndex={initialScrollIndex}
-          onScrollToIndexFailed={(info) => {
-            setTimeout(() => {
-              activeListRef?.current?.scrollToIndex?.({ index: info.index, animated: false });
-            }, 100);
-          }}
+          onScrollToIndexFailed={handleScrollToIndexFailed}
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[
-            styles.railList,
-            bleed && styles.railListBleed,
-            contentContainerStyle,
-          ]}
+          contentContainerStyle={railListStyle}
           nestedScrollEnabled
           overScrollMode="never"
           decelerationRate="fast"
           snapToInterval={FOCAL_STEP}
           snapToAlignment="start"
           disableIntervalMomentum={false}
-          onScroll={Animated.event(
-            [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-            { useNativeDriver: true },
-          )}
+          onScroll={handleScroll}
           scrollEventThrottle={16}
           removeClippedSubviews={false}
-          initialNumToRender={6}
-          maxToRenderPerBatch={6}
-          windowSize={5}
+          initialNumToRender={3}
+          maxToRenderPerBatch={3}
+          updateCellsBatchingPeriod={50}
+          windowSize={2}
         />
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   railBlock: {

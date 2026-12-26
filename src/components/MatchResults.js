@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { watchlistEntryKey } from '../lib/watchlistModel';
@@ -128,6 +128,7 @@ export function SearchResultsLoading({ query }) {
 export function MatchResults({ matches, onSelect, onToggleWatchlist, watchlistIds = [] }) {
   const { theme } = useTheme();
   const { colors, typography, radii } = theme;
+  const savedIds = useMemo(() => new Set(watchlistIds), [watchlistIds]);
 
   if (!matches || matches.length === 0) return null;
 
@@ -141,7 +142,6 @@ export function MatchResults({ matches, onSelect, onToggleWatchlist, watchlistId
   const showHeroFeature = Boolean(titles[0]) && !leadsWithPerson;
   const topMatch = showHeroFeature ? titles[0] : null;
   const others = showHeroFeature ? titles.slice(1) : titles;
-  const savedIds = new Set(watchlistIds);
 
   const subtitleParts = [];
   if (people.length > 0 && leadsWithPerson) {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { MediaListRow } from './MediaListRow';
 
@@ -8,7 +8,7 @@ import { MediaListRow } from './MediaListRow';
  * tells two releases apart) and `showYear` (false when every row shares one).
  * Standardized on MediaListRow for consistent layout, touch physics, and tokens.
  */
-export function SoundtrackPickerSheetContent({
+export const SoundtrackPickerSheetContent = memo(function SoundtrackPickerSheetContent({
   soundtracks,
   colors,
   typography,
@@ -16,7 +16,11 @@ export function SoundtrackPickerSheetContent({
   onDismiss,
 }) {
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={styles.scroll}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      style={styles.scroll}
+    >
       {soundtracks.map((soundtrack, index) => (
         <MediaListRow
           key={soundtrack.wikidataId}
@@ -46,7 +50,7 @@ export function SoundtrackPickerSheetContent({
       ))}
     </ScrollView>
   );
-}
+});
 
 const styles = StyleSheet.create({
   scroll: {

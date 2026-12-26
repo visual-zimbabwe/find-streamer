@@ -754,7 +754,10 @@ export function SeasonDetailSheetContent({
                 <View style={styles.episodeRow}>
                   {ep.stillUrl ? (
                     <ExpoImage
-                      source={{ uri: ep.stillUrl }}
+                      source={ep.stillUrl}
+                      recyclingKey={ep.stillUrl}
+                      cachePolicy="memory-disk"
+                      allowDownscaling
                       style={styles.episodeStill}
                       contentFit="cover"
                       transition={200}

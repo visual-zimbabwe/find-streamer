@@ -38,6 +38,45 @@ export {
 export const HOME_RAIL_LIMIT = RAIL_LIMIT;
 export const HOME_HERO_ROTATION_MS = 8000;
 export const HOME_HERO_RESUME_DELAY_MS = 3200;
+const RAIL_MEMORY_TTL_MS = 5 * 60 * 1000;
+const railMemoryCache = new Map();
+const railInFlight = new Map();
+
+function getCachedRail(key) {
+  const entry = railMemoryCache.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.at > RAIL_MEMORY_TTL_MS) {
+    railMemoryCache.delete(key);
+    return null;
+  }
+  return entry.value;
+}
+
+async function withRailCache(key, loader) {
+  const hit = getCachedRail(key);
+  if (hit) return hit;
+  if (railInFlight.has(key)) return railInFlight.get(key);
+
+  const promise = Promise.resolve()
+    .then(loader)
+    .then((value) => {
+      const hasItems = Array.isArray(value)
+        ? value.length > 0
+        : Array.isArray(value?.items) && value.items.length > 0;
+      if (hasItems) {
+        railMemoryCache.set(key, { value, at: Date.now() });
+      }
+      return value;
+    })
+    .finally(() => {
+      if (railInFlight.get(key) === promise) {
+        railInFlight.delete(key);
+      }
+    });
+
+  railInFlight.set(key, promise);
+  return promise;
+}
 
 export const HOME_SPOTLIGHT_SCOPES = ['all', 'movie', 'tv'];
 
@@ -226,29 +265,31 @@ async function fetchTmdbPopularRail(limit) {
  * badge) when the data isn't actually Trakt's.
  */
 export async function fetchHomeTraktTrendingRail(limit = HOME_RAIL_LIMIT) {
-  // A couple spare per side absorbs the items that turn out to have no poster.
-  const perSide = Math.ceil(limit / 2) + 2;
-  try {
-    const [moviesRaw, tvRaw] = await Promise.all([
-      fetchTraktTrending('movie', perSide),
-      fetchTraktTrending('tv', perSide),
-    ]);
-    const ordered = dedupeRailItems(interleaveByTrendingRank(moviesRaw || [], tvRaw || []));
-    const enriched = await enrichTraktItems(ordered.slice(0, limit + 4));
-    const items = enriched.filter((item) => item.posterUrl).slice(0, limit);
-    if (items.length > 0) return { items, source: 'trakt' };
-    // Trakt answered but nothing was usable → fall through to TMDb trending.
-  } catch {
-    // Trakt failed (commonly 403) → TMDb trending keeps the rail alive.
-  }
+  return withRailCache(`trakt-trending:${limit}`, async () => {
+    // A couple spare per side absorbs the items that turn out to have no poster.
+    const perSide = Math.ceil(limit / 2) + 2;
+    try {
+      const [moviesRaw, tvRaw] = await Promise.all([
+        fetchTraktTrending('movie', perSide),
+        fetchTraktTrending('tv', perSide),
+      ]);
+      const ordered = dedupeRailItems(interleaveByTrendingRank(moviesRaw || [], tvRaw || []));
+      const enriched = await enrichTraktItems(ordered.slice(0, limit + 4));
+      const items = enriched.filter((item) => item.posterUrl).slice(0, limit);
+      if (items.length > 0) return { items, source: 'trakt' };
+      // Trakt answered but nothing was usable → fall through to TMDb trending.
+    } catch {
+      // Trakt failed (commonly 403) → TMDb trending keeps the rail alive.
+    }
 
-  const items = await fetchTmdbPopularRail(limit);
-  if (items.length === 0) {
-    // Both sources dry (TMDb is the app's primary API, so this is a hard
-    // outage): surface the error/retry state rather than a silent empty rail.
-    throw new Error('Trending is unavailable right now.');
-  }
-  return { items, source: 'tmdb' };
+    const items = await fetchTmdbPopularRail(limit);
+    if (items.length === 0) {
+      // Both sources dry (TMDb is the app's primary API, so this is a hard
+      // outage): surface the error/retry state rather than a silent empty rail.
+      throw new Error('Trending is unavailable right now.');
+    }
+    return { items, source: 'tmdb' };
+  });
 }
 
 export async function fetchHomeTmdbRail(def) {
@@ -273,58 +314,60 @@ export async function fetchHomeTmdbRail(def) {
  * and catalog re-releases.
  */
 export async function fetchHomeNowPlayingRail(limit = RAIL_LIMIT) {
-  try {
-    const candidates = await fetchNowPlayingCandidates({ region: NOW_PLAYING_REGION });
-    if (!candidates || candidates.length === 0) {
-      return [];
-    }
-
-    // Evaluate candidates up to top 35 (or limit + 25)
-    const evalPool = candidates.slice(0, Math.max(limit + 25, 35));
-    const tmdbIds = evalPool.map((c) => c.tmdbId);
-
-    // Parallel: Wikidata batch + TMDB detailed release/watch metadata
-    const [wikidataMap, tmdbDetails] = await Promise.all([
-      fetchWikidataTheatricalBatch(tmdbIds).catch(() => new Map()),
-      Promise.all(evalPool.map((c) => fetchMovieTheatricalDetail(c.tmdbId).catch(() => null))),
-    ]);
-
-    const verifiedItems = [];
-    for (let i = 0; i < evalPool.length; i++) {
-      const candidate = evalPool[i];
-      const tmdbDetail = tmdbDetails[i];
-      if (!tmdbDetail) continue;
-
-      const wikidataDetail = wikidataMap.get(String(candidate.tmdbId)) || {};
-      const evalResult = evaluateTheatricalCandidate(candidate, tmdbDetail, wikidataDetail, {
-        region: NOW_PLAYING_REGION,
-      });
-
-      if (evalResult.passed) {
-        verifiedItems.push({
-          ...candidate,
-          usWideDate: evalResult.usWideDate,
-          earliestDigitalDate: evalResult.earliestDigitalDate,
-          windowDays: evalResult.windowDays,
-          inExclusiveTheatricalWindow: evalResult.inExclusiveTheatricalWindow,
-          budget: evalResult.budget,
-          revenue: evalResult.revenue,
-          mpaCert: evalResult.mpaCert,
-        });
+  return withRailCache(`now-playing:${limit}`, async () => {
+    try {
+      const candidates = await fetchNowPlayingCandidates({ region: NOW_PLAYING_REGION });
+      if (!candidates || candidates.length === 0) {
+        return [];
       }
-    }
 
-    if (verifiedItems.length > 0) {
-      return rankTheatricalItems(verifiedItems, limit);
-    }
+      // Evaluate candidates up to top 35 (or limit + 25)
+      const evalPool = candidates.slice(0, Math.max(limit + 25, 35));
+      const tmdbIds = evalPool.map((c) => c.tmdbId);
 
-    // Safe fallback if verified pool is empty (e.g. unexpected sparse network data)
-    return selectNowPlaying(candidates, limit);
-  } catch {
-    // If pipeline encounters an unexpected error, fall back gracefully
-    const fallback = await fetchNowPlayingMovies({ region: NOW_PLAYING_REGION }).catch(() => []);
-    return selectNowPlaying(fallback, limit);
-  }
+      // Parallel: Wikidata batch + TMDB detailed release/watch metadata
+      const [wikidataMap, tmdbDetails] = await Promise.all([
+        fetchWikidataTheatricalBatch(tmdbIds).catch(() => new Map()),
+        Promise.all(evalPool.map((c) => fetchMovieTheatricalDetail(c.tmdbId).catch(() => null))),
+      ]);
+
+      const verifiedItems = [];
+      for (let i = 0; i < evalPool.length; i++) {
+        const candidate = evalPool[i];
+        const tmdbDetail = tmdbDetails[i];
+        if (!tmdbDetail) continue;
+
+        const wikidataDetail = wikidataMap.get(String(candidate.tmdbId)) || {};
+        const evalResult = evaluateTheatricalCandidate(candidate, tmdbDetail, wikidataDetail, {
+          region: NOW_PLAYING_REGION,
+        });
+
+        if (evalResult.passed) {
+          verifiedItems.push({
+            ...candidate,
+            usWideDate: evalResult.usWideDate,
+            earliestDigitalDate: evalResult.earliestDigitalDate,
+            windowDays: evalResult.windowDays,
+            inExclusiveTheatricalWindow: evalResult.inExclusiveTheatricalWindow,
+            budget: evalResult.budget,
+            revenue: evalResult.revenue,
+            mpaCert: evalResult.mpaCert,
+          });
+        }
+      }
+
+      if (verifiedItems.length > 0) {
+        return rankTheatricalItems(verifiedItems, limit);
+      }
+
+      // Safe fallback if verified pool is empty (e.g. unexpected sparse network data)
+      return selectNowPlaying(candidates, limit);
+    } catch {
+      // If pipeline encounters an unexpected error, fall back gracefully
+      const fallback = await fetchNowPlayingMovies({ region: NOW_PLAYING_REGION }).catch(() => []);
+      return selectNowPlaying(fallback, limit);
+    }
+  });
 }
 
 export async function fetchHomeCollectionRows() {

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import {
@@ -26,7 +26,7 @@ import { scale } from '../utils/responsive';
  * - Custom mode with sub-modes: Exact, At least (Over), Up to (Under), Between,
  *   backed by a 1-season-step tactile RulerScrubber (1 to 25 seasons).
  */
-export function SeasonsFilterControl({ minSeasons, maxSeasons, onChange, colors, typography }) {
+export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeasons, maxSeasons, onChange, colors, typography }) {
   const detectedMode = useMemo(
     () => getSeasonsMode(minSeasons, maxSeasons),
     [minSeasons, maxSeasons],
@@ -289,7 +289,7 @@ export function SeasonsFilterControl({ minSeasons, maxSeasons, onChange, colors,
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   root: {

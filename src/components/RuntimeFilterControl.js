@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import {
@@ -23,7 +23,7 @@ import { scale } from '../utils/responsive';
  * - Sub-bound selector for BETWEEN duration bands.
  * - 5-minute precision haptic ruler with hour markers.
  */
-export function RuntimeFilterControl({ minRuntime, maxRuntime, onChange, colors, typography }) {
+export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRuntime, maxRuntime, onChange, colors, typography }) {
   const detectedMode = useMemo(
     () => getRuntimeMode(minRuntime, maxRuntime),
     [minRuntime, maxRuntime],
@@ -228,7 +228,7 @@ export function RuntimeFilterControl({ minRuntime, maxRuntime, onChange, colors,
       )}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   root: {
