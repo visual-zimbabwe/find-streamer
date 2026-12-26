@@ -1,0 +1,868 @@
+{
+  "before": {
+    "collections": 2671,
+    "movies": 11414
+  },
+  "after": {
+    "collections": 2443,
+    "movies": 9519,
+    "file_size_mb": 4.57
+  },
+  "collections_removed_total": 228,
+  "collections_removed_by_reason": {
+    "non_franchise_short_runtime": 54,
+    "non_franchise_blocklist": 41,
+    "non_franchise_tv_movie_pack": 34,
+    "non_franchise_documentary_series": 30,
+    "single_film_or_unreleased": 26,
+    "adult_blocklist": 24,
+    "non_franchise_name_pattern": 5,
+    "dissolved_on_tmdb": 4,
+    "non_franchise_compilation_keyword": 3,
+    "missing_artwork": 2,
+    "insufficient_sequel_credibility": 2,
+    "adult_overview_match": 1,
+    "adult_tmdb_flag": 1,
+    "non_franchise_short_keyword": 1
+  },
+  "in_collection_parts_removed_by_reason": {
+    "unreleased_no_date": 167,
+    "video_compilation_part": 132,
+    "unreleased_future_date": 64,
+    "unreleased_unverified_recent": 36,
+    "junk_title_part": 6
+  },
+  "cross_collection_duplicate_movies_removed": 0,
+  "type_distribution": {
+    "duology": 1122,
+    "trilogy": 641,
+    "saga": 359,
+    "series": 207,
+    "franchise": 92,
+    "anthology": 22
+  },
+  "region_distribution": {
+    "North America": 1150,
+    "East Asia": 432,
+    "Western Europe": 353,
+    "UK & Ireland": 99,
+    "Eastern Europe": 97,
+    "Nordic": 81,
+    "South Asia": 80,
+    "Latin America": 55,
+    "Middle East & Africa": 51,
+    "Oceania": 25,
+    "Southeast Asia": 20
+  },
+  "top_25_popular": [
+    {
+      "id": 86311,
+      "name": "The Avengers Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 5,
+      "popularity_score": 2959.7,
+      "total_votes": 131471
+    },
+    {
+      "id": 1241,
+      "name": "Harry Potter Collection",
+      "type": "franchise",
+      "region": "UK & Ireland",
+      "movies": 8,
+      "popularity_score": 2912.0,
+      "total_votes": 190460
+    },
+    {
+      "id": 531241,
+      "name": "Spider-Man (MCU) Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2890.2,
+      "total_votes": 74369
+    },
+    {
+      "id": 10,
+      "name": "Star Wars Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 9,
+      "popularity_score": 2833.6,
+      "total_votes": 157703
+    },
+    {
+      "id": 119,
+      "name": "The Lord of the Rings Collection",
+      "type": "trilogy",
+      "region": "North America",
+      "movies": 3,
+      "popularity_score": 2791.6,
+      "total_votes": 82675
+    },
+    {
+      "id": 726871,
+      "name": "Dune Collection",
+      "type": "trilogy",
+      "region": "North America",
+      "movies": 3,
+      "popularity_score": 2769.6,
+      "total_votes": 26674
+    },
+    {
+      "id": 263,
+      "name": "The Dark Knight Collection",
+      "type": "trilogy",
+      "region": "North America",
+      "movies": 3,
+      "popularity_score": 2761.5,
+      "total_votes": 87130
+    },
+    {
+      "id": 230,
+      "name": "The Godfather Collection",
+      "type": "trilogy",
+      "region": "North America",
+      "movies": 3,
+      "popularity_score": 2713.2,
+      "total_votes": 46364
+    },
+    {
+      "id": 645,
+      "name": "James Bond Collection",
+      "type": "franchise",
+      "region": "UK & Ireland",
+      "movies": 26,
+      "popularity_score": 2711.2,
+      "total_votes": 119344
+    },
+    {
+      "id": 10194,
+      "name": "Toy Story Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 5,
+      "popularity_score": 2654.6,
+      "total_votes": 67754
+    },
+    {
+      "id": 295,
+      "name": "Pirates of the Caribbean Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 5,
+      "popularity_score": 2639.8,
+      "total_votes": 86479
+    },
+    {
+      "id": 87359,
+      "name": "Mission: Impossible Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 8,
+      "popularity_score": 2629.3,
+      "total_votes": 67051
+    },
+    {
+      "id": 2344,
+      "name": "The Matrix Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2617.1,
+      "total_votes": 60819
+    },
+    {
+      "id": 328,
+      "name": "Jurassic Park Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 7,
+      "popularity_score": 2614.1,
+      "total_votes": 83933
+    },
+    {
+      "id": 84,
+      "name": "Indiana Jones Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 5,
+      "popularity_score": 2604.1,
+      "total_votes": 50818
+    },
+    {
+      "id": 9485,
+      "name": "The Fast and the Furious Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 11,
+      "popularity_score": 2599.7,
+      "total_votes": 103168
+    },
+    {
+      "id": 264,
+      "name": "Back to the Future Collection",
+      "type": "trilogy",
+      "region": "North America",
+      "movies": 3,
+      "popularity_score": 2560.6,
+      "total_votes": 49882
+    },
+    {
+      "id": 8091,
+      "name": "Alien Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2548.9,
+      "total_votes": 41686
+    },
+    {
+      "id": 404609,
+      "name": "John Wick Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2530.4,
+      "total_votes": 58022
+    },
+    {
+      "id": 556,
+      "name": "Spider-Man Collection",
+      "type": "trilogy",
+      "region": "North America",
+      "movies": 3,
+      "popularity_score": 2522.2,
+      "total_votes": 55643
+    },
+    {
+      "id": 573436,
+      "name": "Spider-Man: Spider-Verse Collection",
+      "type": "duology",
+      "region": "North America",
+      "movies": 2,
+      "popularity_score": 2495.5,
+      "total_votes": 28276
+    },
+    {
+      "id": 131635,
+      "name": "The Hunger Games Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2488.3,
+      "total_votes": 75295
+    },
+    {
+      "id": 2150,
+      "name": "Shrek Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2466.9,
+      "total_votes": 52469
+    },
+    {
+      "id": 125574,
+      "name": "The Amazing Spider-Man Collection",
+      "type": "duology",
+      "region": "North America",
+      "movies": 2,
+      "popularity_score": 2444.1,
+      "total_votes": 34696
+    },
+    {
+      "id": 86066,
+      "name": "Despicable Me Collection",
+      "type": "franchise",
+      "region": "North America",
+      "movies": 4,
+      "popularity_score": 2419.7,
+      "total_votes": 40673
+    }
+  ],
+  "removed_samples_by_reason": {
+    "non_franchise_short_runtime": [
+      {
+        "id": 529,
+        "name": "Wallace & Gromit Collection",
+        "parts": 4
+      },
+      {
+        "id": 84785,
+        "name": "The Trilogy of Death - Nacho Cerda",
+        "parts": 3
+      },
+      {
+        "id": 129748,
+        "name": "The Gruffalo Collection",
+        "parts": 2
+      },
+      {
+        "id": 158814,
+        "name": "Karlson Collection",
+        "parts": 2
+      },
+      {
+        "id": 195071,
+        "name": "Adventures of Mowgli",
+        "parts": 5
+      },
+      {
+        "id": 198987,
+        "name": "Winnie-the-Pooh (USSR) Collection",
+        "parts": 3
+      },
+      {
+        "id": 210167,
+        "name": "‘The Cossacs (animation series)’",
+        "parts": 9
+      },
+      {
+        "id": 219363,
+        "name": "Prostokvashino Collection",
+        "parts": 4
+      },
+      {
+        "id": 306022,
+        "name": "A Kitten Named Woof",
+        "parts": 5
+      },
+      {
+        "id": 330075,
+        "name": "Little Witch Academia Collection",
+        "parts": 2
+      },
+      {
+        "id": 363015,
+        "name": "Frosty the Snowman Collection",
+        "parts": 5
+      },
+      {
+        "id": 394204,
+        "name": "The Snowman Collection",
+        "parts": 2
+      },
+      {
+        "id": 400500,
+        "name": "Cheburashka and Crocodile Gena Collection",
+        "parts": 4
+      },
+      {
+        "id": 446792,
+        "name": "The Bremen Town Musicians Collection",
+        "parts": 3
+      },
+      {
+        "id": 481363,
+        "name": "Домовёнок Кузя (Коллекция)",
+        "parts": 4
+      }
+    ],
+    "single_film_or_unreleased": [
+      {
+        "id": 19262,
+        "name": "Trapped in the Closet",
+        "raw_parts": 4,
+        "clean_parts": 0
+      },
+      {
+        "id": 123694,
+        "name": "Timon and Pumbaa Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 383987,
+        "name": "Attack on Titan Collection",
+        "raw_parts": 5,
+        "clean_parts": 1
+      },
+      {
+        "id": 404770,
+        "name": "Superman (DC Universe Animated) Collection",
+        "raw_parts": 2,
+        "clean_parts": 0
+      },
+      {
+        "id": 737558,
+        "name": "Everyone Loves Mickey, Donald, Goofy",
+        "raw_parts": 3,
+        "clean_parts": 0
+      },
+      {
+        "id": 738821,
+        "name": "Barbie Collection",
+        "raw_parts": 1,
+        "clean_parts": 1
+      },
+      {
+        "id": 811053,
+        "name": "The Legend of the Christmas Witch Collection",
+        "raw_parts": 2,
+        "clean_parts": 1
+      },
+      {
+        "id": 863179,
+        "name": "Head of the Family Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 978459,
+        "name": "Hercules (Disney) Collection",
+        "raw_parts": 2,
+        "clean_parts": 1
+      },
+      {
+        "id": 982036,
+        "name": "Big Fish & Begonia Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 985311,
+        "name": "The Passion of the Christ Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 988126,
+        "name": "Astraverse",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 1012210,
+        "name": "Haikyu!! Final Arc Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 1067970,
+        "name": "The Velocipastor Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      },
+      {
+        "id": 1241422,
+        "name": "Miraculous Collection",
+        "raw_parts": 3,
+        "clean_parts": 1
+      }
+    ],
+    "non_franchise_compilation_keyword": [
+      {
+        "id": 23453,
+        "name": "Tengen Toppa Gurren Lagann Collection",
+        "parts": 2
+      },
+      {
+        "id": 39244,
+        "name": "Digimon Adventure Collection",
+        "parts": 4
+      },
+      {
+        "id": 1599499,
+        "name": "Assassination Classroom Collection",
+        "parts": 2
+      }
+    ],
+    "non_franchise_blocklist": [
+      {
+        "id": 44937,
+        "name": "The Bodin’s Collection",
+        "parts": 19
+      },
+      {
+        "id": 53043,
+        "name": "The Magick Lantern Cycle",
+        "parts": 9
+      },
+      {
+        "id": 93671,
+        "name": "CKY Collection",
+        "parts": 4
+      },
+      {
+        "id": 93788,
+        "name": "Prep & Landing Collection",
+        "parts": 5
+      },
+      {
+        "id": 95051,
+        "name": "The Up Collection",
+        "parts": 9
+      },
+      {
+        "id": 100415,
+        "name": "Thumbs! Collection",
+        "parts": 6
+      },
+      {
+        "id": 109701,
+        "name": "Histoire(s) du Cinéma",
+        "parts": 8
+      },
+      {
+        "id": 113589,
+        "name": "The Hire",
+        "parts": 9
+      },
+      {
+        "id": 141748,
+        "name": "Robot Chicken: Star Wars Collection",
+        "parts": 3
+      },
+      {
+        "id": 142717,
+        "name": "The Cremaster Cycle",
+        "parts": 5
+      },
+      {
+        "id": 158365,
+        "name": "Why We Fight",
+        "parts": 7
+      },
+      {
+        "id": 208602,
+        "name": "That's Entertainment Collection",
+        "parts": 3
+      },
+      {
+        "id": 284151,
+        "name": "Battlestar Galactica (Original) Collection",
+        "parts": 3
+      },
+      {
+        "id": 302331,
+        "name": "LEGO Star Wars Collection",
+        "parts": 5
+      },
+      {
+        "id": 305576,
+        "name": "Robot Chicken DC Comics Collection",
+        "parts": 3
+      }
+    ],
+    "non_franchise_tv_movie_pack": [
+      {
+        "id": 59235,
+        "name": "Jesse Stone Collection",
+        "parts": 9
+      },
+      {
+        "id": 68687,
+        "name": "Jane Doe Collection",
+        "parts": 9
+      },
+      {
+        "id": 97919,
+        "name": "Love Comes Softly Collection",
+        "parts": 11
+      },
+      {
+        "id": 115164,
+        "name": "Hornblower Collection",
+        "parts": 8
+      },
+      {
+        "id": 174245,
+        "name": "Alien Nation Collection",
+        "parts": 5
+      },
+      {
+        "id": 199629,
+        "name": "Hercules (TV Film) Collection",
+        "parts": 5
+      },
+      {
+        "id": 353792,
+        "name": "Garage Sale Mysteries Collection",
+        "parts": 17
+      },
+      {
+        "id": 364342,
+        "name": "Gourmet Detective Collection",
+        "parts": 5
+      },
+      {
+        "id": 374663,
+        "name": "Mrs. Miracle Collection",
+        "parts": 5
+      },
+      {
+        "id": 418326,
+        "name": "Signed Sealed Delivered Collection",
+        "parts": 15
+      },
+      {
+        "id": 449530,
+        "name": "Mystery Woman Collection",
+        "parts": 11
+      },
+      {
+        "id": 492873,
+        "name": "The Rockford Files Collection",
+        "parts": 9
+      },
+      {
+        "id": 521293,
+        "name": "Aurora Teagarden Mystery Collection",
+        "parts": 21
+      },
+      {
+        "id": 521615,
+        "name": "The Wedding March Collection",
+        "parts": 6
+      },
+      {
+        "id": 522048,
+        "name": "Sherlock Holmes (Matt Frewer) Collection",
+        "parts": 4
+      }
+    ],
+    "non_franchise_documentary_series": [
+      {
+        "id": 65906,
+        "name": "Mods Collection",
+        "parts": 4
+      },
+      {
+        "id": 112406,
+        "name": "The Aum Shinrikyo Collection",
+        "parts": 2
+      },
+      {
+        "id": 129293,
+        "name": "The Dick Proenneke Collection",
+        "parts": 4
+      },
+      {
+        "id": 157671,
+        "name": "The Decline of Western Civilization Collection",
+        "parts": 3
+      },
+      {
+        "id": 173344,
+        "name": "Qatsi Collection",
+        "parts": 3
+      },
+      {
+        "id": 225543,
+        "name": "Gasland Collection",
+        "parts": 2
+      },
+      {
+        "id": 245129,
+        "name": "Pumping Iron Collection",
+        "parts": 2
+      },
+      {
+        "id": 252313,
+        "name": "The Endless Summer Collection",
+        "parts": 3
+      },
+      {
+        "id": 386549,
+        "name": "Fat, Sick & Nearly Dead",
+        "parts": 2
+      },
+      {
+        "id": 475802,
+        "name": "Super Size Me Collection",
+        "parts": 2
+      },
+      {
+        "id": 522231,
+        "name": "Generation Iron Collection",
+        "parts": 4
+      },
+      {
+        "id": 539554,
+        "name": "An Inconvenient Collection",
+        "parts": 2
+      },
+      {
+        "id": 539773,
+        "name": "Sharkwater Collection",
+        "parts": 2
+      },
+      {
+        "id": 550492,
+        "name": "Somm Collection",
+        "parts": 4
+      },
+      {
+        "id": 570184,
+        "name": "Tickled Collection",
+        "parts": 2
+      }
+    ],
+    "adult_blocklist": [
+      {
+        "id": 113592,
+        "name": "Urotsukidōji Collection"
+      },
+      {
+        "id": 119240,
+        "name": "The Joys of Torture Collection"
+      },
+      {
+        "id": 121195,
+        "name": "9½ Weeks Collection"
+      },
+      {
+        "id": 123249,
+        "name": "Ilsa, She Wolf of the SS Collection"
+      },
+      {
+        "id": 221910,
+        "name": "Raped by an Angel Collection"
+      },
+      {
+        "id": 227140,
+        "name": "Black Emanuelle Collection"
+      },
+      {
+        "id": 256374,
+        "name": "Zero Woman Collection"
+      },
+      {
+        "id": 258664,
+        "name": "Nymphomaniac Collection"
+      },
+      {
+        "id": 304809,
+        "name": "Schoolgirl Report Collection"
+      },
+      {
+        "id": 308153,
+        "name": "The Cheerleaders Collection"
+      },
+      {
+        "id": 363386,
+        "name": "Lust of the Dead Series"
+      },
+      {
+        "id": 395591,
+        "name": "Sex And Zen Collection"
+      },
+      {
+        "id": 661152,
+        "name": "Emmanuelle Collection"
+      },
+      {
+        "id": 720067,
+        "name": "Eleven Days, Eleven Nights Collection"
+      },
+      {
+        "id": 725980,
+        "name": "Malizia Collection"
+      }
+    ],
+    "dissolved_on_tmdb": [
+      {
+        "id": 126678,
+        "name": "The Atomic Bomb Collection"
+      },
+      {
+        "id": 886001,
+        "name": "Inspector Dupin Collection"
+      },
+      {
+        "id": 1181999,
+        "name": "Die Usedom-Krimi Filmreihe"
+      },
+      {
+        "id": 1230356,
+        "name": "Oslo Stories Trilogy"
+      }
+    ],
+    "non_franchise_name_pattern": [
+      {
+        "id": 169851,
+        "name": "The ChubbChubbs Collection",
+        "parts": 2
+      },
+      {
+        "id": 527230,
+        "name": "Marcel the Shell Collection",
+        "parts": 3
+      },
+      {
+        "id": 559735,
+        "name": "Don't Hug Me I'm Scared Collection",
+        "parts": 6
+      },
+      {
+        "id": 729425,
+        "name": "Team Thor Collection",
+        "parts": 3
+      },
+      {
+        "id": 1010901,
+        "name": "I Am Groot Collection",
+        "parts": 5
+      }
+    ],
+    "adult_overview_match": [
+      {
+        "id": 277739,
+        "name": "Heaven, Hell and Purgatory Collection"
+      }
+    ],
+    "missing_artwork": [
+      {
+        "id": 738438,
+        "name": "Shootout Collection"
+      },
+      {
+        "id": 1397777,
+        "name": "Raid Collection"
+      }
+    ],
+    "adult_tmdb_flag": [
+      {
+        "id": 795482,
+        "name": "Kite Collection"
+      }
+    ],
+    "non_franchise_short_keyword": [
+      {
+        "id": 1004630,
+        "name": "LEGO Star Wars (Seasonal) Collection",
+        "parts": 3
+      }
+    ],
+    "insufficient_sequel_credibility": [
+      {
+        "id": 1147748,
+        "name": "Bonzo Collection",
+        "votes": [
+          21,
+          2
+        ]
+      },
+      {
+        "id": 1430371,
+        "name": "北京人艺",
+        "votes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          40,
+          2,
+          1
+        ]
+      }
+    ]
+  }
+}
