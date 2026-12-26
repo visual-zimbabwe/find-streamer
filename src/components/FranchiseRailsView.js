@@ -58,6 +58,7 @@ const RAIL_VERTICAL_PAD = scale(14);
 const RAIL_ROW_HEIGHT = RAIL_HEADER_H + POSTER_H + RAIL_VERTICAL_PAD;
 const GROUP_SECTION_HEIGHT = scale(48);
 const ACTIVE_BADGE_GRADIENT = ['#F2CF83', '#D4A853'];
+const EXCLUDE_ACCENT = '#FF8A8A';
 
 const PosterStripCard = memo(function PosterStripCard({
   item,
@@ -475,7 +476,12 @@ const ActiveFilterPills = memo(function ActiveFilterPills({
           <TouchableOpacity
             style={[
               styles.activeFilterPill,
-              { backgroundColor: GOLD_ACCENT + '1F', borderRadius: radii.full },
+              {
+                backgroundColor: item.excluded
+                  ? 'rgba(255, 138, 138, 0.16)'
+                  : GOLD_ACCENT + '1F',
+                borderRadius: radii.full,
+              },
             ]}
             onPress={() => {
               Haptics.selectionAsync();
@@ -484,10 +490,19 @@ const ActiveFilterPills = memo(function ActiveFilterPills({
             accessibilityRole="button"
             accessibilityLabel={`Remove filter ${item.label}`}
           >
-            <Text style={[styles.activeFilterPillText, { color: GOLD_ACCENT, ...typography.labelSm }]}>
+            <Text
+              style={[
+                styles.activeFilterPillText,
+                { color: item.excluded ? EXCLUDE_ACCENT : GOLD_ACCENT, ...typography.labelSm },
+              ]}
+            >
               {item.label}
             </Text>
-            <Ionicons name="close-circle" size={13} color={GOLD_ACCENT} />
+            <Ionicons
+              name="close-circle"
+              size={13}
+              color={item.excluded ? EXCLUDE_ACCENT : GOLD_ACCENT}
+            />
           </TouchableOpacity>
         )}
       />
@@ -540,9 +555,13 @@ export function FranchiseRailsView({
   const [fromYear, setFromYear] = useState('');
   const [toYear, setToYear] = useState('');
   const [decadeFilters, setDecadeFilters] = useState([]);
+  const [excludeDecadeFilters, setExcludeDecadeFilters] = useState([]);
   const [franchiseTypes, setFranchiseTypes] = useState([]);
+  const [excludeFranchiseTypes, setExcludeFranchiseTypes] = useState([]);
   const [regions, setRegions] = useState([]);
+  const [excludeRegions, setExcludeRegions] = useState([]);
   const [sizeFilters, setSizeFilters] = useState([]);
+  const [excludeSizeFilters, setExcludeSizeFilters] = useState([]);
   const [pinnedIds, setPinnedIds] = useState([]);
   const [prefsLoaded, setPrefsLoaded] = useState(false);
 
@@ -618,9 +637,13 @@ export function FranchiseRailsView({
       fromYear,
       toYear,
       decadeFilters,
+      excludeDecadeFilters,
       franchiseTypes,
+      excludeFranchiseTypes,
       regions,
+      excludeRegions,
       sizeFilters,
+      excludeSizeFilters,
     });
     return sortCollectionRows(filtered, sortMode);
   }, [
@@ -633,9 +656,13 @@ export function FranchiseRailsView({
     fromYear,
     toYear,
     decadeFilters,
+    excludeDecadeFilters,
     franchiseTypes,
+    excludeFranchiseTypes,
     regions,
+    excludeRegions,
     sizeFilters,
+    excludeSizeFilters,
     sortMode,
   ]);
 
@@ -697,9 +724,13 @@ export function FranchiseRailsView({
         fromYear,
         toYear,
         decadeFilters,
+        excludeDecadeFilters,
         franchiseTypes,
+        excludeFranchiseTypes,
         regions,
+        excludeRegions,
         sizeFilters,
+        excludeSizeFilters,
       }),
     [
       includeGenreIds,
@@ -709,9 +740,13 @@ export function FranchiseRailsView({
       fromYear,
       toYear,
       decadeFilters,
+      excludeDecadeFilters,
       franchiseTypes,
+      excludeFranchiseTypes,
       regions,
+      excludeRegions,
       sizeFilters,
+      excludeSizeFilters,
     ],
   );
 
@@ -726,11 +761,28 @@ export function FranchiseRailsView({
         onClear: () => setFranchiseTypes((prev) => prev.filter((x) => x !== t)),
       });
     }
+    for (const t of excludeFranchiseTypes) {
+      const meta = FRANCHISE_TYPES.find((x) => x.key === t);
+      chips.push({
+        key: `exc-type-${t}`,
+        label: `No ${meta?.label || t}`,
+        excluded: true,
+        onClear: () => setExcludeFranchiseTypes((prev) => prev.filter((x) => x !== t)),
+      });
+    }
     for (const r of regions) {
       chips.push({
         key: `region-${r}`,
         label: r,
         onClear: () => setRegions((prev) => prev.filter((x) => x !== r)),
+      });
+    }
+    for (const r of excludeRegions) {
+      chips.push({
+        key: `exc-region-${r}`,
+        label: `No ${r}`,
+        excluded: true,
+        onClear: () => setExcludeRegions((prev) => prev.filter((x) => x !== r)),
       });
     }
     for (const id of includeGenreIds) {
@@ -744,6 +796,7 @@ export function FranchiseRailsView({
       chips.push({
         key: `exc-genre-${id}`,
         label: `No ${TMDB_GENRE_LABELS[id] || id}`,
+        excluded: true,
         onClear: () => setExcludeGenreIds((prev) => prev.filter((x) => x !== id)),
       });
     }
@@ -778,6 +831,14 @@ export function FranchiseRailsView({
         onClear: () => setDecadeFilters((prev) => prev.filter((x) => x !== d)),
       });
     }
+    for (const d of excludeDecadeFilters) {
+      chips.push({
+        key: `exc-decade-${d}`,
+        label: `No ${d}`,
+        excluded: true,
+        onClear: () => setExcludeDecadeFilters((prev) => prev.filter((x) => x !== d)),
+      });
+    }
     for (const s of sizeFilters) {
       const opt = FRANCHISE_SIZE_OPTIONS.find((x) => x.key === s);
       chips.push({
@@ -786,10 +847,21 @@ export function FranchiseRailsView({
         onClear: () => setSizeFilters((prev) => prev.filter((x) => x !== s)),
       });
     }
+    for (const s of excludeSizeFilters) {
+      const opt = FRANCHISE_SIZE_OPTIONS.find((x) => x.key === s);
+      chips.push({
+        key: `exc-size-${s}`,
+        label: `No ${opt?.label || s}`,
+        excluded: true,
+        onClear: () => setExcludeSizeFilters((prev) => prev.filter((x) => x !== s)),
+      });
+    }
     return chips;
   }, [
     franchiseTypes,
+    excludeFranchiseTypes,
     regions,
+    excludeRegions,
     includeGenreIds,
     excludeGenreIds,
     minRating,
@@ -797,7 +869,9 @@ export function FranchiseRailsView({
     fromYear,
     toYear,
     decadeFilters,
+    excludeDecadeFilters,
     sizeFilters,
+    excludeSizeFilters,
   ]);
 
   const handleResetFilters = useCallback(() => {
@@ -808,9 +882,13 @@ export function FranchiseRailsView({
     setFromYear('');
     setToYear('');
     setDecadeFilters([]);
+    setExcludeDecadeFilters([]);
     setFranchiseTypes([]);
+    setExcludeFranchiseTypes([]);
     setRegions([]);
+    setExcludeRegions([]);
     setSizeFilters([]);
+    setExcludeSizeFilters([]);
     setSearchQuery('');
     setSearchOpen(false);
   }, []);
@@ -901,9 +979,13 @@ export function FranchiseRailsView({
     fromYear,
     toYear,
     decadeFilters,
+    excludeDecadeFilters,
     franchiseTypes,
+    excludeFranchiseTypes,
     regions,
+    excludeRegions,
     sizeFilters,
+    excludeSizeFilters,
   ]);
 
   const bottomNavScroll = useBottomNavScroll((event) => {
@@ -1343,12 +1425,32 @@ export function FranchiseRailsView({
           setToYear(to);
         }}
         decadeFilters={decadeFilters}
+        excludeDecadeFilters={excludeDecadeFilters}
+        onDecadeFiltersChange={(inc, exc) => {
+          setDecadeFilters(inc);
+          setExcludeDecadeFilters(exc);
+        }}
         onToggleDecadeFilter={handleToggleDecade}
         franchiseTypes={franchiseTypes}
+        excludeFranchiseTypes={excludeFranchiseTypes}
+        onFranchiseTypesChange={(inc, exc) => {
+          setFranchiseTypes(inc);
+          setExcludeFranchiseTypes(exc);
+        }}
         onToggleFranchiseType={handleToggleType}
         regions={regions}
+        excludeRegions={excludeRegions}
+        onRegionsChange={(inc, exc) => {
+          setRegions(inc);
+          setExcludeRegions(exc);
+        }}
         onToggleRegion={handleToggleRegion}
         sizeFilters={sizeFilters}
+        excludeSizeFilters={excludeSizeFilters}
+        onSizeFiltersChange={(inc, exc) => {
+          setSizeFilters(inc);
+          setExcludeSizeFilters(exc);
+        }}
         onToggleSizeFilter={handleToggleSize}
         activeFilterCount={activeFilterCount}
         onResetAll={handleResetFilters}

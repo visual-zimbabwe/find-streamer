@@ -23,10 +23,16 @@ import {
   countActiveHomeFilters,
   formatHomeGenreSummary,
   formatHomeRuntimeSummary,
+  formatHomeSeasonsSummary,
+  formatHomeTvStatusSummary,
   formatTriStateSummary,
   isRuntimeFilterActive,
+  isSeasonsFilterActive,
+  isTvStatusFilterActive,
 } from '../lib/homeFilters';
 import { RuntimeFilterControl } from './RuntimeFilterControl';
+import { SeasonsFilterControl } from './SeasonsFilterControl';
+import { TvStatusFilterControl } from './TvStatusFilterControl';
 import {
   SHEET_GRADIENTS,
   SheetSearchInput,
@@ -98,6 +104,9 @@ export function HomeFiltersHubSheet({
   excludeGenreIds = [],
   minRuntime = '',
   maxRuntime = '',
+  minSeasons = '',
+  maxSeasons = '',
+  tvStatus = '',
   includeLanguages = [],
   excludeLanguages = [],
   includeCountries = [],
@@ -107,6 +116,8 @@ export function HomeFiltersHubSheet({
   excludeServices = [],
   onOpenGenre,
   onOpenRuntime,
+  onOpenSeasons,
+  onOpenTvStatus,
   onOpenLanguage,
   onOpenCountry,
   onOpenService,
@@ -117,6 +128,8 @@ export function HomeFiltersHubSheet({
 
   const genreActive = includeGenreIds.length > 0 || excludeGenreIds.length > 0;
   const runtimeActive = mediaFilter !== 'tv' && isRuntimeFilterActive(minRuntime, maxRuntime);
+  const seasonsActive = mediaFilter === 'tv' && isSeasonsFilterActive(minSeasons, maxSeasons);
+  const tvStatusActive = mediaFilter === 'tv' && isTvStatusFilterActive(tvStatus);
   const languageActive = includeLanguages.length > 0 || excludeLanguages.length > 0;
   const countryActive = includeCountries.length > 0 || excludeCountries.length > 0;
   const serviceActive = includeServices.length > 0 || excludeServices.length > 0;
@@ -126,6 +139,9 @@ export function HomeFiltersHubSheet({
     excludeGenreIds,
     minRuntime: mediaFilter === 'tv' ? '' : minRuntime,
     maxRuntime: mediaFilter === 'tv' ? '' : maxRuntime,
+    minSeasons: mediaFilter === 'tv' ? minSeasons : '',
+    maxSeasons: mediaFilter === 'tv' ? maxSeasons : '',
+    tvStatus: mediaFilter === 'tv' ? tvStatus : '',
     includeLanguages,
     excludeLanguages,
     includeCountries,
@@ -172,7 +188,24 @@ export function HomeFiltersHubSheet({
           active={runtimeActive}
           onPress={onOpenRuntime}
         />
-      ) : null}
+      ) : (
+        <>
+          <HubRow
+            icon="layers-outline"
+            label="Seasons"
+            value={formatHomeSeasonsSummary(minSeasons, maxSeasons)}
+            active={seasonsActive}
+            onPress={onOpenSeasons}
+          />
+          <HubRow
+            icon="radio-outline"
+            label="Status"
+            value={formatHomeTvStatusSummary(tvStatus)}
+            active={tvStatusActive}
+            onPress={onOpenTvStatus}
+          />
+        </>
+      )}
 
       <HubRow
         icon="language-outline"
@@ -696,6 +729,113 @@ export function HomeRuntimeSheet({
           }}
           accessibilityRole="button"
           accessibilityLabel="Done setting runtime"
+        >
+          <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
+          <Text
+            style={[
+              styles.doneText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelMd },
+            ]}
+          >
+            Done
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
+export function HomeSeasonsSheet({
+  initialMinSeasons = '',
+  initialMaxSeasons = '',
+  onChange,
+  onDone,
+}) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [minSeasons, setMinSeasons] = useState(initialMinSeasons || '');
+  const [maxSeasons, setMaxSeasons] = useState(initialMaxSeasons || '');
+
+  const handleChange = (nextMin, nextMax) => {
+    setMinSeasons(nextMin || '');
+    setMaxSeasons(nextMax || '');
+    onChange?.(nextMin || '', nextMax || '');
+  };
+
+  return (
+    <View style={styles.sheetContent}>
+      <SeasonsFilterControl
+        minSeasons={minSeasons}
+        maxSeasons={maxSeasons}
+        onChange={handleChange}
+        colors={colors}
+        typography={typography}
+      />
+      <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+        Filter TV shows on Home by number of seasons.
+      </Text>
+      {onDone ? (
+        <TouchableOpacity
+          style={styles.doneButton}
+          activeOpacity={0.82}
+          onPress={() => {
+            Haptics.selectionAsync();
+            onDone();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Done setting seasons"
+        >
+          <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
+          <Text
+            style={[
+              styles.doneText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelMd },
+            ]}
+          >
+            Done
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
+export function HomeTvStatusSheet({
+  initialTvStatus = '',
+  onChange,
+  onDone,
+}) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [tvStatus, setTvStatus] = useState(initialTvStatus || '');
+
+  const handleChange = (nextStatus) => {
+    const normalized = nextStatus || '';
+    setTvStatus(normalized);
+    onChange?.(normalized);
+  };
+
+  return (
+    <View style={styles.sheetContent}>
+      <TvStatusFilterControl
+        tvStatus={tvStatus}
+        onChange={handleChange}
+        colors={colors}
+        typography={typography}
+      />
+      <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+        Filter TV shows on Home by returning or ended status.
+      </Text>
+      {onDone ? (
+        <TouchableOpacity
+          style={styles.doneButton}
+          activeOpacity={0.82}
+          onPress={() => {
+            Haptics.selectionAsync();
+            onDone();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Done setting show status"
         >
           <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
           <Text

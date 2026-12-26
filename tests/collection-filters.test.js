@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { applyTriStateSelection } from '../src/lib/homeFilters.js';
+import { GENRE_STATE } from '../src/lib/genreTriState.js';
 import {
   filterCollectionRows,
   rowMatchesSize,
@@ -307,4 +309,166 @@ test('countActiveFindBadge counts all Discover-parity franchise filters', () => 
     }),
     8,
   );
+});
+
+// ── Tri-state include & exclude across all franchise filter dimensions ───────
+
+test('franchise type filter supports include, exclude, and combined include+exclude', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+
+  // Exclude-only: drop franchise & anthology -> keeps Alien (series), Millennium (trilogy), Dune (saga)
+  const noFranchiseOrAnthology = filterCollectionRows(indexed, {
+    excludeFranchiseTypes: ['franchise', 'anthology'],
+  });
+  assert.deepEqual(
+    noFranchiseOrAnthology.map((r) => r.id),
+    [2, 3, 5],
+  );
+
+  // Combined include + exclude: include [franchise, saga], exclude [franchise] -> sagas (Millennium id=3, Dune id=5)
+  const combined = filterCollectionRows(indexed, {
+    franchiseTypes: ['franchise', 'saga'],
+    excludeFranchiseTypes: ['franchise'],
+  });
+  assert.deepEqual(
+    combined.map((r) => r.id),
+    [3, 5],
+  );
+
+  assert.equal(rowMatchesFranchiseTypes(indexed[0], [], ['franchise']), false);
+  assert.equal(rowMatchesFranchiseTypes(indexed[3], [], ['franchise']), true);
+  assert.equal(rowMatchesFranchiseTypes(indexed[4], ['saga', 'trilogy'], ['trilogy']), true);
+});
+
+test('region filter supports include, exclude, and combined include+exclude', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+
+  // Exclude North America -> keeps Millennium (Nordic) and Three Colours (Western Europe)
+  const nonNorthAmerica = filterCollectionRows(indexed, {
+    excludeRegions: ['North America'],
+  });
+  assert.deepEqual(
+    nonNorthAmerica.map((r) => r.id),
+    [3, 4],
+  );
+
+  // Include Nordic & Western Europe, exclude Western Europe -> only Millennium (Nordic)
+  const combined = filterCollectionRows(indexed, {
+    regions: ['Nordic', 'Western Europe'],
+    excludeRegions: ['Western Europe'],
+  });
+  assert.deepEqual(
+    combined.map((r) => r.id),
+    [3],
+  );
+
+  assert.equal(rowMatchesRegions(indexed[0], [], ['North America']), false);
+  assert.equal(rowMatchesRegions(indexed[2], [], ['North America']), true);
+  assert.equal(rowMatchesRegions(indexed[2], ['Nordic', 'East Asia'], ['East Asia']), true);
+});
+
+test('size filter supports include, exclude, and combined include+exclude', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+
+  // Exclude 2-film franchises (Star Wars id=1, Dune id=5) -> keeps Alien (4), Millennium (3), Three Colours (3)
+  const noDuos = filterCollectionRows(indexed, {
+    excludeSizeFilters: ['2'],
+  });
+  assert.deepEqual(
+    noDuos.map((r) => r.id),
+    [2, 3, 4],
+  );
+
+  // Include short (2-3 films) while excluding exact 2-film bucket -> keeps only 3-film rows (3, 4)
+  const threeOnly = filterCollectionRows(indexed, {
+    sizeFilters: ['short'],
+    excludeSizeFilters: ['2'],
+  });
+  assert.deepEqual(
+    threeOnly.map((r) => r.id),
+    [3, 4],
+  );
+
+  assert.equal(rowMatchesSize(indexed[1], [], ['4-6']), false);
+  assert.equal(rowMatchesSize(indexed[2], [], ['4-6']), true);
+});
+
+test('decade filter supports include, exclude, combined include+exclude, and unknown years', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+
+  // Exclude 1970s (Star Wars 1977, Alien 1979) -> keeps Millennium (2009), Three Colours (1993), Dune (2021)
+  const no70s = filterCollectionRows(indexed, {
+    excludeDecadeFilters: ['1970s'],
+  });
+  assert.deepEqual(
+    no70s.map((r) => r.id),
+    [3, 4, 5],
+  );
+
+  // Combined custom range (1970-2010) + exclude 1990s -> keeps Star Wars (1977), Alien (1979), Millennium (2009)
+  const rangeMinus90s = filterCollectionRows(indexed, {
+    customDecadeRange: { min: 1970, max: 2010 },
+    excludeDecadeFilters: ['1990s'],
+  });
+  assert.deepEqual(
+    rangeMinus90s.map((r) => r.id),
+    [1, 2, 3],
+  );
+
+  // Exclude-only gracefully preserves a row with no release years; include requires a known year
+  const undated = { id: 99, title: 'Timeless', items: [{ title: 'Unknown', year: 'N/A' }] };
+  assert.equal(rowMatchesDecade(undated, [], null, ['1970s']), true);
+  assert.equal(rowMatchesDecade(undated, ['1970s'], null, []), false);
+});
+
+test('multi-dimension combined include and exclude filters compose with AND', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+  const filtered = filterCollectionRows(indexed, {
+    excludeRegions: ['Nordic'],
+    excludeFranchiseTypes: ['anthology'],
+    excludeGenreIds: [27],
+    excludeSizeFilters: ['4-6'],
+    excludeDecadeFilters: ['2020s'],
+  });
+  // Only Star Wars (id=1) survives all five exclude dimensions
+  assert.deepEqual(
+    filtered.map((r) => r.id),
+    [1],
+  );
+});
+
+test('countActiveFindBadge counts both include and exclude across all franchise dimensions', () => {
+  assert.equal(
+    countActiveFindBadge({
+      includeGenreIds: [28],
+      excludeGenreIds: [27],
+      franchiseTypes: ['saga'],
+      excludeFranchiseTypes: ['anthology', 'duology'],
+      regions: ['Nordic'],
+      excludeRegions: ['North America'],
+      decadeFilters: ['1990s'],
+      excludeDecadeFilters: ['1970s'],
+      sizeFilters: ['3'],
+      excludeSizeFilters: ['7+'],
+    }),
+    11,
+  );
+});
+
+test('applyTriStateSelection toggles neutral -> include -> exclude -> neutral cleanly for franchise facets', () => {
+  // Tap from neutral -> include
+  const step1 = applyTriStateSelection([], [], 'Nordic', 'tap');
+  assert.deepEqual(step1, { include: ['Nordic'], exclude: [], state: GENRE_STATE.INCLUDE });
+
+  // Hold from include -> exclude (removes from include, adds to exclude)
+  const step2 = applyTriStateSelection(step1.include, step1.exclude, 'Nordic', 'hold');
+  assert.deepEqual(step2, { include: [], exclude: ['Nordic'], state: GENRE_STATE.EXCLUDE });
+
+  // Hold from exclude -> neutral
+  const step3 = applyTriStateSelection(step2.include, step2.exclude, 'Nordic', 'hold');
+  assert.deepEqual(step3, { include: [], exclude: [], state: GENRE_STATE.NEUTRAL });
+
+  // Tap from exclude -> neutral
+  const step4 = applyTriStateSelection([], ['Nordic'], 'Nordic', 'tap');
+  assert.deepEqual(step4, { include: [], exclude: [], state: GENRE_STATE.NEUTRAL });
 });

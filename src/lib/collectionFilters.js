@@ -250,14 +250,22 @@ export function resolveCustomDecadeRange(customDecadeRange = null) {
   };
 }
 
-export function rowMatchesSize(row, selectedSizes = []) {
-  if (!selectedSizes.length) return true;
-  const count = row?.items?.length || 0;
-  return selectedSizes.some((sizeKey) => {
+function matchesAnySizeBucket(count, sizeKeys = []) {
+  return sizeKeys.some((sizeKey) => {
     const bucket = SIZE_BUCKETS[sizeKey];
     if (!bucket) return false;
     return count >= bucket.min && count <= bucket.max;
   });
+}
+
+export function rowMatchesSize(row, selectedSizes = [], excludeSizes = []) {
+  const hasInc = Array.isArray(selectedSizes) && selectedSizes.length > 0;
+  const hasExc = Array.isArray(excludeSizes) && excludeSizes.length > 0;
+  if (!hasInc && !hasExc) return true;
+  const count = row?.items?.length || 0;
+  if (hasInc && !matchesAnySizeBucket(count, selectedSizes)) return false;
+  if (hasExc && matchesAnySizeBucket(count, excludeSizes)) return false;
+  return true;
 }
 
 export function yearMatchesDecadeFilters(year, decadeFilters = [], resolvedCustomRange = null) {
@@ -277,17 +285,30 @@ export function yearMatchesDecadeFilters(year, decadeFilters = [], resolvedCusto
   return presetMatch || customMatch;
 }
 
-export function rowMatchesDecade(row, decadeFilters = [], customDecadeRange = null) {
-  const hasDecadeFilters = decadeFilters.length > 0;
+export function rowMatchesDecade(
+  row,
+  decadeFilters = [],
+  customDecadeRange = null,
+  excludeDecadeFilters = [],
+) {
+  const hasDecadeFilters = Array.isArray(decadeFilters) && decadeFilters.length > 0;
+  const hasExcludeDecades = Array.isArray(excludeDecadeFilters) && excludeDecadeFilters.length > 0;
   const resolvedCustomRange = resolveCustomDecadeRange(customDecadeRange);
   const hasCustomRange = resolvedCustomRange != null;
+  const hasInc = hasDecadeFilters || hasCustomRange;
 
-  if (!hasDecadeFilters && !hasCustomRange) return true;
+  if (!hasInc && !hasExcludeDecades) return true;
 
   const year = getEarliestRowYear(row);
-  if (year == null) return false;
+  if (year == null) return !hasInc;
 
-  return yearMatchesDecadeFilters(year, decadeFilters, resolvedCustomRange);
+  if (hasInc && !yearMatchesDecadeFilters(year, decadeFilters, resolvedCustomRange)) {
+    return false;
+  }
+  if (hasExcludeDecades && yearMatchesDecadeFilters(year, excludeDecadeFilters, null)) {
+    return false;
+  }
+  return true;
 }
 
 export function rowMatchesYearRange(row, fromYear = '', toYear = '') {
@@ -341,16 +362,24 @@ export function rowMatchesGenres(row, includeGenreIds = [], excludeGenreIds = []
   return true;
 }
 
-export function rowMatchesFranchiseTypes(row, franchiseTypes = []) {
-  if (!Array.isArray(franchiseTypes) || franchiseTypes.length === 0) return true;
+export function rowMatchesFranchiseTypes(row, franchiseTypes = [], excludeFranchiseTypes = []) {
+  const hasInc = Array.isArray(franchiseTypes) && franchiseTypes.length > 0;
+  const hasExc = Array.isArray(excludeFranchiseTypes) && excludeFranchiseTypes.length > 0;
+  if (!hasInc && !hasExc) return true;
   const resolved = row?._type || resolveFranchiseType(row);
-  return franchiseTypes.includes(resolved);
+  if (hasInc && !franchiseTypes.includes(resolved)) return false;
+  if (hasExc && excludeFranchiseTypes.includes(resolved)) return false;
+  return true;
 }
 
-export function rowMatchesRegions(row, regions = []) {
-  if (!Array.isArray(regions) || regions.length === 0) return true;
+export function rowMatchesRegions(row, regions = [], excludeRegions = []) {
+  const hasInc = Array.isArray(regions) && regions.length > 0;
+  const hasExc = Array.isArray(excludeRegions) && excludeRegions.length > 0;
+  if (!hasInc && !hasExc) return true;
   const resolved = row?._region || resolveFranchiseRegion(row);
-  return regions.includes(resolved);
+  if (hasInc && !regions.includes(resolved)) return false;
+  if (hasExc && excludeRegions.includes(resolved)) return false;
+  return true;
 }
 
 export function rowMatchesSearch(row, searchQuery = '') {
@@ -442,7 +471,9 @@ export function filterCollectionRows(rows, filters = {}) {
   const {
     searchQuery = '',
     sizeFilters = [],
+    excludeSizeFilters = [],
     decadeFilters = [],
+    excludeDecadeFilters = [],
     customDecadeRange = null,
     categoryFilter = 'all',
     letterFilter = null,
@@ -453,20 +484,25 @@ export function filterCollectionRows(rows, filters = {}) {
     fromYear = '',
     toYear = '',
     franchiseTypes = [],
+    excludeFranchiseTypes = [],
     regions = [],
+    excludeRegions = [],
   } = filters;
 
   const hasSearch = Boolean(searchQuery && searchQuery.trim());
   const hasCategory = Boolean(categoryFilter && categoryFilter !== 'all');
   const hasLetter = Boolean(letterFilter && letterFilter !== 'all');
-  const hasSize = sizeFilters.length > 0;
-  const hasDecade = decadeFilters.length > 0 || customDecadeRangeHasInput(customDecadeRange);
+  const hasSize = sizeFilters.length > 0 || excludeSizeFilters.length > 0;
+  const hasDecade =
+    decadeFilters.length > 0 ||
+    excludeDecadeFilters.length > 0 ||
+    customDecadeRangeHasInput(customDecadeRange);
   const hasGenres = includeGenreIds.length > 0 || excludeGenreIds.length > 0;
   const hasRating =
     (Number.parseFloat(minRating) || 0) > 0 || (Number.parseFloat(maxRating) || 10) < 10;
   const hasYearRange = Boolean(fromYear || toYear);
-  const hasTypes = franchiseTypes.length > 0;
-  const hasRegions = regions.length > 0;
+  const hasTypes = franchiseTypes.length > 0 || excludeFranchiseTypes.length > 0;
+  const hasRegions = regions.length > 0 || excludeRegions.length > 0;
 
   if (
     !hasSearch &&
@@ -486,15 +522,15 @@ export function filterCollectionRows(rows, filters = {}) {
   return rows.filter(
     (row) =>
       (!hasSearch || rowMatchesSearch(row, searchQuery)) &&
-      (!hasTypes || rowMatchesFranchiseTypes(row, franchiseTypes)) &&
-      (!hasRegions || rowMatchesRegions(row, regions)) &&
+      (!hasTypes || rowMatchesFranchiseTypes(row, franchiseTypes, excludeFranchiseTypes)) &&
+      (!hasRegions || rowMatchesRegions(row, regions, excludeRegions)) &&
       (!hasGenres || rowMatchesGenres(row, includeGenreIds, excludeGenreIds)) &&
       (!hasRating || rowMatchesRating(row, minRating, maxRating)) &&
       (!hasYearRange || rowMatchesYearRange(row, fromYear, toYear)) &&
       (!hasCategory || rowMatchesCategory(row, categoryFilter)) &&
       (!hasLetter || rowMatchesLetter(row, letterFilter)) &&
-      (!hasSize || rowMatchesSize(row, sizeFilters)) &&
-      (!hasDecade || rowMatchesDecade(row, decadeFilters, customDecadeRange)),
+      (!hasSize || rowMatchesSize(row, sizeFilters, excludeSizeFilters)) &&
+      (!hasDecade || rowMatchesDecade(row, decadeFilters, customDecadeRange, excludeDecadeFilters)),
   );
 }
 
@@ -710,7 +746,9 @@ export function getRowsForIds(rows, ids, sortMode = 'popular') {
 export function countActiveFindBadge({
   searchQuery = '',
   sizeFilters = [],
+  excludeSizeFilters = [],
   decadeFilters = [],
+  excludeDecadeFilters = [],
   customDecadeRange = null,
   categoryFilter = 'all',
   letterFilter = null,
@@ -721,15 +759,21 @@ export function countActiveFindBadge({
   fromYear = '',
   toYear = '',
   franchiseTypes = [],
+  excludeFranchiseTypes = [],
   regions = [],
+  excludeRegions = [],
 } = {}) {
   let count =
     sizeFilters.length +
+    excludeSizeFilters.length +
     decadeFilters.length +
+    excludeDecadeFilters.length +
     includeGenreIds.length +
     excludeGenreIds.length +
     franchiseTypes.length +
-    regions.length;
+    excludeFranchiseTypes.length +
+    regions.length +
+    excludeRegions.length;
 
   if (customDecadeRangeHasInput(customDecadeRange)) count += 1;
   if (searchQuery && searchQuery.trim()) count += 1;

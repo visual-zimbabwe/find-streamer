@@ -27,7 +27,11 @@ import {
   MOVIE_GENRE_LIST,
 } from '../lib/franchiseTaxonomy';
 import { GENRE_STATE } from '../lib/genreTriState';
-import { applyTriStateSelection, TMDB_GENRE_LABELS } from '../lib/homeFilters';
+import {
+  applyTriStateSelection,
+  formatTriStateSummary,
+  TMDB_GENRE_LABELS,
+} from '../lib/homeFilters';
 import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
 import { scale, verticalScale } from '../utils/responsive';
 import { RatingFilterControl } from './RatingFilterControl';
@@ -40,6 +44,26 @@ import {
 } from './StackBottomSheet';
 
 const EXCLUDE_ACCENT = '#FF8A8A';
+
+const TriStateLegend = memo(function TriStateLegend({ colors, typography }) {
+  return (
+    <View style={styles.legendRow}>
+      <View style={styles.legendItem}>
+        <Ionicons name="checkmark" size={13} color={GOLD_ACCENT} />
+        <Text style={[styles.legendText, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+          Tap to include
+        </Text>
+      </View>
+      <Text style={{ color: colors.onSurfaceVariant }}>·</Text>
+      <View style={styles.legendItem}>
+        <Ionicons name="close" size={13} color={EXCLUDE_ACCENT} />
+        <Text style={[styles.legendText, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+          Hold to exclude
+        </Text>
+      </View>
+    </View>
+  );
+});
 
 const HubRow = memo(function HubRow({ icon, label, value, active, onPress, colors, typography }) {
   return (
@@ -197,12 +221,20 @@ export function FranchiseFilterSheet({
   toYear = '',
   onYearRangeChange,
   decadeFilters = [],
+  excludeDecadeFilters = [],
+  onDecadeFiltersChange,
   onToggleDecadeFilter,
   franchiseTypes = [],
+  excludeFranchiseTypes = [],
+  onFranchiseTypesChange,
   onToggleFranchiseType,
   regions = [],
+  excludeRegions = [],
+  onRegionsChange,
   onToggleRegion,
   sizeFilters = [],
+  excludeSizeFilters = [],
+  onSizeFiltersChange,
   onToggleSizeFilter,
   activeFilterCount = 0,
   onResetAll,
@@ -275,6 +307,64 @@ export function FranchiseFilterSheet({
     [includeGenreIds, excludeGenreIds, onGenresChange],
   );
 
+  const handleTypeGesture = useCallback(
+    (typeKey, gesture) => {
+      if (onFranchiseTypesChange) {
+        const next = applyTriStateSelection(
+          franchiseTypes,
+          excludeFranchiseTypes,
+          typeKey,
+          gesture,
+        );
+        onFranchiseTypesChange(next.include, next.exclude);
+      } else if (gesture === 'tap') {
+        onToggleFranchiseType?.(typeKey);
+      }
+    },
+    [franchiseTypes, excludeFranchiseTypes, onFranchiseTypesChange, onToggleFranchiseType],
+  );
+
+  const handleRegionGesture = useCallback(
+    (regionKey, gesture) => {
+      if (onRegionsChange) {
+        const next = applyTriStateSelection(regions, excludeRegions, regionKey, gesture);
+        onRegionsChange(next.include, next.exclude);
+      } else if (gesture === 'tap') {
+        onToggleRegion?.(regionKey);
+      }
+    },
+    [regions, excludeRegions, onRegionsChange, onToggleRegion],
+  );
+
+  const handleDecadeGesture = useCallback(
+    (decadeKey, gesture) => {
+      if (onDecadeFiltersChange) {
+        const next = applyTriStateSelection(
+          decadeFilters,
+          excludeDecadeFilters,
+          decadeKey,
+          gesture,
+        );
+        onDecadeFiltersChange(next.include, next.exclude);
+      } else if (gesture === 'tap') {
+        onToggleDecadeFilter?.(decadeKey);
+      }
+    },
+    [decadeFilters, excludeDecadeFilters, onDecadeFiltersChange, onToggleDecadeFilter],
+  );
+
+  const handleSizeGesture = useCallback(
+    (sizeKey, gesture) => {
+      if (onSizeFiltersChange) {
+        const next = applyTriStateSelection(sizeFilters, excludeSizeFilters, sizeKey, gesture);
+        onSizeFiltersChange(next.include, next.exclude);
+      } else if (gesture === 'tap') {
+        onToggleSizeFilter?.(sizeKey);
+      }
+    },
+    [sizeFilters, excludeSizeFilters, onSizeFiltersChange, onToggleSizeFilter],
+  );
+
   const genreSummary = useMemo(() => {
     const parts = [];
     if (includeGenreIds.length > 0) {
@@ -301,33 +391,46 @@ export function FranchiseFilterSheet({
     return `Up to ${hi.toFixed(1)} ★`;
   }, [ratingActive, minRating, maxRating]);
 
-  const yearActive = Boolean(fromYear || toYear || decadeFilters.length > 0);
+  const yearActive = Boolean(
+    fromYear || toYear || decadeFilters.length > 0 || excludeDecadeFilters.length > 0,
+  );
   const yearSummary = useMemo(() => {
-    if (fromYear && toYear) return fromYear === toYear ? fromYear : `${fromYear}–${toYear}`;
-    if (fromYear) return `From ${fromYear}`;
-    if (toYear) return `Up to ${toYear}`;
-    if (decadeFilters.length > 0) return decadeFilters.join(', ');
-    return 'All years';
-  }, [fromYear, toYear, decadeFilters]);
+    const parts = [];
+    if (fromYear && toYear) {
+      parts.push(fromYear === toYear ? fromYear : `${fromYear}–${toYear}`);
+    } else if (fromYear) {
+      parts.push(`From ${fromYear}`);
+    } else if (toYear) {
+      parts.push(`Up to ${toYear}`);
+    }
+    if (decadeFilters.length > 0 || excludeDecadeFilters.length > 0) {
+      parts.push(formatTriStateSummary(decadeFilters, excludeDecadeFilters, ''));
+    }
+    return parts.filter(Boolean).join(' · ') || 'All years';
+  }, [fromYear, toYear, decadeFilters, excludeDecadeFilters]);
 
   const typeSummary = useMemo(() => {
-    if (franchiseTypes.length === 0) return 'All types';
-    return franchiseTypes
-      .map((key) => FRANCHISE_TYPES.find((t) => t.key === key)?.label || key)
-      .join(', ');
-  }, [franchiseTypes]);
+    const labelFor = (key) => FRANCHISE_TYPES.find((t) => t.key === key)?.label || key;
+    return formatTriStateSummary(
+      franchiseTypes.map(labelFor),
+      excludeFranchiseTypes.map(labelFor),
+      'All types',
+    );
+  }, [franchiseTypes, excludeFranchiseTypes]);
 
-  const regionSummary = useMemo(() => {
-    if (regions.length === 0) return 'All regions';
-    return regions.join(', ');
-  }, [regions]);
+  const regionSummary = useMemo(
+    () => formatTriStateSummary(regions, excludeRegions, 'All regions'),
+    [regions, excludeRegions],
+  );
 
   const sizeSummary = useMemo(() => {
-    if (sizeFilters.length === 0) return 'Any length';
-    return sizeFilters
-      .map((key) => FRANCHISE_SIZE_OPTIONS.find((s) => s.key === key)?.label || key)
-      .join(', ');
-  }, [sizeFilters]);
+    const labelFor = (key) => FRANCHISE_SIZE_OPTIONS.find((s) => s.key === key)?.label || key;
+    return formatTriStateSummary(
+      sizeFilters.map(labelFor),
+      excludeSizeFilters.map(labelFor),
+      'Any length',
+    );
+  }, [sizeFilters, excludeSizeFilters]);
 
   const sortAndGroupSummary = useMemo(() => {
     const sortLabel = FRANCHISE_SORT_OPTIONS.find((s) => s.key === sortMode)?.label || 'Popular';
@@ -471,7 +574,7 @@ export function FranchiseFilterSheet({
                   icon="layers-outline"
                   label="Franchise Type"
                   value={typeSummary}
-                  active={franchiseTypes.length > 0}
+                  active={franchiseTypes.length > 0 || excludeFranchiseTypes.length > 0}
                   onPress={() => setSubpage('types')}
                   colors={colors}
                   typography={typography}
@@ -480,7 +583,7 @@ export function FranchiseFilterSheet({
                   icon="globe-outline"
                   label="Region"
                   value={regionSummary}
-                  active={regions.length > 0}
+                  active={regions.length > 0 || excludeRegions.length > 0}
                   onPress={() => setSubpage('regions')}
                   colors={colors}
                   typography={typography}
@@ -516,7 +619,7 @@ export function FranchiseFilterSheet({
                   icon="film-outline"
                   label="Size"
                   value={sizeSummary}
-                  active={sizeFilters.length > 0}
+                  active={sizeFilters.length > 0 || excludeSizeFilters.length > 0}
                   onPress={() => setSubpage('size')}
                   colors={colors}
                   typography={typography}
@@ -653,15 +756,19 @@ export function FranchiseFilterSheet({
               </View>
             )}
 
-            {/* FRANCHISE TYPE SUBPAGE */}
+            {/* FRANCHISE TYPE SUBPAGE (TRI-STATE) */}
             {subpage === 'types' && (
               <View style={styles.subpageContent}>
-                <Text style={[styles.helperCopy, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-                  Select one or more franchise structures to focus your shelf.
-                </Text>
+                <TriStateLegend colors={colors} typography={typography} />
                 <View style={styles.optionList}>
                   {FRANCHISE_TYPES.map((typeDef) => {
-                    const active = franchiseTypes.includes(typeDef.key);
+                    const state = franchiseTypes.includes(typeDef.key)
+                      ? GENRE_STATE.INCLUDE
+                      : excludeFranchiseTypes.includes(typeDef.key)
+                        ? GENRE_STATE.EXCLUDE
+                        : GENRE_STATE.NEUTRAL;
+                    const isIncluded = state === GENRE_STATE.INCLUDE;
+                    const isExcluded = state === GENRE_STATE.EXCLUDE;
                     const count = typeCounts[typeDef.key] || 0;
                     return (
                       <TouchableOpacity
@@ -670,26 +777,42 @@ export function FranchiseFilterSheet({
                         activeOpacity={0.75}
                         onPress={() => {
                           Haptics.selectionAsync();
-                          onToggleFranchiseType?.(typeDef.key);
+                          handleTypeGesture(typeDef.key, 'tap');
+                        }}
+                        onLongPress={() => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                          handleTypeGesture(typeDef.key, 'hold');
                         }}
                         accessibilityRole="button"
-                        accessibilityState={{ selected: active }}
-                        accessibilityLabel={`${typeDef.label}: ${typeDef.definition}, ${count} franchises`}
+                        accessibilityState={{ selected: isIncluded }}
+                        accessibilityLabel={`${typeDef.label}, ${state}: ${typeDef.definition}, ${count} franchises`}
+                        accessibilityHint="Tap to include, hold to exclude"
                       >
-                        {active ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+                        {isIncluded ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+                        {isExcluded ? <SheetSelectionSurface variant="excludedRow" borderRadius={12} /> : null}
                         <Ionicons
                           name={typeDef.icon}
                           size={18}
-                          color={active ? SHEET_GRADIENTS.selectedRow.iconColor : colors.onSurfaceVariant}
+                          color={
+                            isIncluded
+                              ? SHEET_GRADIENTS.selectedRow.iconColor
+                              : isExcluded
+                                ? SHEET_GRADIENTS.excludedRow.iconColor
+                                : colors.onSurfaceVariant
+                          }
                         />
                         <View style={styles.optionCopy}>
                           <Text
                             style={[
                               styles.optionLabel,
                               {
-                                color: active ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                                color: isIncluded
+                                  ? SHEET_GRADIENTS.selectedRow.textColor
+                                  : isExcluded
+                                    ? SHEET_GRADIENTS.excludedRow.textColor
+                                    : colors.onSurface,
                                 ...typography.bodyMd,
-                                fontWeight: active ? '700' : '600',
+                                fontWeight: isIncluded || isExcluded ? '700' : '600',
                               },
                             ]}
                           >
@@ -707,16 +830,30 @@ export function FranchiseFilterSheet({
                         <Text
                           style={[
                             styles.optionCount,
-                            { color: active ? GOLD_ACCENT : colors.onSurfaceVariant, ...typography.labelSm },
+                            {
+                              color: isIncluded
+                                ? GOLD_ACCENT
+                                : isExcluded
+                                  ? EXCLUDE_ACCENT
+                                  : colors.onSurfaceVariant,
+                              ...typography.labelSm,
+                            },
                           ]}
                         >
                           {count}
                         </Text>
-                        {active && (
+                        {isIncluded && (
                           <Ionicons
                             name="checkmark-circle"
                             size={18}
                             color={SHEET_GRADIENTS.selectedRow.iconColor}
+                          />
+                        )}
+                        {isExcluded && (
+                          <Ionicons
+                            name="close-circle"
+                            size={18}
+                            color={SHEET_GRADIENTS.excludedRow.iconColor}
                           />
                         )}
                       </TouchableOpacity>
@@ -726,7 +863,7 @@ export function FranchiseFilterSheet({
               </View>
             )}
 
-            {/* REGION SUBPAGE */}
+            {/* REGION SUBPAGE (TRI-STATE) */}
             {subpage === 'regions' && (
               <View style={styles.subpageContent}>
                 <SheetSearchInput
@@ -735,9 +872,16 @@ export function FranchiseFilterSheet({
                   placeholder="Search regions (e.g. Nordic, East Asia)…"
                   accessibilityLabel="Search regions"
                 />
+                <TriStateLegend colors={colors} typography={typography} />
                 <View style={styles.optionList}>
                   {filteredRegions.map((region) => {
-                    const active = regions.includes(region.key);
+                    const state = regions.includes(region.key)
+                      ? GENRE_STATE.INCLUDE
+                      : excludeRegions.includes(region.key)
+                        ? GENRE_STATE.EXCLUDE
+                        : GENRE_STATE.NEUTRAL;
+                    const isIncluded = state === GENRE_STATE.INCLUDE;
+                    const isExcluded = state === GENRE_STATE.EXCLUDE;
                     const count = regionCounts[region.key] || 0;
                     return (
                       <TouchableOpacity
@@ -746,21 +890,31 @@ export function FranchiseFilterSheet({
                         activeOpacity={0.75}
                         onPress={() => {
                           Haptics.selectionAsync();
-                          onToggleRegion?.(region.key);
+                          handleRegionGesture(region.key, 'tap');
+                        }}
+                        onLongPress={() => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                          handleRegionGesture(region.key, 'hold');
                         }}
                         accessibilityRole="button"
-                        accessibilityState={{ selected: active }}
-                        accessibilityLabel={`${region.label}, ${count} franchises`}
+                        accessibilityState={{ selected: isIncluded }}
+                        accessibilityLabel={`${region.label}, ${state}, ${count} franchises`}
+                        accessibilityHint="Tap to include, hold to exclude"
                       >
-                        {active ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+                        {isIncluded ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+                        {isExcluded ? <SheetSelectionSurface variant="excludedRow" borderRadius={12} /> : null}
                         <View style={styles.optionCopy}>
                           <Text
                             style={[
                               styles.optionLabel,
                               {
-                                color: active ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                                color: isIncluded
+                                  ? SHEET_GRADIENTS.selectedRow.textColor
+                                  : isExcluded
+                                    ? SHEET_GRADIENTS.excludedRow.textColor
+                                    : colors.onSurface,
                                 ...typography.bodyMd,
-                                fontWeight: active ? '700' : '600',
+                                fontWeight: isIncluded || isExcluded ? '700' : '600',
                               },
                             ]}
                           >
@@ -781,16 +935,30 @@ export function FranchiseFilterSheet({
                         <Text
                           style={[
                             styles.optionCount,
-                            { color: active ? GOLD_ACCENT : colors.onSurfaceVariant, ...typography.labelSm },
+                            {
+                              color: isIncluded
+                                ? GOLD_ACCENT
+                                : isExcluded
+                                  ? EXCLUDE_ACCENT
+                                  : colors.onSurfaceVariant,
+                              ...typography.labelSm,
+                            },
                           ]}
                         >
                           {count}
                         </Text>
-                        {active && (
+                        {isIncluded && (
                           <Ionicons
                             name="checkmark-circle"
                             size={18}
                             color={SHEET_GRADIENTS.selectedRow.iconColor}
+                          />
+                        )}
+                        {isExcluded && (
+                          <Ionicons
+                            name="close-circle"
+                            size={18}
+                            color={SHEET_GRADIENTS.excludedRow.iconColor}
                           />
                         )}
                       </TouchableOpacity>
@@ -809,21 +977,7 @@ export function FranchiseFilterSheet({
                   placeholder="Search genres…"
                   accessibilityLabel="Search franchise genres"
                 />
-                <View style={styles.legendRow}>
-                  <View style={styles.legendItem}>
-                    <Ionicons name="checkmark" size={13} color={GOLD_ACCENT} />
-                    <Text style={[styles.legendText, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-                      Tap to include
-                    </Text>
-                  </View>
-                  <Text style={{ color: colors.onSurfaceVariant }}>·</Text>
-                  <View style={styles.legendItem}>
-                    <Ionicons name="close" size={13} color={EXCLUDE_ACCENT} />
-                    <Text style={[styles.legendText, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-                      Hold to exclude
-                    </Text>
-                  </View>
-                </View>
+                <TriStateLegend colors={colors} typography={typography} />
                 <View style={styles.optionList}>
                   {filteredGenres.map((genre) => {
                     const state = includeGenreIds.includes(genre.id)
@@ -878,33 +1032,61 @@ export function FranchiseFilterSheet({
                 >
                   Quick Decades
                 </Text>
+                <TriStateLegend colors={colors} typography={typography} />
                 <View style={styles.pillWrap}>
                   {DECADE_PRESETS.map((preset) => {
-                    const active = decadeFilters.includes(preset.key);
+                    const state = decadeFilters.includes(preset.key)
+                      ? GENRE_STATE.INCLUDE
+                      : excludeDecadeFilters.includes(preset.key)
+                        ? GENRE_STATE.EXCLUDE
+                        : GENRE_STATE.NEUTRAL;
+                    const isIncluded = state === GENRE_STATE.INCLUDE;
+                    const isExcluded = state === GENRE_STATE.EXCLUDE;
                     return (
                       <TouchableOpacity
                         key={preset.key}
                         style={[
                           styles.chipPill,
                           {
-                            backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
+                            backgroundColor:
+                              isIncluded || isExcluded
+                                ? 'transparent'
+                                : colors.surfaceContainerHigh,
                             borderRadius: radii.full,
                           },
                         ]}
                         onPress={() => {
                           Haptics.selectionAsync();
-                          onToggleDecadeFilter?.(preset.key);
+                          handleDecadeGesture(preset.key, 'tap');
+                        }}
+                        onLongPress={() => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                          handleDecadeGesture(preset.key, 'hold');
                         }}
                         accessibilityRole="button"
-                        accessibilityState={{ selected: active }}
+                        accessibilityState={{ selected: isIncluded }}
+                        accessibilityLabel={`${preset.key}, ${state}`}
+                        accessibilityHint="Tap to include, hold to exclude"
                       >
-                        {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
+                        {isIncluded ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
+                        {isExcluded ? <SheetSelectionSurface variant="excludedRow" borderRadius={999} /> : null}
+                        {isExcluded && (
+                          <Ionicons
+                            name="close-circle"
+                            size={13}
+                            color={SHEET_GRADIENTS.excludedRow.iconColor}
+                          />
+                        )}
                         <Text
                           style={[
                             {
-                              color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
+                              color: isIncluded
+                                ? SHEET_GRADIENTS.selectedPill.textColor
+                                : isExcluded
+                                  ? SHEET_GRADIENTS.excludedRow.textColor
+                                  : colors.onSurface,
                               ...typography.labelSm,
-                              fontWeight: active ? '800' : '600',
+                              fontWeight: isIncluded || isExcluded ? '800' : '600',
                             },
                           ]}
                         >
@@ -917,39 +1099,67 @@ export function FranchiseFilterSheet({
               </View>
             )}
 
-            {/* SIZE SUBPAGE */}
+            {/* SIZE SUBPAGE (TRI-STATE) */}
             {subpage === 'size' && (
               <View style={styles.subpageContent}>
                 <Text style={[styles.helperCopy, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
                   Filter by total number of films in the franchise.
                 </Text>
+                <TriStateLegend colors={colors} typography={typography} />
                 <View style={styles.pillWrap}>
                   {FRANCHISE_SIZE_OPTIONS.map((opt) => {
-                    const active = sizeFilters.includes(opt.key);
+                    const state = sizeFilters.includes(opt.key)
+                      ? GENRE_STATE.INCLUDE
+                      : excludeSizeFilters.includes(opt.key)
+                        ? GENRE_STATE.EXCLUDE
+                        : GENRE_STATE.NEUTRAL;
+                    const isIncluded = state === GENRE_STATE.INCLUDE;
+                    const isExcluded = state === GENRE_STATE.EXCLUDE;
                     return (
                       <TouchableOpacity
                         key={opt.key}
                         style={[
                           styles.chipPill,
                           {
-                            backgroundColor: active ? 'transparent' : colors.surfaceContainerHigh,
+                            backgroundColor:
+                              isIncluded || isExcluded
+                                ? 'transparent'
+                                : colors.surfaceContainerHigh,
                             borderRadius: radii.full,
                           },
                         ]}
                         onPress={() => {
                           Haptics.selectionAsync();
-                          onToggleSizeFilter?.(opt.key);
+                          handleSizeGesture(opt.key, 'tap');
+                        }}
+                        onLongPress={() => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                          handleSizeGesture(opt.key, 'hold');
                         }}
                         accessibilityRole="button"
-                        accessibilityState={{ selected: active }}
+                        accessibilityState={{ selected: isIncluded }}
+                        accessibilityLabel={`${opt.label}, ${state}`}
+                        accessibilityHint="Tap to include, hold to exclude"
                       >
-                        {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
+                        {isIncluded ? <SheetSelectionSurface variant="selectedPill" borderRadius={999} /> : null}
+                        {isExcluded ? <SheetSelectionSurface variant="excludedRow" borderRadius={999} /> : null}
+                        {isExcluded && (
+                          <Ionicons
+                            name="close-circle"
+                            size={13}
+                            color={SHEET_GRADIENTS.excludedRow.iconColor}
+                          />
+                        )}
                         <Text
                           style={[
                             {
-                              color: active ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurface,
+                              color: isIncluded
+                                ? SHEET_GRADIENTS.selectedPill.textColor
+                                : isExcluded
+                                  ? SHEET_GRADIENTS.excludedRow.textColor
+                                  : colors.onSurface,
                               ...typography.labelSm,
-                              fontWeight: active ? '800' : '600',
+                              fontWeight: isIncluded || isExcluded ? '800' : '600',
                             },
                           ]}
                         >
@@ -1122,6 +1332,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   chipPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
     paddingHorizontal: 14,
     paddingVertical: 9,
     overflow: 'hidden',

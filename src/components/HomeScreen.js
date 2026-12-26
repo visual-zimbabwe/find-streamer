@@ -40,6 +40,8 @@ import {
   getServiceLabel,
   isWhereTriStateNarrowing,
 } from '../lib/whereToWatch';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { fetchTitleFilterMeta } from '../lib/tmdb';
 import { useBottomSheet } from './StackBottomSheet';
 import {
   HomeCountrySheet,
@@ -47,21 +49,31 @@ import {
   HomeGenreSheet,
   HomeLanguageSheet,
   HomeRuntimeSheet,
+  HomeSeasonsSheet,
   HomeServiceSheet,
+  HomeTvStatusSheet,
 } from './HomeFilterSheets';
 import {
   buildAtmosphereGradientColors,
   buildHomeWhereScopeItems,
   countActiveHomeFilters,
+  ensureHomeTvMetaForItems,
   formatHomeGenreSummary,
   formatHomeRuntimeSummary,
+  formatHomeSeasonsSummary,
+  formatHomeTvStatusSummary,
   formatTriStateSummary,
   getAvailableHomeGenres,
   getAvailableHomeLanguages,
+  getFreshHomeTvMeta,
   isRuntimeFilterActive,
+  isSeasonsFilterActive,
+  isTvStatusFilterActive,
   matchesHomeGenreFilter,
   matchesHomeLanguageFilter,
   matchesHomeRuntimeFilter,
+  matchesHomeSeasonsFilter,
+  matchesHomeTvStatusFilter,
   selectFilteredHeroPool,
   sortFilteredRailItems,
 } from '../lib/homeFilters';
@@ -87,6 +99,7 @@ const HEADER_BODY_H = scale(96);
 const FILTERED_HERO_MAX = 12;
 const HERO_ATMOSPHERE_HIDE_Y = verticalScale(460);
 const EMPTY_FEED_ROWS = [];
+const HOME_TV_META_STORAGE_KEY = 'find-streamer/home-tv-meta/v1';
 
 export { ContentRail } from './ContentRail';
 export { CinematicCardDeck } from './CinematicCardDeck';
@@ -297,13 +310,20 @@ export const HomeScreen = memo(function HomeScreen({
   const [excludeGenreIds, setExcludeGenreIds] = useState([]); // number[] excluded genres
   const [homeMinRuntime, setHomeMinRuntime] = useState(''); // string minutes | '' = any
   const [homeMaxRuntime, setHomeMaxRuntime] = useState(''); // string minutes | '' = any
+  const [homeMinSeasons, setHomeMinSeasons] = useState(''); // string seasons | '' = any
+  const [homeMaxSeasons, setHomeMaxSeasons] = useState(''); // string seasons | '' = any
+  const [homeTvStatus, setHomeTvStatus] = useState(''); // '' | 'returning' | 'ended'
 
-  // Runtime is movies-only (matching Discover): clear it when switching to Shows.
+  // Runtime is movies-only; Seasons & Show Status are TV-only (matching Discover).
   const handleMediaFilterChange = useCallback(
     (nextMediaFilter) => {
       if (nextMediaFilter === 'tv') {
         setHomeMinRuntime('');
         setHomeMaxRuntime('');
+      } else {
+        setHomeMinSeasons('');
+        setHomeMaxSeasons('');
+        setHomeTvStatus('');
       }
       onMediaFilterChange?.(nextMediaFilter);
     },
@@ -323,6 +343,9 @@ export const HomeScreen = memo(function HomeScreen({
 
   const effectiveMinRuntime = mediaFilter === 'tv' ? '' : homeMinRuntime;
   const effectiveMaxRuntime = mediaFilter === 'tv' ? '' : homeMaxRuntime;
+  const effectiveMinSeasons = mediaFilter === 'tv' ? homeMinSeasons : '';
+  const effectiveMaxSeasons = mediaFilter === 'tv' ? homeMaxSeasons : '';
+  const effectiveTvStatus = mediaFilter === 'tv' ? homeTvStatus : '';
   const whereActive = isWhereTriStateNarrowing({
     includeCountries,
     excludeCountries,
@@ -332,11 +355,17 @@ export const HomeScreen = memo(function HomeScreen({
   const genreActive = homeGenreIds.length > 0 || excludeGenreIds.length > 0;
   const languageActive = includeLanguages.length > 0 || excludeLanguages.length > 0;
   const runtimeActive = isRuntimeFilterActive(effectiveMinRuntime, effectiveMaxRuntime);
+  const seasonsActive = isSeasonsFilterActive(effectiveMinSeasons, effectiveMaxSeasons);
+  const tvStatusActive = isTvStatusFilterActive(effectiveTvStatus);
+  const tvMetaFilterActive = seasonsActive || tvStatusActive;
   const activeFilterCount = countActiveHomeFilters({
     genreIds: homeGenreIds,
     excludeGenreIds,
     minRuntime: effectiveMinRuntime,
     maxRuntime: effectiveMaxRuntime,
+    minSeasons: effectiveMinSeasons,
+    maxSeasons: effectiveMaxSeasons,
+    tvStatus: effectiveTvStatus,
     includeLanguages,
     excludeLanguages,
     includeCountries,
@@ -351,6 +380,9 @@ export const HomeScreen = memo(function HomeScreen({
     setExcludeGenreIds([]);
     setHomeMinRuntime('');
     setHomeMaxRuntime('');
+    setHomeMinSeasons('');
+    setHomeMaxSeasons('');
+    setHomeTvStatus('');
     setIncludeLanguages([]);
     setExcludeLanguages([]);
     setIncludeCountries([]);
@@ -418,6 +450,81 @@ export const HomeScreen = memo(function HomeScreen({
       collectionIds: null,
     });
 
+  // Cache-first TV metadata (numberOfSeasons + seriesStatus) resolver for Home
+  // TV filters — only activates when Seasons or Show Status is set.
+  const [tvMetaMap, setTvMetaMap] = useState(null);
+  const [tvMetaChecking, setTvMetaChecking] = useState(false);
+  const tvMetaCacheRef = useRef(null);
+  const tvMetaRunIdRef = useRef(0);
+
+  useEffect(() => {
+    if (!tvMetaFilterActive) {
+      setTvMetaChecking(false);
+      return undefined;
+    }
+    let alive = true;
+    tvMetaRunIdRef.current += 1;
+    const runId = tvMetaRunIdRef.current;
+
+    (async () => {
+      if (!tvMetaCacheRef.current) {
+        try {
+          const raw = await AsyncStorage.getItem(HOME_TV_META_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          tvMetaCacheRef.current = parsed && typeof parsed === 'object' ? parsed : {};
+        } catch {
+          tvMetaCacheRef.current = {};
+        }
+        if (!alive || runId !== tvMetaRunIdRef.current) return;
+      }
+      const cache = tvMetaCacheRef.current;
+      const tvItems = whereScopeItems.filter((it) => it?.mediaType === 'tv');
+
+      const publishSnapshot = () => {
+        const now = Date.now();
+        const snapshot = new Map();
+        for (const item of tvItems) {
+          const key = watchlistEntryKey(item);
+          if (!key) continue;
+          const meta = getFreshHomeTvMeta(cache, key, now);
+          if (meta) snapshot.set(key, meta);
+        }
+        setTvMetaMap(snapshot);
+      };
+
+      setTvMetaChecking(true);
+      publishSnapshot();
+
+      let lastPublishAt = Date.now();
+      await ensureHomeTvMetaForItems(tvItems, {
+        cache,
+        fetchMeta: fetchTitleFilterMeta,
+        shouldContinue: () => alive && runId === tvMetaRunIdRef.current,
+        onProgress: () => {
+          if (!alive || runId !== tvMetaRunIdRef.current) return;
+          const nowTs = Date.now();
+          if (nowTs - lastPublishAt > 800) {
+            lastPublishAt = nowTs;
+            publishSnapshot();
+          }
+        },
+      });
+
+      if (!alive || runId !== tvMetaRunIdRef.current) return;
+      setTvMetaChecking(false);
+      publishSnapshot();
+      try {
+        await AsyncStorage.setItem(HOME_TV_META_STORAGE_KEY, JSON.stringify(cache));
+      } catch {
+        // Persistence is best-effort.
+      }
+    })();
+
+    return () => {
+      alive = false;
+    };
+  }, [tvMetaFilterActive, whereScopeItems]);
+
   // Per-rail sort cache so toggling sort on one rail keeps every other rail's
   // `items` array reference identical (preventing 100+ redundant re-renders).
   const sortedRailCacheRef = useRef(new Map());
@@ -477,6 +584,15 @@ export const HomeScreen = memo(function HomeScreen({
       if (runtimeActive && !matchesHomeRuntimeFilter(w, effectiveMinRuntime, effectiveMaxRuntime)) {
         continue;
       }
+      if (
+        seasonsActive &&
+        !matchesHomeSeasonsFilter(w, effectiveMinSeasons, effectiveMaxSeasons, tvMetaMap)
+      ) {
+        continue;
+      }
+      if (tvStatusActive && !matchesHomeTvStatusFilter(w, effectiveTvStatus, tvMetaMap)) {
+        continue;
+      }
       for (const colId of w.collectionIds) {
         let bucket = byCollectionId.get(colId);
         if (!bucket) {
@@ -517,6 +633,12 @@ export const HomeScreen = memo(function HomeScreen({
     runtimeActive,
     effectiveMinRuntime,
     effectiveMaxRuntime,
+    seasonsActive,
+    effectiveMinSeasons,
+    effectiveMaxSeasons,
+    tvStatusActive,
+    effectiveTvStatus,
+    tvMetaMap,
     railSortPrefs,
     getCachedSortedItems,
   ]);
@@ -545,6 +667,16 @@ export const HomeScreen = memo(function HomeScreen({
               matchesHomeRuntimeFilter(item, effectiveMinRuntime, effectiveMaxRuntime),
             );
           }
+          if (seasonsActive) {
+            items = items.filter((item) =>
+              matchesHomeSeasonsFilter(item, effectiveMinSeasons, effectiveMaxSeasons, tvMetaMap),
+            );
+          }
+          if (tvStatusActive) {
+            items = items.filter((item) =>
+              matchesHomeTvStatusFilter(item, effectiveTvStatus, tvMetaMap),
+            );
+          }
           if (items.length === 0) return null;
           const ceremonyId = r.category.ceremonyId || r.category.id;
           const sortMode = railSortPrefs[ceremonyId] || 'rating';
@@ -566,6 +698,12 @@ export const HomeScreen = memo(function HomeScreen({
       runtimeActive,
       effectiveMinRuntime,
       effectiveMaxRuntime,
+      seasonsActive,
+      effectiveMinSeasons,
+      effectiveMaxSeasons,
+      tvStatusActive,
+      effectiveTvStatus,
+      tvMetaMap,
       railSortPrefs,
       whereMatches,
       getCachedSortedItems,
@@ -782,6 +920,52 @@ export const HomeScreen = memo(function HomeScreen({
     );
   }, [showBottomSheet, dismissBottomSheet, effectiveMinRuntime, effectiveMaxRuntime]);
 
+  const openSeasonsSheet = useCallback(() => {
+    Haptics.selectionAsync();
+    showBottomSheet(
+      (sheetId) => (
+        <HomeSeasonsSheet
+          initialMinSeasons={effectiveMinSeasons}
+          initialMaxSeasons={effectiveMaxSeasons}
+          onChange={(nextMin, nextMax) => {
+            setHomeMinSeasons(nextMin || '');
+            setHomeMaxSeasons(nextMax || '');
+          }}
+          onDone={() => dismissBottomSheet(sheetId)}
+        />
+      ),
+      {
+        title: 'Seasons',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'medium',
+        scrollable: true,
+      },
+    );
+  }, [showBottomSheet, dismissBottomSheet, effectiveMinSeasons, effectiveMaxSeasons]);
+
+  const openTvStatusSheet = useCallback(() => {
+    Haptics.selectionAsync();
+    showBottomSheet(
+      (sheetId) => (
+        <HomeTvStatusSheet
+          initialTvStatus={effectiveTvStatus}
+          onChange={(nextStatus) => {
+            setHomeTvStatus(nextStatus || '');
+          }}
+          onDone={() => dismissBottomSheet(sheetId)}
+        />
+      ),
+      {
+        title: 'Show status',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'medium',
+        scrollable: true,
+      },
+    );
+  }, [showBottomSheet, dismissBottomSheet, effectiveTvStatus]);
+
   const openLanguageSheet = useCallback(() => {
     Haptics.selectionAsync();
     showBottomSheet(
@@ -878,6 +1062,9 @@ export const HomeScreen = memo(function HomeScreen({
         excludeGenreIds={excludeGenreIds}
         minRuntime={effectiveMinRuntime}
         maxRuntime={effectiveMaxRuntime}
+        minSeasons={effectiveMinSeasons}
+        maxSeasons={effectiveMaxSeasons}
+        tvStatus={effectiveTvStatus}
         includeLanguages={includeLanguages}
         excludeLanguages={excludeLanguages}
         includeCountries={includeCountries}
@@ -887,6 +1074,8 @@ export const HomeScreen = memo(function HomeScreen({
         excludeServices={excludeServices}
         onOpenGenre={openGenreSheet}
         onOpenRuntime={openRuntimeSheet}
+        onOpenSeasons={openSeasonsSheet}
+        onOpenTvStatus={openTvStatusSheet}
         onOpenLanguage={openLanguageSheet}
         onOpenCountry={openCountrySheet}
         onOpenService={openServiceSheet}
@@ -899,6 +1088,9 @@ export const HomeScreen = memo(function HomeScreen({
       excludeGenreIds,
       effectiveMinRuntime,
       effectiveMaxRuntime,
+      effectiveMinSeasons,
+      effectiveMaxSeasons,
+      effectiveTvStatus,
       includeLanguages,
       excludeLanguages,
       includeCountries,
@@ -908,6 +1100,8 @@ export const HomeScreen = memo(function HomeScreen({
       excludeServices,
       openGenreSheet,
       openRuntimeSheet,
+      openSeasonsSheet,
+      openTvStatusSheet,
       openLanguageSheet,
       openCountrySheet,
       openServiceSheet,
@@ -1454,6 +1648,12 @@ export const HomeScreen = memo(function HomeScreen({
   if (runtimeActive) {
     filterParts.push(formatHomeRuntimeSummary(effectiveMinRuntime, effectiveMaxRuntime));
   }
+  if (seasonsActive) {
+    filterParts.push(formatHomeSeasonsSummary(effectiveMinSeasons, effectiveMaxSeasons));
+  }
+  if (tvStatusActive) {
+    filterParts.push(formatHomeTvStatusSummary(effectiveTvStatus));
+  }
   if (languageActive) {
     const resolveLangName = (code) =>
       code === 'other' ? 'Other' : resolveLanguageLabel(code) || code;
@@ -1488,7 +1688,9 @@ export const HomeScreen = memo(function HomeScreen({
   // While a filter is crawling, show skeleton only if no cached matches exist yet.
   // As soon as matches are available, the feed renders immediately and updates smoothly.
   const isWhereInitialCrawl = whereChecking && !whereMatches?.keys?.size;
-  const showFeedSkeleton = isWhereInitialCrawl || (!hasHeroItems && !isFiltered);
+  const isTvMetaInitialCrawl = tvMetaChecking && !tvMetaMap?.size;
+  const isInitialFilterCrawl = isWhereInitialCrawl || isTvMetaInitialCrawl;
+  const showFeedSkeleton = isInitialFilterCrawl || (!hasHeroItems && !isFiltered);
   const listHeader = useMemo(
     () => (
       <View
@@ -1513,7 +1715,7 @@ export const HomeScreen = memo(function HomeScreen({
   );
 
   const renderWhereEmpty = useCallback(() => {
-    if (!isFiltered || whereChecking) return null;
+    if (!isFiltered || whereChecking || tvMetaChecking) return null;
     return (
       <View
         style={[
@@ -1558,6 +1760,7 @@ export const HomeScreen = memo(function HomeScreen({
   }, [
     isFiltered,
     whereChecking,
+    tvMetaChecking,
     colors.glass,
     colors.onSurface,
     colors.onSurfaceVariant,
@@ -1577,7 +1780,7 @@ export const HomeScreen = memo(function HomeScreen({
     [headerOffset, insets.bottom],
   );
 
-  const feedData = isWhereInitialCrawl ? EMPTY_FEED_ROWS : feedRows;
+  const feedData = isInitialFilterCrawl ? EMPTY_FEED_ROWS : feedRows;
 
   return (
     <View style={[styles.rootWrap, { backgroundColor: colors.background }]}>
