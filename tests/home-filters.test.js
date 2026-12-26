@@ -2,22 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  HOME_TV_META_TTL_MS,
   applyTriStateSelection,
   buildAtmosphereGradientColors,
   buildHomeWhereScopeItems,
   countActiveHomeFilters,
+  ensureHomeTvMetaForItems,
   formatHomeGenreSummary,
   formatHomeRuntimeSummary,
+  formatHomeSeasonsSummary,
+  formatHomeTvStatusSummary,
   formatTriStateSummary,
   getAvailableHomeGenres,
   getAvailableHomeLanguages,
+  getFreshHomeTvMeta,
   isRuntimeFilterActive,
+  isSeasonsFilterActive,
+  isTvStatusFilterActive,
   matchesHomeGenreFilter,
   matchesHomeLanguageFilter,
   matchesHomeRuntimeFilter,
+  matchesHomeSeasonsFilter,
+  matchesHomeTvStatusFilter,
+  normalizeTvSeriesStatus,
   resolveCredibleRatingScore,
   resolveGenreLabel,
   selectFilteredHeroPool,
+  setHomeTvMetaEntry,
   sortFilteredRailItems,
 } from '../src/lib/homeFilters.js';
 import {
@@ -455,4 +466,216 @@ test('buildAtmosphereGradientColors produces 5 smooth stops ending in cinema-bla
   assert.equal(colors[4], 'rgba(4, 3, 1, 0)');
   assert.equal(locations[0], 0);
   assert.equal(locations[4], 1);
+});
+
+test('isSeasonsFilterActive and isTvStatusFilterActive detect active TV filter states', () => {
+  assert.equal(isSeasonsFilterActive('', ''), false);
+  assert.equal(isSeasonsFilterActive('0', ''), false);
+  assert.equal(isSeasonsFilterActive('1', '1'), true);
+  assert.equal(isSeasonsFilterActive('5', ''), true);
+  assert.equal(isSeasonsFilterActive('', '3'), true);
+
+  assert.equal(isTvStatusFilterActive(''), false);
+  assert.equal(isTvStatusFilterActive('any'), false);
+  assert.equal(isTvStatusFilterActive('returning'), true);
+  assert.equal(isTvStatusFilterActive('ended'), true);
+  assert.equal(isTvStatusFilterActive('0'), true);
+  assert.equal(isTvStatusFilterActive('3'), true);
+});
+
+test('normalizeTvSeriesStatus maps TMDB statuses and ignores WatchlistItem statuses', () => {
+  assert.equal(normalizeTvSeriesStatus('Returning Series'), 'returning');
+  assert.equal(normalizeTvSeriesStatus('returning'), 'returning');
+  assert.equal(normalizeTvSeriesStatus('In Production'), 'returning');
+  assert.equal(normalizeTvSeriesStatus('0'), 'returning');
+
+  assert.equal(normalizeTvSeriesStatus('Ended'), 'ended');
+  assert.equal(normalizeTvSeriesStatus('ending'), 'ended');
+  assert.equal(normalizeTvSeriesStatus('Canceled'), 'ended');
+  assert.equal(normalizeTvSeriesStatus('Cancelled'), 'ended');
+  assert.equal(normalizeTvSeriesStatus('3'), 'ended');
+  assert.equal(normalizeTvSeriesStatus('4'), 'ended');
+
+  // Watchlist statuses must never be misclassified as TV airing statuses
+  assert.equal(normalizeTvSeriesStatus('saved'), null);
+  assert.equal(normalizeTvSeriesStatus('watching'), null);
+  assert.equal(normalizeTvSeriesStatus('watched'), null);
+  assert.equal(normalizeTvSeriesStatus('dropped'), null);
+  assert.equal(normalizeTvSeriesStatus(''), null);
+  assert.equal(normalizeTvSeriesStatus(null), null);
+});
+
+test('matchesHomeSeasonsFilter enforces TV-only and min/max bounds with direct or cached metadata', () => {
+  const miniSeries = { mediaType: 'tv', tmdbId: 10, numberOfSeasons: 1 };
+  const midShow = { mediaType: 'tv', tmdbId: 11, number_of_seasons: 3 };
+  const longShow = { mediaType: 'tv', tmdbId: 12, numberOfSeasons: 8 };
+  const uncachedShow = { mediaType: 'tv', tmdbId: 13 };
+  const cachedShow = { mediaType: 'tv', tmdbId: 14 };
+  const movie = { mediaType: 'movie', tmdbId: 99, numberOfSeasons: 1 };
+
+  const tvMetaMap = new Map([['tv:14', { numberOfSeasons: 2, seriesStatus: 'Returning Series' }]]);
+
+  // Inactive matches everything
+  assert.equal(matchesHomeSeasonsFilter(movie, '', '', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(uncachedShow, '', '', tvMetaMap), true);
+
+  // Exact 1 season
+  assert.equal(matchesHomeSeasonsFilter(miniSeries, '1', '1', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(midShow, '1', '1', tvMetaMap), false);
+  assert.equal(matchesHomeSeasonsFilter(movie, '1', '1', tvMetaMap), false);
+  assert.equal(matchesHomeSeasonsFilter(uncachedShow, '1', '1', tvMetaMap), false);
+
+  // Cached lookup for exact 2 seasons
+  assert.equal(matchesHomeSeasonsFilter(cachedShow, '2', '2', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(cachedShow, '2', '2', null), false);
+
+  // 5+ seasons
+  assert.equal(matchesHomeSeasonsFilter(longShow, '5', '', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(midShow, '5', '', tvMetaMap), false);
+
+  // Between 2 and 4 seasons
+  assert.equal(matchesHomeSeasonsFilter(miniSeries, '2', '4', tvMetaMap), false);
+  assert.equal(matchesHomeSeasonsFilter(cachedShow, '2', '4', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(midShow, '2', '4', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(longShow, '2', '4', tvMetaMap), false);
+
+  // Up to 2 seasons
+  assert.equal(matchesHomeSeasonsFilter(miniSeries, '', '2', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(cachedShow, '', '2', tvMetaMap), true);
+  assert.equal(matchesHomeSeasonsFilter(midShow, '', '2', tvMetaMap), false);
+});
+
+test('matchesHomeTvStatusFilter enforces returning/ended/any and ignores watchlist status field', () => {
+  const returningShow = {
+    mediaType: 'tv',
+    tmdbId: 20,
+    status: 'watching', // watchlist status
+    seriesStatus: 'Returning Series',
+  };
+  const endedShow = {
+    mediaType: 'tv',
+    tmdbId: 21,
+    status: 'watched', // watchlist status
+    seriesStatus: 'Ended',
+  };
+  const canceledShow = {
+    mediaType: 'tv',
+    tmdbId: 22,
+    seriesStatus: 'Canceled',
+  };
+  const watchlistOnlyShow = {
+    mediaType: 'tv',
+    tmdbId: 23,
+    status: 'watched', // watchlist status only, no seriesStatus
+  };
+  const cachedShow = {
+    mediaType: 'tv',
+    tmdbId: 24,
+    status: 'saved',
+  };
+  const movie = { mediaType: 'movie', tmdbId: 99, seriesStatus: 'Ended' };
+
+  const tvMetaMap = new Map([['tv:24', { numberOfSeasons: 4, seriesStatus: 'Ended' }]]);
+
+  // Any status
+  assert.equal(matchesHomeTvStatusFilter(movie, '', tvMetaMap), true);
+  assert.equal(matchesHomeTvStatusFilter(watchlistOnlyShow, '', tvMetaMap), true);
+
+  // Returning
+  assert.equal(matchesHomeTvStatusFilter(returningShow, 'returning', tvMetaMap), true);
+  assert.equal(matchesHomeTvStatusFilter(endedShow, 'returning', tvMetaMap), false);
+  assert.equal(matchesHomeTvStatusFilter(canceledShow, 'returning', tvMetaMap), false);
+  assert.equal(matchesHomeTvStatusFilter(watchlistOnlyShow, 'returning', tvMetaMap), false);
+  assert.equal(matchesHomeTvStatusFilter(movie, 'returning', tvMetaMap), false);
+
+  // Ended (includes Ended + Canceled + cached Ended)
+  assert.equal(matchesHomeTvStatusFilter(endedShow, 'ended', tvMetaMap), true);
+  assert.equal(matchesHomeTvStatusFilter(canceledShow, 'ended', tvMetaMap), true);
+  assert.equal(matchesHomeTvStatusFilter(cachedShow, 'ended', tvMetaMap), true);
+  assert.equal(matchesHomeTvStatusFilter(cachedShow, 'ended', null), false);
+  assert.equal(matchesHomeTvStatusFilter(returningShow, 'ended', tvMetaMap), false);
+  assert.equal(matchesHomeTvStatusFilter(watchlistOnlyShow, 'ended', tvMetaMap), false);
+  assert.equal(matchesHomeTvStatusFilter(movie, 'ended', tvMetaMap), false);
+});
+
+test('countActiveHomeFilters and summaries include TV seasons and show status', () => {
+  assert.equal(
+    countActiveHomeFilters({
+      genreIds: [18],
+      minSeasons: '1',
+      maxSeasons: '1',
+      tvStatus: 'ended',
+      includeLanguages: ['en'],
+    }),
+    4,
+  );
+  assert.equal(countActiveHomeFilters({ minSeasons: '5', maxSeasons: '' }), 1);
+  assert.equal(countActiveHomeFilters({ tvStatus: 'returning' }), 1);
+
+  assert.equal(formatHomeSeasonsSummary('', ''), 'Any seasons');
+  assert.equal(formatHomeSeasonsSummary('1', '1'), '1 season');
+  assert.equal(formatHomeSeasonsSummary('5', ''), '5+ seasons');
+  assert.equal(formatHomeSeasonsSummary('2', '4'), '2 – 4 seasons');
+
+  assert.equal(formatHomeTvStatusSummary(''), 'Any status');
+  assert.equal(formatHomeTvStatusSummary('returning'), 'Returning series');
+  assert.equal(formatHomeTvStatusSummary('ended'), 'Ended');
+});
+
+test('ensureHomeTvMetaForItems caches fetched TV metadata, skips movies/fresh/direct items, and handles failures', async () => {
+  const now = 1_700_000_000_000;
+  const cache = {};
+  setHomeTvMetaEntry(
+    cache,
+    'tv:101',
+    { numberOfSeasons: 5, seriesStatus: 'Ended' },
+    now - 1000,
+  );
+  // Stale entry (older than TTL)
+  setHomeTvMetaEntry(
+    cache,
+    'tv:102',
+    { numberOfSeasons: 1, seriesStatus: 'Returning Series' },
+    now - HOME_TV_META_TTL_MS - 1000,
+  );
+
+  assert.deepEqual(getFreshHomeTvMeta(cache, 'tv:101', now), {
+    numberOfSeasons: 5,
+    seriesStatus: 'Ended',
+  });
+  assert.equal(getFreshHomeTvMeta(cache, 'tv:102', now), null);
+
+  const items = [
+    { mediaType: 'movie', tmdbId: 50 }, // movie -> skipped
+    { mediaType: 'tv', tmdbId: 101 }, // fresh cache -> skipped
+    { mediaType: 'tv', tmdbId: 102 }, // stale cache -> fetched
+    { mediaType: 'tv', tmdbId: 103, status: 'watched' }, // watchlist status only -> fetched
+    { mediaType: 'tv', tmdbId: 104, numberOfSeasons: 2, seriesStatus: 'Ended' }, // direct -> skipped
+    { mediaType: 'tv', tmdbId: 105 }, // simulated failure
+  ];
+
+  const fetchedIds = [];
+  const result = await ensureHomeTvMetaForItems(items, {
+    cache,
+    now,
+    concurrency: 2,
+    fetchMeta: async (mediaType, tmdbId) => {
+      assert.equal(mediaType, 'tv');
+      fetchedIds.push(tmdbId);
+      if (tmdbId === 102) return { numberOfSeasons: 2, seriesStatus: 'Returning Series' };
+      if (tmdbId === 103) return { numberOfSeasons: 6, seriesStatus: 'Ended' };
+      return null;
+    },
+  });
+
+  assert.deepEqual(fetchedIds.sort((a, b) => a - b), [102, 103, 105]);
+  assert.equal(result.checked, 3);
+  assert.equal(result.fetched, 2);
+  assert.equal(result.failed, 1);
+
+  const fresh102 = getFreshHomeTvMeta(cache, 'tv:102', Date.now());
+  assert.deepEqual(fresh102, { numberOfSeasons: 2, seriesStatus: 'Returning Series' });
+  const fresh103 = getFreshHomeTvMeta(cache, 'tv:103', Date.now());
+  assert.deepEqual(fresh103, { numberOfSeasons: 6, seriesStatus: 'Ended' });
+  assert.equal(getFreshHomeTvMeta(cache, 'tv:105', Date.now()), null);
 });

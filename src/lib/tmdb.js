@@ -1539,11 +1539,12 @@ export async function fetchOriginalLanguageCode(mediaType, tmdbId) {
 }
 
 /**
- * Fetch filter metadata (originalLanguageCode, genreIds, and movie runtime)
- * for a single title in one TMDB request. Best-effort: never throws.
+ * Fetch filter metadata (originalLanguageCode, genreIds, movie runtime, and
+ * TV numberOfSeasons / seriesStatus) for a single title in one TMDB request.
+ * Best-effort: never throws.
  * @param {'movie'|'tv'} mediaType
  * @param {number|string} tmdbId
- * @returns {Promise<{ originalLanguageCode: string | null, genreIds: number[], runtime: number | null } | null>}
+ * @returns {Promise<{ originalLanguageCode: string | null, genreIds: number[], runtime: number | null, numberOfSeasons: number | null, seriesStatus: string | null } | null>}
  */
 export async function fetchTitleFilterMeta(mediaType, tmdbId) {
   try {
@@ -1556,10 +1557,25 @@ export async function fetchTitleFilterMeta(mediaType, tmdbId) {
       mediaType === 'movie' && typeof data.runtime === 'number' && data.runtime > 0
         ? Math.round(data.runtime)
         : null;
+    const rawSeasons =
+      mediaType === 'tv'
+        ? typeof data.number_of_seasons === 'number' && data.number_of_seasons > 0
+          ? data.number_of_seasons
+          : Array.isArray(data.seasons)
+            ? data.seasons.filter((s) => s.season_number > 0).length
+            : null
+        : null;
+    const numberOfSeasons = rawSeasons && rawSeasons > 0 ? Math.round(rawSeasons) : null;
+    const seriesStatus =
+      mediaType === 'tv' && typeof data.status === 'string' && data.status.trim()
+        ? data.status.trim()
+        : null;
     return {
       originalLanguageCode: code || null,
       genreIds,
       runtime,
+      numberOfSeasons,
+      seriesStatus,
     };
   } catch {
     return null;

@@ -1,7 +1,13 @@
 // Pure Home filter logic (Genre, Runtime, active facet counts & summaries).
 // Zero React Native dependencies so it is fast and directly unit-testable.
 
-import { formatRuntimeRange } from './discoverRanges.js';
+import {
+  formatRuntimeRange,
+  formatSeasonsRange,
+  formatTvStatus,
+  getTvStatusMode,
+  matchesSeasonsRange,
+} from './discoverRanges.js';
 import { GENRE_STATE, reduceTriState } from './genreTriState.js';
 import { resolveRatingValue } from './ratings.js';
 import { resolveYearValue, sortRailItems } from './railSort.js';
@@ -53,6 +59,80 @@ export function isRuntimeFilterActive(minRuntime, maxRuntime) {
   const min = parseInt(minRuntime, 10);
   const max = parseInt(maxRuntime, 10);
   return (Number.isFinite(min) && min > 0) || (Number.isFinite(max) && max > 0);
+}
+
+export function isSeasonsFilterActive(minSeasons, maxSeasons) {
+  const min = parseInt(minSeasons, 10);
+  const max = parseInt(maxSeasons, 10);
+  return (Number.isFinite(min) && min > 0) || (Number.isFinite(max) && max > 0);
+}
+
+export function isTvStatusFilterActive(tvStatus) {
+  return getTvStatusMode(tvStatus) !== 'ANY';
+}
+
+const WATCHLIST_ITEM_STATUSES = new Set(['saved', 'watching', 'watched', 'dropped']);
+
+/**
+ * Normalize a TMDB TV series status string/code into 'returning' | 'ended' | null.
+ * Deliberately ignores WatchlistItem statuses ('saved', 'watching', 'watched', 'dropped').
+ */
+export function normalizeTvSeriesStatus(rawStatus) {
+  if (rawStatus == null) return null;
+  const s = String(rawStatus).toLowerCase().trim();
+  if (!s || WATCHLIST_ITEM_STATUSES.has(s)) return null;
+  if (s === 'returning series' || s === 'returning' || s === '0' || s === 'in production') {
+    return 'returning';
+  }
+  if (
+    s === 'ended' ||
+    s === 'ending' ||
+    s === 'canceled' ||
+    s === 'cancelled' ||
+    s === '3' ||
+    s === '4'
+  ) {
+    return 'ended';
+  }
+  return null;
+}
+
+function extractItemSeasonsCount(item, tvMetaMap = null) {
+  if (!item) return null;
+  const direct = item.numberOfSeasons ?? item.number_of_seasons;
+  const directNum =
+    typeof direct === 'number'
+      ? direct
+      : typeof direct === 'string' && direct.trim() !== ''
+        ? Number(direct)
+        : NaN;
+  if (Number.isFinite(directNum) && directNum > 0) {
+    return Math.round(directNum);
+  }
+  if (tvMetaMap) {
+    const key = watchlistEntryKey(item);
+    const cached = key ? tvMetaMap.get(key) : null;
+    const cachedNum = cached?.numberOfSeasons;
+    if (typeof cachedNum === 'number' && Number.isFinite(cachedNum) && cachedNum > 0) {
+      return Math.round(cachedNum);
+    }
+  }
+  return null;
+}
+
+function extractItemTvSeriesStatus(item, tvMetaMap = null) {
+  if (!item) return null;
+  const direct = normalizeTvSeriesStatus(
+    item.seriesStatus ?? item.tvStatus ?? item.showStatus,
+  );
+  if (direct) return direct;
+  if (tvMetaMap) {
+    const key = watchlistEntryKey(item);
+    const cached = key ? tvMetaMap.get(key) : null;
+    const cachedNorm = normalizeTvSeriesStatus(cached?.seriesStatus);
+    if (cachedNorm) return cachedNorm;
+  }
+  return normalizeTvSeriesStatus(item.status);
 }
 
 function extractItemGenreIds(item) {
@@ -329,13 +409,57 @@ export function matchesHomeRuntimeFilter(item, minRuntime = '', maxRuntime = '')
 }
 
 /**
- * Count how many Home filter facets are currently active (0..5).
+ * TV-only number-of-seasons filter. When inactive, matches everything.
+ * When active, movies are excluded and TV shows must have a known season count
+ * within [minSeasons, maxSeasons].
+ * @param {object} item
+ * @param {string|number} minSeasons
+ * @param {string|number} maxSeasons
+ * @param {Map<string, { numberOfSeasons?: number|null, seriesStatus?: string|null }> | null} [tvMetaMap]
+ * @returns {boolean}
+ */
+export function matchesHomeSeasonsFilter(
+  item,
+  minSeasons = '',
+  maxSeasons = '',
+  tvMetaMap = null,
+) {
+  if (!isSeasonsFilterActive(minSeasons, maxSeasons)) return true;
+  if (!item || item.mediaType !== 'tv') return false;
+  const count = extractItemSeasonsCount(item, tvMetaMap);
+  return matchesSeasonsRange(count, minSeasons, maxSeasons);
+}
+
+/**
+ * TV-only show status filter (returning, ended, or any). When inactive, matches
+ * everything. When active, movies are excluded and TV shows must match the
+ * requested status.
+ * @param {object} item
+ * @param {string} tvStatus
+ * @param {Map<string, { numberOfSeasons?: number|null, seriesStatus?: string|null }> | null} [tvMetaMap]
+ * @returns {boolean}
+ */
+export function matchesHomeTvStatusFilter(item, tvStatus = '', tvMetaMap = null) {
+  const mode = getTvStatusMode(tvStatus);
+  if (mode === 'ANY') return true;
+  if (!item || item.mediaType !== 'tv') return false;
+  const normalized = extractItemTvSeriesStatus(item, tvMetaMap);
+  if (mode === 'RETURNING') return normalized === 'returning';
+  if (mode === 'ENDED') return normalized === 'ended';
+  return true;
+}
+
+/**
+ * Count how many Home filter facets are currently active.
  */
 export function countActiveHomeFilters({
   genreIds = [],
   excludeGenreIds = [],
   minRuntime = '',
   maxRuntime = '',
+  minSeasons = '',
+  maxSeasons = '',
+  tvStatus = '',
   language = null,
   includeLanguages = [],
   excludeLanguages = [],
@@ -354,6 +478,8 @@ export function countActiveHomeFilters({
     count += 1;
   }
   if (isRuntimeFilterActive(minRuntime, maxRuntime)) count += 1;
+  if (isSeasonsFilterActive(minSeasons, maxSeasons)) count += 1;
+  if (isTvStatusFilterActive(tvStatus)) count += 1;
   if (
     language?.code ||
     (Array.isArray(includeLanguages) && includeLanguages.length > 0) ||
@@ -409,6 +535,131 @@ export function formatHomeGenreSummary(genreIds = [], excludeGenreIds = []) {
 export function formatHomeRuntimeSummary(minRuntime = '', maxRuntime = '') {
   if (!isRuntimeFilterActive(minRuntime, maxRuntime)) return 'Any runtime';
   return formatRuntimeRange(minRuntime, maxRuntime) || 'Any runtime';
+}
+
+export function formatHomeSeasonsSummary(minSeasons = '', maxSeasons = '') {
+  if (!isSeasonsFilterActive(minSeasons, maxSeasons)) return 'Any seasons';
+  return formatSeasonsRange(minSeasons, maxSeasons) || 'Any seasons';
+}
+
+export function formatHomeTvStatusSummary(tvStatus = '') {
+  return formatTvStatus(tvStatus) || 'Any status';
+}
+
+export const HOME_TV_META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+export const HOME_TV_META_CACHE_MAX_ENTRIES = 5000;
+
+export function getFreshHomeTvMeta(cache, entryKey, now = Date.now()) {
+  if (!cache || !entryKey) return null;
+  const entry = cache[entryKey];
+  if (!entry || typeof entry !== 'object') return null;
+  if (typeof entry.fetchedAt !== 'number' || now - entry.fetchedAt > HOME_TV_META_TTL_MS) {
+    return null;
+  }
+  return {
+    numberOfSeasons:
+      typeof entry.numberOfSeasons === 'number' && entry.numberOfSeasons > 0
+        ? entry.numberOfSeasons
+        : null,
+    seriesStatus:
+      typeof entry.seriesStatus === 'string' && entry.seriesStatus.trim()
+        ? entry.seriesStatus.trim()
+        : null,
+  };
+}
+
+export function setHomeTvMetaEntry(cache, entryKey, meta, now = Date.now()) {
+  if (!cache || !entryKey) return;
+  cache[entryKey] = {
+    numberOfSeasons:
+      typeof meta?.numberOfSeasons === 'number' && meta.numberOfSeasons > 0
+        ? Math.round(meta.numberOfSeasons)
+        : null,
+    seriesStatus:
+      typeof meta?.seriesStatus === 'string' && meta.seriesStatus.trim()
+        ? meta.seriesStatus.trim()
+        : null,
+    fetchedAt: now,
+  };
+  const keys = Object.keys(cache);
+  if (keys.length > HOME_TV_META_CACHE_MAX_ENTRIES) {
+    keys.sort((a, b) => (cache[a]?.fetchedAt || 0) - (cache[b]?.fetchedAt || 0));
+    const excess = keys.length - HOME_TV_META_CACHE_MAX_ENTRIES;
+    for (let i = 0; i < excess; i += 1) {
+      delete cache[keys[i]];
+    }
+  }
+}
+
+/**
+ * Resolve missing/stale TV metadata (numberOfSeasons + seriesStatus) for Home
+ * TV items using an injectable fetcher and plain cache object. Pure & testable.
+ */
+export async function ensureHomeTvMetaForItems(
+  items = [],
+  {
+    cache = {},
+    fetchMeta,
+    concurrency = 6,
+    now = Date.now(),
+    shouldContinue = () => true,
+    onProgress,
+  } = {},
+) {
+  const seen = new Set();
+  const pending = [];
+
+  for (const item of items || []) {
+    if (!item || item.mediaType !== 'tv' || item.tmdbId == null) continue;
+    const key = watchlistEntryKey(item);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+
+    const hasDirectSeasons = extractItemSeasonsCount(item) != null;
+    const hasDirectStatus = extractItemTvSeriesStatus(item) != null;
+    if (hasDirectSeasons && hasDirectStatus) continue;
+    if (getFreshHomeTvMeta(cache, key, now)) continue;
+    pending.push({ item, key });
+  }
+
+  const total = pending.length;
+  let checked = 0;
+  let fetched = 0;
+  let failed = 0;
+
+  if (total === 0 || typeof fetchMeta !== 'function') {
+    onProgress?.({ checked: 0, total: 0 });
+    return { checked: 0, fetched: 0, failed: 0 };
+  }
+
+  let nextIdx = 0;
+  const workerCount = Math.min(Math.max(1, concurrency), total);
+
+  async function worker() {
+    while (nextIdx < total) {
+      if (!shouldContinue()) return;
+      const current = pending[nextIdx];
+      nextIdx += 1;
+      try {
+        const meta = await fetchMeta('tv', current.item.tmdbId);
+        if (!shouldContinue()) return;
+        if (meta) {
+          setHomeTvMetaEntry(cache, current.key, meta, Date.now());
+          fetched += 1;
+        } else {
+          failed += 1;
+        }
+      } catch {
+        failed += 1;
+      } finally {
+        checked += 1;
+        onProgress?.({ checked, total });
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+  return { checked, fetched, failed };
 }
 
 const BAYESIAN_PRIOR_VOTES = 100;
