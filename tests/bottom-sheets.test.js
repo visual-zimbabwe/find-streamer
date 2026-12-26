@@ -60,6 +60,7 @@ test('All search/input bottom sheets use SheetSearchInput or Android-safe TextIn
     'HomeFilterSheets.js',
     'DiscoverStreamingSheet.js',
     'CollectionFindSheet.js',
+    'FranchiseFilterSheet.js',
     'WatchlistCollectionsSheet.js',
     'WhereToWatchSheets.js',
     'ShareOptionsSheet.js',
@@ -92,6 +93,7 @@ test('All selection sheets use SheetSelectionSurface gradients for active states
     'WatchlistCollectionsSheet.js',
     'WhereToWatchSheets.js',
     'FranchiseNavigatorSheet.js',
+    'FranchiseFilterSheet.js',
     'ShareOptionsSheet.js',
   ];
 
