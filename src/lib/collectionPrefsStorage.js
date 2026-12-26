@@ -4,11 +4,18 @@ const KEYS = {
   searchQuery: 'find-streamer/collections/search-query',
   pinnedIds: 'find-streamer/collections/pinned-ids',
   sectionCollapsed: 'find-streamer/collections/section-collapsed',
+  viewPrefs: 'find-streamer/franchises/view-prefs',
 };
 
 const DEFAULT_SECTION_COLLAPSED = {
   library: true,
   pinned: true,
+};
+
+const DEFAULT_VIEW_PREFS = {
+  scope: 'catalog',
+  groupBy: 'popular',
+  sortMode: 'popular',
 };
 
 export async function loadCollectionSearchQuery() {
@@ -55,6 +62,36 @@ export async function saveCollectionSectionCollapsed(state) {
     JSON.stringify({
       library: state.library !== false,
       pinned: state.pinned !== false,
+    }),
+  );
+}
+
+export async function loadFranchiseViewPrefs() {
+  const raw = await AsyncStorage.getItem(KEYS.viewPrefs);
+  if (!raw) return { ...DEFAULT_VIEW_PREFS };
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      scope: ['catalog', 'library', 'pinned'].includes(parsed.scope) ? parsed.scope : 'catalog',
+      groupBy: ['popular', 'type', 'region', 'az'].includes(parsed.groupBy)
+        ? parsed.groupBy
+        : 'popular',
+      sortMode: ['popular', 'rating', 'az', 'count', 'newest'].includes(parsed.sortMode)
+        ? parsed.sortMode
+        : 'popular',
+    };
+  } catch {
+    return { ...DEFAULT_VIEW_PREFS };
+  }
+}
+
+export async function saveFranchiseViewPrefs(prefs) {
+  await AsyncStorage.setItem(
+    KEYS.viewPrefs,
+    JSON.stringify({
+      scope: prefs?.scope || 'catalog',
+      groupBy: prefs?.groupBy || 'popular',
+      sortMode: prefs?.sortMode || 'popular',
     }),
   );
 }

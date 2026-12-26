@@ -4,12 +4,25 @@ import {
   filterCollectionRows,
   rowMatchesSize,
   rowMatchesDecade,
+  rowMatchesGenres,
+  rowMatchesRating,
+  rowMatchesYearRange,
+  rowMatchesFranchiseTypes,
+  rowMatchesRegions,
   getEarliestRowYear,
   validateCustomDecadeRange,
   resolveCustomDecadeRange,
   countActiveFindBadge,
   findRowIndexForLetter,
   getLibraryCollectionIds,
+  prepareFranchiseIndex,
+  sortCollectionRows,
+  groupFranchiseRows,
+  getFranchiseTypeCounts,
+  getRegionCounts,
+  getAvailableFranchiseGenres,
+  resolveFranchiseType,
+  resolveFranchiseRegion,
 } from '../src/lib/collectionFilters.js';
 
 const sampleRows = [
@@ -17,28 +30,88 @@ const sampleRows = [
     id: 1,
     title: 'Star Wars Collection',
     firstMovieRatingValue: 8.2,
+    avgRatingValue: 7.9,
+    genreIds: [28, 12, 878],
+    franchiseType: 'franchise',
+    region: 'North America',
+    popularityScore: 950,
     items: [
-      { mediaType: 'movie', tmdbId: 11, year: '1977' },
-      { mediaType: 'movie', tmdbId: 1891, year: '1980' },
+      { mediaType: 'movie', tmdbId: 11, title: 'Star Wars', year: '1977' },
+      { mediaType: 'movie', tmdbId: 1891, title: 'The Empire Strikes Back', year: '1980' },
     ],
   },
   {
     id: 2,
     title: 'Alien Collection',
     firstMovieRatingValue: 7.5,
+    avgRatingValue: 7.1,
+    genreIds: [27, 878],
+    franchiseType: 'series',
+    region: 'North America',
+    popularityScore: 600,
     items: [
-      { mediaType: 'movie', tmdbId: 348, year: '1979' },
-      { mediaType: 'movie', tmdbId: 679, year: '1986' },
-      { mediaType: 'movie', tmdbId: 8077, year: '1992' },
-      { mediaType: 'movie', tmdbId: 395, year: '1997' },
+      { mediaType: 'movie', tmdbId: 348, title: 'Alien', year: '1979' },
+      { mediaType: 'movie', tmdbId: 679, title: 'Aliens', year: '1986' },
+      { mediaType: 'movie', tmdbId: 8077, title: 'Alien 3', year: '1992' },
+      { mediaType: 'movie', tmdbId: 395, title: 'Alien Resurrection', year: '1997' },
+    ],
+  },
+  {
+    id: 3,
+    title: 'Millennium Trilogy',
+    firstMovieRatingValue: 7.8,
+    avgRatingValue: 7.6,
+    genreIds: [80, 53, 9648],
+    originalLanguages: ['sv'],
+    yearStart: 2009,
+    yearEnd: 2009,
+    popularityScore: 420,
+    items: [
+      { mediaType: 'movie', tmdbId: 15472, title: 'The Girl with the Dragon Tattoo', year: '2009' },
+      { mediaType: 'movie', tmdbId: 24253, title: 'The Girl Who Played with Fire', year: '2009' },
+      { mediaType: 'movie', tmdbId: 33613, title: 'The Girl Who Kicked the Hornets Nest', year: '2009' },
+    ],
+  },
+  {
+    id: 4,
+    title: 'Three Colours Anthology',
+    firstMovieRatingValue: 8.1,
+    avgRatingValue: 8.0,
+    genreIds: [18],
+    originalLanguages: ['fr'],
+    popularityScore: 310,
+    items: [
+      { mediaType: 'movie', tmdbId: 108, title: 'Three Colours: Blue', year: '1993' },
+      { mediaType: 'movie', tmdbId: 109, title: 'Three Colours: White', year: '1994' },
+      { mediaType: 'movie', tmdbId: 110, title: 'Three Colours: Red', year: '1994' },
+    ],
+  },
+  {
+    id: 5,
+    title: 'Dune',
+    firstMovieRatingValue: 8.0,
+    avgRatingValue: 8.2,
+    genreIds: [],
+    items: [
+      { mediaType: 'movie', tmdbId: 438631, title: 'Dune', year: '2021' },
+      { mediaType: 'movie', tmdbId: 693134, title: 'Dune: Part Two', year: '2024' },
     ],
   },
 ];
+
+// ── Existing backward-compatibility tests ────────────────────────────────────
 
 test('size buckets match franchise movie counts', () => {
   assert.equal(rowMatchesSize(sampleRows[0], ['short']), true);
   assert.equal(rowMatchesSize(sampleRows[1], ['short']), false);
   assert.equal(rowMatchesSize(sampleRows[1], ['medium']), true);
+});
+
+test('new film-count size buckets match 2, 3, 4-6, 7+', () => {
+  assert.equal(rowMatchesSize(sampleRows[0], ['2']), true);
+  assert.equal(rowMatchesSize(sampleRows[2], ['3']), true);
+  assert.equal(rowMatchesSize(sampleRows[1], ['4-6']), true);
+  assert.equal(rowMatchesSize(sampleRows[1], ['7+']), false);
 });
 
 test('earliest row year uses minimum release year', () => {
@@ -96,7 +169,7 @@ test('badge count includes search and active filters', () => {
 });
 
 test('letter jump uses collection title', () => {
-  const sorted = [...sampleRows].sort((a, b) => a.title.localeCompare(b.title));
+  const sorted = [...sampleRows.slice(0, 2)].sort((a, b) => a.title.localeCompare(b.title));
   assert.equal(findRowIndexForLetter(sorted, 'S'), 1);
   assert.equal(findRowIndexForLetter(sorted, 'A'), 0);
 });
@@ -105,4 +178,133 @@ test('library collection ids derive from saved watchlist keys', () => {
   const savedKeys = new Set(['movie:11']);
   const ids = getLibraryCollectionIds(sampleRows, savedKeys);
   assert.deepEqual([...ids], [1]);
+});
+
+// ── New Franchises taxonomy, Discover-parity filters, grouping & indexing ────
+
+test('fallback franchise type and region classification handles missing schema fields', () => {
+  assert.equal(resolveFranchiseType(sampleRows[0]), 'franchise');
+  assert.equal(resolveFranchiseType(sampleRows[3]), 'anthology');
+  assert.equal(resolveFranchiseType(sampleRows[4]), 'saga');
+  assert.equal(
+    resolveFranchiseType({ id: 99, title: 'Unknown Pair', items: [{}, {}] }),
+    'duology',
+  );
+  assert.equal(
+    resolveFranchiseType({ id: 100, title: 'Unknown Three', items: [{}, {}, {}] }),
+    'trilogy',
+  );
+
+  // Nordic fallback via Swedish language / Millennium title
+  assert.equal(resolveFranchiseRegion(sampleRows[2]), 'Nordic');
+  assert.equal(resolveFranchiseRegion(sampleRows[3]), 'Western Europe');
+  assert.equal(
+    resolveFranchiseRegion({ id: 101, title: 'Olsenbanden', originalLanguages: ['da'], items: [] }),
+    'Nordic',
+  );
+});
+
+test('Discover-parity tri-state genre filtering includes, excludes, and gracefully handles empty genreIds', () => {
+  // Include Sci-Fi (878), exclude Horror (27) -> keeps Star Wars, drops Alien & empty-genre Dune
+  assert.equal(rowMatchesGenres(sampleRows[0], [878], [27]), true);
+  assert.equal(rowMatchesGenres(sampleRows[1], [878], [27]), false);
+  assert.equal(rowMatchesGenres(sampleRows[4], [878], []), false);
+
+  // Exclude-only gracefully preserves rows with empty genreIds
+  assert.equal(rowMatchesGenres(sampleRows[4], [], [27]), true);
+});
+
+test('Discover-parity rating and year range filters work across franchise spans', () => {
+  assert.equal(rowMatchesRating(sampleRows[0], '7.5', '10.0'), true);
+  assert.equal(rowMatchesRating(sampleRows[1], '7.5', '10.0'), false);
+  assert.equal(rowMatchesRating(sampleRows[4], '8.0', '8.5'), true);
+
+  // Year range overlap: Alien (1979–1997) overlaps 1985–1990
+  assert.equal(rowMatchesYearRange(sampleRows[1], '1985', '1990'), true);
+  assert.equal(rowMatchesYearRange(sampleRows[1], '2010', '2024'), false);
+  assert.equal(rowMatchesYearRange(sampleRows[4], '2020', ''), true);
+});
+
+test('franchise type and region filters isolate Nordic & specific types', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+
+  const nordic = filterCollectionRows(indexed, { regions: ['Nordic'] });
+  assert.deepEqual(
+    nordic.map((r) => r.id),
+    [3],
+  );
+
+  const anthologies = filterCollectionRows(indexed, { franchiseTypes: ['anthology'] });
+  assert.deepEqual(
+    anthologies.map((r) => r.id),
+    [4],
+  );
+
+  assert.equal(rowMatchesFranchiseTypes(indexed[0], ['franchise']), true);
+  assert.equal(rowMatchesRegions(indexed[2], ['Nordic']), true);
+});
+
+test('pre-indexed search matches normalized movie titles and franchise names', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+  const byMovie = filterCollectionRows(indexed, { searchQuery: 'dragon tattoo' });
+  assert.deepEqual(
+    byMovie.map((r) => r.id),
+    [3],
+  );
+});
+
+test('newest sort orders franchises by latest movie release year', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+  const newest = sortCollectionRows(indexed, 'newest');
+  assert.equal(newest[0].id, 5); // Dune (2024)
+  assert.equal(newest[1].id, 3); // Millennium (2009)
+});
+
+test('groupFranchiseRows groups cleanly by type, region (with Nordic), and A-Z', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+
+  const byType = groupFranchiseRows(indexed, 'type');
+  assert.ok(byType.some((s) => s.key === 'type-franchise' && s.subtitle.length > 0));
+  assert.ok(byType.some((s) => s.key === 'type-anthology'));
+
+  const byRegion = groupFranchiseRows(indexed, 'region');
+  assert.equal(byRegion[0].key, 'region-Nordic');
+  assert.equal(byRegion[0].count, 1);
+
+  const byAz = groupFranchiseRows(indexed, 'az');
+  assert.deepEqual(
+    byAz.map((s) => s.title),
+    ['A', 'D', 'M', 'S', 'T'],
+  );
+});
+
+test('facet count helpers report accurate type, region, and genre counts', () => {
+  const indexed = prepareFranchiseIndex(sampleRows);
+  const typeCounts = getFranchiseTypeCounts(indexed);
+  assert.equal(typeCounts.franchise, 1);
+  assert.equal(typeCounts.anthology, 1);
+
+  const regionCounts = getRegionCounts(indexed);
+  assert.equal(regionCounts.Nordic, 1);
+  assert.equal(regionCounts['North America'], 3);
+
+  const genres = getAvailableFranchiseGenres(indexed);
+  const scifi = genres.find((g) => g.id === 878);
+  assert.equal(scifi.count, 2);
+});
+
+test('countActiveFindBadge counts all Discover-parity franchise filters', () => {
+  assert.equal(
+    countActiveFindBadge({
+      includeGenreIds: [28],
+      excludeGenreIds: [27],
+      minRating: '7.5',
+      maxRating: '10.0',
+      fromYear: '2000',
+      franchiseTypes: ['saga', 'trilogy'],
+      regions: ['Nordic'],
+      sizeFilters: ['4-6'],
+    }),
+    8,
+  );
 });

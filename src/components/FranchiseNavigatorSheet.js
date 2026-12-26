@@ -100,7 +100,7 @@ const LetterTile = memo(function LetterTile({
       activeOpacity={0.75}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
-      accessibilityLabel={`Letter ${letter}, ${count} collections`}
+      accessibilityLabel={`Letter ${letter}, ${count} franchises`}
     >
       {active ? <SheetSelectionSurface variant="selectedPill" borderRadius={radii.md} /> : null}
       <Text
