@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ResultView } from '../components/ResultView';
 import { useDetail, useSearch, useWatchlist, usePeople } from '../context/domainContexts';
@@ -18,7 +18,12 @@ export function DetailScreenRoute() {
   const route = useRoute();
   const detailId = route.params?.detailId;
   const { details, releaseDetail, retryDetail } = useDetail();
-  const { handleToggleWatchlist, handleEnrichWatchlistItem, savedWatchlistKeys } = useWatchlist();
+  const {
+    handleToggleWatchlist,
+    handleEnrichWatchlistItem,
+    savedWatchlistKeys,
+    savedWatchlistKeySet,
+  } = useWatchlist();
   const { handleSelectMatch } = useSearch();
   const { handlePersonPress, handleCompanyPress, handleCollectionPress } = usePeople();
 
@@ -31,28 +36,53 @@ export function DetailScreenRoute() {
     return () => releaseDetail(detailId);
   }, [detailId, releaseDetail]);
 
+  const fallbackWatchlistKeySet = useMemo(
+    () => (savedWatchlistKeySet ? null : new Set(savedWatchlistKeys || [])),
+    [savedWatchlistKeySet, savedWatchlistKeys],
+  );
+  const watchlistKeySet = savedWatchlistKeySet || fallbackWatchlistKeySet;
+  const isInWatchlist = watchlistKeySet.has(watchlistEntryKey(entry?.result));
+
+  const onRetry = useCallback(() => retryDetail(detailId), [retryDetail, detailId]);
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+  const onSelectSimilar = useCallback(
+    (match) => handleSelectMatch(match, navigation),
+    [handleSelectMatch, navigation],
+  );
+  const onPersonPress = useCallback(
+    (personId, personName, role) => handlePersonPress(personId, personName, role, navigation),
+    [handlePersonPress, navigation],
+  );
+  const onCompanyPress = useCallback(
+    (companyId, companyName, logoUrl) =>
+      handleCompanyPress(companyId, companyName, logoUrl, navigation),
+    [handleCompanyPress, navigation],
+  );
+  const onCollectionPress = useCallback(
+    (collection, currentTmdbId) => handleCollectionPress(collection, currentTmdbId, navigation),
+    [handleCollectionPress, navigation],
+  );
+  const onSeeAllPeople = useCallback(
+    (params) => navigation.push('FullCast', params),
+    [navigation],
+  );
+
   return (
     <ResultView
       result={entry?.result ?? null}
       loading={Boolean(entry?.loading)}
       error={entry?.error ?? null}
-      onRetry={() => retryDetail(detailId)}
-      onBack={() => navigation.goBack()}
+      onRetry={onRetry}
+      onBack={onBack}
       onToggleWatchlist={handleToggleWatchlist}
       onEnrichWatchlistItem={handleEnrichWatchlistItem}
-      isInWatchlist={savedWatchlistKeys.includes(watchlistEntryKey(entry?.result))}
+      isInWatchlist={isInWatchlist}
       savedWatchlistKeys={savedWatchlistKeys}
-      onSelectSimilar={(match) => handleSelectMatch(match, navigation)}
-      onPersonPress={(personId, personName, role) =>
-        handlePersonPress(personId, personName, role, navigation)
-      }
-      onCompanyPress={(companyId, companyName, logoUrl) =>
-        handleCompanyPress(companyId, companyName, logoUrl, navigation)
-      }
-      onCollectionPress={(collection, currentTmdbId) =>
-        handleCollectionPress(collection, currentTmdbId, navigation)
-      }
-      onSeeAllPeople={(params) => navigation.push('FullCast', params)}
+      onSelectSimilar={onSelectSimilar}
+      onPersonPress={onPersonPress}
+      onCompanyPress={onCompanyPress}
+      onCollectionPress={onCollectionPress}
+      onSeeAllPeople={onSeeAllPeople}
     />
   );
 }

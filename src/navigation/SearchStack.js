@@ -86,6 +86,28 @@ function SearchMainScreen() {
     focusSearchInput();
   }, [clearSearch, focusSearchInput]);
 
+  const onSubmitSearch = useCallback(
+    () => handleSearch(query, navigation),
+    [handleSearch, query, navigation],
+  );
+  const onSelectMatch = useCallback(
+    (match) => handleSelectMatch(match, navigation),
+    [handleSelectMatch, navigation],
+  );
+  const onTypeSelect = useCallback(
+    (match) => handleTypeSelect(match, navigation),
+    [handleTypeSelect, navigation],
+  );
+  const onSeeAllRail = useCallback(
+    (params) => navigation.navigate('RailList', params),
+    [navigation],
+  );
+  const onGoDiscover = useCallback(() => handleTabPress('discover'), [handleTabPress]);
+  const onRetrySearch = useCallback(
+    () => handleSearch(submittedQuery, navigation),
+    [handleSearch, submittedQuery, navigation],
+  );
+
   return (
     <View style={[searchStyles.root, { backgroundColor: colors.background }]}>
       {/*
@@ -105,7 +127,7 @@ function SearchMainScreen() {
           ref={searchInputRef}
           value={query}
           onChangeText={handleQueryChange}
-          onSubmit={() => handleSearch(query, navigation)}
+          onSubmit={onSubmitSearch}
           onClear={handleClear}
           busy={Boolean(loading || typeLoading)}
           busyLabel={loading ? `Searching for ${submittedQuery}` : 'Searching'}
@@ -130,24 +152,24 @@ function SearchMainScreen() {
         <SearchPanel
           value={query}
           recentViewed={recentViewed}
-          onPickRecentViewed={(match) => handleSelectMatch(match, navigation)}
+          onPickRecentViewed={onSelectMatch}
           onRemoveRecentViewed={removeRecentViewed}
           onClearRecentViewed={clearRecentViewed}
           hideHistory={searchPhase !== 'idle'}
           typeResults={typeResults}
           typeLoading={typeLoading}
-          onTypeSelect={(match) => handleTypeSelect(match, navigation)}
+          onTypeSelect={onTypeSelect}
           submittedQuery={submittedQuery}
           onToggleWatchlist={handleToggleWatchlist}
           savedWatchlistKeys={savedWatchlistKeys}
           watchlist={watchlist}
-          onSeeAllRail={(params) => navigation.navigate('RailList', params)}
+          onSeeAllRail={onSeeAllRail}
         />
         {showLoadingState && <SearchResultsLoading query={submittedQuery} />}
         {showResults && (
           <MatchResults
             matches={results}
-            onSelect={(match) => handleSelectMatch(match, navigation)}
+            onSelect={onSelectMatch}
             onToggleWatchlist={handleToggleWatchlist}
             watchlistIds={savedWatchlistKeys}
           />
@@ -165,7 +187,7 @@ function SearchMainScreen() {
             }}
             secondaryAction={{
               label: 'Discover',
-              onPress: () => handleTabPress('discover'),
+              onPress: onGoDiscover,
               accessibilityLabel: 'Go to Discover',
             }}
             compact
@@ -185,7 +207,7 @@ function SearchMainScreen() {
             primaryAction={{
               label: 'Try Again',
               icon: 'refresh-outline',
-              onPress: () => handleSearch(submittedQuery, navigation),
+              onPress: onRetrySearch,
               accessibilityLabel: `Retry search for ${submittedQuery}`,
             }}
             secondaryAction={{
@@ -211,15 +233,19 @@ function SearchFullCastScreen({ route }) {
   const { handlePersonPress } = usePeople();
   const { title, cast, crew } = route.params || {};
 
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+  const onPersonPress = useCallback(
+    (personId, personName, role) => handlePersonPress(personId, personName, role, navigation),
+    [handlePersonPress, navigation],
+  );
+
   return (
     <FullCastScreen
       title={title}
       cast={cast}
       crew={crew}
-      onBack={() => navigation.goBack()}
-      onPersonPress={(personId, personName, role) =>
-        handlePersonPress(personId, personName, role, navigation)
-      }
+      onBack={onBack}
+      onPersonPress={onPersonPress}
     />
   );
 }
@@ -229,6 +255,11 @@ function SearchRailListScreen({ route }) {
   const { handleSelectMatch } = useSearch();
   const { watchlist, handleToggleWatchlist, savedWatchlistKeys } = useWatchlist();
   const { railId, title } = route.params || {};
+
+  const onSelectItem = useCallback(
+    (item) => handleSelectMatch(item, navigation),
+    [handleSelectMatch, navigation],
+  );
 
   if (!railId) return null;
 
@@ -249,7 +280,7 @@ function SearchRailListScreen({ route }) {
       title={title}
       eyebrow={eyebrow}
       watchlist={watchlist}
-      onSelectItem={(item) => handleSelectMatch(item, navigation)}
+      onSelectItem={onSelectItem}
       onToggleWatchlist={handleToggleWatchlist}
       savedKeys={savedWatchlistKeys}
     />
@@ -266,6 +297,12 @@ function SearchFilmographyScreen() {
     handleSelectFilmographyItem,
   } = usePeople();
 
+  const onSelectItem = useCallback(
+    (item) => handleSelectFilmographyItem(item, navigation),
+    [handleSelectFilmographyItem, navigation],
+  );
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+
   if (!filmographyPerson) return null;
 
   return (
@@ -277,9 +314,9 @@ function SearchFilmographyScreen() {
       currentTmdbId={filmographyPerson.currentTmdbId}
       results={filmographyResults}
       rails={filmographyRails}
-      onSelectItem={(item) => handleSelectFilmographyItem(item, navigation)}
+      onSelectItem={onSelectItem}
       loading={filmographyLoading}
-      onBack={() => navigation.goBack()}
+      onBack={onBack}
     />
   );
 }

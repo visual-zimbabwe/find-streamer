@@ -11,9 +11,33 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fetchServiceLogos } from '../lib/tmdb';
 
 const STORAGE_KEY = 'trova.serviceLogos.v1';
+const SERVICE_LOGOS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** @type {Record<string, string> | null} */
 let sharedLogos = null;
+/** @type {Promise<Record<string, string> | null> | null} */
+let inFlightPromise = null;
+
+function fetchAndPersistServiceLogos() {
+  if (inFlightPromise) return inFlightPromise;
+  inFlightPromise = fetchServiceLogos()
+    .then((fresh) => {
+      if (fresh && Object.keys(fresh).length) {
+        sharedLogos = fresh;
+        AsyncStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ logos: fresh, fetchedAt: Date.now() }),
+        ).catch(() => {});
+        return fresh;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      inFlightPromise = null;
+    });
+  return inFlightPromise;
+}
 
 /**
  * @returns {Record<string, string>} service key → logo URL (empty until loaded)
@@ -26,30 +50,40 @@ export function useServiceLogos() {
     let alive = true;
 
     (async () => {
+      let cacheFresh = false;
       // Cached copy paints the chip immediately on a warm start.
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
         if (raw && alive) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
-            sharedLogos = parsed;
-            setLogos(parsed);
+            if (
+              parsed.logos &&
+              typeof parsed.logos === 'object' &&
+              typeof parsed.fetchedAt === 'number'
+            ) {
+              if (Object.keys(parsed.logos).length > 0) {
+                sharedLogos = parsed.logos;
+                setLogos(parsed.logos);
+                cacheFresh = Date.now() - parsed.fetchedAt < SERVICE_LOGOS_TTL_MS;
+              }
+            } else if (Object.keys(parsed).length > 0) {
+              // Legacy flat object without timestamp: paint immediately, then refresh.
+              sharedLogos = parsed;
+              setLogos(parsed);
+            }
           }
         }
       } catch {
         // A miss just means we wait for the network copy below.
       }
 
-      // Refresh from TMDb — fills a cold cache and closes any gaps.
-      try {
-        const fresh = await fetchServiceLogos();
-        if (alive && fresh && Object.keys(fresh).length) {
-          sharedLogos = fresh;
-          setLogos(fresh);
-          AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)).catch(() => {});
-        }
-      } catch {
-        // Offline / rate-limited: the chip just shows no icon this session.
+      if (cacheFresh) return;
+
+      // Refresh from TMDb — fills a cold/expired cache, deduped across mounts.
+      const fresh = await fetchAndPersistServiceLogos();
+      if (alive && fresh) {
+        setLogos(fresh);
       }
     })();
 

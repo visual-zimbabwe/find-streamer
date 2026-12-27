@@ -23,7 +23,13 @@ import { collidingTitleNames, yearBadgeFor } from '../lib/searchRanker';
  * focused text field with the keyboard up, so it gets roughly a third of the
  * screen. Six results (`SEARCH_PANEL_MAX_ROWS`) fill exactly two rows.
  */
-export function SearchPosterGrid({ items, colors, typography, radii, onSelect }) {
+export const SearchPosterGrid = React.memo(function SearchPosterGrid({
+  items,
+  colors,
+  typography,
+  radii,
+  onSelect,
+}) {
   if (!items?.length) return null;
 
   // A trailing partial row has to stay left-aligned rather than spreading.
@@ -43,7 +49,7 @@ export function SearchPosterGrid({ items, colors, typography, radii, onSelect })
           showTitle={true}
           showMediaType={false}
           yearBadge={null}
-          posterSize="w500"
+          posterSize="w342"
           style={styles.cell}
           posterStyle={styles.cellPoster}
           onPress={() => onSelect && onSelect(item)}
@@ -54,7 +60,7 @@ export function SearchPosterGrid({ items, colors, typography, radii, onSelect })
       ))}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   grid: {

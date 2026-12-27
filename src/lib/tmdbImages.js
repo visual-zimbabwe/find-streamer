@@ -16,11 +16,11 @@ export const TMDB_IMAGE_PRESETS = Object.freeze({
   posterHero: 'w780',
   backdropCard: 'w780',
   backdropBanner: 'w1280',
-  backdropHero: 'original',
+  backdropHero: 'w1280',
   profileAvatar: 'w185',
   profileCard: 'h632',
   logoInline: 'w500',
-  logoHero: 'original',
+  logoHero: 'w500',
 });
 
 /**
@@ -91,8 +91,8 @@ export function tmdbProfileUrl(url, variant = 'card') {
 }
 
 /**
- * Select a crisp logo rendition. Hero title treatments use `original` PNGs so
- * they stay razor-sharp across 3.5x–4x displays.
+ * Select a crisp logo rendition. Uses `w500` PNGs for fast decode and crisp
+ * rendering on mobile displays without pulling multi-MB `original` assets.
  * @param {string | null | undefined} url
  * @param {'inline'|'hero'} [variant='hero']
  * @returns {string | null}

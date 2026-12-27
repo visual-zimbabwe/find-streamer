@@ -63,6 +63,27 @@ export function commonsFilenameFromValue(value) {
 }
 
 const COMMONS_USER_AGENT = 'Trova/1.0 (juwimana.database@gmail.com)';
+const COMMONS_REQUEST_TIMEOUT_MS = 5000;
+const COMMONS_THUMB_CACHE_MAX = 400;
+const _commonsThumbCache = new Map();
+
+function getCachedCommonsThumb(cacheKey) {
+  if (!_commonsThumbCache.has(cacheKey)) return null;
+  const val = _commonsThumbCache.get(cacheKey);
+  _commonsThumbCache.delete(cacheKey);
+  _commonsThumbCache.set(cacheKey, val);
+  return val;
+}
+
+function rememberCommonsThumb(cacheKey, thumbUrl) {
+  _commonsThumbCache.delete(cacheKey);
+  _commonsThumbCache.set(cacheKey, thumbUrl);
+  while (_commonsThumbCache.size > COMMONS_THUMB_CACHE_MAX) {
+    const oldestKey = _commonsThumbCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    _commonsThumbCache.delete(oldestKey);
+  }
+}
 
 /** Build a stable Commons image URL from a Wikidata P18/P154 filename or Commons URL. */
 export function commonsCoverUrl(filename) {
@@ -83,19 +104,38 @@ export async function resolveCommonsThumbUrls(values, width = 250) {
 
   if (filenames.size === 0) return new Map();
 
-  const titles = Array.from(filenames)
-    .map((name) => `File:${name}`)
-    .join('|');
+  const out = new Map();
+  const missing = [];
+  for (const name of filenames) {
+    const cached = getCachedCommonsThumb(`${width}:${name}`);
+    if (cached) {
+      out.set(name, cached);
+      out.set(name.replace(/_/g, ' '), cached);
+      out.set(name.replace(/ /g, '_'), cached);
+    } else {
+      missing.push(name);
+    }
+  }
+
+  if (missing.length === 0) return out;
+
+  const titles = missing.map((name) => `File:${name}`).join('|');
   const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=imageinfo&iiprop=url&iiurlwidth=${width}&format=json`;
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller
+    ? setTimeout(() => controller.abort(), COMMONS_REQUEST_TIMEOUT_MS)
+    : null;
+  if (typeof timeoutId?.unref === 'function') timeoutId.unref();
 
   try {
     const response = await fetch(apiUrl, {
       headers: { 'User-Agent': COMMONS_USER_AGENT },
+      signal: controller?.signal,
     });
-    if (!response.ok) return new Map();
+    if (!response.ok) return out;
 
     const json = await response.json();
-    const out = new Map();
 
     for (const page of Object.values(json.query?.pages || {})) {
       if (page.missing != null) continue;
@@ -103,14 +143,18 @@ export async function resolveCommonsThumbUrls(values, width = 250) {
       const thumburl = imageinfo?.thumburl || imageinfo?.url;
       const title = page.title?.replace(/^File:/i, '');
       if (!thumburl || !title) continue;
+      const underscored = title.replace(/ /g, '_');
+      rememberCommonsThumb(`${width}:${underscored}`, thumburl);
       out.set(title, thumburl);
       out.set(title.replace(/_/g, ' '), thumburl);
-      out.set(title.replace(/ /g, '_'), thumburl);
+      out.set(underscored, thumburl);
     }
 
     return out;
   } catch {
-    return new Map();
+    return out;
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 }
 

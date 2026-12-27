@@ -41,6 +41,73 @@ const WATCHLIST_SYNOPSIS_STORAGE_MAX = 480;
 /** @type {Promise<unknown>} */
 let watchlistSaveChain = Promise.resolve();
 
+/** @type {WeakMap<object, Map<string, string | null>>} */
+const warmCacheByStorage = new WeakMap();
+/** @type {WeakMap<object, Promise<Map<string, string | null>>>} */
+const warmPromiseByStorage = new WeakMap();
+/** @type {WeakMap<object, Map<string, string>>} */
+const lastWatchlistChunkByStorage = new WeakMap();
+
+const STARTUP_WARM_KEYS = [
+  KEYS.recentViewed,
+  KEYS.watchlistChunks,
+  KEYS.watchlistCollections,
+  KEYS.watchlistRecentDestinations,
+  KEYS.watchlistImdbMigrated,
+  KEYS.homeSpotlightCache,
+  KEYS.railSortPrefs,
+];
+
+function getWatchlistChunkCache(storage) {
+  let cache = lastWatchlistChunkByStorage.get(storage);
+  if (!cache) {
+    cache = new Map();
+    lastWatchlistChunkByStorage.set(storage, cache);
+  }
+  return cache;
+}
+
+/**
+ * Batch initial startup AsyncStorage reads into a single `multiGet` call.
+ * Subsequent first reads for those keys consume from the warm map.
+ */
+export async function warmStorageCache(storage = AsyncStorage) {
+  if (warmCacheByStorage.has(storage)) {
+    return warmCacheByStorage.get(storage);
+  }
+  if (warmPromiseByStorage.has(storage)) {
+    return warmPromiseByStorage.get(storage);
+  }
+  const promise = getMany(storage, STARTUP_WARM_KEYS)
+    .then((rows) => {
+      const map = new Map();
+      for (const [key, value] of rows || []) {
+        map.set(key, value ?? null);
+      }
+      warmCacheByStorage.set(storage, map);
+      return map;
+    })
+    .catch(() => new Map())
+    .finally(() => {
+      warmPromiseByStorage.delete(storage);
+    });
+  warmPromiseByStorage.set(storage, promise);
+  return promise;
+}
+
+async function readItem(storage, key) {
+  if (warmPromiseByStorage.has(storage)) {
+    await warmPromiseByStorage.get(storage);
+  }
+  const warm = warmCacheByStorage.get(storage);
+  if (warm && warm.has(key)) {
+    const value = warm.get(key);
+    warm.delete(key);
+    return value;
+  }
+  return storage.getItem(key);
+}
+
 function compactWatchlistRowForStorage(item) {
   if (!item) return item;
   const compact = { ...item };
@@ -87,19 +154,23 @@ async function removeMany(storage, keys) {
 }
 
 async function loadChunkedWatchlist(storage) {
-  const rawChunkCount = await storage.getItem(KEYS.watchlistChunks);
+  const rawChunkCount = await readItem(storage, KEYS.watchlistChunks);
   if (rawChunkCount == null) return null;
 
   const chunkCount = Number.parseInt(rawChunkCount, 10);
   if (!Number.isInteger(chunkCount) || chunkCount < 0) return null;
+
+  const chunkCache = getWatchlistChunkCache(storage);
+  chunkCache.set(KEYS.watchlistChunks, String(chunkCount));
   if (chunkCount === 0) return [];
 
   const chunkKeys = Array.from({ length: chunkCount }, (_, index) => watchlistChunkKey(index));
   const rows = await getMany(storage, chunkKeys);
   const items = [];
 
-  for (const [, value] of rows) {
+  for (const [key, value] of rows) {
     if (!value) continue;
+    chunkCache.set(key, value);
     const parsed = JSON.parse(value);
     if (!Array.isArray(parsed)) continue;
     items.push(...parsed);
@@ -127,7 +198,7 @@ function shouldRemoveDefaultSeededRow(item) {
 }
 
 async function migrateImdbFromPersistedWatchlist(items, storage) {
-  const migratedFlag = await storage.getItem(KEYS.watchlistImdbMigrated);
+  const migratedFlag = await readItem(storage, KEYS.watchlistImdbMigrated);
   if (migratedFlag === 'true') {
     return normalizeWatchlistItems(items);
   }
@@ -160,8 +231,8 @@ async function migrateImdbFromPersistedWatchlist(items, storage) {
   return normalized;
 }
 
-export async function loadRecentViewed() {
-  const raw = await AsyncStorage.getItem(KEYS.recentViewed);
+export async function loadRecentViewed(storage = AsyncStorage) {
+  const raw = await readItem(storage, KEYS.recentViewed);
   if (!raw) return [];
 
   try {
@@ -197,7 +268,7 @@ export async function saveRecentViewed(items) {
 
 export async function loadWatchlistCollections(storage = AsyncStorage) {
   try {
-    const raw = await storage.getItem(KEYS.watchlistCollections);
+    const raw = await readItem(storage, KEYS.watchlistCollections);
     if (!raw) return [];
     return normalizeWatchlistCollections(JSON.parse(raw));
   } catch {
@@ -220,7 +291,7 @@ const RECENT_DESTINATIONS_MAX = 4;
  */
 export async function loadRecentDestinations(storage = AsyncStorage) {
   try {
-    const raw = await storage.getItem(KEYS.watchlistRecentDestinations);
+    const raw = await readItem(storage, KEYS.watchlistRecentDestinations);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -276,7 +347,13 @@ async function writeWatchlistToStorage(items, storage) {
     chunks.push(compactItems.slice(index, index + WATCHLIST_CHUNK_SIZE));
   }
 
-  const previousChunkCount = Number.parseInt(await storage.getItem(KEYS.watchlistChunks), 10);
+  const chunkCache = getWatchlistChunkCache(storage);
+  const cachedChunkCount = chunkCache.get(KEYS.watchlistChunks);
+  const rawPreviousChunkCount =
+    cachedChunkCount !== undefined
+      ? cachedChunkCount
+      : await storage.getItem(KEYS.watchlistChunks);
+  const previousChunkCount = Number.parseInt(rawPreviousChunkCount || '', 10);
   const staleChunkKeys =
     Number.isInteger(previousChunkCount) && previousChunkCount > chunks.length
       ? Array.from({ length: previousChunkCount - chunks.length }, (_, offset) =>
@@ -284,14 +361,40 @@ async function writeWatchlistToStorage(items, storage) {
         )
       : [];
 
-  const entries = chunks.map((chunk, index) => [watchlistChunkKey(index), JSON.stringify(chunk)]);
-  entries.push(
-    [KEYS.watchlistChunks, String(chunks.length)],
-    [KEYS.defaultWatchlistSeeded, 'true'],
-  );
+  /** @type {Array<[string, string]>} */
+  const entries = [];
+  /** @type {Array<[string, string]>} */
+  const serializedChunks = [];
+  for (let index = 0; index < chunks.length; index += 1) {
+    const key = watchlistChunkKey(index);
+    const serialized = JSON.stringify(chunks[index]);
+    serializedChunks.push([key, serialized]);
+    if (chunkCache.get(key) !== serialized) {
+      entries.push([key, serialized]);
+    }
+  }
 
-  await setMany(storage, entries);
+  const nextCountStr = String(chunks.length);
+  if (chunkCache.get(KEYS.watchlistChunks) !== nextCountStr) {
+    entries.push([KEYS.watchlistChunks, nextCountStr]);
+  }
+  if (chunkCache.get(KEYS.defaultWatchlistSeeded) !== 'true') {
+    entries.push([KEYS.defaultWatchlistSeeded, 'true']);
+  }
+
+  if (entries.length > 0) {
+    await setMany(storage, entries);
+  }
+  for (const [key, value] of serializedChunks) {
+    chunkCache.set(key, value);
+  }
+  chunkCache.set(KEYS.watchlistChunks, nextCountStr);
+  chunkCache.set(KEYS.defaultWatchlistSeeded, 'true');
+
   await removeMany(storage, [KEYS.watchlist, ...staleChunkKeys]);
+  for (const staleKey of staleChunkKeys) {
+    chunkCache.delete(staleKey);
+  }
 
   return normalizedItems;
 }
@@ -304,7 +407,7 @@ export async function saveWatchlist(items, storage = AsyncStorage) {
 
 export async function loadHomeSpotlightCache(storage = AsyncStorage) {
   try {
-    const raw = await storage.getItem(KEYS.homeSpotlightCache);
+    const raw = await readItem(storage, KEYS.homeSpotlightCache);
     if (!raw) return { ...EMPTY_HOME_SPOTLIGHT_CACHE };
     return normalizeHomeSpotlightCache(JSON.parse(raw));
   } catch {
@@ -321,7 +424,7 @@ export async function saveHomeSpotlightCache(cache, storage = AsyncStorage) {
 
 export async function loadRailSortPrefs(storage = AsyncStorage) {
   try {
-    const raw = await storage.getItem(KEYS.railSortPrefs);
+    const raw = await readItem(storage, KEYS.railSortPrefs);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {

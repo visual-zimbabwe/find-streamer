@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { InteractionManager } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { trovaToast as toastiva } from '../lib/trovaToast';
 import { useBottomSheet } from '../components/StackBottomSheet';
@@ -31,6 +32,7 @@ import {
   markItemWatched,
 } from '../lib/watchlistActions';
 import {
+  warmStorageCache,
   loadWatchlist,
   saveWatchlist,
   loadWatchlistCollections,
@@ -38,6 +40,8 @@ import {
   loadRecentDestinations,
   saveRecentDestinations,
 } from '../lib/storage';
+
+const BACKFILL_START_DELAY_MS = 5000;
 
 /**
  * Owns the user's library: the `watchlist` rows and `watchlistCollections`,
@@ -68,6 +72,7 @@ export function useWatchlistController({ showToast }) {
 
   useEffect(() => {
     async function init() {
+      await warmStorageCache();
       const [saved, collections, recents] = await Promise.all([
         loadWatchlist(),
         loadWatchlistCollections(),
@@ -102,47 +107,54 @@ export function useWatchlistController({ showToast }) {
     if (!pending.length) return;
 
     let cancelled = false;
-    (async () => {
-      const metaByKey = new Map();
-      for (const row of pending.slice(0, 50)) {
+    let timerId = null;
+    const interactionHandle = InteractionManager.runAfterInteractions(() => {
+      if (cancelled) return;
+      timerId = setTimeout(async () => {
         if (cancelled) return;
-        const meta = await fetchTitleFilterMeta(row.mediaType, row.tmdbId);
-        if (meta) {
-          metaByKey.set(watchlistEntryKey(row), meta);
+        const metaByKey = new Map();
+        for (const row of pending.slice(0, 50)) {
+          if (cancelled) return;
+          const meta = await fetchTitleFilterMeta(row.mediaType, row.tmdbId);
+          if (meta) {
+            metaByKey.set(watchlistEntryKey(row), meta);
+          }
+          await new Promise((resolve) => setTimeout(resolve, 150));
         }
-        await new Promise((resolve) => setTimeout(resolve, 150));
-      }
-      if (cancelled || metaByKey.size === 0) return;
+        if (cancelled || metaByKey.size === 0) return;
 
-      setWatchlist((prev) => {
-        let changed = false;
-        const next = prev.map((row) => {
-          const key = watchlistEntryKey(row);
-          const meta = metaByKey.get(key);
-          if (!meta) return row;
-          const patch = {};
-          if (row.originalLanguageCode === undefined) {
-            patch.originalLanguageCode = meta.originalLanguageCode || '';
-          }
-          if (row.genreIds === undefined) {
-            patch.genreIds = meta.genreIds || [];
-          }
-          if (row.mediaType === 'movie' && row.runtime === undefined) {
-            patch.runtime = meta.runtime;
-          }
-          if (Object.keys(patch).length === 0) return row;
-          changed = true;
-          return normalizeWatchlistItem({ ...row, ...patch });
+        setWatchlist((prev) => {
+          let changed = false;
+          const next = prev.map((row) => {
+            const key = watchlistEntryKey(row);
+            const meta = metaByKey.get(key);
+            if (!meta) return row;
+            const patch = {};
+            if (row.originalLanguageCode === undefined) {
+              patch.originalLanguageCode = meta.originalLanguageCode || '';
+            }
+            if (row.genreIds === undefined) {
+              patch.genreIds = meta.genreIds || [];
+            }
+            if (row.mediaType === 'movie' && row.runtime === undefined) {
+              patch.runtime = meta.runtime;
+            }
+            if (Object.keys(patch).length === 0) return row;
+            changed = true;
+            return normalizeWatchlistItem({ ...row, ...patch });
+          });
+          if (!changed) return prev;
+          watchlistRef.current = next;
+          saveWatchlist(next).catch(() => {});
+          return next;
         });
-        if (!changed) return prev;
-        watchlistRef.current = next;
-        saveWatchlist(next).catch(() => {});
-        return next;
-      });
-    })();
+      }, BACKFILL_START_DELAY_MS);
+    });
 
     return () => {
       cancelled = true;
+      interactionHandle?.cancel?.();
+      if (timerId !== null) clearTimeout(timerId);
     };
   }, [watchlist]);
 
@@ -161,6 +173,11 @@ export function useWatchlistController({ showToast }) {
   const savedWatchlistKeys = useMemo(
     () => watchlist.filter(isInUserLibrary).map(watchlistEntryKey).filter(Boolean),
     [watchlist],
+  );
+
+  const savedWatchlistKeySet = useMemo(
+    () => new Set(savedWatchlistKeys),
+    [savedWatchlistKeys],
   );
 
   const syncWatchlistFromResolvedDetail = useCallback(async (fullResult) => {
@@ -641,28 +658,50 @@ export function useWatchlistController({ showToast }) {
         }
       }
 
-      let updatedWatchlist = [...previousWatchlist];
+      const updatedWatchlist = [...previousWatchlist];
+      const indexByKey = new Map();
+      for (let i = 0; i < updatedWatchlist.length; i += 1) {
+        const key = watchlistEntryKey(updatedWatchlist[i]);
+        if (key && !indexByKey.has(key)) indexByKey.set(key, i);
+      }
+      const prepended = [];
+      const prependedIndexByKey = new Map();
       let addedCount = 0;
 
       for (const movieItem of collectionRow.items) {
         const itemKey = watchlistEntryKey(movieItem);
         if (!itemKey) continue;
 
-        const existingItem = updatedWatchlist.find(
-          (item) => watchlistEntryKey(item) === itemKey,
-        );
+        const existingIdx = indexByKey.get(itemKey);
+        const prependedIdx = prependedIndexByKey.get(itemKey);
 
-        if (existingItem) {
+        if (existingIdx !== undefined) {
+          const existingItem = updatedWatchlist[existingIdx];
           const existingCollIds = existingItem.collectionIds || [];
           if (!existingCollIds.includes(assignedCollectionId)) {
-            const nextItem = {
+            const nextItem = normalizeWatchlistItem({
               ...existingItem,
               status: existingItem.status || 'saved',
               collectionIds: [...existingCollIds, assignedCollectionId],
-            };
-            const { watchlist: nextW } = upsertItem(updatedWatchlist, nextItem);
-            updatedWatchlist = nextW;
-            addedCount++;
+            });
+            if (nextItem) {
+              updatedWatchlist[existingIdx] = nextItem;
+              addedCount++;
+            }
+          }
+        } else if (prependedIdx !== undefined) {
+          const existingItem = prepended[prependedIdx];
+          const existingCollIds = existingItem.collectionIds || [];
+          if (!existingCollIds.includes(assignedCollectionId)) {
+            const nextItem = normalizeWatchlistItem({
+              ...existingItem,
+              status: existingItem.status || 'saved',
+              collectionIds: [...existingCollIds, assignedCollectionId],
+            });
+            if (nextItem) {
+              prepended[prependedIdx] = nextItem;
+              addedCount++;
+            }
           }
         } else {
           const normalized = normalizeWatchlistItem({
@@ -673,22 +712,28 @@ export function useWatchlistController({ showToast }) {
             addedAt: new Date().toISOString(),
           });
           if (normalized) {
-            const { watchlist: nextW } = upsertItem(updatedWatchlist, normalized);
-            updatedWatchlist = nextW;
-            addedCount++;
+            const normalizedKey = watchlistEntryKey(normalized);
+            if (normalizedKey) {
+              prependedIndexByKey.set(normalizedKey, prepended.length);
+              prepended.push(normalized);
+              addedCount++;
+            }
           }
         }
       }
 
+      const finalWatchlist =
+        prepended.length > 0 ? [...prepended.reverse(), ...updatedWatchlist] : updatedWatchlist;
+
       setWatchlistCollections(nextCollections);
       watchlistCollectionsRef.current = nextCollections;
-      setWatchlist(updatedWatchlist);
-      watchlistRef.current = updatedWatchlist;
+      setWatchlist(finalWatchlist);
+      watchlistRef.current = finalWatchlist;
 
       try {
         await Promise.all([
           saveWatchlistCollections(nextCollections),
-          saveWatchlist(updatedWatchlist),
+          saveWatchlist(finalWatchlist),
         ]);
         recordRecentDestinationId(assignedCollectionId);
         toastiva.success(
@@ -723,6 +768,7 @@ export function useWatchlistController({ showToast }) {
     watchlistCollections,
     userWatchlistCollections,
     savedWatchlistKeys,
+    savedWatchlistKeySet,
     syncWatchlistFromResolvedDetail,
     openWatchlistSheet,
     handleToggleWatchlist,

@@ -110,22 +110,61 @@ function buildItemLookupClause(imdbId, tmdbId, mediaType) {
   return clauses.map((clause) => `{ ${clause} }`).join(' UNION ');
 }
 
+const WIKIDATA_SPARQL_TIMEOUT_MS = 5000;
+const AWARDS_CACHE_MAX = 120;
+const AWARDS_CACHE_TTL_MS = 30 * 60 * 1000;
+const _awardsCache = new Map();
+const _awardsInFlight = new Map();
+
+function getCachedAwards(cacheKey) {
+  const entry = _awardsCache.get(cacheKey);
+  if (!entry) return null;
+  if (Date.now() - entry.at >= AWARDS_CACHE_TTL_MS) {
+    _awardsCache.delete(cacheKey);
+    return null;
+  }
+  _awardsCache.delete(cacheKey);
+  _awardsCache.set(cacheKey, entry);
+  return entry.value;
+}
+
+function rememberCachedAwards(cacheKey, value) {
+  _awardsCache.delete(cacheKey);
+  _awardsCache.set(cacheKey, { value, at: Date.now() });
+  while (_awardsCache.size > AWARDS_CACHE_MAX) {
+    const oldestKey = _awardsCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    _awardsCache.delete(oldestKey);
+  }
+}
+
 async function runWikidataSparql(sparql) {
   const url = `https://query.wikidata.org/sparql?query=${encodeURIComponent(sparql)}&format=json`;
-  const response = await fetch(url, {
-    method: 'GET',
-    headers: {
-      'User-Agent': WIKIDATA_USER_AGENT,
-      Accept: 'application/sparql-results+json',
-    },
-  });
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller
+    ? setTimeout(() => controller.abort(), WIKIDATA_SPARQL_TIMEOUT_MS)
+    : null;
+  if (typeof timeoutId?.unref === 'function') timeoutId.unref();
 
-  if (!response.ok) {
-    throw new Error(`Wikidata SPARQL request failed with status ${response.status}`);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'User-Agent': WIKIDATA_USER_AGENT,
+        Accept: 'application/sparql-results+json',
+      },
+      signal: controller?.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Wikidata SPARQL request failed with status ${response.status}`);
+    }
+
+    const json = await response.json();
+    return json?.results?.bindings || [];
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
-
-  const json = await response.json();
-  return json?.results?.bindings || [];
 }
 
 export async function fetchWikidataAwardBindings(imdbId, tmdbId, mediaType) {
@@ -175,9 +214,29 @@ export async function fetchWikidataAwardBindings(imdbId, tmdbId, mediaType) {
 }
 
 export async function fetchWikidataAwards(imdbId, tmdbId, mediaType) {
-  const bindings = await fetchWikidataAwardBindings(imdbId, tmdbId, mediaType);
-  const thumbMap = await resolveCommonsThumbUrls(collectAwardMediaValues(bindings));
-  return parseAwardQueryResults(bindings, thumbMap);
+  const cacheKey = `${mediaType || ''}:${imdbId || ''}:${tmdbId || ''}`;
+  if (cacheKey === '::') return [];
+
+  const cached = getCachedAwards(cacheKey);
+  if (cached) return cached;
+  if (_awardsInFlight.has(cacheKey)) return _awardsInFlight.get(cacheKey);
+
+  const promise = (async () => {
+    const bindings = await fetchWikidataAwardBindings(imdbId, tmdbId, mediaType);
+    const thumbMap = await resolveCommonsThumbUrls(collectAwardMediaValues(bindings));
+    const parsed = parseAwardQueryResults(bindings, thumbMap);
+    rememberCachedAwards(cacheKey, parsed);
+    return parsed;
+  })();
+
+  _awardsInFlight.set(cacheKey, promise);
+  promise.finally(() => {
+    if (_awardsInFlight.get(cacheKey) === promise) {
+      _awardsInFlight.delete(cacheKey);
+    }
+  });
+
+  return promise;
 }
 
 export function sortAwardGroups(groups) {

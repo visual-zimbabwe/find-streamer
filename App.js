@@ -73,6 +73,12 @@ const FONT_MAP = {
   PlayfairDisplay_700Bold_Italic,
 };
 
+function DiscoverProviderHost({ children }) {
+  const discoverVm = useDiscoverViewModel();
+  const discoverValue = useMemo(() => ({ discoverVm }), [discoverVm]);
+  return <DiscoverProvider value={discoverValue}>{children}</DiscoverProvider>;
+}
+
 function MobileApp() {
   const [fontsLoaded, fontError] = useFonts(FONT_MAP);
   // Don't wedge first paint if a face fails to load — fall back to System.
@@ -130,8 +136,6 @@ function MobileApp() {
 
   const homeSpotlight = useHomeSpotlight(watchlistCtl.watchlist, nav.homeMediaFilter);
 
-  const discoverVm = useDiscoverViewModel();
-
   // Each domain value is memoized independently so a state change in one domain
   // (e.g. a watchlist edit) keeps the others' value references stable, letting
   // React skip re-rendering consumers of the unchanged domains.
@@ -175,8 +179,6 @@ function MobileApp() {
       search.clearSearch,
     ],
   );
-
-  const discoverValue = useMemo(() => ({ discoverVm }), [discoverVm]);
 
   const detailValue = useMemo(
     () => ({
@@ -299,7 +301,7 @@ function MobileApp() {
       <StatusProvider value={statusValue}>
         <NavProvider value={navValue}>
           <SearchProvider value={searchValue}>
-            <DiscoverProvider value={discoverValue}>
+            <DiscoverProviderHost>
               <DetailProvider value={detailValue}>
                 <WatchlistProvider value={watchlistValue}>
                   <PeopleProvider value={peopleValue}>
@@ -307,7 +309,7 @@ function MobileApp() {
                   </PeopleProvider>
                 </WatchlistProvider>
               </DetailProvider>
-            </DiscoverProvider>
+            </DiscoverProviderHost>
           </SearchProvider>
         </NavProvider>
       </StatusProvider>

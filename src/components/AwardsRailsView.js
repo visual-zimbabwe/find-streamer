@@ -299,6 +299,115 @@ const AwardsHeader = React.memo(function AwardsHeader({
   );
 });
 
+const getAwardRankBadge = (film) => film.awardYear || null;
+const ceremonyKeyExtractor = (item) => item.category.id;
+const navigatorKeyExtractor = (item) => item.id;
+
+const AwardRailRow = React.memo(function AwardRailRow({
+  row,
+  colors,
+  typography,
+  radii,
+  savedKeys,
+  onSelectItem,
+  onSaveCollection,
+}) {
+  const cat = row.category;
+  const savedCount = useMemo(
+    () =>
+      savedKeys && row.items
+        ? row.items.filter((item) => savedKeys.has(watchlistEntryKey(item))).length
+        : 0,
+    [savedKeys, row.items],
+  );
+  const isFullySaved = savedCount === row.items.length && row.items.length > 0;
+  const isPartiallySaved = savedCount > 0 && !isFullySaved;
+
+  const handleSaveAll = useCallback(() => {
+    onSaveCollection?.({
+      id: cat.id,
+      title: cat.fullName || cat.label,
+      items: row.items,
+    });
+  }, [onSaveCollection, cat.id, cat.fullName, cat.label, row.items]);
+
+  const headerRight = useMemo(
+    () =>
+      onSaveCollection ? (
+        <TouchableOpacity
+          style={[
+            styles.saveAllButton,
+            {
+              backgroundColor: isFullySaved ? GOLD_ACCENT + '24' : colors.surfaceContainerHigh,
+              borderRadius: radii.full,
+            },
+          ]}
+          onPress={handleSaveAll}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel={`Save all ${row.items.length} films from ${cat.label}`}
+        >
+          <Text
+            style={[
+              styles.saveAllText,
+              {
+                color: isFullySaved || isPartiallySaved ? GOLD_ACCENT : colors.onSurfaceVariant,
+                ...typography.labelSm,
+              },
+            ]}
+          >
+            {isFullySaved
+              ? `Saved (${savedCount})`
+              : isPartiallySaved
+              ? `Save (${savedCount}/${row.items.length})`
+              : `Save All`}
+          </Text>
+        </TouchableOpacity>
+      ) : null,
+    [
+      onSaveCollection,
+      isFullySaved,
+      isPartiallySaved,
+      savedCount,
+      row.items.length,
+      cat.label,
+      colors.surfaceContainerHigh,
+      colors.onSurfaceVariant,
+      radii.full,
+      typography.labelSm,
+      handleSaveAll,
+    ],
+  );
+
+  const subtitle = useMemo(() => {
+    const subtitleParts = [cat.awardName];
+    if (cat.country) subtitleParts.push(cat.country);
+    if (cat.founded) subtitleParts.push(`Est. ${cat.founded}`);
+    subtitleParts.push(`${row.items.length} Laureates`);
+    return subtitleParts.join(' · ');
+  }, [cat.awardName, cat.country, cat.founded, row.items.length]);
+
+  return (
+    <ContentRail
+      title={cat.fullName || cat.label}
+      subtitle={subtitle}
+      data={row.items}
+      colors={colors}
+      typography={typography}
+      radii={radii}
+      showMediaType={false}
+      showCaption={false}
+      showHairline={false}
+      titleCase
+      onSelectItem={onSelectItem}
+      onToggleWatchlist={null}
+      saved={savedKeys}
+      getItemRankBadge={getAwardRankBadge}
+      headerRight={headerRight}
+    />
+  );
+});
+
 export function AwardsRailsView({
   colors,
   typography,
@@ -441,79 +550,58 @@ export function AwardsRailsView({
   );
 
   const renderRailItem = useCallback(
-    ({ item: row }) => {
-      const cat = row.category;
-      const savedCount = savedKeys && row.items
-        ? row.items.filter((item) => savedKeys.has(watchlistEntryKey(item))).length
-        : 0;
-      const isFullySaved = savedCount === row.items.length && row.items.length > 0;
-      const isPartiallySaved = savedCount > 0 && !isFullySaved;
-
-      const headerRight = onSaveCollection ? (
-        <TouchableOpacity
-          style={[
-            styles.saveAllButton,
-            {
-              backgroundColor: isFullySaved ? GOLD_ACCENT + '24' : colors.surfaceContainerHigh,
-              borderRadius: radii.full,
-            },
-          ]}
-          onPress={() => {
-            onSaveCollection({
-              id: cat.id,
-              title: cat.fullName || cat.label,
-              items: row.items,
-            });
-          }}
-          activeOpacity={0.8}
-          accessibilityRole="button"
-          accessibilityLabel={`Save all ${row.items.length} films from ${cat.label}`}
-        >
-          <Text
-            style={[
-              styles.saveAllText,
-              {
-                color: isFullySaved || isPartiallySaved ? GOLD_ACCENT : colors.onSurfaceVariant,
-                ...typography.labelSm,
-              },
-            ]}
-          >
-            {isFullySaved
-              ? `Saved (${savedCount})`
-              : isPartiallySaved
-              ? `Save (${savedCount}/${row.items.length})`
-              : `Save All`}
-          </Text>
-        </TouchableOpacity>
-      ) : null;
-
-      const subtitleParts = [cat.awardName];
-      if (cat.country) subtitleParts.push(cat.country);
-      if (cat.founded) subtitleParts.push(`Est. ${cat.founded}`);
-      subtitleParts.push(`${row.items.length} Laureates`);
-      const subtitle = subtitleParts.join(' · ');
-
-      return (
-        <ContentRail
-          title={cat.fullName || cat.label}
-          subtitle={subtitle}
-          data={row.items}
-          colors={colors}
-          typography={typography}
-          radii={radii}
-          showMediaType={false}
-          showCaption={false}
-          showHairline={false}
-          titleCase
-          onSelectItem={onSelectItem}
-          onToggleWatchlist={null}
-          saved={savedKeys}
-          getItemRankBadge={(film) => film.awardYear || null}
-          headerRight={headerRight}
-        />
-      );
-    },
+    ({ item: row }) => (
+      <AwardRailRow
+        row={row}
+        colors={colors}
+        typography={typography}
+        radii={radii}
+        savedKeys={savedKeys}
+        onSelectItem={onSelectItem}
+        onSaveCollection={onSaveCollection}
+      />
+    ),
     [colors, typography, radii, savedKeys, onSelectItem, onSaveCollection],
+  );
+
+  const renderNavigatorItem = useCallback(
+    ({ item: c }) => (
+      <TouchableOpacity
+        style={[styles.navigatorItem, { borderBottomColor: colors.outlineVariant + '33' }]}
+        onPress={() => handleJumpToCeremony(c.id)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.navigatorItemLeft}>
+          <View style={styles.navigatorItemText}>
+            <Text
+              style={[
+                styles.navigatorItemTitle,
+                { color: colors.onSurface, ...typography.bodyMd, fontWeight: '700' },
+              ]}
+            >
+              {c.name}
+            </Text>
+            <Text
+              style={[
+                styles.navigatorItemSubtitle,
+                { color: colors.onSurfaceVariant, ...typography.labelSm },
+              ]}
+            >
+              {c.awardName} · {c.country} ({c.winnersCount} films)
+            </Text>
+          </View>
+        </View>
+        <Ionicons name="chevron-forward" size={16} color={GOLD_ACCENT} />
+      </TouchableOpacity>
+    ),
+    [
+      colors.outlineVariant,
+      colors.onSurface,
+      colors.onSurfaceVariant,
+      typography.bodyMd,
+      typography.labelSm,
+      handleJumpToCeremony,
+    ],
   );
 
   const renderEmpty = () => (
@@ -534,7 +622,7 @@ export function AwardsRailsView({
         ref={listRef}
         data={filteredRows}
         renderItem={renderRailItem}
-        keyExtractor={(item) => item.category.id}
+        keyExtractor={ceremonyKeyExtractor}
         ListHeaderComponent={listHeader}
         ListEmptyComponent={renderEmpty}
         keyboardShouldPersistTaps="handled"
@@ -548,6 +636,9 @@ export function AwardsRailsView({
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
         scrollEventThrottle={16}
+        initialNumToRender={3}
+        maxToRenderPerBatch={2}
+        windowSize={3}
         removeClippedSubviews={Platform.OS === 'android'}
         overScrollMode="never"
         decelerationRate="normal"
@@ -607,38 +698,17 @@ export function AwardsRailsView({
               </TouchableOpacity>
             </View>
 
-            <ScrollView style={styles.navigatorScroll} showsVerticalScrollIndicator={false}>
-              {allCeremoniesMeta.map((c) => (
-                <TouchableOpacity
-                  key={c.id}
-                  style={[styles.navigatorItem, { borderBottomColor: colors.outlineVariant + '33' }]}
-                  onPress={() => handleJumpToCeremony(c.id)}
-                  activeOpacity={0.7}
-                >
-                  <View style={styles.navigatorItemLeft}>
-                    <View style={styles.navigatorItemText}>
-                      <Text
-                        style={[
-                          styles.navigatorItemTitle,
-                          { color: colors.onSurface, ...typography.bodyMd, fontWeight: '700' },
-                        ]}
-                      >
-                        {c.name}
-                      </Text>
-                      <Text
-                        style={[
-                          styles.navigatorItemSubtitle,
-                          { color: colors.onSurfaceVariant, ...typography.labelSm },
-                        ]}
-                      >
-                        {c.awardName} · {c.country} ({c.winnersCount} films)
-                      </Text>
-                    </View>
-                  </View>
-                  <Ionicons name="chevron-forward" size={16} color={GOLD_ACCENT} />
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
+            <FlatList
+              data={allCeremoniesMeta}
+              keyExtractor={navigatorKeyExtractor}
+              renderItem={renderNavigatorItem}
+              style={styles.navigatorScroll}
+              showsVerticalScrollIndicator={false}
+              initialNumToRender={15}
+              maxToRenderPerBatch={15}
+              windowSize={5}
+              removeClippedSubviews={Platform.OS === 'android'}
+            />
           </View>
         </Pressable>
       </Modal>

@@ -1,5 +1,5 @@
-import awardsData from '../data/awards_catalog.js';
-import tvAwardsData from '../data/tv_awards_catalog.js';
+let cachedAwardsData = null;
+let cachedTvAwardsData = null;
 
 let cachedCeremonies = null;
 let cachedWinnersMap = null;
@@ -9,10 +9,40 @@ let cachedTvCeremonies = null;
 let cachedTvWinnersMap = null;
 let cachedTvCeremonyRows = null;
 
+function getAwardsData() {
+  if (!cachedAwardsData) {
+    const mod =
+      typeof require === 'function'
+        ? require('../data/awards_catalog.js')
+        : process
+            .getBuiltinModule('node:module')
+            .createRequire(`${process.cwd()}/src/lib/awardsCatalog.js`)(
+              '../data/awards_catalog.js',
+            );
+    cachedAwardsData = mod?.default || mod?.awardsData || mod;
+  }
+  return cachedAwardsData;
+}
+
+function getTvAwardsData() {
+  if (!cachedTvAwardsData) {
+    const mod =
+      typeof require === 'function'
+        ? require('../data/tv_awards_catalog.js')
+        : process
+            .getBuiltinModule('node:module')
+            .createRequire(`${process.cwd()}/src/lib/awardsCatalog.js`)(
+              '../data/tv_awards_catalog.js',
+            );
+    cachedTvAwardsData = mod?.default || mod?.tvAwardsData || mod;
+  }
+  return cachedTvAwardsData;
+}
+
 function ensureLookup() {
   if (!cachedWinnersMap) {
     const map = new Map();
-    const allWinners = awardsData?.allWinners || [];
+    const allWinners = getAwardsData()?.allWinners || [];
     allWinners.forEach((item) => {
       if (item.id != null) {
         map.set(String(item.id), item);
@@ -29,7 +59,7 @@ function ensureLookup() {
 function ensureTvLookup() {
   if (!cachedTvWinnersMap) {
     const map = new Map();
-    const allWinners = tvAwardsData?.allWinners || [];
+    const allWinners = getTvAwardsData()?.allWinners || [];
     allWinners.forEach((item) => {
       if (item.id != null) {
         map.set(String(item.id), item);
@@ -48,7 +78,7 @@ function ensureTvLookup() {
  */
 export function getAwardsCeremonies() {
   if (!cachedCeremonies) {
-    cachedCeremonies = awardsData?.ceremonies || [];
+    cachedCeremonies = getAwardsData()?.ceremonies || [];
   }
   return cachedCeremonies;
 }
@@ -58,7 +88,7 @@ export function getAwardsCeremonies() {
  */
 export function getTvAwardsCeremonies() {
   if (!cachedTvCeremonies) {
-    cachedTvCeremonies = tvAwardsData?.ceremonies || [];
+    cachedTvCeremonies = getTvAwardsData()?.ceremonies || [];
   }
   return cachedTvCeremonies;
 }
@@ -111,14 +141,14 @@ export function getTvWinnersForCeremony(ceremonyId, limit = Infinity) {
  * Returns all unique award-winning films across all movie ceremonies.
  */
 export function getAllAwardWinners() {
-  return awardsData?.allWinners || [];
+  return getAwardsData()?.allWinners || [];
 }
 
 /**
  * Returns all unique award-winning TV series across all TV ceremonies.
  */
 export function getAllTvAwardWinners() {
-  return tvAwardsData?.allWinners || [];
+  return getTvAwardsData()?.allWinners || [];
 }
 
 /**

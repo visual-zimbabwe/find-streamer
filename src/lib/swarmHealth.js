@@ -154,6 +154,33 @@ export function isDeadOrArchiveStream(stream) {
   return false;
 }
 
+const SWARM_CACHE_TTL_MS = 2 * 60 * 1000;
+const SWARM_CACHE_MAX = 200;
+const _scrapeCache = new Map();
+const _probeCache = new Map();
+
+function getCachedSwarmEntry(map, key) {
+  const entry = map.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.at >= SWARM_CACHE_TTL_MS) {
+    map.delete(key);
+    return null;
+  }
+  map.delete(key);
+  map.set(key, entry);
+  return entry.value;
+}
+
+function rememberSwarmEntry(map, key, value) {
+  map.delete(key);
+  map.set(key, { value, at: Date.now() });
+  while (map.size > SWARM_CACHE_MAX) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey === undefined) break;
+    map.delete(oldestKey);
+  }
+}
+
 /**
  * Layer 1: Batch BEP-15 UDP tracker scrape (+ optional Nyaa HTTP scrape) via native Go engine.
  * Gracefully degrades to { ok: false, stats: {} } when the engine is unavailable.
@@ -166,29 +193,56 @@ export async function scrapeSwarmsNative(infoHashes, { nyaaHashes = [], timeoutM
   if (!validHashes.length) {
     return { ok: false, trackersResponded: 0, stats: {} };
   }
+
+  const cachedStats = {};
+  const missingHashes = [];
+  for (const h of validHashes) {
+    const hit = getCachedSwarmEntry(_scrapeCache, h);
+    if (hit) cachedStats[h] = hit;
+    else missingHashes.push(h);
+  }
+  if (!missingHashes.length) {
+    return { ok: true, trackersResponded: 1, stats: cachedStats };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs + 500);
+  if (typeof timer?.unref === 'function') timer.unref();
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs + 1000);
     const res = await fetch(`${ENGINE_BASE_URL}/swarm/scrape`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        infoHashes: validHashes,
-        nyaaHashes,
+        infoHashes: missingHashes,
+        nyaaHashes: nyaaHashes.filter((h) => missingHashes.includes(h)),
         timeoutMs,
       }),
       signal: controller.signal,
     });
-    clearTimeout(timer);
-    if (!res.ok) return { ok: false, trackersResponded: 0, stats: {} };
+    if (!res.ok) {
+      return Object.keys(cachedStats).length
+        ? { ok: true, trackersResponded: 1, stats: cachedStats }
+        : { ok: false, trackersResponded: 0, stats: {} };
+    }
     const data = await res.json();
+    const freshStats = data?.stats || {};
+    if (data?.ok) {
+      for (const [h, st] of Object.entries(freshStats)) {
+        if (st) rememberSwarmEntry(_scrapeCache, h, st);
+      }
+    }
+    const mergedStats = { ...cachedStats, ...freshStats };
     return {
-      ok: Boolean(data?.ok),
-      trackersResponded: Number(data?.trackersResponded) || 0,
-      stats: data?.stats || {},
+      ok: Boolean(data?.ok) || Object.keys(cachedStats).length > 0,
+      trackersResponded: Number(data?.trackersResponded) || (Object.keys(cachedStats).length ? 1 : 0),
+      stats: mergedStats,
     };
   } catch {
-    return { ok: false, trackersResponded: 0, stats: {} };
+    return Object.keys(cachedStats).length
+      ? { ok: true, trackersResponded: 1, stats: cachedStats }
+      : { ok: false, trackersResponded: 0, stats: {} };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -204,28 +258,54 @@ export async function probeSwarmsNative(infoHashes, { maxPeers = 24, timeoutMs =
   if (!validHashes.length) {
     return { ok: false, probes: {} };
   }
+
+  const cachedProbes = {};
+  const missingHashes = [];
+  for (const h of validHashes) {
+    const hit = getCachedSwarmEntry(_probeCache, h);
+    if (hit) cachedProbes[h] = hit;
+    else missingHashes.push(h);
+  }
+  if (!missingHashes.length) {
+    return { ok: true, probes: cachedProbes };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs + 700);
+  if (typeof timer?.unref === 'function') timer.unref();
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs + 1500);
     const res = await fetch(`${ENGINE_BASE_URL}/swarm/probe`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        infoHashes: validHashes,
+        infoHashes: missingHashes,
         maxPeers,
         timeoutMs,
       }),
       signal: controller.signal,
     });
-    clearTimeout(timer);
-    if (!res.ok) return { ok: false, probes: {} };
+    if (!res.ok) {
+      return Object.keys(cachedProbes).length
+        ? { ok: true, probes: cachedProbes }
+        : { ok: false, probes: {} };
+    }
     const data = await res.json();
+    const freshProbes = data?.probes || {};
+    if (data?.ok) {
+      for (const [h, p] of Object.entries(freshProbes)) {
+        if (p) rememberSwarmEntry(_probeCache, h, p);
+      }
+    }
     return {
-      ok: Boolean(data?.ok),
-      probes: data?.probes || {},
+      ok: Boolean(data?.ok) || Object.keys(cachedProbes).length > 0,
+      probes: { ...cachedProbes, ...freshProbes },
     };
   } catch {
-    return { ok: false, probes: {} };
+    return Object.keys(cachedProbes).length
+      ? { ok: true, probes: cachedProbes }
+      : { ok: false, probes: {} };
+  } finally {
+    clearTimeout(timer);
   }
 }
 

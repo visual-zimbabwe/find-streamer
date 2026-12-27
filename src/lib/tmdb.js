@@ -1,5 +1,5 @@
 import { recordRateQuota429, recordRateQuotaFromResponse } from './apiRateQuota.js';
-import { fetchOmdbRatings } from './omdb.js';
+import { fetchOmdbRatings, fetchOmdbRatingsWithBudget } from './omdb.js';
 import {
   buildDiscoverQueryParams,
   isExcludedBySmartFilters,
@@ -44,7 +44,50 @@ export { SERVICE_LABELS };
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const HARDCODED_BEARER_TOKEN =
   'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4ZWNkNDE1YWJhY2VmMzYxM2I5NDc1MWQ5OWRhODU2YSIsIm5iZiI6MTc3MTgwMDUzOS45ODU5OTk4LCJzdWIiOiI2OTliODdkYmYwMTE1NmYxNDljNWE1MTgiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.oXCB5rLBXE6TwtgHGup4lEEX-dI0uTXGUVP8PQesics';
-const TMDB_REQUEST_TIMEOUT_MS = 12000;
+const TMDB_REQUEST_TIMEOUT_MS = 7000;
+const STATIC_CONFIG_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+let _asyncStorageResolved = false;
+let _asyncStorageInstance = null;
+
+async function getOptionalAsyncStorage() {
+  if (_asyncStorageResolved) return _asyncStorageInstance;
+  _asyncStorageResolved = true;
+  try {
+    const mod = await import('@react-native-async-storage/async-storage');
+    const storage = mod?.default || mod;
+    if (storage && typeof storage.getItem === 'function' && typeof storage.setItem === 'function') {
+      _asyncStorageInstance = storage;
+    }
+  } catch {
+    _asyncStorageInstance = null;
+  }
+  return _asyncStorageInstance;
+}
+
+async function readStaticStorageCache(storageKey) {
+  try {
+    const storage = await getOptionalAsyncStorage();
+    if (!storage) return null;
+    const raw = await storage.getItem(storageKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.at !== 'number' || Date.now() - parsed.at >= STATIC_CONFIG_TTL_MS) {
+      return null;
+    }
+    return parsed.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStaticStorageCache(storageKey, data) {
+  getOptionalAsyncStorage()
+    .then((storage) => {
+      if (!storage) return;
+      return storage.setItem(storageKey, JSON.stringify({ at: Date.now(), data }));
+    })
+    .catch(() => {});
+}
 const TV_EPISODE_PROVIDER_LOOKUP_ENABLED =
   process.env.EXPO_PUBLIC_TMDB_TV_EPISODE_LOOKUP === 'true';
 const TV_EPISODE_PROVIDER_MAX_EPISODES = Number(
@@ -658,25 +701,26 @@ export async function searchPersonByName(name) {
 }
 
 async function getTitleMetadata(mediaType, tmdbId) {
-  // For TV shows, /tv/{id} does NOT include imdb_id — we need external_ids.
-  const [data, externalIds] = await Promise.all([
-    tmdbGet(`/${mediaType}/${tmdbId}`, {
-      language: 'en-US',
-      // `keywords` costs no extra round trip and answers "is this an adaptation?"
-      // at first paint — the Based On section needs that before Wikidata replies
-      // so it doesn't reserve space on every original screenplay and then vanish.
-      append_to_response: 'videos,images,keywords',
-      // `null` = language-neutral logos (no lettering baked in); `en` = English title treatments.
-      include_image_language: 'en,null',
-      // Same treatment for videos, which `language=en-US` alone filters down hard
-      // (Attack on Titan: 18 videos → 4). The original-language sweep happens below,
-      // once the response tells us what that language actually is.
-      include_video_language: 'en,null',
-    }),
-    mediaType === 'tv'
-      ? tmdbGet(`/tv/${tmdbId}/external_ids`).catch(() => ({}))
-      : Promise.resolve(null),
-  ]);
+  // Collapse detail, credits, watch/providers, and external_ids into 1 TMDb HTTP request.
+  const data = await tmdbGet(`/${mediaType}/${tmdbId}`, {
+    language: 'en-US',
+    // `keywords` costs no extra round trip and answers "is this an adaptation?"
+    // at first paint — the Based On section needs that before Wikidata replies
+    // so it doesn't reserve space on every original screenplay and then vanish.
+    append_to_response: 'videos,images,keywords,credits,watch/providers,external_ids',
+    // `null` = language-neutral logos (no lettering baked in); `en` = English title treatments.
+    include_image_language: 'en,null',
+    // Same treatment for videos, which `language=en-US` alone filters down hard
+    // (Attack on Titan: 18 videos → 4). The original-language sweep happens below,
+    // once the response tells us what that language actually is.
+    include_video_language: 'en,null',
+  });
+
+  // Safe fallback for TV shows when mocked payloads omit embedded external_ids.
+  let externalIds = data.external_ids || null;
+  if (mediaType === 'tv' && !data.imdb_id && !externalIds) {
+    externalIds = await tmdbGet(`/tv/${tmdbId}/external_ids`).catch(() => ({}));
+  }
 
   const dateValue = data.release_date || data.first_air_date || '';
   const year = dateValue.length >= 4 ? dateValue.slice(0, 4) : 'N/A';
@@ -799,6 +843,8 @@ async function getTitleMetadata(mediaType, tmdbId) {
         name: company.name,
         logoUrl: company.logo_path ? `https://image.tmdb.org/t/p/w200${company.logo_path}` : null,
       })),
+    _embeddedCredits: data.credits || null,
+    _embeddedWatchProviders: data['watch/providers'] || null,
   };
 }
 
@@ -887,9 +933,7 @@ const WRITER_CREW_JOBS = new Set([
 ]);
 const COMPOSER_CREW_JOB = 'Original Music Composer';
 
-async function getCredits(mediaType, tmdbId) {
-  const data = await tmdbGet(`/${mediaType}/${tmdbId}/credits`);
-
+function parseCreditsData(data = {}) {
   const crew = data.crew || [];
   const directors = uniquePeople(crew.filter((person) => person.job === 'Director'));
   const director = directors[0] ?? crew.find((person) => person.department === 'Directing');
@@ -951,6 +995,11 @@ async function getCredits(mediaType, tmdbId) {
         profileUrl: personProfileUrl(p.profile_path),
       })),
   };
+}
+
+async function getCredits(mediaType, tmdbId) {
+  const data = await tmdbGet(`/${mediaType}/${tmdbId}/credits`);
+  return parseCreditsData(data);
 }
 
 /**
@@ -1044,6 +1093,11 @@ export async function fetchTitleProviderCountries(mediaType, tmdbId) {
  */
 export async function fetchWatchProviderRegions() {
   if (_watchRegionsCache) return _watchRegionsCache;
+  const stored = await readStaticStorageCache('trova.tmdb.watchProviderRegions.v1');
+  if (Array.isArray(stored) && stored.length) {
+    _watchRegionsCache = stored;
+    return stored;
+  }
   const data = await tmdbGet('/watch/providers/regions', { language: 'en-US' });
   const regions = (data.results || [])
     .filter((region) => region.iso_3166_1 && (region.english_name || region.native_name))
@@ -1052,7 +1106,10 @@ export async function fetchWatchProviderRegions() {
       label: region.english_name || region.native_name,
     }))
     .sort((a, b) => a.label.localeCompare(b.label));
-  if (regions.length) _watchRegionsCache = regions;
+  if (regions.length) {
+    _watchRegionsCache = regions;
+    writeStaticStorageCache('trova.tmdb.watchProviderRegions.v1', regions);
+  }
   return regions;
 }
 
@@ -1151,6 +1208,11 @@ const EXTRA_COUNTRY_NAMES = {
 
 async function getCountryNames() {
   if (_countryNamesCache) return _countryNamesCache;
+  const stored = await readStaticStorageCache('trova.tmdb.countryNames.v1');
+  if (stored && typeof stored === 'object' && Object.keys(stored).length > 0) {
+    _countryNamesCache = { ...EXTRA_COUNTRY_NAMES, ...stored };
+    return _countryNamesCache;
+  }
   const data = await tmdbGet('/configuration/countries', { language: 'en-US' });
   // TMDb wins wherever it has an answer; the supplement only fills holes.
   const countryNames = { ...EXTRA_COUNTRY_NAMES };
@@ -1161,6 +1223,7 @@ async function getCountryNames() {
     }
   });
   _countryNamesCache = countryNames;
+  writeStaticStorageCache('trova.tmdb.countryNames.v1', countryNames);
   return countryNames;
 }
 
@@ -1215,11 +1278,18 @@ const _genreCache = {};
 
 export async function fetchGenres(mediaType) {
   if (_genreCache[mediaType]) return _genreCache[mediaType];
+  const storageKey = `trova.tmdb.genres.${mediaType}.v1`;
+  const stored = await readStaticStorageCache(storageKey);
+  if (Array.isArray(stored) && stored.length) {
+    _genreCache[mediaType] = stored;
+    return stored;
+  }
 
   const endpoint = mediaType === 'tv' ? '/genre/tv/list' : '/genre/movie/list';
   const data = await tmdbGet(endpoint, { language: 'en-US' });
   const genres = (data.genres || []).map((g) => ({ id: g.id, name: g.name }));
   _genreCache[mediaType] = genres;
+  if (genres.length) writeStaticStorageCache(storageKey, genres);
   return genres;
 }
 
@@ -1230,23 +1300,35 @@ const _discoverDetailsCache = new Map();
 
 export async function fetchLanguages() {
   if (_languageCache) return _languageCache;
+  const stored = await readStaticStorageCache('trova.tmdb.languages.v1');
+  if (Array.isArray(stored) && stored.length) {
+    _languageCache = stored;
+    return stored;
+  }
   const data = await tmdbGet('/configuration/languages');
   const sorted = (Array.isArray(data) ? data : [])
     .filter((l) => l.english_name && l.english_name.trim())
     .sort((a, b) => a.english_name.localeCompare(b.english_name))
     .map((l) => ({ code: l.iso_639_1, label: l.english_name }));
   _languageCache = [{ code: null, label: 'Any Language' }, ...sorted];
+  if (sorted.length) writeStaticStorageCache('trova.tmdb.languages.v1', _languageCache);
   return _languageCache;
 }
 
 export async function fetchDiscoverCountries() {
   if (_countryDiscoverCache) return _countryDiscoverCache;
+  const stored = await readStaticStorageCache('trova.tmdb.discoverCountries.v1');
+  if (Array.isArray(stored) && stored.length) {
+    _countryDiscoverCache = stored;
+    return stored;
+  }
   const data = await tmdbGet('/configuration/countries', { language: 'en-US' });
   const sorted = (Array.isArray(data) ? data : [])
     .filter((c) => c.english_name && c.english_name.trim())
     .sort((a, b) => a.english_name.localeCompare(b.english_name))
     .map((c) => ({ code: c.iso_3166_1, label: c.english_name }));
   _countryDiscoverCache = [{ code: null, label: 'Any Country' }, ...sorted];
+  if (sorted.length) writeStaticStorageCache('trova.tmdb.discoverCountries.v1', _countryDiscoverCache);
   return _countryDiscoverCache;
 }
 
@@ -1977,19 +2059,49 @@ export async function getTitleMatchById(mediaType, tmdbId) {
 }
 
 export async function resolveMatch(query, match) {
-  // Run independent TMDb legs concurrently through `tmdbLimiter` (max 6 in-flight,
-  // HTTP/2 multiplexed) and start OMDb as soon as an imdbId is available — cutting
-  // detail resolution from 5 serial round trips down to ~1 TMDb RTT + OMDb RTT.
+  // Collapse detail, credits, watch/providers, and external_ids into 1 TMDb HTTP request,
+  // with safe fallbacks when embedded fields are absent (e.g. mocked tests or episode-level lookup).
+  // Race OMDb against a short 250ms inline budget so a slow OMDb response never stalls detail paint
+  // while still warming `_omdbRatingsCache` in the background.
   const metadataPromise = getTitleMetadata(match.mediaType, match.tmdbId);
-  const omdbPromise = match.imdbId
-    ? fetchOmdbRatings(match.imdbId)
-    : metadataPromise.then((meta) => fetchOmdbRatings(meta.imdbId || null));
+  const countryNamesPromise = getCountryNames();
+  const earlyOmdbPromise = match.imdbId
+    ? fetchOmdbRatingsWithBudget(match.imdbId, 250)
+    : null;
 
-  const [metadata, countryNames, credits, availability, omdbRatings] = await Promise.all([
-    metadataPromise,
-    getCountryNames(),
-    getCredits(match.mediaType, match.tmdbId),
-    getProviderCountries(match.mediaType, match.tmdbId),
+  const rawMetadata = await metadataPromise;
+  const { _embeddedCredits, _embeddedWatchProviders, ...metadata } = rawMetadata;
+
+  const creditsPromise = _embeddedCredits
+    ? Promise.resolve(parseCreditsData(_embeddedCredits))
+    : getCredits(match.mediaType, match.tmdbId);
+
+  let availabilityPromise;
+  if (
+    _embeddedWatchProviders &&
+    (match.mediaType !== 'tv' || !TV_EPISODE_PROVIDER_LOOKUP_ENABLED)
+  ) {
+    const embeddedAvailability = availabilityFromResults(_embeddedWatchProviders.results || {});
+    if (match.mediaType === 'tv') {
+      embeddedAvailability.confidence = 'show';
+    }
+    rememberBoundedMap(
+      _providerCountryCache,
+      `${match.mediaType}:${match.tmdbId}`,
+      embeddedAvailability,
+    );
+    availabilityPromise = Promise.resolve(embeddedAvailability);
+  } else {
+    availabilityPromise = getProviderCountries(match.mediaType, match.tmdbId);
+  }
+
+  const omdbPromise =
+    earlyOmdbPromise || fetchOmdbRatingsWithBudget(metadata.imdbId || null, 250);
+
+  const [countryNames, credits, availability, omdbRatings] = await Promise.all([
+    countryNamesPromise,
+    creditsPromise,
+    availabilityPromise,
     omdbPromise,
   ]);
 

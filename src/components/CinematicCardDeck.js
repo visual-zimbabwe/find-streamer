@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 import { Image } from 'expo-image';
+import { useIsFocused } from '@react-navigation/native';
 import { MediaArtwork } from './MediaArtwork';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
@@ -145,11 +146,17 @@ function useCardInterpolations(deckOffset, itemIndex, total) {
   }, [deckOffset, itemIndex, total]);
 }
 
-const getCardZIndex = (itemIndex, activeIndex, total) => {
+const OFF_SCREEN_REL = 99;
+
+const getClampedRel = (itemIndex, activeIndex, total) => {
   let rel = (itemIndex - activeIndex) % total;
   if (rel < 0) rel += total;
   if (rel > total / 2) rel -= total;
+  if (rel < -1 || rel > 4) return OFF_SCREEN_REL;
+  return rel;
+};
 
+const getCardZIndex = (rel) => {
   if (rel === 0) return { zIndex: 10, elevation: 12 };
   if (rel === 1) return { zIndex: 8, elevation: 8 };
   if (rel === 2) return { zIndex: 6, elevation: 5 };
@@ -168,7 +175,7 @@ const getCardZIndex = (itemIndex, activeIndex, total) => {
 const DeckCard = memo(function DeckCard({
   item,
   index,
-  activeIndex,
+  rel,
   total,
   deckOffset,
   onSelectItem,
@@ -180,11 +187,7 @@ const DeckCard = memo(function DeckCard({
   const interpolations = useCardInterpolations(deckOffset, index, total);
   if (!interpolations) return null;
 
-  const { zIndex, elevation } = getCardZIndex(index, activeIndex, total);
-
-  let rel = (index - activeIndex) % total;
-  if (rel < 0) rel += total;
-  if (rel > total / 2) rel -= total;
+  const { zIndex, elevation } = getCardZIndex(rel);
 
   const isFront = rel === 0;
   const isClickable = rel >= 0 && rel <= 3;
@@ -229,7 +232,7 @@ const DeckCard = memo(function DeckCard({
         ]}
       >
         <MediaArtwork
-          uri={tmdbImageAtSize(item.posterUrl || item.backdropUrl, 'w780')}
+          uri={tmdbImageAtSize(item.posterUrl || item.backdropUrl, 'w500')}
           style={styles.posterArt}
           resizeMode="cover"
           title={item.title}
@@ -268,6 +271,7 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
   const { theme } = useTheme();
   const { colors, radii } = theme;
   const reduceMotion = useReduceMotion();
+  const isFocused = useIsFocused();
 
   const total = items.length;
   const totalRef = useRef(total);
@@ -278,23 +282,23 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
   const activeItem = items[activeIndex] || null;
   const activePoster = activeItem?.posterUrl || activeItem?.backdropUrl || null;
   const activePosterUri = useMemo(
-    () => (activePoster ? tmdbImageAtSize(activePoster, 'w780') : null),
+    () => (activePoster ? tmdbImageAtSize(activePoster, 'w500') : null),
     [activePoster],
   );
 
   // Extract theme colors without causing synchronous flashes
-  const posterTheme = usePosterTheme(activePosterUri);
+  const { palette } = usePosterTheme(activePosterUri);
 
   // Notify parent of the dominant color only when resolved to prevent fallback gold dipping
   useEffect(() => {
-    if (!posterTheme) return;
+    if (!palette) return;
     const accentHex =
-      posterTheme._accentHex ||
-      posterTheme.primary ||
+      palette._accentHex ||
+      palette.primary ||
       colors.primary ||
       '#D4A853';
     onActiveColorChange?.(accentHex);
-  }, [posterTheme, colors.primary, onActiveColorChange]);
+  }, [palette, colors.primary, onActiveColorChange]);
 
   // Pre-warm all deck posters in memory/disk cache
   useEffect(() => {
@@ -303,7 +307,7 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
       const p = it?.posterUrl || it?.backdropUrl;
       if (p) {
         try {
-          Image.prefetch(tmdbImageAtSize(p, 'w780'), 'disk');
+          Image.prefetch(tmdbImageAtSize(p, 'w500'), 'disk');
         } catch (_) {}
       }
     });
@@ -375,16 +379,16 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
     [animateToOffset],
   );
 
-  // Idle auto-rotation loop
+  // Idle auto-rotation loop (paused when Home screen is not focused)
   useEffect(() => {
-    if (total <= 1 || reduceMotion) return undefined;
+    if (total <= 1 || reduceMotion || !isFocused) return undefined;
     const interval = setInterval(() => {
       if (pausedRef.current || isAnimatingRef.current) return;
       advanceToOffset(1);
     }, HOME_HERO_ROTATION_MS);
 
     return () => clearInterval(interval);
-  }, [total, reduceMotion, advanceToOffset]);
+  }, [total, reduceMotion, isFocused, advanceToOffset]);
 
   // Clean up timers on unmount
   useEffect(() => {
@@ -445,7 +449,7 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
             key={item.id || item.imdbId || String(index)}
             item={item}
             index={index}
-            activeIndex={activeIndex}
+            rel={getClampedRel(index, activeIndex, total)}
             total={total}
             deckOffset={deckOffset}
             onSelectItem={onSelectItem}

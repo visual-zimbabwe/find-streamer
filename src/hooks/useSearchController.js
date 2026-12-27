@@ -4,7 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { searchTitleCandidates, searchLiveCandidates } from '../lib/tmdb';
 import { classifyAppError } from '../lib/errors';
 import { navigateToTabRoot } from '../navigation/navigationRef';
-import { isSearchableQuery } from '../lib/searchRanker';
+import { isSearchableQuery, normalizeSearchText } from '../lib/searchRanker';
 import { INITIAL_SEARCH_SESSION, SEARCH_PHASE, searchSessionReducer } from '../lib/searchSession';
 
 /**
@@ -31,6 +31,8 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
   );
   const [typeResults, setTypeResults] = useState([]);
   const [typeLoading, setTypeLoading] = useState(false);
+  const typeResultsRef = useRef([]);
+  const typeResultsQueryRef = useRef('');
   const typeDebounceRef = useRef(null);
   const typeRequestRef = useRef(0);
   const searchRequestRef = useRef(0);
@@ -47,6 +49,8 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
   const clearTypeResults = useCallback(() => {
     if (typeDebounceRef.current) clearTimeout(typeDebounceRef.current);
     typeRequestRef.current += 1;
+    typeResultsRef.current = [];
+    typeResultsQueryRef.current = '';
     setTypeResults([]);
     setTypeLoading(false);
   }, []);
@@ -63,7 +67,7 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
     clearTypeResults();
   }, [clearSearchResults, clearTypeResults]);
 
-  // Debounced search-as-you-type: fires 300 ms after the user stops typing
+  // Debounced search-as-you-type: fires 180 ms after the user stops typing
   const handleQueryChange = useCallback(
     (text) => {
       setQuery(text);
@@ -78,6 +82,8 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
       // are real titles.
       if (!isSearchableQuery(text)) {
         typeRequestRef.current += 1;
+        typeResultsRef.current = [];
+        typeResultsQueryRef.current = '';
         setTypeResults([]);
         setTypeLoading(false);
         return;
@@ -90,11 +96,15 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
         try {
           const candidates = await searchLiveCandidates(trimmedText);
           if (requestId === typeRequestRef.current) {
+            typeResultsRef.current = candidates;
+            typeResultsQueryRef.current = normalizeSearchText(trimmedText);
             setTypeResults(candidates);
             setOfflineBanner(null);
           }
         } catch {
           if (requestId === typeRequestRef.current) {
+            typeResultsRef.current = [];
+            typeResultsQueryRef.current = '';
             setTypeResults([]);
           }
         } finally {
@@ -102,7 +112,7 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
             setTypeLoading(false);
           }
         }
-      }, 300);
+      }, 180);
     },
     [setOfflineBanner],
   );
@@ -130,13 +140,25 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
       const committedQuery = searchQuery.trim();
       if (!committedQuery) return;
 
+      const normalizedCommitted = normalizeSearchText(committedQuery);
+      const reusableLiveResults =
+        normalizedCommitted &&
+        typeResultsQueryRef.current === normalizedCommitted &&
+        typeResultsRef.current.length > 0
+          ? typeResultsRef.current
+          : null;
+
       clearTypeResults();
       Keyboard.dismiss();
       const requestId = searchRequestRef.current + 1;
       searchRequestRef.current = requestId;
-      // A submit retires visible cards before the network starts. The loading
-      // state owns the surface until this exact request resolves or fails.
+      // A submit retires visible cards before the network starts. When live
+      // type-ahead already resolved the exact normalized query, paint those
+      // results immediately without flashing a loading state while expanding.
       dispatchSearchSession({ type: 'SUBMIT', query: committedQuery });
+      if (reusableLiveResults) {
+        dispatchSearchSession({ type: 'RESOLVE', results: reusableLiveResults });
+      }
       setQuery(committedQuery);
 
       try {

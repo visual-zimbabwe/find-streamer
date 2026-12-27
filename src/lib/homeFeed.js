@@ -39,8 +39,76 @@ export const HOME_RAIL_LIMIT = RAIL_LIMIT;
 export const HOME_HERO_ROTATION_MS = 8000;
 export const HOME_HERO_RESUME_DELAY_MS = 3200;
 const RAIL_MEMORY_TTL_MS = 5 * 60 * 1000;
+const RAIL_STORAGE_TTL_MS = 6 * 60 * 60 * 1000; // 6-hour SWR persistence
+const RAIL_STORAGE_PREFIX = 'trova.homeRail.v1:';
 const railMemoryCache = new Map();
 const railInFlight = new Map();
+let _asyncStorageResolved = false;
+let _asyncStorageInstance = null;
+
+async function getOptionalAsyncStorage() {
+  if (_asyncStorageResolved) return _asyncStorageInstance;
+  _asyncStorageResolved = true;
+  try {
+    const mod = await import('@react-native-async-storage/async-storage');
+    const storage = mod?.default || mod;
+    if (storage && typeof storage.getItem === 'function' && typeof storage.setItem === 'function') {
+      _asyncStorageInstance = storage;
+    }
+  } catch {
+    _asyncStorageInstance = null;
+  }
+  return _asyncStorageInstance;
+}
+
+function hasRailItems(value) {
+  return Array.isArray(value)
+    ? value.length > 0
+    : Array.isArray(value?.items) && value.items.length > 0;
+}
+
+async function readRailStorage(key) {
+  try {
+    const storage = await getOptionalAsyncStorage();
+    if (!storage) return null;
+    const raw = await storage.getItem(`${RAIL_STORAGE_PREFIX}${key}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.at !== 'number' || Date.now() - parsed.at >= RAIL_STORAGE_TTL_MS) {
+      return null;
+    }
+    return hasRailItems(parsed.value) ? parsed.value : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeRailStorage(key, value) {
+  if (!hasRailItems(value)) return;
+  getOptionalAsyncStorage()
+    .then((storage) => {
+      if (!storage) return;
+      return storage.setItem(`${RAIL_STORAGE_PREFIX}${key}`, JSON.stringify({ at: Date.now(), value }));
+    })
+    .catch(() => {});
+}
+
+async function mapWithConcurrency(items, limit, task) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (nextIndex < items.length) {
+      const index = nextIndex;
+      nextIndex += 1;
+      results[index] = await task(items[index]);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
+}
 
 function getCachedRail(key) {
   const entry = railMemoryCache.get(key);
@@ -52,7 +120,7 @@ function getCachedRail(key) {
   return entry.value;
 }
 
-async function withRailCache(key, loader) {
+async function withRailCache(key, loader, { persist = false } = {}) {
   const hit = getCachedRail(key);
   if (hit) return hit;
   if (railInFlight.has(key)) return railInFlight.get(key);
@@ -60,11 +128,9 @@ async function withRailCache(key, loader) {
   const promise = Promise.resolve()
     .then(loader)
     .then((value) => {
-      const hasItems = Array.isArray(value)
-        ? value.length > 0
-        : Array.isArray(value?.items) && value.items.length > 0;
-      if (hasItems) {
+      if (hasRailItems(value)) {
         railMemoryCache.set(key, { value, at: Date.now() });
+        if (persist) writeRailStorage(key, value);
       }
       return value;
     })
@@ -76,6 +142,37 @@ async function withRailCache(key, loader) {
 
   railInFlight.set(key, promise);
   return promise;
+}
+
+async function withSwrRailCache(key, loader) {
+  const hit = getCachedRail(key);
+  if (hit) return hit;
+
+  const stored = await readRailStorage(key);
+  if (stored) {
+    railMemoryCache.set(key, { value: stored, at: Date.now() });
+    if (!railInFlight.has(key)) {
+      const bgPromise = Promise.resolve()
+        .then(loader)
+        .then((fresh) => {
+          if (hasRailItems(fresh)) {
+            railMemoryCache.set(key, { value: fresh, at: Date.now() });
+            writeRailStorage(key, fresh);
+          }
+          return fresh;
+        })
+        .catch(() => stored)
+        .finally(() => {
+          if (railInFlight.get(key) === bgPromise) {
+            railInFlight.delete(key);
+          }
+        });
+      railInFlight.set(key, bgPromise);
+    }
+    return stored;
+  }
+
+  return withRailCache(key, loader, { persist: true });
 }
 
 export const HOME_SPOTLIGHT_SCOPES = ['all', 'movie', 'tv'];
@@ -181,40 +278,61 @@ function sortByTmdbRatingDesc(items) {
 async function appendFromTraktAndDiscover(pool, seen, scope) {
   const mediaTypes = scope === 'all' ? ['movie', 'tv'] : [scope];
 
-  for (const mediaType of mediaTypes) {
-    if (pool.length >= HOME_SPOTLIGHT_MAX) return pool;
-    try {
-      const raw = await fetchTraktTrending(mediaType, 18);
-      const enriched = await enrichTraktItems(raw);
-      appendUniqueSpotlight(
-        pool,
-        seen,
-        orderSpotlightCandidates(enriched, scope),
-        HOME_SPOTLIGHT_MAX,
-      );
-    } catch {
-      // Trakt enrichment is best-effort.
+  if (pool.length < HOME_SPOTLIGHT_MAX) {
+    const traktBatches = await Promise.all(
+      mediaTypes.map(async (mediaType) => {
+        try {
+          const raw = await fetchTraktTrending(mediaType, 18);
+          return await enrichTraktItems(raw);
+        } catch {
+          // Trakt enrichment is best-effort.
+          return [];
+        }
+      }),
+    );
+
+    for (const enriched of traktBatches) {
+      if (pool.length >= HOME_SPOTLIGHT_MAX) return pool;
+      if (enriched.length > 0) {
+        appendUniqueSpotlight(
+          pool,
+          seen,
+          orderSpotlightCandidates(enriched, scope),
+          HOME_SPOTLIGHT_MAX,
+        );
+      }
     }
   }
 
-  for (const mediaType of mediaTypes) {
-    if (pool.length >= HOME_SPOTLIGHT_MAX) return pool;
-    try {
-      const { results } = await discoverTitles({
-        mediaType,
-        languageCodes: ['en'],
-        sortBy: 'vote_average.desc',
-        minVoteCount: 200,
-        page: 1,
-      });
-      appendUniqueSpotlight(
-        pool,
-        seen,
-        orderSpotlightCandidates(sortByTmdbRatingDesc(results), scope),
-        HOME_SPOTLIGHT_MAX,
-      );
-    } catch {
-      // TMDB discover is best-effort.
+  if (pool.length < HOME_SPOTLIGHT_MAX) {
+    const discoverBatches = await Promise.all(
+      mediaTypes.map(async (mediaType) => {
+        try {
+          const { results } = await discoverTitles({
+            mediaType,
+            languageCodes: ['en'],
+            sortBy: 'vote_average.desc',
+            minVoteCount: 200,
+            page: 1,
+          });
+          return results || [];
+        } catch {
+          // TMDB discover is best-effort.
+          return [];
+        }
+      }),
+    );
+
+    for (const results of discoverBatches) {
+      if (pool.length >= HOME_SPOTLIGHT_MAX) return pool;
+      if (results.length > 0) {
+        appendUniqueSpotlight(
+          pool,
+          seen,
+          orderSpotlightCandidates(sortByTmdbRatingDesc(results), scope),
+          HOME_SPOTLIGHT_MAX,
+        );
+      }
     }
   }
 
@@ -265,7 +383,7 @@ async function fetchTmdbPopularRail(limit) {
  * badge) when the data isn't actually Trakt's.
  */
 export async function fetchHomeTraktTrendingRail(limit = HOME_RAIL_LIMIT) {
-  return withRailCache(`trakt-trending:${limit}`, async () => {
+  return withSwrRailCache(`trakt-trending:${limit}`, async () => {
     // A couple spare per side absorbs the items that turn out to have no poster.
     const perSide = Math.ceil(limit / 2) + 2;
     try {
@@ -293,15 +411,18 @@ export async function fetchHomeTraktTrendingRail(limit = HOME_RAIL_LIMIT) {
 }
 
 export async function fetchHomeTmdbRail(def) {
-  const { results } = await discoverTitles({
-    mediaType: def.mediaType,
-    genreIds: def.genreIds,
-    languageCodes: def.languageCodes || [],
-    sortBy: 'vote_average.desc',
-    minVoteCount: 200,
-    page: 1,
+  const cacheKey = `tmdb-rail:${def.id || def.mediaType}:${(def.genreIds || []).join(',')}:${(def.languageCodes || []).join(',')}`;
+  return withRailCache(cacheKey, async () => {
+    const { results } = await discoverTitles({
+      mediaType: def.mediaType,
+      genreIds: def.genreIds,
+      languageCodes: def.languageCodes || [],
+      sortBy: 'vote_average.desc',
+      minVoteCount: 200,
+      page: 1,
+    });
+    return sortByTmdbRatingDesc(results).slice(0, HOME_RAIL_LIMIT);
   });
-  return sortByTmdbRatingDesc(results).slice(0, HOME_RAIL_LIMIT);
 }
 
 /**
@@ -314,21 +435,24 @@ export async function fetchHomeTmdbRail(def) {
  * and catalog re-releases.
  */
 export async function fetchHomeNowPlayingRail(limit = RAIL_LIMIT) {
-  return withRailCache(`now-playing:${limit}`, async () => {
+  return withSwrRailCache(`now-playing:${limit}`, async () => {
     try {
       const candidates = await fetchNowPlayingCandidates({ region: NOW_PLAYING_REGION });
       if (!candidates || candidates.length === 0) {
         return [];
       }
 
-      // Evaluate candidates up to top 35 (or limit + 25)
-      const evalPool = candidates.slice(0, Math.max(limit + 25, 35));
+      // Cap evaluation pool to 20 and throttle TMDb detail calls to concurrency 4
+      // so cold-start doesn't saturate `tmdbLimiter` and starve interactive taps.
+      const evalPool = candidates.slice(0, 20);
       const tmdbIds = evalPool.map((c) => c.tmdbId);
 
-      // Parallel: Wikidata batch + TMDB detailed release/watch metadata
+      // Parallel: Wikidata batch + throttled TMDB detailed release/watch metadata
       const [wikidataMap, tmdbDetails] = await Promise.all([
         fetchWikidataTheatricalBatch(tmdbIds).catch(() => new Map()),
-        Promise.all(evalPool.map((c) => fetchMovieTheatricalDetail(c.tmdbId).catch(() => null))),
+        mapWithConcurrency(evalPool, 4, (c) =>
+          fetchMovieTheatricalDetail(c.tmdbId).catch(() => null),
+        ),
       ]);
 
       const verifiedItems = [];
