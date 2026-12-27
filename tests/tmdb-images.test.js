@@ -85,14 +85,14 @@ test('high-DPI preset helpers map surfaces to crisp TMDB sizes', () => {
   );
   assert.equal(
     tmdbBackdropUrl(backdrop, 'hero'),
-    'https://image.tmdb.org/t/p/original/backdrop.jpg',
+    'https://image.tmdb.org/t/p/w1280/backdrop.jpg',
   );
 
   assert.equal(tmdbProfileUrl(profile, 'avatar'), 'https://image.tmdb.org/t/p/w185/person.jpg');
   assert.equal(tmdbProfileUrl(profile, 'card'), 'https://image.tmdb.org/t/p/h632/person.jpg');
 
   assert.equal(tmdbLogoUrl(logo, 'inline'), 'https://image.tmdb.org/t/p/w500/logo.png');
-  assert.equal(tmdbLogoUrl(logo, 'hero'), 'https://image.tmdb.org/t/p/original/logo.png');
+  assert.equal(tmdbLogoUrl(logo, 'hero'), 'https://image.tmdb.org/t/p/w500/logo.png');
 
   assert.equal(tmdbPlaceholderUrl(poster), 'https://image.tmdb.org/t/p/w92/poster.jpg');
   assert.equal(tmdbPlaceholderUrl(null), null);

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { HomeScreen } from '../components/HomeScreen';
@@ -21,12 +21,17 @@ function HomeScreenRoute() {
   const { handleSelectDiscoverItem } = useSearch();
   const { homeMediaFilter, setHomeMediaFilter, openCollections, homeSpotlightItems } = useNav();
 
+  const onSelectItem = useCallback(
+    (item) => handleSelectDiscoverItem(item, navigation),
+    [handleSelectDiscoverItem, navigation],
+  );
+
   return (
     <HomeScreen
       watchlist={watchlist}
       collections={userWatchlistCollections}
       spotlight={homeSpotlightItems}
-      onSelectItem={(item) => handleSelectDiscoverItem(item, navigation)}
+      onSelectItem={onSelectItem}
       onToggleWatchlist={handleToggleWatchlist}
       mediaFilter={homeMediaFilter}
       onMediaFilterChange={setHomeMediaFilter}
@@ -40,13 +45,19 @@ function CollectionsScreenRoute() {
   const { handleSelectDiscoverItem } = useSearch();
   const { handleToggleWatchlist, handleSaveWholeCollection, savedWatchlistKeys } = useWatchlist();
 
+  const onSelectItem = useCallback(
+    (item) => handleSelectDiscoverItem(item, navigation),
+    [handleSelectDiscoverItem, navigation],
+  );
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+
   return (
     <CollectionsScreen
-      onSelectItem={(item) => handleSelectDiscoverItem(item, navigation)}
+      onSelectItem={onSelectItem}
       onToggleWatchlist={handleToggleWatchlist}
       onSaveCollection={handleSaveWholeCollection}
       watchlistIds={savedWatchlistKeys}
-      onBack={() => navigation.goBack()}
+      onBack={onBack}
     />
   );
 }
@@ -56,15 +67,19 @@ function FullCastScreenRoute({ route }) {
   const { handlePersonPress } = usePeople();
   const { title, cast, crew } = route.params || {};
 
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+  const onPersonPress = useCallback(
+    (personId, personName, role) => handlePersonPress(personId, personName, role, navigation),
+    [handlePersonPress, navigation],
+  );
+
   return (
     <FullCastScreen
       title={title}
       cast={cast}
       crew={crew}
-      onBack={() => navigation.goBack()}
-      onPersonPress={(personId, personName, role) =>
-        handlePersonPress(personId, personName, role, navigation)
-      }
+      onBack={onBack}
+      onPersonPress={onPersonPress}
     />
   );
 }
@@ -79,6 +94,12 @@ function FilmographyScreenRoute() {
     handleSelectFilmographyItem,
   } = usePeople();
 
+  const onSelectItem = useCallback(
+    (item) => handleSelectFilmographyItem(item, navigation),
+    [handleSelectFilmographyItem, navigation],
+  );
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+
   if (!filmographyPerson) return null;
 
   return (
@@ -90,9 +111,9 @@ function FilmographyScreenRoute() {
       currentTmdbId={filmographyPerson.currentTmdbId}
       results={filmographyResults}
       rails={filmographyRails}
-      onSelectItem={(item) => handleSelectFilmographyItem(item, navigation)}
+      onSelectItem={onSelectItem}
       loading={filmographyLoading}
-      onBack={() => navigation.goBack()}
+      onBack={onBack}
     />
   );
 }

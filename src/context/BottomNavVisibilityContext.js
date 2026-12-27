@@ -1,27 +1,37 @@
-import React, { createContext, useContext, useState, useRef } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 
 /** Scroll thresholds for bottom nav auto-hide (Phase 3). */
 export const BOTTOM_NAV_NEAR_TOP = 40;
 export const BOTTOM_NAV_NEAR_BOTTOM = 50;
 export const BOTTOM_NAV_MIN_DELTA = 8;
 
-const BottomNavVisibilityContext = createContext({
-  visible: true,
-  setVisible: () => {},
-});
+const BottomNavVisibilityStateContext = createContext(true);
+const BottomNavVisibilitySetterContext = createContext(() => {});
 
 export function BottomNavVisibilityProvider({ children }) {
   const [visible, setVisible] = useState(true);
 
   return (
-    <BottomNavVisibilityContext.Provider value={{ visible, setVisible }}>
-      {children}
-    </BottomNavVisibilityContext.Provider>
+    <BottomNavVisibilitySetterContext.Provider value={setVisible}>
+      <BottomNavVisibilityStateContext.Provider value={visible}>
+        {children}
+      </BottomNavVisibilityStateContext.Provider>
+    </BottomNavVisibilitySetterContext.Provider>
   );
 }
 
+export function useBottomNavVisibilityState() {
+  return useContext(BottomNavVisibilityStateContext);
+}
+
+export function useBottomNavVisibilitySetter() {
+  return useContext(BottomNavVisibilitySetterContext);
+}
+
 export function useBottomNavVisibility() {
-  return useContext(BottomNavVisibilityContext);
+  const visible = useContext(BottomNavVisibilityStateContext);
+  const setVisible = useContext(BottomNavVisibilitySetterContext);
+  return useMemo(() => ({ visible, setVisible }), [visible, setVisible]);
 }
 
 /**
@@ -62,66 +72,77 @@ export function applyBottomNavScrollVisibility({
 /**
  * Custom hook to easily bind scroll handlers to a ScrollView or FlatList.
  * Automatically manages BottomNav visibility based on scroll direction.
+ * Subscribes only to the stable setter context so scroll threshold crossings
+ * never re-render the scrolling screen.
  */
 export function useBottomNavScroll(customOnScroll) {
-  const { setVisible } = useBottomNavVisibility();
+  const setVisible = useContext(BottomNavVisibilitySetterContext);
   const lastOffset = useRef(0);
   const isScrollingRef = useRef(false);
+  const customOnScrollRef = useRef(customOnScroll);
+  customOnScrollRef.current = customOnScroll;
 
-  const onScroll = (event) => {
-    if (!event || !event.nativeEvent) {
-      if (customOnScroll) {
-        try {
-          customOnScroll(event);
-        } catch (e) {
-          // Ignore custom scroll handler errors
+  const onScroll = useCallback(
+    (event) => {
+      const customHandler = customOnScrollRef.current;
+      if (!event || !event.nativeEvent) {
+        if (customHandler) {
+          try {
+            customHandler(event);
+          } catch (e) {
+            // Ignore custom scroll handler errors
+          }
         }
+        return;
       }
-      return;
-    }
 
-    const contentOffset = event.nativeEvent.contentOffset;
-    if (!contentOffset) {
-      if (customOnScroll) {
+      const contentOffset = event.nativeEvent.contentOffset;
+      if (!contentOffset) {
+        if (customHandler) {
+          try {
+            customHandler(event);
+          } catch (e) {
+            // Ignore
+          }
+        }
+        return;
+      }
+
+      const currentOffset = contentOffset.y;
+      lastOffset.current = applyBottomNavScrollVisibility({
+        currentOffset,
+        lastOffset: lastOffset.current,
+        contentSize: event.nativeEvent.contentSize,
+        layoutMeasurement: event.nativeEvent.layoutMeasurement,
+        setVisible,
+      });
+
+      if (customHandler) {
         try {
-          customOnScroll(event);
+          customHandler(event);
         } catch (e) {
           // Ignore
         }
       }
-      return;
-    }
+    },
+    [setVisible],
+  );
 
-    const currentOffset = contentOffset.y;
-    lastOffset.current = applyBottomNavScrollVisibility({
-      currentOffset,
-      lastOffset: lastOffset.current,
-      contentSize: event.nativeEvent.contentSize,
-      layoutMeasurement: event.nativeEvent.layoutMeasurement,
-      setVisible,
-    });
-
-    if (customOnScroll) {
-      try {
-        customOnScroll(event);
-      } catch (e) {
-        // Ignore
-      }
-    }
-  };
-
-  const onScrollBeginDrag = () => {
+  const onScrollBeginDrag = useCallback(() => {
     isScrollingRef.current = true;
-  };
+  }, []);
 
-  const onScrollEndDrag = () => {
+  const onScrollEndDrag = useCallback(() => {
     isScrollingRef.current = false;
-  };
+  }, []);
 
-  return {
-    onScroll,
-    onScrollBeginDrag,
-    onScrollEndDrag,
-    scrollEventThrottle: 16,
-  };
+  return useMemo(
+    () => ({
+      onScroll,
+      onScrollBeginDrag,
+      onScrollEndDrag,
+      scrollEventThrottle: 16,
+    }),
+    [onScroll, onScrollBeginDrag, onScrollEndDrag],
+  );
 }

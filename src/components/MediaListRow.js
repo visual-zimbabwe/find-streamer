@@ -30,7 +30,7 @@ function useSafeTheme() {
  * touch physics, token styling, and slot props for media items, search candidates,
  * cast & crew, and library entries across the application.
  */
-export function MediaListRow({
+export const MediaListRow = React.memo(function MediaListRow({
   // Item (optional convenience for automatic property unpacking)
   item,
 
@@ -444,7 +444,7 @@ export function MediaListRow({
       {renderTrailing()}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   row: {

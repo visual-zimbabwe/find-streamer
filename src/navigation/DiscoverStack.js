@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { DiscoverScreen } from '../components/DiscoverScreen';
@@ -25,9 +25,14 @@ function DiscoverMainScreen() {
     [watchlist],
   );
 
+  const onSelectItem = useCallback(
+    (item) => handleSelectDiscoverItem(item, navigation),
+    [handleSelectDiscoverItem, navigation],
+  );
+
   return (
     <DiscoverScreen
-      onSelectItem={(item) => handleSelectDiscoverItem(item, navigation)}
+      onSelectItem={onSelectItem}
       vm={discoverVm}
       onToggleWatchlist={handleToggleWatchlist}
       watchlistIds={savedWatchlistKeys}
@@ -41,15 +46,19 @@ function DiscoverFullCastScreen({ route }) {
   const { handlePersonPress } = usePeople();
   const { title, cast, crew } = route.params || {};
 
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+  const onPersonPress = useCallback(
+    (personId, personName, role) => handlePersonPress(personId, personName, role, navigation),
+    [handlePersonPress, navigation],
+  );
+
   return (
     <FullCastScreen
       title={title}
       cast={cast}
       crew={crew}
-      onBack={() => navigation.goBack()}
-      onPersonPress={(personId, personName, role) =>
-        handlePersonPress(personId, personName, role, navigation)
-      }
+      onBack={onBack}
+      onPersonPress={onPersonPress}
     />
   );
 }
@@ -64,6 +73,12 @@ function DiscoverFilmographyScreen() {
     handleSelectFilmographyItem,
   } = usePeople();
 
+  const onSelectItem = useCallback(
+    (item) => handleSelectFilmographyItem(item, navigation),
+    [handleSelectFilmographyItem, navigation],
+  );
+  const onBack = useCallback(() => navigation.goBack(), [navigation]);
+
   if (!filmographyPerson) return null;
 
   return (
@@ -75,9 +90,9 @@ function DiscoverFilmographyScreen() {
       currentTmdbId={filmographyPerson.currentTmdbId}
       results={filmographyResults}
       rails={filmographyRails}
-      onSelectItem={(item) => handleSelectFilmographyItem(item, navigation)}
+      onSelectItem={onSelectItem}
       loading={filmographyLoading}
-      onBack={() => navigation.goBack()}
+      onBack={onBack}
     />
   );
 }

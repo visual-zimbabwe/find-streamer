@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import Reanimated, {
@@ -36,7 +36,7 @@ export function useHeroTransition() {
   return useContext(HeroTransitionContext);
 }
 
-const DURATION_MS = 380;
+const DURATION_MS = 220;
 const EASING = Easing.out(Easing.cubic);
 
 export function HeroTransitionProvider({ children }) {
@@ -59,8 +59,10 @@ export function HeroTransitionProvider({ children }) {
     [progress, clear],
   );
 
+  const contextValue = useMemo(() => ({ beginHero }), [beginHero]);
+
   return (
-    <HeroTransitionContext.Provider value={{ beginHero }}>
+    <HeroTransitionContext.Provider value={contextValue}>
       {children}
       {flight ? <HeroClone flight={flight} progress={progress} /> : null}
     </HeroTransitionContext.Provider>
