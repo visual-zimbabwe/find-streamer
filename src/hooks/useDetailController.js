@@ -10,6 +10,81 @@ import {
   seedDetailResult,
 } from '../lib/detailResult';
 
+const DETAIL_CACHE_MAX = 40;
+const DETAIL_CACHE_TTL_MS = 15 * 60 * 1000;
+
+/** @type {Map<string, { result: object, cachedAt: number }>} */
+const detailCache = new Map();
+/** @type {Map<string, Promise<object>>} */
+const detailInFlight = new Map();
+
+function detailCacheKey(match, options = {}) {
+  if (!match) return null;
+  const mediaType = match.mediaType || '';
+  const id = match.tmdbId ?? match.id ?? '';
+  if (!mediaType || !id) return null;
+  const country = options.country ?? match.country ?? '';
+  const language = options.language ?? match.language ?? 'en-US';
+  return `${mediaType}:${id}:${country}:${language}`;
+}
+
+function getCachedDetail(key) {
+  if (!key || !detailCache.has(key)) return null;
+  const entry = detailCache.get(key);
+  // Touch entry to maintain LRU order.
+  detailCache.delete(key);
+  detailCache.set(key, entry);
+  const stale = Date.now() - entry.cachedAt > DETAIL_CACHE_TTL_MS;
+  return { result: entry.result, stale };
+}
+
+function setCachedDetail(key, result) {
+  if (!key || !result) return;
+  if (detailCache.has(key)) {
+    detailCache.delete(key);
+  } else if (detailCache.size >= DETAIL_CACHE_MAX) {
+    const oldestKey = detailCache.keys().next().value;
+    if (oldestKey !== undefined) detailCache.delete(oldestKey);
+  }
+  detailCache.set(key, { result, cachedAt: Date.now() });
+}
+
+function resolveMatchDeduped(queryTitle, match, options = {}) {
+  const key = detailCacheKey(match, options);
+  if (key && detailInFlight.has(key)) {
+    return detailInFlight.get(key);
+  }
+  const promise = Promise.resolve()
+    .then(() => resolveMatch(queryTitle, match))
+    .then((fullResult) => {
+      if (key && fullResult) setCachedDetail(key, fullResult);
+      return fullResult;
+    })
+    .finally(() => {
+      if (key && detailInFlight.get(key) === promise) {
+        detailInFlight.delete(key);
+      }
+    });
+  if (key) detailInFlight.set(key, promise);
+  return promise;
+}
+
+/**
+ * Warm the in-memory detail cache before navigation completes (e.g. onPressIn
+ * or hero spotlight cards). Dedupes against in-flight requests and no-ops when
+ * a fresh entry is already cached.
+ */
+export function prefetchDetail(match, options = {}) {
+  const key = detailCacheKey(match, options);
+  if (!key) return Promise.resolve(null);
+  const cached = getCachedDetail(key);
+  if (cached && !cached.stale) {
+    return Promise.resolve(cached.result);
+  }
+  const queryTitle = options.queryTitle ?? match?.title ?? '';
+  return resolveMatchDeduped(queryTitle, match, options).catch(() => null);
+}
+
 /**
  * Owns the Detail screens: one entry per *push*, the recently-viewed history,
  * and the "open a title" flow used by search, discover, rails and filmography.
@@ -135,7 +210,7 @@ export function useDetailController({
     let timer;
     try {
       return await Promise.race([
-        resolveMatch(queryTitle, match),
+        resolveMatchDeduped(queryTitle, match),
         new Promise((_resolve, reject) => {
           timer = setTimeout(
             () =>
@@ -168,7 +243,7 @@ export function useDetailController({
   }, []);
 
   const runResolve = useCallback(
-    async (detailId, queryTitle, match, fallbackMessage) => {
+    async (detailId, queryTitle, match, fallbackMessage, { silent = false } = {}) => {
       try {
         const fullResult = await resolveWithDeadline(queryTitle, match);
         // Liveness is read off the ref, not off a flag set inside the state
@@ -186,10 +261,14 @@ export function useDetailController({
         if (fullResult?.mediaType === 'tv' && fullResult?.imdbId) {
           enrichNextEpisode(detailId, fullResult.imdbId);
         }
-        await rememberViewed(fullResult);
-        await syncWatchlistFromResolvedDetail(fullResult);
+        // Fire history + watchlist sync in parallel without blocking the critical path.
+        Promise.allSettled([
+          Promise.resolve().then(() => rememberViewed(fullResult)),
+          Promise.resolve().then(() => syncWatchlistFromResolvedDetail(fullResult)),
+        ]);
         setOfflineBanner(null);
       } catch (err) {
+        if (silent) return;
         setDetails((prev) => {
           if (!prev[detailId]) return prev;
           return { ...prev, [detailId]: { ...prev[detailId], loading: false, error: err } };
@@ -219,6 +298,28 @@ export function useDetailController({
       if (!claimOpen()) return;
       const detailId = nextDetailId();
       pendingRef.current[detailId] = { queryTitle, match, fallbackMessage };
+
+      const cached = getCachedDetail(detailCacheKey(match));
+      if (cached) {
+        setDetails((prev) => ({
+          ...prev,
+          [detailId]: { result: cached.result, loading: false, error: null },
+        }));
+        pushDetail(detailId, navigation);
+        if (cached.result?.mediaType === 'tv' && cached.result?.imdbId) {
+          enrichNextEpisode(detailId, cached.result.imdbId);
+        }
+        Promise.allSettled([
+          Promise.resolve().then(() => rememberViewed(cached.result)),
+          Promise.resolve().then(() => syncWatchlistFromResolvedDetail(cached.result)),
+        ]);
+        setOfflineBanner(null);
+        if (cached.stale) {
+          runResolve(detailId, queryTitle, match, fallbackMessage, { silent: true });
+        }
+        return;
+      }
+
       setDetails((prev) => ({
         ...prev,
         [detailId]: { result: seedDetailResult(queryTitle, match), loading: true, error: null },
@@ -226,7 +327,16 @@ export function useDetailController({
       pushDetail(detailId, navigation);
       await runResolve(detailId, queryTitle, match, fallbackMessage);
     },
-    [claimOpen, nextDetailId, pushDetail, runResolve],
+    [
+      claimOpen,
+      nextDetailId,
+      pushDetail,
+      enrichNextEpisode,
+      rememberViewed,
+      syncWatchlistFromResolvedDetail,
+      setOfflineBanner,
+      runResolve,
+    ],
   );
 
   /** In-page retry for a screen whose resolve failed. */
@@ -252,5 +362,6 @@ export function useDetailController({
     retryDetail,
     rememberViewed,
     openResolvedDetail,
+    prefetchDetail,
   };
 }
