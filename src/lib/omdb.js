@@ -32,6 +32,53 @@ function rememberOmdbRatings(imdbId, ratings) {
 }
 
 /**
+ * Return cached OMDb ratings immediately if present (refreshing LRU position),
+ * or null on cache miss.
+ *
+ * @param {string|null} imdbId
+ */
+export function getCachedOmdbRatings(imdbId) {
+  if (!imdbId || !_omdbRatingsCache.has(imdbId)) return null;
+  const cached = _omdbRatingsCache.get(imdbId);
+  _omdbRatingsCache.delete(imdbId);
+  _omdbRatingsCache.set(imdbId, cached);
+  return cached;
+}
+
+/**
+ * Return cached OMDb ratings immediately, or race an in-flight OMDb fetch
+ * against a short inline budget so callers (like `resolveMatch`) never stall
+ * for seconds behind a slow third-party API while still warming `_omdbRatingsCache`
+ * in the background.
+ *
+ * @param {string|null} imdbId
+ * @param {number} [budgetMs=250]
+ */
+export async function fetchOmdbRatingsWithBudget(imdbId, budgetMs = 250) {
+  if (!imdbId) return EMPTY_OMDB_RATINGS;
+  const cached = getCachedOmdbRatings(imdbId);
+  if (cached) return cached;
+
+  const requestPromise = fetchOmdbRatings(imdbId);
+  if (!Number.isFinite(budgetMs) || budgetMs <= 0) {
+    requestPromise.catch(() => {});
+    return EMPTY_OMDB_RATINGS;
+  }
+
+  let timerId = null;
+  const timeoutPromise = new Promise((resolve) => {
+    timerId = setTimeout(() => resolve(EMPTY_OMDB_RATINGS), budgetMs);
+    if (typeof timerId?.unref === 'function') timerId.unref();
+  });
+
+  try {
+    return await Promise.race([requestPromise, timeoutPromise]);
+  } finally {
+    if (timerId) clearTimeout(timerId);
+  }
+}
+
+/**
  * Fetch ratings from OMDb for a given IMDB ID.
  * Returns an object with imdbRating, rottenTomatoes, metascore, and awards.
  * Any field that is unavailable / 'N/A' will be null.

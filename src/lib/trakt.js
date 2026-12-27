@@ -20,6 +20,8 @@ const CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
 // cannot succeed. A later success clears the block.
 let _blockedUntil = 0;
 const BLOCK_TTL = 10 * 60 * 1000; // 10 minutes
+const TRAKT_REQUEST_TIMEOUT_MS = 3500;
+const _inFlight = new Map();
 
 async function traktGet(pathname, params = {}) {
   if (Date.now() < _blockedUntil) {
@@ -27,34 +29,64 @@ async function traktGet(pathname, params = {}) {
   }
 
   const url = new URL(`${TRAKT_BASE}${pathname}`);
-  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, String(v)));
+  Object.keys(params)
+    .sort()
+    .forEach((k) => url.searchParams.set(k, String(params[k])));
 
-  const response = await fetch(url.toString(), {
-    headers: {
-      'Content-Type': 'application/json',
-      'trakt-api-version': '2',
-      'trakt-api-key': TRAKT_CLIENT_ID,
-    },
-  });
-
-  if (!response.ok) {
-    if (response.status === 401) {
-      throw new Error('Invalid Trakt API key. Add your Client ID in src/lib/trakt.js.');
-    }
-    if (response.status === 429) {
-      recordRateQuota429('trakt', response);
-      throw new Error('Trakt rate limit reached. Try again in a few minutes.');
-    }
-    if (response.status === 403) {
-      _blockedUntil = Date.now() + BLOCK_TTL;
-    }
-    throw new Error(`Trakt API error: ${response.status}`);
+  const urlStr = url.toString();
+  if (_inFlight.has(urlStr)) {
+    return _inFlight.get(urlStr);
   }
 
-  // Reachable again — drop any stale block so Trakt is preferred once it heals.
-  _blockedUntil = 0;
-  recordRateQuotaFromResponse('trakt', response);
-  return response.json();
+  const promise = (async () => {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller
+      ? setTimeout(() => controller.abort(), TRAKT_REQUEST_TIMEOUT_MS)
+      : null;
+    if (typeof timeoutId?.unref === 'function') timeoutId.unref();
+
+    let response;
+    try {
+      response = await fetch(urlStr, {
+        headers: {
+          'Content-Type': 'application/json',
+          'trakt-api-version': '2',
+          'trakt-api-key': TRAKT_CLIENT_ID,
+        },
+        signal: controller?.signal,
+      });
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
+
+    if (!response.ok) {
+      if (response.status === 401) {
+        throw new Error('Invalid Trakt API key. Add your Client ID in src/lib/trakt.js.');
+      }
+      if (response.status === 429) {
+        recordRateQuota429('trakt', response);
+        throw new Error('Trakt rate limit reached. Try again in a few minutes.');
+      }
+      if (response.status === 403) {
+        _blockedUntil = Date.now() + BLOCK_TTL;
+      }
+      throw new Error(`Trakt API error: ${response.status}`);
+    }
+
+    // Reachable again — drop any stale block so Trakt is preferred once it heals.
+    _blockedUntil = 0;
+    recordRateQuotaFromResponse('trakt', response);
+    return response.json();
+  })();
+
+  _inFlight.set(urlStr, promise);
+  promise.finally(() => {
+    if (_inFlight.get(urlStr) === promise) {
+      _inFlight.delete(urlStr);
+    }
+  });
+
+  return promise;
 }
 
 /**

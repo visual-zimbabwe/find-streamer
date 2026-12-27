@@ -33,7 +33,55 @@ export const STOP_WORDS = new Set([
   'di', 'el', 'los', 'las', 'der', 'die', 'das',
 ]);
 
-const REQUEST_TIMEOUT_MS = 6000;
+const REQUEST_TIMEOUT_MS = 3500;
+const TORRENT_RESULT_CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes
+const TORRENT_RESULT_CACHE_MAX = 60;
+const _torrentResultCache = new Map();
+const _torrentInFlight = new Map();
+
+function getCachedTorrentResult(cacheKey) {
+  const entry = _torrentResultCache.get(cacheKey);
+  if (!entry) return null;
+  if (Date.now() - entry.at >= TORRENT_RESULT_CACHE_TTL_MS) {
+    _torrentResultCache.delete(cacheKey);
+    return null;
+  }
+  _torrentResultCache.delete(cacheKey);
+  _torrentResultCache.set(cacheKey, entry);
+  return entry.value;
+}
+
+function rememberTorrentResult(cacheKey, value) {
+  if (!Array.isArray(value) || value.length === 0) return;
+  _torrentResultCache.delete(cacheKey);
+  _torrentResultCache.set(cacheKey, { value, at: Date.now() });
+  while (_torrentResultCache.size > TORRENT_RESULT_CACHE_MAX) {
+    const oldestKey = _torrentResultCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    _torrentResultCache.delete(oldestKey);
+  }
+}
+
+async function withTorrentResultCache(cacheKey, loader) {
+  const cached = getCachedTorrentResult(cacheKey);
+  if (cached) return cached;
+  if (_torrentInFlight.has(cacheKey)) return _torrentInFlight.get(cacheKey);
+
+  const promise = Promise.resolve()
+    .then(loader)
+    .then((result) => {
+      rememberTorrentResult(cacheKey, result);
+      return result;
+    })
+    .finally(() => {
+      if (_torrentInFlight.get(cacheKey) === promise) {
+        _torrentInFlight.delete(cacheKey);
+      }
+    });
+
+  _torrentInFlight.set(cacheKey, promise);
+  return promise;
+}
 
 /**
  * Sanitizes user search query by stripping punctuation and normalizing spaces.
@@ -614,7 +662,7 @@ export async function resolveImdbId(title, type = 'movie') {
     const clean = sanitizeQuery(title);
     if (!clean) return null;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     const res = await fetch(
       `https://v3-cinemeta.strem.io/catalog/${type}/top/search=${encodeURIComponent(clean)}.json`,
       {
@@ -727,7 +775,7 @@ export async function fetchKnaben(query) {
         order_direction: 'desc',
         hide_unsafe: true,
       }),
-    }, 4500);
+    }, REQUEST_TIMEOUT_MS);
     if (!res.ok) return [];
     const data = await res.json();
     const hits = Array.isArray(data?.hits) ? data.hits : [];
@@ -766,7 +814,7 @@ export async function fetchYts(query) {
       const res = await fetchWithTimeout(
         `https://${domain}/api/v2/list_movies.json?query_term=${encoded}&limit=50`,
         {},
-        4000,
+        REQUEST_TIMEOUT_MS,
       );
       if (!res.ok) continue;
       const data = await res.json();
@@ -811,7 +859,7 @@ export async function fetchTorrentsCsv(query) {
     const res = await fetchWithTimeout(
       `https://torrents-csv.com/service/search?q=${encodeURIComponent(clean)}&size=100`,
       {},
-      4000,
+      REQUEST_TIMEOUT_MS,
     );
     if (!res.ok) return [];
     const data = await res.json();
@@ -848,7 +896,7 @@ export async function fetchSolidTorrents(query) {
     const res = await fetchWithTimeout(
       `https://solidtorrents.to/api/v1/search?q=${encodeURIComponent(clean)}&sort=seeders`,
       {},
-      4000,
+      REQUEST_TIMEOUT_MS,
     );
     if (!res.ok) return [];
     const data = await res.json();
@@ -885,7 +933,7 @@ export async function fetchNyaa(query) {
     const res = await fetchWithTimeout(
       `https://nyaa.si/?page=rss&q=${encodeURIComponent(clean)}&c=0_0&f=0`,
       {},
-      4500,
+      REQUEST_TIMEOUT_MS,
     );
     if (!res.ok) return [];
     const xml = await res.text();
@@ -927,7 +975,7 @@ export async function fetchInternetArchive(query) {
     if (!clean) return [];
     const qParam = encodeURIComponent(`title:(${clean}) AND mediatype:movies`);
     const url = `https://archive.org/advancedsearch.php?q=${qParam}&fl[]=identifier,title,year,item_size,btih&rows=25&output=json`;
-    const res = await fetchWithTimeout(url, {}, 4500);
+    const res = await fetchWithTimeout(url, {}, REQUEST_TIMEOUT_MS);
     if (!res.ok) return [];
     const data = await res.json();
     const docs = Array.isArray(data?.response?.docs) ? data.response.docs : [];
@@ -965,7 +1013,7 @@ export async function fetchSubsPlease(query) {
     const res = await fetchWithTimeout(
       `https://subsplease.org/api/?f=search&tz=UTC&s=${encodeURIComponent(clean)}`,
       {},
-      4000,
+      REQUEST_TIMEOUT_MS,
     );
     if (!res.ok) return [];
     const data = await res.json();
@@ -1009,7 +1057,7 @@ export async function fetchLimeTorrents(query) {
     const res = await fetchWithTimeout(
       `https://www.limetorrents.lol/searchrss/${encodeURIComponent(clean)}/`,
       {},
-      3800,
+      REQUEST_TIMEOUT_MS,
     );
     if (!res.ok) return [];
     const xml = await res.text();
@@ -1055,7 +1103,7 @@ export async function fetchRuTor(query) {
     const res = await fetchWithTimeout(
       `https://rutor.info/search/0/0/000/0/${encodeURIComponent(clean)}`,
       {},
-      4500,
+      REQUEST_TIMEOUT_MS,
     );
     if (!res.ok) return [];
     const html = await res.text();
@@ -1264,6 +1312,8 @@ export async function searchEpisodeTorrents({
   imdbId,
   verifyHealth = true,
 }) {
+  const cacheKey = `ep:${sanitizeQuery(seriesTitle).toLowerCase()}:${sanitizeQuery(originalTitle || '').toLowerCase()}:${seasonNumber}:${episodeNumber}:${imdbId || ''}:${verifyHealth ? 1 : 0}`;
+  return withTorrentResultCache(cacheKey, async () => {
   const sStr = String(seasonNumber).padStart(2, '0');
   const eStr = String(episodeNumber).padStart(2, '0');
   const epTag = `S${sStr}E${eStr}`;
@@ -1395,6 +1445,7 @@ export async function searchEpisodeTorrents({
 
   enriched.sort((a, b) => compareSwarms(a, b, { isMovie: false }));
   return enriched;
+  });
 }
 
 /**
@@ -1415,6 +1466,8 @@ export async function searchSeasonPackTorrents({
   imdbId,
   verifyHealth = true,
 }) {
+  const cacheKey = `pack:${sanitizeQuery(seriesTitle).toLowerCase()}:${sanitizeQuery(originalTitle || '').toLowerCase()}:${seasonNumber}:${imdbId || ''}:${verifyHealth ? 1 : 0}`;
+  return withTorrentResultCache(cacheKey, async () => {
   const sStr = String(seasonNumber).padStart(2, '0');
   const cleanTitle = sanitizeQuery(seriesTitle);
   const cleanOriginal =
@@ -1482,6 +1535,7 @@ export async function searchSeasonPackTorrents({
 
   enriched.sort((a, b) => compareSwarms(a, b, { isMovie: false }));
   return enriched;
+  });
 }
 
 /**
@@ -1503,6 +1557,8 @@ export async function searchMovieTorrents({
   imdbId,
   verifyHealth = true,
 }) {
+  const cacheKey = `movie:${sanitizeQuery(title).toLowerCase()}:${sanitizeQuery(originalTitle || '').toLowerCase()}:${year || ''}:${imdbId || ''}:${verifyHealth ? 1 : 0}`;
+  return withTorrentResultCache(cacheKey, async () => {
   const cleanTitle = sanitizeQuery(title);
   const cleanOriginal =
     originalTitle && sanitizeQuery(originalTitle).toLowerCase() !== cleanTitle.toLowerCase()
@@ -1595,5 +1651,6 @@ export async function searchMovieTorrents({
 
   enriched.sort((a, b) => compareSwarms(a, b, { isMovie: true }));
   return enriched;
+  });
 }
 
