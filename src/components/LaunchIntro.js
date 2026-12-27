@@ -19,16 +19,16 @@ const GOLD_DIM = 'rgba(212, 168, 83, 0.42)';
 
 // Ambient choreography (mist / sweep / arc / icon) — plays immediately on mount
 // and overlaps the shell load, so nothing is serialized behind it.
-const BUILD_MS = 900;
+const BUILD_MS = 450;
 // The "Trova" wordmark reveal. Fires `onSequenceComplete` on finish, which is
 // the dismissal floor.
-const REVEAL_MS = 480;
+const REVEAL_MS = 220;
 // The wordmark follows the icon rather than racing it.
-const REVEAL_LEAD_MS = 340;
-const EXIT_MS = 420;
+const REVEAL_LEAD_MS = 100;
+const EXIT_MS = 160;
 // A tap dismisses early, but only after this grace window so an accidental
 // double-tap on launch can't cut the brand moment to a single flashed frame.
-const SKIP_GRACE_MS = 450;
+const SKIP_GRACE_MS = 150;
 // One breathe cycle of the underline glow. Loops for the whole hold, so a slow
 // (> floor) launch keeps a visible "still working" pulse instead of freezing on
 // a dead final frame.

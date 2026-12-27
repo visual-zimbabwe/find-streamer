@@ -8,12 +8,12 @@ import { SettingsStack } from './SettingsStack';
 
 const Tab = createBottomTabNavigator();
 
-export function RootTabs() {
+export const RootTabs = React.memo(function RootTabs() {
   const { theme } = useTheme();
   const tabScreenOptions = useMemo(
     () => ({
       headerShown: false,
-      lazy: false,
+      lazy: true,
       sceneStyle: { backgroundColor: theme.colors.background },
     }),
     [theme.colors.background],
@@ -27,4 +27,4 @@ export function RootTabs() {
       <Tab.Screen name="settings" component={SettingsStack} />
     </Tab.Navigator>
   );
-}
+});

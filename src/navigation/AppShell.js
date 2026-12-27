@@ -21,17 +21,54 @@ const IMMERSIVE_ROUTES = new Set(['Home', 'Collections', 'Detail', 'FullCast', '
 /** Tool tabs use ProgrammeSectionHeader — no AppHeader wordmark on top. */
 const TOOL_TAB_ROUTES = new Set(['Search', 'Discover', 'Settings']);
 
-function AppShellInner({ rootNavState }) {
+const ShellErrorOverlay = React.memo(function ShellErrorOverlay() {
   const { theme } = useTheme();
-  const { colors } = theme;
-  const insets = useSafeAreaInsets();
-  const { error, errorInfo, offlineBanner, setOfflineBanner } = useStatus();
-  const { handleSearch, query, requestSearchFocus } = useSearch();
-  const { goBack, handleTabPress } = useNav();
+  const { error, errorInfo } = useStatus();
+  const { handleSearch, query } = useSearch();
 
-  const activeTab = getCurrentTabId(rootNavState);
-  const focusedRoute = getFocusedRouteName(rootNavState);
-  const stackCanPop = canStackPop(rootNavState);
+  if (!error) return null;
+
+  return (
+    <View style={[styles.mainOverlay, { backgroundColor: theme.colors.background }]}>
+      <StatePanel
+        type={
+          errorInfo?.severity === 'offline'
+            ? 'offline'
+            : errorInfo?.severity === 'service'
+              ? 'service'
+              : 'error'
+        }
+        title={errorInfo?.title || 'Search Error'}
+        description={error}
+        onRetry={() => handleSearch(query)}
+        actionLabel="Refresh"
+      />
+    </View>
+  );
+});
+
+const ShellOfflineBanner = React.memo(function ShellOfflineBanner() {
+  const { offlineBanner, setOfflineBanner } = useStatus();
+
+  return (
+    <ErrorBanner
+      placement="top"
+      title={offlineBanner?.title}
+      message={offlineBanner?.message}
+      icon="cloud-offline-outline"
+      onDismiss={() => setOfflineBanner(null)}
+    />
+  );
+});
+
+const ShellBottomNav = React.memo(function ShellBottomNav({
+  activeTab,
+  focusedRoute,
+  stackCanPop,
+}) {
+  const { handleTabPress } = useNav();
+  const { requestSearchFocus } = useSearch();
+  const { sheets } = useBottomSheet();
 
   // Re-tapping the active tab while on its root feed smoothly scrolls back to
   // the top. On Search, if the user is scrolled down we scroll to top first;
@@ -62,6 +99,28 @@ function AppShellInner({ rootNavState }) {
     [activeTab, focusedRoute, stackCanPop, handleTabPress, requestSearchFocus],
   );
 
+  const bottomNavFixed = activeTab === 'search' && focusedRoute === 'Search';
+
+  return (
+    <BottomNav
+      activeTab={activeTab}
+      onTabPress={onTabPress}
+      fixed={bottomNavFixed}
+      hidden={sheets.length > 0}
+    />
+  );
+});
+
+function AppShellInner({ rootNavState }) {
+  const { theme } = useTheme();
+  const { colors } = theme;
+  const insets = useSafeAreaInsets();
+  const { goBack } = useNav();
+
+  const activeTab = getCurrentTabId(rootNavState);
+  const focusedRoute = getFocusedRouteName(rootNavState);
+  const stackCanPop = canStackPop(rootNavState);
+
   const showAppHeader =
     !IMMERSIVE_ROUTES.has(focusedRoute) && !TOOL_TAB_ROUTES.has(focusedRoute) && stackCanPop;
   const showBack = stackCanPop;
@@ -69,9 +128,6 @@ function AppShellInner({ rootNavState }) {
   // the tap and fills it in there, and a search submit is reported by the search
   // panel's own inline loader. The overlay this replaced was excluded from six of
   // the eight views precisely because it was answering two different questions.
-
-  const { sheets } = useBottomSheet();
-  const bottomNavFixed = activeTab === 'search' && focusedRoute === 'Search';
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -84,38 +140,15 @@ function AppShellInner({ rootNavState }) {
 
         <View style={styles.mainContent}>
           <RootTabs />
-          {error && (
-            <View style={[styles.mainOverlay, { backgroundColor: colors.background }]}>
-              <StatePanel
-                type={
-                  errorInfo?.severity === 'offline'
-                    ? 'offline'
-                    : errorInfo?.severity === 'service'
-                      ? 'service'
-                      : 'error'
-                }
-                title={errorInfo?.title || 'Search Error'}
-                description={error}
-                onRetry={() => handleSearch(query)}
-                actionLabel="Refresh"
-              />
-            </View>
-          )}
+          <ShellErrorOverlay />
         </View>
 
-        <ErrorBanner
-          placement="top"
-          title={offlineBanner?.title}
-          message={offlineBanner?.message}
-          icon="cloud-offline-outline"
-          onDismiss={() => setOfflineBanner(null)}
-        />
+        <ShellOfflineBanner />
 
-        <BottomNav
+        <ShellBottomNav
           activeTab={activeTab}
-          onTabPress={onTabPress}
-          fixed={bottomNavFixed}
-          hidden={sheets.length > 0}
+          focusedRoute={focusedRoute}
+          stackCanPop={stackCanPop}
         />
         <BottomSheetPortal />
         <TrovaAlertPortal />
