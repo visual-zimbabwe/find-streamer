@@ -429,7 +429,7 @@ async function fetchWikidataDetails(imdbId, tmdbId, mediaType) {
 }
 
 
-export function ResultView({
+export const ResultView = React.memo(function ResultView({
   result,
   /** True while `resolveMatch` is still filling in the tapped row's seed. */
   loading = false,
@@ -540,6 +540,51 @@ export function ResultView({
   const [logoReady, setLogoReady] = useState(false);
   const reduceMotion = useReduceMotion();
   const shareSheetIdRef = useRef(null);
+
+  // No pull-to-zoom leg: the old `-HERO_HEIGHT` stop (translate down, scale to
+  // 2.0) was unreachable here. Android's ScrollView clamps `getScrollY()` at 0 —
+  // the Android 12+ overscroll stretch is an EdgeEffect draw, not a negative
+  // offset — and this app ships Android only (app.json `platforms`).
+  const heroTransform = useMemo(
+    () =>
+      reduceMotion
+        ? {}
+        : {
+            transform: [
+              {
+                translateY: scrollY.interpolate({
+                  inputRange: [0, HERO_HEIGHT],
+                  outputRange: [0, HERO_HEIGHT * 0.22],
+                  extrapolate: 'clamp',
+                }),
+              },
+              {
+                scale: scrollY.interpolate({
+                  inputRange: [0, HERO_HEIGHT],
+                  outputRange: [1, 1.05],
+                  extrapolate: 'clamp',
+                }),
+              },
+            ],
+          },
+    [scrollY, reduceMotion],
+  );
+  const heroContentMotion = useMemo(
+    () =>
+      reduceMotion
+        ? {}
+        : {
+            // Fractions of HERO_HEIGHT, not the literal 260/430 these used to be.
+            // HERO_HEIGHT is `verticalScale(480)` — 430dp on the A54, which is the
+            // only reason the hardcoded stops ever lined up with the sticky bar's.
+            opacity: scrollY.interpolate({
+              inputRange: [0, HERO_HEIGHT * 0.6, HERO_HEIGHT],
+              outputRange: [1, 0.65, 0.05],
+              extrapolate: 'clamp',
+            }),
+          },
+    [scrollY, reduceMotion],
+  );
 
   // ── Wikidata enrichment state ────────────────────────────────────────────
   const [wikiData, setWikiData] = useState({
@@ -1511,42 +1556,6 @@ export function ResultView({
   const heroBackdrop = result.heroBackdropUrl || result.backdropUrl;
   const heroArtUri = heroBackdrop || tmdbPosterUrl(result.posterUrl, 'hero');
   const usingPoster = !heroBackdrop && !!result.posterUrl;
-  // No pull-to-zoom leg: the old `-HERO_HEIGHT` stop (translate down, scale to
-  // 2.0) was unreachable here. Android's ScrollView clamps `getScrollY()` at 0 —
-  // the Android 12+ overscroll stretch is an EdgeEffect draw, not a negative
-  // offset — and this app ships Android only (app.json `platforms`).
-  const heroTransform = reduceMotion
-    ? {}
-    : {
-        transform: [
-          {
-            translateY: scrollY.interpolate({
-              inputRange: [0, HERO_HEIGHT],
-              outputRange: [0, HERO_HEIGHT * 0.22],
-              extrapolate: 'clamp',
-            }),
-          },
-          {
-            scale: scrollY.interpolate({
-              inputRange: [0, HERO_HEIGHT],
-              outputRange: [1, 1.05],
-              extrapolate: 'clamp',
-            }),
-          },
-        ],
-      };
-  const heroContentMotion = reduceMotion
-    ? {}
-    : {
-        // Fractions of HERO_HEIGHT, not the literal 260/430 these used to be.
-        // HERO_HEIGHT is `verticalScale(480)` — 430dp on the A54, which is the
-        // only reason the hardcoded stops ever lined up with the sticky bar's.
-        opacity: scrollY.interpolate({
-          inputRange: [0, HERO_HEIGHT * 0.6, HERO_HEIGHT],
-          outputRange: [1, 0.65, 0.05],
-          extrapolate: 'clamp',
-        }),
-      };
   const meshA = {
     backgroundColor: meshColors[0],
     transform: [
@@ -2864,7 +2873,7 @@ export function ResultView({
       </View>
     </>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {

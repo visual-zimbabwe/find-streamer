@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { FlatList, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../theme/ThemeProvider';
-import { GridPosterCard, PosterGrid } from './GridPosterCard';
+import { GridPosterCard } from './GridPosterCard';
 import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
 import { ResultsSkeleton } from './SkeletonLoaders';
 import { EmptyState } from './EmptyState';
@@ -19,7 +19,9 @@ import { loadPickedForYouPool } from '../lib/pickedForYouService';
 import { formatWatchers } from '../lib/searchRails';
 import { watchlistEntryKey } from '../lib/watchlistModel';
 import { scale, verticalScale } from '../utils/responsive';
-import { GOLD_ACCENT, GRID_PAD, SCROLL_BOTTOM_PAD } from '../theme/programme';
+import { GOLD_ACCENT, GRID_GAP, GRID_PAD, SCROLL_BOTTOM_PAD } from '../theme/programme';
+
+const railItemKeyExtractor = (item) => `${item.mediaType || 'movie'}-${item.tmdbId}`;
 
 /**
  * The full list behind a rail's "See all".
@@ -114,7 +116,7 @@ export function RailListScreen({
     );
   }, [railId, state.items, watchlist]);
 
-  const savedSet = new Set(savedKeys || []);
+  const savedSet = useMemo(() => new Set(savedKeys || []), [savedKeys]);
   // The rank/watcher chrome belongs to Trakt's ordering only — a TMDb-popularity
   // fallback carries neither, so it renders as a plain grid under a plain header.
   const fromFallback = railId === 'trakt-trending' && state.source === 'tmdb';
@@ -122,82 +124,100 @@ export function RailListScreen({
   const displayTitle = fromFallback ? 'Trending now' : title;
   const atmosphereColors = [colors.surfaceContainerHigh, colors.background];
 
+  const renderItem = useCallback(
+    ({ item, index }) => (
+      <GridPosterCard
+        item={item}
+        colors={colors}
+        typography={typography}
+        radii={radii}
+        showCaption={false}
+        showRating={!showRank}
+        rankBadge={showRank ? index + 1 : null}
+        footnoteBadge={showRank ? formatWatchers(item.watchers) : null}
+        saved={savedSet.has(watchlistEntryKey(item))}
+        onToggleWatchlist={onToggleWatchlist}
+        onPress={() => onSelectItem(item)}
+      />
+    ),
+    [colors, typography, radii, showRank, savedSet, onToggleWatchlist, onSelectItem],
+  );
+
+  const listHeader = useMemo(
+    () => (
+      <View style={styles.headerWrap}>
+        <ProgrammeSectionHeader
+          eyebrow={eyebrow}
+          title={displayTitle}
+          titleVariant="titleMd"
+          style={isPickedRail ? styles.headerCenteredWithAction : undefined}
+        />
+        {isPickedRail ? (
+          <TouchableOpacity
+            onPress={handleShuffle}
+            disabled={state.status === 'loading'}
+            accessibilityRole="button"
+            accessibilityLabel={`Shuffle ${displayTitle}`}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            style={[
+              styles.shuffleButton,
+              state.status === 'loading' && styles.shuffleButtonDisabled,
+            ]}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="shuffle-outline" size={scale(20)} color={GOLD_ACCENT} />
+          </TouchableOpacity>
+        ) : null}
+      </View>
+    ),
+    [eyebrow, displayTitle, isPickedRail, handleShuffle, state.status],
+  );
+
+  const listEmpty = useMemo(() => {
+    if (state.status === 'loading') {
+      return <ResultsSkeleton count={8} captions={false} />;
+    }
+    if (state.status === 'error') {
+      return (
+        <EmptyState
+          variant="offline"
+          title="Couldn’t load this list"
+          description="Check your connection and try again."
+          primaryAction={{
+            label: 'Try Again',
+            icon: 'refresh-outline',
+            onPress: load,
+            accessibilityLabel: `Retry loading ${displayTitle}`,
+          }}
+          compact
+        />
+      );
+    }
+    return null;
+  }, [state.status, load, displayTitle]);
+
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <LinearGradient colors={atmosphereColors} style={styles.atmosphereTop} pointerEvents="none" />
-      <ScrollView
+      <FlatList
+        data={visibleItems}
+        numColumns={2}
+        columnWrapperStyle={visibleItems.length ? styles.gridColumnWrapper : undefined}
+        keyExtractor={railItemKeyExtractor}
+        renderItem={renderItem}
+        ListHeaderComponent={listHeader}
+        ListEmptyComponent={listEmpty}
         contentContainerStyle={[
           styles.scrollContent,
           { paddingTop: insets.top + scale(8), paddingBottom: insets.bottom + SCROLL_BOTTOM_PAD },
         ]}
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
-      >
-        <View style={styles.headerWrap}>
-          <ProgrammeSectionHeader
-            eyebrow={eyebrow}
-            title={displayTitle}
-            titleVariant="titleMd"
-            style={isPickedRail ? styles.headerCenteredWithAction : undefined}
-          />
-          {isPickedRail ? (
-            <TouchableOpacity
-              onPress={handleShuffle}
-              disabled={state.status === 'loading'}
-              accessibilityRole="button"
-              accessibilityLabel={`Shuffle ${displayTitle}`}
-              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-              style={[
-                styles.shuffleButton,
-                state.status === 'loading' && styles.shuffleButtonDisabled,
-              ]}
-              activeOpacity={0.7}
-            >
-              <Ionicons name="shuffle-outline" size={scale(20)} color={GOLD_ACCENT} />
-            </TouchableOpacity>
-          ) : null}
-        </View>
-
-        {state.status === 'loading' && !visibleItems.length ? (
-          <ResultsSkeleton count={8} captions={false} />
-        ) : state.status === 'error' && !visibleItems.length ? (
-          <EmptyState
-            variant="offline"
-            title="Couldn’t load this list"
-            description="Check your connection and try again."
-            primaryAction={{
-              label: 'Try Again',
-              icon: 'refresh-outline',
-              onPress: load,
-              accessibilityLabel: `Retry loading ${displayTitle}`,
-            }}
-            compact
-          />
-        ) : (
-          <PosterGrid
-            items={visibleItems}
-            keyExtractor={(item) => `${item.mediaType || 'movie'}-${item.tmdbId}`}
-            renderItem={(item) => {
-              const rank = visibleItems.indexOf(item) + 1;
-              return (
-                <GridPosterCard
-                  item={item}
-                  colors={colors}
-                  typography={typography}
-                  radii={radii}
-                  showCaption={false}
-                  showRating={!showRank}
-                  rankBadge={showRank ? rank : null}
-                  footnoteBadge={showRank ? formatWatchers(item.watchers) : null}
-                  saved={savedSet.has(watchlistEntryKey(item))}
-                  onToggleWatchlist={onToggleWatchlist}
-                  onPress={() => onSelectItem(item)}
-                />
-              );
-            }}
-          />
-        )}
-      </ScrollView>
+        initialNumToRender={6}
+        maxToRenderPerBatch={6}
+        windowSize={5}
+        removeClippedSubviews={Platform.OS === 'android'}
+      />
     </View>
   );
 }
@@ -216,6 +236,11 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingTop: scale(4),
+  },
+  gridColumnWrapper: {
+    gap: GRID_GAP,
+    marginBottom: GRID_GAP,
+    paddingHorizontal: GRID_PAD,
   },
   headerWrap: {
     justifyContent: 'center',

@@ -585,6 +585,142 @@ function SearchablePickerModal({
   );
 }
 
+// ─── Sticky Footer (isolated from DiscoverScreen so nav auto-hide only re-renders this bar) ───
+const DiscoverStickyFooter = React.memo(function DiscoverStickyFooter({
+  colors,
+  typography,
+  radii,
+  insetBottom,
+  footerH,
+  onFooterLayout,
+  validationError,
+  onReset,
+  onSearch,
+  loading,
+  zeroMatches,
+  searchDisabled,
+  searchLabel,
+  searchAccessibilityLabel,
+}) {
+  const { visible: navVisible } = useBottomNavVisibility();
+  const footerTranslate = useRef(new Animated.Value(0)).current;
+
+  // Slide the footer down in concert with the bottom nav. Mirrors BottomNav's own
+  // RN-Animated translateY, which is the one place native-driver translate is
+  // proven reliable here.
+  useEffect(() => {
+    Animated.timing(footerTranslate, {
+      toValue: navVisible ? 0 : footerH + scale(24),
+      duration: FADE_MS,
+      useNativeDriver: true,
+    }).start();
+  }, [navVisible, footerH, footerTranslate]);
+
+  return (
+    <Animated.View
+      style={[
+        styles.stickyFooter,
+        {
+          backgroundColor: colors.background,
+          paddingBottom: insetBottom + scale(54) + scale(10),
+          transform: [{ translateY: footerTranslate }],
+        },
+      ]}
+      onLayout={onFooterLayout}
+    >
+      {validationError && (
+        <View
+          style={[
+            styles.validationBannerFooter,
+            { backgroundColor: colors.error + '18', borderRadius: radii.md },
+          ]}
+        >
+          <Ionicons name="warning-outline" size={16} color={colors.error} />
+          <Text style={[styles.validationText, { color: colors.error, ...typography.bodyMd }]}>
+            {validationError}
+          </Text>
+        </View>
+      )}
+
+      <View style={styles.actionRow}>
+        <TouchableOpacity
+          style={[styles.resetBtn, { borderRadius: radii.md, borderColor: GOLD_DIM }]}
+          onPress={onReset}
+          accessibilityRole="button"
+          accessibilityLabel="Reset discover filters"
+        >
+          <Text
+            style={[styles.actionBtnText, { color: colors.onSurfaceVariant, ...typography.labelSm }]}
+          >
+            Reset
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{ flex: 2 }}
+          onPress={onSearch}
+          activeOpacity={0.85}
+          disabled={searchDisabled}
+          accessibilityRole="button"
+          accessibilityLabel={searchAccessibilityLabel}
+          accessibilityState={{ disabled: searchDisabled }}
+        >
+          {!zeroMatches || loading ? (
+            <LinearGradient
+              colors={ACTIVE_GOLD_GRADIENT}
+              start={GRADIENT_START}
+              end={GRADIENT_END}
+              style={[styles.searchBtn, { borderRadius: radii.md }]}
+            >
+              {loading ? (
+                <View style={styles.searchBtnLoader}>
+                  <SkeletonBlock style={StyleSheet.absoluteFill} />
+                </View>
+              ) : (
+                <Text
+                  style={[
+                    styles.actionBtnText,
+                    {
+                      color: ACTIVE_GOLD_INK,
+                      ...typography.labelSm,
+                    },
+                  ]}
+                >
+                  {searchLabel}
+                </Text>
+              )}
+            </LinearGradient>
+          ) : (
+            <View
+              style={[
+                styles.searchBtn,
+                {
+                  backgroundColor: colors.surfaceContainerHigh,
+                  borderRadius: radii.md,
+                  borderWidth: StyleSheet.hairlineWidth,
+                  borderColor: GOLD_DIM,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.actionBtnText,
+                  {
+                    color: colors.onSurfaceVariant,
+                    ...typography.labelSm,
+                  },
+                ]}
+              >
+                {searchLabel}
+              </Text>
+            </View>
+          )}
+        </TouchableOpacity>
+      </View>
+    </Animated.View>
+  );
+});
+
 // ─── Main Component ────────────────────────────────────────────────────────────
 
 export function DiscoverScreen({
@@ -619,12 +755,12 @@ export function DiscoverScreen({
   const [recentLanguageCodes, setRecentLanguageCodes] = useState([]);
   const [recentCountryCodes, setRecentCountryCodes] = useState([]);
 
-  // Sticky footer (Search + live count). It rides the bottom-nav auto-hide.
-  // (It used to also duck for the keyboard raised by the year/rating/runtime text
-  // inputs; those are sliders now, so nothing on this scroll summons a keyboard.)
-  const { visible: navVisible } = useBottomNavVisibility();
+  // Sticky footer height for list padding & scroll-to-top clearance.
+  // Bottom-nav visibility and translate animation live inside DiscoverStickyFooter.
   const [footerH, setFooterH] = useState(scale(120));
-  const footerTranslate = useRef(new Animated.Value(0)).current;
+  const handleFooterLayout = useCallback((e) => {
+    setFooterH(e.nativeEvent.layout.height);
+  }, []);
 
   // Sort options depend on mediaType and airing filter
   const sortOptions = useMemo(() => {
@@ -866,17 +1002,6 @@ export function DiscoverScreen({
       return next;
     });
   }, []);
-
-  // Slide the footer down in concert with the bottom nav. Mirrors BottomNav's own
-  // RN-Animated translateY, which is the one place native-driver translate is
-  // proven reliable here.
-  useEffect(() => {
-    Animated.timing(footerTranslate, {
-      toValue: navVisible ? 0 : footerH + scale(24),
-      duration: FADE_MS,
-      useNativeDriver: true,
-    }).start();
-  }, [navVisible, footerH, footerTranslate]);
 
   // Two-gesture genre grammar (see genreTriState): TAP toggles "want it"
   // (neutral \u2194 include, and clears an exclude), HOLD toggles "don't want it"
@@ -1489,107 +1614,22 @@ export function DiscoverScreen({
         onPress={scrollToTop}
         navVisibleBottomOffset={footerH + scale(12)}
       />
-      <Animated.View
-        style={[
-          styles.stickyFooter,
-          {
-            backgroundColor: c.background,
-            paddingBottom: insets.bottom + scale(54) + scale(10),
-            transform: [{ translateY: footerTranslate }],
-          },
-        ]}
-        onLayout={(e) => setFooterH(e.nativeEvent.layout.height)}
-      >
-        {vm.validationError && (
-          <View
-            style={[
-              styles.validationBannerFooter,
-              { backgroundColor: colors.error + '18', borderRadius: radii.md },
-            ]}
-          >
-            <Ionicons name="warning-outline" size={16} color={colors.error} />
-            <Text style={[styles.validationText, { color: colors.error, ...typography.bodyMd }]}>
-              {vm.validationError}
-            </Text>
-          </View>
-        )}
-
-        <View style={styles.actionRow}>
-          <TouchableOpacity
-            style={[styles.resetBtn, { borderRadius: radii.md, borderColor: GOLD_DIM }]}
-            onPress={vm.resetFilters}
-            accessibilityRole="button"
-            accessibilityLabel="Reset discover filters"
-          >
-            <Text
-              style={[styles.actionBtnText, { color: c.onSurfaceVariant, ...typography.labelSm }]}
-            >
-              Reset
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={{ flex: 2 }}
-            onPress={vm.search}
-            activeOpacity={0.85}
-            disabled={searchDisabled}
-            accessibilityRole="button"
-            accessibilityLabel={searchAccessibilityLabel}
-            accessibilityState={{ disabled: searchDisabled }}
-          >
-            {!zeroMatches || vm.loading ? (
-              <LinearGradient
-                colors={ACTIVE_GOLD_GRADIENT}
-                start={GRADIENT_START}
-                end={GRADIENT_END}
-                style={[styles.searchBtn, { borderRadius: radii.md }]}
-              >
-                {vm.loading ? (
-                  <View style={styles.searchBtnLoader}>
-                    <SkeletonBlock style={StyleSheet.absoluteFill} />
-                  </View>
-                ) : (
-                  <Text
-                    style={[
-                      styles.actionBtnText,
-                      {
-                        color: ACTIVE_GOLD_INK,
-                        ...typography.labelSm,
-                      },
-                    ]}
-                  >
-                    {searchLabel}
-                  </Text>
-                )}
-              </LinearGradient>
-            ) : (
-              <View
-                style={[
-                  styles.searchBtn,
-                  {
-                    backgroundColor: c.surfaceContainerHigh,
-                    borderRadius: radii.md,
-                    borderWidth: StyleSheet.hairlineWidth,
-                    borderColor: GOLD_DIM,
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.actionBtnText,
-                    {
-                      color: c.onSurfaceVariant,
-                      ...typography.labelSm,
-                    },
-                  ]}
-                >
-                  {searchLabel}
-                </Text>
-              </View>
-            )}
-          </TouchableOpacity>
-        </View>
-      </Animated.View>
+      <DiscoverStickyFooter
+        colors={c}
+        typography={typography}
+        radii={radii}
+        insetBottom={insets.bottom}
+        footerH={footerH}
+        onFooterLayout={handleFooterLayout}
+        validationError={vm.validationError}
+        onReset={vm.resetFilters}
+        onSearch={vm.search}
+        loading={vm.loading}
+        zeroMatches={zeroMatches}
+        searchDisabled={searchDisabled}
+        searchLabel={searchLabel}
+        searchAccessibilityLabel={searchAccessibilityLabel}
+      />
     </View>
   );
 }
