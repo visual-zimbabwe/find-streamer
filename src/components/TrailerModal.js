@@ -251,11 +251,13 @@ export function TrailerModal({
    */
   const [orientationReady, setOrientationReady] = useState(false);
 
+  const webViewRef = useRef(null);
   const current = playlist[attempt] || null;
   const embedReferer = useMemo(() => getYouTubeEmbedReferer(), []);
   const youtubeUrl = current ? `https://www.youtube.com/watch?v=${current.id}` : trailerUrl;
 
   const handleClose = useCallback(() => {
+    webViewRef.current?.stopLoading?.();
     ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {});
     setAttempt(0);
     setWebLoading(true);
@@ -264,10 +266,14 @@ export function TrailerModal({
   }, [onClose]);
 
   // On mount, unlock so the user can rotate freely or enter YouTube fullscreen.
-  // Cleanup restores the app to PORTRAIT_UP on modal close or unmount.
+  // Cleanup stops WebView loading and restores PORTRAIT_UP on modal close or unmount.
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!visible) {
+      webViewRef.current?.stopLoading?.();
+      return undefined;
+    }
     let cancelled = false;
+    const webViewNode = webViewRef;
     ScreenOrientation.unlockAsync()
       .catch(() => {})
       .finally(() => {
@@ -275,6 +281,7 @@ export function TrailerModal({
       });
     return () => {
       cancelled = true;
+      webViewNode.current?.stopLoading?.();
       setOrientationReady(false);
       ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {});
     };
@@ -481,8 +488,9 @@ export function TrailerModal({
                   : { width: stageWidth, height: Math.round((stageWidth * 9) / 16) },
               ]}
             >
-              {orientationReady && current ? (
+              {visible && orientationReady && current ? (
                 <WebView
+                  ref={webViewRef}
                   // Deliberately NOT keyed on orientation: the WebView survives rotation, so
                   // playback continues instead of reloading. Verified on device that a
                   // remount changes nothing about the landscape geometry.
@@ -495,6 +503,7 @@ export function TrailerModal({
                   userAgent={
                     Platform.OS === 'android' ? YOUTUBE_WEBVIEW_USER_AGENT_ANDROID : undefined
                   }
+                  cacheEnabled={false}
                   allowsFullscreenVideo
                   allowsInlineMediaPlayback
                   domStorageEnabled

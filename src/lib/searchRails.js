@@ -25,6 +25,27 @@ export const RAIL_FULL_LIMIT = 40;
 export const NOW_PLAYING_REGION = 'US';
 
 /**
+ * Build the localized header title for the Now Playing theatrical rail.
+ * Preserves "Now playing in US theaters" for US while reflecting the user's
+ * selected region/country for all other markets.
+ *
+ * @param {string | null | undefined} [regionCode]
+ * @param {string | null | undefined} [regionLabel]
+ * @returns {string}
+ */
+export function formatNowPlayingRailTitle(regionCode = NOW_PLAYING_REGION, regionLabel = null) {
+  const code =
+    typeof regionCode === 'string' && regionCode.trim()
+      ? regionCode.trim().toUpperCase()
+      : NOW_PLAYING_REGION;
+  const label = typeof regionLabel === 'string' ? regionLabel.trim() : '';
+  if (code === 'US') return 'Now playing in US theaters';
+  if (code === 'GB') return 'Now playing in UK theaters';
+  if (label) return `Now playing in theaters · ${label}`;
+  return `Now playing in ${code} theaters`;
+}
+
+/**
  * Fallback vote threshold for un-enriched items.
  */
 export const NOW_PLAYING_MIN_VOTES = 150;

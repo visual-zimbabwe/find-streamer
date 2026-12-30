@@ -43,6 +43,7 @@ function formatBecauseOfCaption(becauseOf) {
 export function RailListScreen({
   railId,
   title,
+  region = null,
   eyebrow,
   watchlist = [],
   onSelectItem,
@@ -84,7 +85,7 @@ export function RailListScreen({
               forceShuffle,
               previousSeedKeys,
             })
-        : () => fetchSearchRailFull(railId);
+        : () => fetchSearchRailFull(railId, undefined, { region });
       fetcher()
         .then((result) => {
           if (runRef.current !== run) return;
@@ -107,7 +108,7 @@ export function RailListScreen({
         runRef.current += 1;
       };
     },
-    [railId, isPickedRail],
+    [railId, isPickedRail, region],
   );
 
   const handleShuffle = useCallback(() => {

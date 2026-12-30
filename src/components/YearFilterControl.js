@@ -11,6 +11,7 @@ import {
 } from '../lib/discoverRanges';
 import { RulerScrubber } from './RulerScrubber';
 import { GOLD_ACCENT } from '../theme/programme';
+import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
 
 const TOUCH_HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
@@ -47,32 +48,35 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
       setExplicitMode(modeId === 'ANY' ? null : modeId);
       const currentYear = new Date().getFullYear();
 
+      const parseSafeInt = (val) => {
+        const parsed = parseInt(val, 10);
+        return Number.isFinite(parsed) ? parsed : null;
+      };
+      const fromParsed = parseSafeInt(fromYear);
+      const toParsed = parseSafeInt(toYear);
+
       switch (modeId) {
         case 'ANY':
           onChange('', '');
           break;
         case 'EXACT': {
-          const target = fromYear
-            ? parseInt(fromYear, 10)
-            : toYear
-              ? parseInt(toYear, 10)
-              : currentYear;
+          const target = fromParsed ?? toParsed ?? currentYear;
           onChange(String(target), String(target));
           break;
         }
         case 'AFTER': {
-          const target = fromYear ? parseInt(fromYear, 10) : 2010;
+          const target = fromParsed ?? 2010;
           onChange(String(target), '');
           break;
         }
         case 'BEFORE': {
-          const target = toYear ? parseInt(toYear, 10) : 2000;
+          const target = toParsed ?? 2000;
           onChange('', String(target));
           break;
         }
         case 'BETWEEN': {
-          const start = fromYear ? parseInt(fromYear, 10) : 1990;
-          const end = toYear ? parseInt(toYear, 10) : 2000;
+          const start = fromParsed ?? 1990;
+          const end = toParsed ?? 2000;
           if (start <= end) {
             onChange(String(start), String(end));
           } else {
@@ -140,6 +144,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
               accessibilityState={{ selected }}
             >
               <Text
+                numberOfLines={1}
                 style={[
                   styles.modeBtnText,
                   typography?.labelSm,
@@ -148,7 +153,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
                     : [styles.modeBtnTextInactive, { color: onSurfaceVar }],
                 ]}
               >
-                {m.label}
+                {hugLabel(m.label)}
               </Text>
               {selected && <View style={styles.activeDot} />}
             </TouchableOpacity>
@@ -171,6 +176,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
             accessibilityLabel={`Set start year, currently ${lowNum}`}
           >
             <Text
+              numberOfLines={1}
               style={[
                 styles.boundLabel,
                 typography?.labelSm,
@@ -179,7 +185,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
                   : [styles.boundInactive, { color: onSurfaceVar }],
               ]}
             >
-              FROM {lowNum}
+              {hugLabel(`FROM ${lowNum}`)}
             </Text>
             {activeBound === 'low' && <View style={styles.activeDot} />}
           </TouchableOpacity>
@@ -198,6 +204,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
             accessibilityLabel={`Set end year, currently ${highNum}`}
           >
             <Text
+              numberOfLines={1}
               style={[
                 styles.boundLabel,
                 typography?.labelSm,
@@ -206,7 +213,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
                   : [styles.boundInactive, { color: onSurfaceVar }],
               ]}
             >
-              TO {highNum}
+              {hugLabel(`TO ${highNum}`)}
             </Text>
             {activeBound === 'high' && <View style={styles.activeDot} />}
           </TouchableOpacity>
@@ -257,8 +264,9 @@ const styles = StyleSheet.create({
   },
   modeBtn: {
     minHeight: scale(36),
+    minWidth: scale(40),
     paddingVertical: scale(6),
-    paddingHorizontal: scale(4),
+    paddingHorizontal: scale(8),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
@@ -268,6 +276,7 @@ const styles = StyleSheet.create({
     fontSize: scale(11),
     letterSpacing: 1.1,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   modeBtnTextInactive: {
     fontWeight: '600',
@@ -301,6 +310,7 @@ const styles = StyleSheet.create({
     fontSize: scale(10),
     letterSpacing: 0.9,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   boundInactive: {
     fontWeight: '600',

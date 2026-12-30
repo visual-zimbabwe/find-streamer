@@ -15,6 +15,7 @@ import {
 } from '../lib/discoverRanges';
 import { RulerScrubber } from './RulerScrubber';
 import { GOLD_ACCENT } from '../theme/programme';
+import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
 
 const TOUCH_HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
@@ -43,7 +44,9 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
     if (!minSeasons && !maxSeasons) {
       setExplicitCustom(false);
     } else if (detectedMode === 'CUSTOM') {
-      setCustomSubMode(getSeasonsSubMode(minSeasons, maxSeasons));
+      setCustomSubMode((prev) =>
+        prev === 'BETWEEN' ? prev : getSeasonsSubMode(minSeasons, maxSeasons),
+      );
     }
   }, [minSeasons, maxSeasons, detectedMode]);
 
@@ -158,6 +161,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
               accessibilityState={{ selected }}
             >
               <Text
+                numberOfLines={1}
                 style={[
                   styles.modeBtnText,
                   typography?.labelSm,
@@ -166,7 +170,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
                     : [styles.modeBtnTextInactive, { color: onSurfaceVar }],
                 ]}
               >
-                {p.label}
+                {hugLabel(p.label)}
               </Text>
               {selected && <View style={styles.activeDot} />}
             </TouchableOpacity>
@@ -191,6 +195,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
                 accessibilityState={{ selected }}
               >
                 <Text
+                  numberOfLines={1}
                   style={[
                     styles.subModeText,
                     typography?.labelSm,
@@ -199,7 +204,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
                       : [styles.modeBtnTextInactive, { color: onSurfaceVar }],
                   ]}
                 >
-                  {sm.label}
+                  {hugLabel(sm.label)}
                 </Text>
                 {selected && <View style={styles.activeDot} />}
               </TouchableOpacity>
@@ -223,6 +228,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
             accessibilityLabel={`Set minimum seasons, currently ${lowNum}`}
           >
             <Text
+              numberOfLines={1}
               style={[
                 styles.boundLabel,
                 typography?.labelSm,
@@ -231,7 +237,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
                   : [styles.boundInactive, { color: onSurfaceVar }],
               ]}
             >
-              MIN {formatSeasonsCountLabel(lowNum) || `${lowNum} seasons`}
+              {hugLabel(`MIN ${formatSeasonsCountLabel(lowNum) || `${lowNum} seasons`}`)}
             </Text>
             {activeBound === 'low' && <View style={styles.activeDot} />}
           </TouchableOpacity>
@@ -250,6 +256,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
             accessibilityLabel={`Set maximum seasons, currently ${highNum}`}
           >
             <Text
+              numberOfLines={1}
               style={[
                 styles.boundLabel,
                 typography?.labelSm,
@@ -258,7 +265,7 @@ export const SeasonsFilterControl = memo(function SeasonsFilterControl({ minSeas
                   : [styles.boundInactive, { color: onSurfaceVar }],
               ]}
             >
-              MAX {formatSeasonsCountLabel(highNum) || `${highNum} seasons`}
+              {hugLabel(`MAX ${formatSeasonsCountLabel(highNum) || `${highNum} seasons`}`)}
             </Text>
             {activeBound === 'high' && <View style={styles.activeDot} />}
           </TouchableOpacity>
@@ -312,8 +319,9 @@ const styles = StyleSheet.create({
   },
   modeBtn: {
     minHeight: scale(36),
+    minWidth: scale(40),
     paddingVertical: scale(6),
-    paddingHorizontal: scale(4),
+    paddingHorizontal: scale(8),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
@@ -323,6 +331,7 @@ const styles = StyleSheet.create({
     fontSize: scale(11),
     letterSpacing: 1.1,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   modeBtnTextInactive: {
     fontWeight: '600',
@@ -347,8 +356,9 @@ const styles = StyleSheet.create({
   },
   subModeBtn: {
     minHeight: scale(36),
+    minWidth: scale(40),
     paddingVertical: scale(6),
-    paddingHorizontal: scale(4),
+    paddingHorizontal: scale(6),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
@@ -358,6 +368,7 @@ const styles = StyleSheet.create({
     fontSize: scale(10),
     letterSpacing: 0.95,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   subBoundRow: {
     flexDirection: 'row',
@@ -378,6 +389,7 @@ const styles = StyleSheet.create({
     fontSize: scale(10),
     letterSpacing: 0.9,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   boundInactive: {
     fontWeight: '600',

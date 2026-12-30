@@ -434,10 +434,14 @@ export async function fetchHomeTmdbRail(def) {
  * while excluding streaming-only originals (Netflix, Apple TV+, etc.), short windows,
  * and catalog re-releases.
  */
-export async function fetchHomeNowPlayingRail(limit = RAIL_LIMIT) {
-  return withSwrRailCache(`now-playing:${limit}`, async () => {
+export async function fetchHomeNowPlayingRail(limit = RAIL_LIMIT, region = NOW_PLAYING_REGION) {
+  const resolvedRegion =
+    typeof region === 'string' && region.trim()
+      ? region.trim().toUpperCase()
+      : NOW_PLAYING_REGION;
+  return withSwrRailCache(`now-playing:${resolvedRegion}:${limit}`, async () => {
     try {
-      const candidates = await fetchNowPlayingCandidates({ region: NOW_PLAYING_REGION });
+      const candidates = await fetchNowPlayingCandidates({ region: resolvedRegion });
       if (!candidates || candidates.length === 0) {
         return [];
       }
@@ -463,7 +467,7 @@ export async function fetchHomeNowPlayingRail(limit = RAIL_LIMIT) {
 
         const wikidataDetail = wikidataMap.get(String(candidate.tmdbId)) || {};
         const evalResult = evaluateTheatricalCandidate(candidate, tmdbDetail, wikidataDetail, {
-          region: NOW_PLAYING_REGION,
+          region: resolvedRegion,
         });
 
         if (evalResult.passed) {
@@ -488,7 +492,7 @@ export async function fetchHomeNowPlayingRail(limit = RAIL_LIMIT) {
       return selectNowPlaying(candidates, limit);
     } catch {
       // If pipeline encounters an unexpected error, fall back gracefully
-      const fallback = await fetchNowPlayingMovies({ region: NOW_PLAYING_REGION }).catch(() => []);
+      const fallback = await fetchNowPlayingMovies({ region: resolvedRegion }).catch(() => []);
       return selectNowPlaying(fallback, limit);
     }
   });
@@ -504,8 +508,12 @@ export async function fetchHomeCollectionRows() {
  * user just tapped past.
  *
  * @param {'trakt-trending' | 'now-playing'} railId
+ * @param {number} [limit]
+ * @param {{ region?: string | null }} [options]
  */
-export async function fetchSearchRailFull(railId, limit = RAIL_FULL_LIMIT) {
-  if (railId === 'now-playing') return fetchHomeNowPlayingRail(limit);
+export async function fetchSearchRailFull(railId, limit = RAIL_FULL_LIMIT, options = {}) {
+  if (railId === 'now-playing') {
+    return fetchHomeNowPlayingRail(limit, options?.region || NOW_PLAYING_REGION);
+  }
   return fetchHomeTraktTrendingRail(limit);
 }

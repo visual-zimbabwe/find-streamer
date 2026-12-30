@@ -69,6 +69,21 @@ function SearchMainScreen() {
   const showEmptyState = searchPhase === 'empty';
   const showErrorState = searchPhase === 'error';
   const focusSearchInput = useCallback(() => searchInputRef.current?.focus(), []);
+  const prevQueryRef = useRef(query);
+  const prevPhaseRef = useRef(searchPhase);
+
+  // Auto-scroll to top whenever the search query changes (or a search is
+  // submitted) so live Matches / empty states never render off-screen above
+  // the viewport when the user was scrolled down into the idle rails.
+  useEffect(() => {
+    const queryChanged = prevQueryRef.current !== query;
+    const phaseChanged = prevPhaseRef.current !== searchPhase;
+    prevQueryRef.current = query;
+    prevPhaseRef.current = searchPhase;
+    if (queryChanged || (phaseChanged && searchPhase !== 'idle')) {
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
+    }
+  }, [query, searchPhase]);
 
   // Re-pressing the Search tab while already on this screen is the "I came here
   // to type" gesture. Arriving from another tab deliberately does not focus:
@@ -181,8 +196,8 @@ function SearchMainScreen() {
         {showEmptyState && (
           <EmptyState
             variant="empty"
-            title="No matches found"
-            description={`We couldn't find anything for “${submittedQuery}”. Try a shorter title or edit your search.`}
+            title={`No results found for '${submittedQuery}'`}
+            description="Try checking the spelling, using a shorter title, or browsing Discover."
             primaryAction={{
               label: 'Edit Search',
               icon: 'create-outline',
@@ -258,7 +273,7 @@ function SearchRailListScreen({ route }) {
   const navigation = useNavigation();
   const { handleSelectMatch } = useSearch();
   const { watchlist, handleToggleWatchlist, savedWatchlistKeys } = useWatchlist();
-  const { railId, title } = route.params || {};
+  const { railId, title, region = null } = route.params || {};
 
   const onSelectItem = useCallback(
     (item) => handleSelectMatch(item, navigation),
@@ -282,6 +297,7 @@ function SearchRailListScreen({ route }) {
     <RailListScreen
       railId={railId}
       title={title}
+      region={region}
       eyebrow={eyebrow}
       watchlist={watchlist}
       onSelectItem={onSelectItem}

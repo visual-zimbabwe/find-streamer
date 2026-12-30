@@ -681,27 +681,36 @@ const Sheet = memo(function Sheet({
   }, [registerDismissHandler, sheet.id, dismissWithAnimation]);
 
   const gestureStartY = useRef(0);
+  const indexRef = useRef(index);
+  const getTargetYRef = useRef(getTargetY);
+  const dismissWithAnimationRef = useRef(dismissWithAnimation);
+  useEffect(() => {
+    indexRef.current = index;
+    getTargetYRef.current = getTargetY;
+    dismissWithAnimationRef.current = dismissWithAnimation;
+  }, [index, getTargetY, dismissWithAnimation]);
+
   const pan = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) =>
-        index === 0 &&
+        indexRef.current === 0 &&
         !isDismissing.current &&
         g.dy > 6 &&
         Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
       onPanResponderGrant: () => {
-        gestureStartY.current = getTargetY();
+        gestureStartY.current = getTargetYRef.current();
       },
       onPanResponderMove: (_, g) => {
-        if (index !== 0 || g.dy <= 0) return;
+        if (indexRef.current !== 0 || g.dy <= 0) return;
         translateY.setValue(gestureStartY.current + g.dy);
       },
       onPanResponderRelease: (_, g) => {
-        if (index !== 0) return;
+        if (indexRef.current !== 0) return;
         if (g.dy > 70 || g.vy > 0.8) {
-          dismissWithAnimation();
+          dismissWithAnimationRef.current();
         } else {
           Animated.timing(translateY, {
-            toValue: getTargetY(),
+            toValue: getTargetYRef.current(),
             duration: 220,
             easing: EASE_OUT,
             useNativeDriver: true,
@@ -853,7 +862,13 @@ const Sheet = memo(function Sheet({
           {
             paddingHorizontal: H_PAD,
             paddingBottom: isScrollable
-              ? animatedKeyboardInset
+              ? animatedKeyboardInset.interpolate({
+                  inputRange: [0, 1000],
+                  outputRange: [
+                    isKeyboardVisible ? scale(12) : effectiveBottomInset,
+                    1000 + scale(12),
+                  ],
+                })
               : animatedKeyboardInset.interpolate({
                   inputRange: [0, 1000],
                   outputRange: [
@@ -878,7 +893,7 @@ const Sheet = memo(function Sheet({
               {
                 paddingBottom: isKeyboardVisible
                   ? scale(20)
-                  : effectiveBottomInset + CONTENT_BOTTOM_GAP + scale(20),
+                  : CONTENT_BOTTOM_GAP + scale(16),
               },
             ]}
           >

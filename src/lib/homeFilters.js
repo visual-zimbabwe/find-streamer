@@ -401,6 +401,28 @@ export function matchesHomeGenreFilter(
 }
 
 /**
+ * Resolve an item's release year first (year / releaseDate / firstAirDate)
+ * before falling back to awardYear so Home Release Year filtering matches
+ * actual release years on Global Cinema/TV Honors rails.
+ */
+function resolveReleaseYearValue(item) {
+  if (!item || typeof item !== 'object') return 0;
+  if (typeof item.year === 'number' && Number.isFinite(item.year)) {
+    return item.year;
+  }
+  if (typeof item.year === 'string') {
+    const match = item.year.match(/\b(19\d\d|20\d\d)\b/);
+    if (match) return parseInt(match[1], 10);
+  }
+  const dateStr = item.releaseDate || item.firstAirDate;
+  if (typeof dateStr === 'string') {
+    const match = dateStr.match(/\b(19\d\d|20\d\d)\b/);
+    if (match) return parseInt(match[1], 10);
+  }
+  return resolveYearValue(item);
+}
+
+/**
  * Release year filter for both movies and TV shows. When inactive, matches
  * everything. When active, items without a valid year are excluded and items
  * must fall within [fromYear, toYear] (inclusive).
@@ -412,7 +434,7 @@ export function matchesHomeGenreFilter(
 export function matchesHomeYearFilter(item, fromYear = '', toYear = '') {
   if (!isYearFilterActive(fromYear, toYear)) return true;
   if (!item) return false;
-  const year = resolveYearValue(item);
+  const year = resolveReleaseYearValue(item);
   if (!Number.isFinite(year) || year <= 0) return false;
 
   const from = parseInt(fromYear, 10);

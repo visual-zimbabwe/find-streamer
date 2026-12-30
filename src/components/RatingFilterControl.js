@@ -87,10 +87,12 @@ export const RatingFilterControl = memo(function RatingFilterControl({ minRating
           onChange(curLow.toFixed(1), '10.0');
           setActiveBound('low');
           break;
-        case 'MAX':
-          onChange('0', curHigh.toFixed(1));
+        case 'MAX': {
+          const maxTarget = highNum < 10 ? highNum : 8.5;
+          onChange('0', maxTarget.toFixed(1));
           setActiveBound('high');
           break;
+        }
         case 'EXACT':
           onChange(curLow.toFixed(1), curLow.toFixed(1));
           break;

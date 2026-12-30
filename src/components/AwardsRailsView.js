@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { ContentRail } from './ContentRail';
@@ -26,6 +27,7 @@ import {
 } from '../lib/awardsCatalog';
 import { watchlistEntryKey } from '../lib/watchlistModel';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
+import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
 
 const CEREMONY_GROUPS = [
@@ -230,48 +232,58 @@ const AwardsHeader = React.memo(function AwardsHeader({
       />
 
       <View style={styles.filterRow}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.pillsScroll}
-        >
-          {CEREMONY_GROUPS.map((group) => {
-            const isSelected = activeGroup === group.id;
-            return (
-              <TouchableOpacity
-                key={group.id}
-                style={[
-                  styles.filterPill,
-                  {
-                    backgroundColor: isSelected ? GOLD_ACCENT + '24' : colors.surfaceContainerHigh,
-                    borderColor: isSelected ? GOLD_ACCENT : 'transparent',
-                    borderRadius: radii.full,
-                  },
-                ]}
-                onPress={() => {
-                  Haptics.selectionAsync();
-                  onSelectGroup(group.id);
-                }}
-                activeOpacity={0.78}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: isSelected }}
-              >
-                <Text
+        <View style={styles.pillsScrollWrap}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.pillsScroll}
+          >
+            {CEREMONY_GROUPS.map((group) => {
+              const isSelected = activeGroup === group.id;
+              return (
+                <TouchableOpacity
+                  key={group.id}
                   style={[
-                    styles.filterPillText,
+                    styles.filterPill,
                     {
-                      color: isSelected ? GOLD_ACCENT : colors.onSurfaceVariant,
-                      fontWeight: isSelected ? '800' : '600',
-                      ...typography.labelSm,
+                      backgroundColor: isSelected ? GOLD_ACCENT + '24' : colors.surfaceContainerHigh,
+                      borderColor: isSelected ? GOLD_ACCENT : 'transparent',
+                      borderRadius: radii.full,
                     },
                   ]}
+                  onPress={() => {
+                    Haptics.selectionAsync();
+                    onSelectGroup(group.id);
+                  }}
+                  activeOpacity={0.78}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: isSelected }}
                 >
-                  {group.label}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+                  <Text
+                    numberOfLines={1}
+                    style={[
+                      styles.filterPillText,
+                      {
+                        color: isSelected ? GOLD_ACCENT : colors.onSurfaceVariant,
+                        fontWeight: isSelected ? '800' : '600',
+                        ...typography.labelSm,
+                      },
+                    ]}
+                  >
+                    {hugLabel(group.label)}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+          <LinearGradient
+            colors={['transparent', colors.background]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.pillsRightFade}
+            pointerEvents="none"
+          />
+        </View>
 
         <TouchableOpacity
           style={[
@@ -383,7 +395,9 @@ const AwardRailRow = React.memo(function AwardRailRow({
     const subtitleParts = [cat.awardName];
     if (cat.country) subtitleParts.push(cat.country);
     if (cat.founded) subtitleParts.push(`Est. ${cat.founded}`);
-    subtitleParts.push(`${row.items.length} Laureates`);
+    subtitleParts.push(
+      `${row.items.length} ${row.items.length === 1 ? 'Laureate' : 'Laureates'}`,
+    );
     return subtitleParts.join(' · ');
   }, [cat.awardName, cat.country, cat.founded, row.items.length]);
 
@@ -619,7 +633,8 @@ export function AwardsRailsView({
                 { color: colors.onSurfaceVariant, ...typography.labelSm },
               ]}
             >
-              {c.awardName} · {c.country} ({c.winnersCount} films)
+              {c.awardName} · {c.country} ({c.winnersCount}{' '}
+              {c.winnersCount === 1 ? 'film' : 'films'})
             </Text>
           </View>
         </View>
@@ -783,17 +798,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: GRID_PAD,
     gap: 8,
   },
+  pillsScrollWrap: {
+    flex: 1,
+    position: 'relative',
+    minWidth: 0,
+  },
   pillsScroll: {
     gap: 8,
-    paddingRight: scale(8),
+    paddingRight: scale(24),
+  },
+  pillsRightFade: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    width: scale(20),
   },
   filterPill: {
     paddingHorizontal: scale(14),
     paddingVertical: scale(6),
     borderWidth: 1,
+    flexShrink: 0,
   },
   filterPillText: {
     fontSize: scale(12),
+    includeFontPadding: false,
   },
   fastIndexButton: {
     flexDirection: 'row',

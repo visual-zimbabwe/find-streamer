@@ -427,6 +427,60 @@ export function whereToWatchScopeItems(items, selectedCollectionIds = null) {
   return library.filter((item) => item.collectionIds?.some((id) => selected.has(id)));
 }
 
+/**
+ * Reorder a scope list so titles matching `priorityKeys` (e.g. visible Home
+ * rails and Watch Next items) are checked first, preserving relative order
+ * within both the prioritized prefix and the remaining tail.
+ *
+ * @param {WatchlistItem[]} items
+ * @param {Iterable<string> | null | undefined} [priorityKeys]
+ * @returns {WatchlistItem[]}
+ */
+export function prioritizeAvailabilityItems(items, priorityKeys = null) {
+  if (!Array.isArray(items) || items.length <= 1 || !priorityKeys) {
+    return Array.isArray(items) ? items : [];
+  }
+  const priorityOrder = new Map();
+  let idx = 0;
+  for (const key of priorityKeys) {
+    if (key && !priorityOrder.has(key)) {
+      priorityOrder.set(key, idx);
+      idx += 1;
+    }
+  }
+  if (priorityOrder.size === 0) return items;
+
+  const prioritized = [];
+  const rest = [];
+  for (const item of items) {
+    const key = watchlistEntryKey(item);
+    if (key && priorityOrder.has(key)) {
+      prioritized.push({ item, order: priorityOrder.get(key) });
+    } else {
+      rest.push(item);
+    }
+  }
+  if (prioritized.length === 0) return items;
+
+  prioritized.sort((a, b) => a.order - b.order);
+  return [...prioritized.map((entry) => entry.item), ...rest];
+}
+
+/**
+ * Format a live progress label for availability enrichment (e.g. "Checking 12/50…").
+ *
+ * @param {{ checked?: number, total?: number } | null | undefined} progress
+ * @param {string} [fallback]
+ * @returns {string}
+ */
+export function formatAvailabilityProgressLabel(progress, fallback = 'Checking availability…') {
+  const total = Number(progress?.total);
+  if (!Number.isFinite(total) || total <= 0) return fallback;
+  const rawChecked = Number(progress?.checked) || 0;
+  const checked = Math.min(Math.max(0, Math.floor(rawChecked)), Math.floor(total));
+  return `Checking ${checked}/${Math.floor(total)}…`;
+}
+
 // ─── Availability cache ──────────────────────────────────────────────────────
 
 /** @returns {{ entries: Object.<string, { t: number, services: ServiceCountryMap }> }} */

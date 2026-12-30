@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { TV_STATUS_PRESETS, getTvStatusMode } from '../lib/discoverRanges';
 import { GOLD_ACCENT } from '../theme/programme';
+import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
 
 const TOUCH_HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
@@ -37,6 +38,7 @@ export const TvStatusFilterControl = memo(function TvStatusFilterControl({ tvSta
               accessibilityState={{ selected }}
             >
               <Text
+                numberOfLines={1}
                 style={[
                   styles.modeBtnText,
                   typography?.labelSm,
@@ -45,7 +47,7 @@ export const TvStatusFilterControl = memo(function TvStatusFilterControl({ tvSta
                     : [styles.modeBtnTextInactive, { color: onSurfaceVar }],
                 ]}
               >
-                {p.label}
+                {hugLabel(p.label)}
               </Text>
               {selected && <View style={styles.activeDot} />}
             </TouchableOpacity>
@@ -70,8 +72,9 @@ const styles = StyleSheet.create({
   },
   modeBtn: {
     minHeight: scale(36),
+    minWidth: scale(40),
     paddingVertical: scale(6),
-    paddingHorizontal: scale(4),
+    paddingHorizontal: scale(8),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
@@ -81,6 +84,7 @@ const styles = StyleSheet.create({
     fontSize: scale(11),
     letterSpacing: 1.1,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   modeBtnTextInactive: {
     fontWeight: '600',

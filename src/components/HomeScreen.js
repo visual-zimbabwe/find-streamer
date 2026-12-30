@@ -38,6 +38,7 @@ import { ScrollToTopButton } from './ScrollToTopButton';
 import { useWhereToWatchFilter } from '../hooks/useWhereToWatchFilter';
 import {
   FALLBACK_WATCH_REGIONS,
+  formatAvailabilityProgressLabel,
   getActiveServiceKeys,
   getServiceLabel,
   isAllServicesSelected,
@@ -1028,17 +1029,44 @@ export const HomeScreen = memo(function HomeScreen({
     [whereScopeItems, mediaFilter],
   );
 
-  const { matches: whereMatches, checking: whereChecking, scopeCount } =
-    useWhereToWatchFilter({
-      items: whereScopeItems,
-      active: whereActive,
-      includeCountries,
-      excludeCountries,
-      includeServices,
-      excludeServices,
-      subscribedServices,
-      collectionIds: null,
-    });
+  // Prioritize visible top-of-Home rails (Watch Next, Maybe Later, then rest of
+  // watchlist) so availability matches appear on screen first during enrichment.
+  const priorityAvailabilityKeys = useMemo(() => {
+    const keys = [];
+    const seen = new Set();
+    const addKey = (item) => {
+      if (!item) return;
+      if (mediaFilter && item.mediaType !== mediaFilter) return;
+      const key = watchlistEntryKey(item);
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        keys.push(key);
+      }
+    };
+    const list = Array.isArray(watchlist) ? watchlist : [];
+    list.filter((it) => it?.category === 'watch_next').forEach(addKey);
+    list.filter((it) => it?.category === 'maybe_later').forEach(addKey);
+    list.forEach(addKey);
+    return keys;
+  }, [watchlist, mediaFilter]);
+
+  const {
+    matches: whereMatches,
+    checking: whereChecking,
+    progress: whereProgress,
+    scopeCount,
+  } = useWhereToWatchFilter({
+    items: whereScopeItems,
+    active: whereActive,
+    includeCountries,
+    excludeCountries,
+    includeServices,
+    excludeServices,
+    subscribedServices,
+    collectionIds: null,
+    priorityKeys: priorityAvailabilityKeys,
+    trackProgress: true,
+  });
 
   // Cache-first TV metadata (numberOfSeasons + seriesStatus) resolver for Home
   // TV filters — only activates when Seasons or Show Status is set.
@@ -2123,7 +2151,11 @@ export const HomeScreen = memo(function HomeScreen({
     excludeServices,
   ]);
 
-  const checkingLabel = whereChecking || tvMetaChecking ? 'Checking availability…' : null;
+  const checkingLabel = whereChecking
+    ? formatAvailabilityProgressLabel(whereProgress)
+    : tvMetaChecking
+      ? 'Checking availability…'
+      : null;
   const showActiveFilterStrip =
     (activeFilterCount > 0 && activeFilterPills.length > 0) || Boolean(checkingLabel);
   const filterContext = activeFilterPills.map((p) => p.label).filter(Boolean).join(' · ');
@@ -2138,7 +2170,6 @@ export const HomeScreen = memo(function HomeScreen({
     () => (
       <View
         style={styles.spotlightSection}
-        accessibilityRole="region"
         accessibilityLabel="Spotlight titles"
       >
         {showFeedSkeleton ? (

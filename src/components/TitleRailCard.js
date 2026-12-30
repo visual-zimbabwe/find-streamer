@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { MediaArtwork } from './MediaArtwork';
+import { tmdbImageAtSize } from '../lib/tmdbImages';
 import { scale } from '../utils/responsive';
 
 /**
@@ -47,7 +48,7 @@ export const TitleRailCard = memo(function TitleRailCard({ item, colors, typogra
     >
       <View style={[styles.poster, { borderRadius: radii.md }]}>
         <MediaArtwork
-          uri={item.posterUrl}
+          uri={tmdbImageAtSize(item.posterUrl, 'w342')}
           style={styles.posterImage}
           accessibilityLabel={`${item.title} poster`}
           title={item.title}

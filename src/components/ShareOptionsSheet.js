@@ -209,7 +209,9 @@ export function ShareOptionsSheetContent({ result, cardColors, onShare, onDraftC
     const byWidth = Math.min(availableWidth / spec.width, 1);
     const height = spec.height || measuredCardHeight;
     if (!height) return byWidth;
-    return Math.min(byWidth, previewAreaHeight / height);
+    // Leave a 12dp vertical safety buffer so Android subpixel scaling never clips
+    // the card's bottom footer ("Find where to stream" / "Scan").
+    return Math.min(byWidth, Math.max(0, previewAreaHeight - 12) / height);
   }, [windowWidth, spec, measuredCardHeight, previewAreaHeight]);
 
   const handleShare = useCallback(async () => {

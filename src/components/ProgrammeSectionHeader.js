@@ -171,6 +171,7 @@ export function ProgrammeSectionHeader({
           >
             {actionState.actionLabel ? (
               <Text
+                numberOfLines={1}
                 style={[
                   typography.labelSm,
                   styles.actionText,
@@ -296,6 +297,7 @@ export function ProgrammeEyebrowLabel({
           >
             {actionState.actionLabel ? (
               <Text
+                numberOfLines={1}
                 style={[
                   typography.labelSm,
                   styles.actionText,
@@ -420,6 +422,7 @@ const styles = StyleSheet.create({
     marginBottom: scale(10),
   },
   eyebrowLabel: {
+    flexShrink: 1,
     fontWeight: '800',
     letterSpacing: 1.4,
     marginBottom: 0,
@@ -436,15 +439,18 @@ const styles = StyleSheet.create({
   },
   actionButton: {
     flexDirection: 'row',
+    flexShrink: 0,
     alignItems: 'center',
     gap: 4,
     paddingVertical: 2,
     paddingHorizontal: 4,
   },
   actionText: {
+    flexShrink: 0,
     fontWeight: '900',
     letterSpacing: 1,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   actionIcon: {
     marginLeft: 2,

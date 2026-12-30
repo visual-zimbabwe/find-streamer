@@ -222,7 +222,6 @@ export const HomeFilterBar = memo(function HomeFilterBar({
           showsHorizontalScrollIndicator={false}
           style={styles.activeStrip}
           contentContainerStyle={styles.activeStripContent}
-          accessibilityRole="region"
           accessibilityLabel="Active home filters"
         >
           {checkingLabel ? (
@@ -422,6 +421,7 @@ const styles = StyleSheet.create({
   checkingPill: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 0,
     gap: 6,
     paddingHorizontal: scale(10),
     paddingVertical: scale(4),
@@ -436,5 +436,6 @@ const styles = StyleSheet.create({
   checkingPillText: {
     color: 'rgba(254, 251, 246, 0.85)',
     fontWeight: '600',
+    includeFontPadding: false,
   },
 });

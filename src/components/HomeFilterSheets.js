@@ -9,6 +9,7 @@
 import React, { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { GOLD_ACCENT } from '../theme/programme';
 import {
@@ -153,6 +154,7 @@ export function HomeFiltersHubSheet({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
 
   const isAll = !mediaFilter;
   const genreActive = includeGenreIds.length > 0 || excludeGenreIds.length > 0;
@@ -206,7 +208,7 @@ export function HomeFiltersHubSheet({
   );
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={[styles.sheetContent, { paddingBottom: Math.max(12, insets.bottom) }]}>
       <HubRow
         label="Genre"
         value={formatHomeGenreSummary(includeGenreIds, excludeGenreIds, genreLogic)}
@@ -406,6 +408,7 @@ function TriStateOptionList({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
   const [selection, setSelection] = useState(() => ({
     include: Array.isArray(initialInclude) ? [...initialInclude] : [],
     exclude: Array.isArray(initialExclude) ? [...initialExclude] : [],
@@ -544,7 +547,7 @@ function TriStateOptionList({
   );
 
   return (
-    <View style={styles.virtualSheetWrap}>
+    <View style={[styles.virtualSheetWrap, { paddingBottom: Math.max(8, insets.bottom) }]}>
       <TriStateLegend colors={colors} typography={typography} />
 
       {Boolean(searchPlaceholder) && options.length > 6 && (
@@ -842,6 +845,7 @@ export function HomeYearSheet({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
   const [fromYear, setFromYear] = useState(initialFromYear || '');
   const [toYear, setToYear] = useState(initialToYear || '');
 
@@ -852,7 +856,7 @@ export function HomeYearSheet({
   };
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={[styles.sheetContent, { paddingBottom: Math.max(12, insets.bottom) }]}>
       <YearFilterControl
         fromYear={fromYear}
         toYear={toYear}
@@ -894,6 +898,7 @@ export function HomeRatingSheet({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
   const [minRating, setMinRating] = useState(initialMinRating || '');
   const [maxRating, setMaxRating] = useState(initialMaxRating || '');
 
@@ -904,7 +909,7 @@ export function HomeRatingSheet({
   };
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={[styles.sheetContent, { paddingBottom: Math.max(12, insets.bottom) }]}>
       <RatingFilterControl
         minRating={minRating}
         maxRating={maxRating}
@@ -946,6 +951,7 @@ export function HomeRuntimeSheet({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
   const [minRuntime, setMinRuntime] = useState(initialMinRuntime || '');
   const [maxRuntime, setMaxRuntime] = useState(initialMaxRuntime || '');
 
@@ -956,7 +962,7 @@ export function HomeRuntimeSheet({
   };
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={[styles.sheetContent, { paddingBottom: Math.max(12, insets.bottom) }]}>
       <RuntimeFilterControl
         minRuntime={minRuntime}
         maxRuntime={maxRuntime}
@@ -998,6 +1004,7 @@ export function HomeSeasonsSheet({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
   const [minSeasons, setMinSeasons] = useState(initialMinSeasons || '');
   const [maxSeasons, setMaxSeasons] = useState(initialMaxSeasons || '');
 
@@ -1008,7 +1015,7 @@ export function HomeSeasonsSheet({
   };
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={[styles.sheetContent, { paddingBottom: Math.max(12, insets.bottom) }]}>
       <SeasonsFilterControl
         minSeasons={minSeasons}
         maxSeasons={maxSeasons}
@@ -1049,6 +1056,7 @@ export function HomeTvStatusSheet({
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const insets = useSafeAreaInsets();
   const [tvStatus, setTvStatus] = useState(initialTvStatus || '');
 
   const handleChange = (nextStatus) => {
@@ -1058,7 +1066,7 @@ export function HomeTvStatusSheet({
   };
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={[styles.sheetContent, { paddingBottom: Math.max(12, insets.bottom) }]}>
       <TvStatusFilterControl
         tvStatus={tvStatus}
         onChange={handleChange}

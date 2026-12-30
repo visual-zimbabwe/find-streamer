@@ -305,6 +305,7 @@ export function WhereToWatchSection({
                 accessibilityState={{ selected: !activeServiceFilter }}
               >
                 <Text
+                  numberOfLines={1}
                   style={[
                     styles.filterChipText,
                     {
@@ -348,6 +349,7 @@ export function WhereToWatchSection({
                       />
                     )}
                     <Text
+                      numberOfLines={1}
                       style={[
                         styles.filterChipText,
                         {
@@ -538,6 +540,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
     flexDirection: 'row',
+    flexShrink: 0,
     gap: 7,
     paddingHorizontal: 12,
     paddingVertical: 7,
@@ -552,7 +555,9 @@ const styles = StyleSheet.create({
     width: 18,
   },
   filterChipText: {
+    flexShrink: 0,
     fontWeight: '700',
+    includeFontPadding: false,
   },
   homeStatus: {
     alignItems: 'center',
