@@ -26,7 +26,13 @@ import {
   normalizeImportedWatchlistItems,
   parseWatchlistImportJson,
   stringifyWatchlistExport,
+  summarizeBackupImport,
 } from '../lib/watchlistBackup';
+import {
+  buildWatchlistItemFromCsvMatch,
+  parseMediaCsv,
+  pickBestTmdbMatch,
+} from '../lib/csvImport';
 import {
   formatQuotaLine,
   formatResetHint,
@@ -39,7 +45,7 @@ import {
   loadWhereToWatchPrefs,
   saveWhereToWatchPrefs,
 } from '../lib/whereToWatch';
-import { fetchWatchProviderRegions } from '../lib/tmdb';
+import { fetchWatchProviderRegions, searchLiveCandidates } from '../lib/tmdb';
 import {
   SHEET_GRADIENTS,
   SheetSearchInput,
@@ -442,6 +448,7 @@ export function SettingsView({
   const insets = useSafeAreaInsets();
   const bottomSheet = useBottomSheet();
   const [backupBusy, setBackupBusy] = useState(false);
+  const [csvProgress, setCsvProgress] = useState(null);
   const [diagnosticsExpanded, setDiagnosticsExpanded] = useState(false);
   const [wherePrefs, setWherePrefs] = useState({
     countryCode: DEFAULT_WHERE_TO_WATCH_COUNTRY.code,
@@ -532,8 +539,11 @@ export function SettingsView({
         encoding: FileSystem.EncodingType.UTF8,
       });
 
-      const canShare = await Sharing.isAvailableAsync();
-      if (!canShare) {
+      const canShare =
+        typeof Sharing?.isAvailableAsync === 'function'
+          ? await Sharing.isAvailableAsync()
+          : false;
+      if (!canShare || typeof Sharing?.shareAsync !== 'function') {
         trovaAlert('Sharing unavailable', 'This device cannot open the system share sheet.');
         return;
       }
@@ -572,14 +582,18 @@ export function SettingsView({
       return;
     }
 
+    const diff = summarizeBackupImport(watchlist, items);
     const merged = mergeWatchlistsNoDuplicates(watchlist, items);
     const mergedCollections = mergeCollectionsNoDuplicates(collections, importedCollections);
-    const normalizedCurrent = normalizeImportedWatchlistItems(watchlist);
-    const added = merged.length - normalizedCurrent.length;
-    const msg =
-      added === 0
-        ? 'Nothing new was added. Entries from this file were already on your watchlist.'
-        : `Added ${added} title${added === 1 ? '' : 's'} from the file. Your watchlist now has ${merged.length} entr${merged.length === 1 ? 'y' : 'ies'}.`;
+    let msg;
+    if (diff.addedCount === 0 && diff.updatedCount === 0) {
+      msg = 'Nothing new was added. Entries from this file were already up to date.';
+    } else {
+      const parts = [];
+      if (diff.addedCount > 0) parts.push(`+${diff.addedCount} new`);
+      if (diff.updatedCount > 0) parts.push(`${diff.updatedCount} updated`);
+      msg = `Merged backup (${parts.join(' · ')}). Your watchlist now has ${merged.length} entr${merged.length === 1 ? 'y' : 'ies'}.`;
+    }
     await persistWatchlistChange(merged, watchlist, msg, 'bookmark-outline');
     if (persistCollectionsChange) {
       await persistCollectionsChange(mergedCollections, collections);
@@ -588,10 +602,11 @@ export function SettingsView({
 
   const promptImportMode = (items, importedCollections = []) => {
     const n = items.length;
+    const diff = summarizeBackupImport(watchlist, items);
     const summary =
       n === 0
         ? 'This file contains no titles. You can still replace your watchlist to clear it.'
-        : `This backup contains ${n} title${n === 1 ? '' : 's'}.`;
+        : `This backup contains ${n} title${n === 1 ? '' : 's'} (+${diff.addedCount} new · ${diff.updatedCount} updated).`;
 
     trovaAlert('Import Watchlist', `${summary}\n\nChoose how you would like to apply this file to your library:`, [
       { text: 'Cancel', style: 'cancel' },
@@ -629,7 +644,7 @@ export function SettingsView({
     setBackupBusy(true);
     try {
       const result = await DocumentPicker.getDocumentAsync({
-        type: 'application/json',
+        type: ['application/json', 'text/plain', '*/*'],
         copyToCacheDirectory: true,
       });
 
@@ -650,6 +665,108 @@ export function SettingsView({
     } catch (err) {
       trovaAlert('Import failed', err?.message || 'Could not read the selected file.');
     } finally {
+      setBackupBusy(false);
+    }
+  };
+
+  const handleImportCsv = async () => {
+    setBackupBusy(true);
+    setCsvProgress(null);
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ['text/csv', 'text/comma-separated-values', 'text/plain', '*/*'],
+        copyToCacheDirectory: true,
+      });
+
+      if (result.canceled || !result.assets?.length) {
+        return;
+      }
+
+      const asset = result.assets[0];
+      const text = await FileSystem.readAsStringAsync(asset.uri);
+      const parsed = parseMediaCsv(text, { fileName: asset.name });
+
+      if (!parsed.items.length) {
+        trovaAlert(
+          'Nothing to import',
+          'No valid movie or TV rows were found in this CSV file.',
+        );
+        return;
+      }
+
+      const total = parsed.items.length;
+      const resolved = [];
+      let completed = 0;
+      const CONCURRENCY = 4;
+      let cursor = 0;
+
+      const worker = async () => {
+        while (cursor < total) {
+          const idx = cursor;
+          cursor += 1;
+          const csvItem = parsed.items[idx];
+          try {
+            const primaryQuery = csvItem.year
+              ? `${csvItem.title} ${csvItem.year}`
+              : csvItem.title;
+            let candidates = await searchLiveCandidates(primaryQuery);
+            let match = pickBestTmdbMatch(csvItem, candidates);
+            if (!match && csvItem.year) {
+              candidates = await searchLiveCandidates(csvItem.title);
+              match = pickBestTmdbMatch(csvItem, candidates);
+            }
+            if (match) {
+              const built = buildWatchlistItemFromCsvMatch(csvItem, match, parsed.format);
+              if (built) resolved.push(built);
+            }
+          } catch {
+            // Skip individual lookup failures so the rest of the CSV still imports.
+          } finally {
+            completed += 1;
+            setCsvProgress(`${completed}/${total}`);
+          }
+        }
+      };
+
+      const workers = Array.from({ length: Math.min(CONCURRENCY, total) }, () => worker());
+      await Promise.all(workers);
+
+      if (resolved.length === 0) {
+        trovaAlert(
+          'No matches found',
+          'Could not match any titles from this CSV file on TMDB.',
+        );
+        return;
+      }
+
+      const diff = summarizeBackupImport(watchlist, resolved);
+      const merged = mergeWatchlistsNoDuplicates(watchlist, resolved);
+      const formatLabel =
+        parsed.format === 'imdb'
+          ? 'IMDb'
+          : parsed.format === 'letterboxd'
+            ? 'Letterboxd'
+            : 'CSV';
+      const unmatched = total - resolved.length;
+      const parts = [];
+      if (diff.addedCount > 0) parts.push(`+${diff.addedCount} new`);
+      if (diff.updatedCount > 0) parts.push(`${diff.updatedCount} updated`);
+      if (unmatched > 0) parts.push(`${unmatched} unmatched`);
+
+      const summaryMsg =
+        diff.addedCount === 0 && diff.updatedCount === 0
+          ? `${formatLabel} CSV: all ${resolved.length} matched title${resolved.length === 1 ? '' : 's'} already up to date${unmatched > 0 ? ` (${unmatched} unmatched)` : ''}.`
+          : `${formatLabel} CSV imported (${parts.join(' · ')}).`;
+
+      if (persistWatchlistChange) {
+        await persistWatchlistChange(merged, watchlist, summaryMsg, 'document-text-outline');
+      } else {
+        trovaToast.success(summaryMsg);
+      }
+    } catch (err) {
+      trovaAlert('CSV import failed', err?.message || 'Could not import the selected CSV file.');
+    } finally {
+      setCsvProgress(null);
       setBackupBusy(false);
     }
   };
@@ -720,7 +837,18 @@ export function SettingsView({
             label="Import watchlist"
             onPress={handleImportWatchlist}
             disabled={backupBusy}
-            busy={backupBusy}
+            busy={backupBusy && !csvProgress}
+            colors={colors}
+            typography={typography}
+          />
+          <PanelDivider />
+          <ActionRow
+            icon="document-text-outline"
+            label="Import IMDb / Letterboxd CSV"
+            value={csvProgress}
+            onPress={handleImportCsv}
+            disabled={backupBusy}
+            busy={backupBusy && Boolean(csvProgress)}
             colors={colors}
             typography={typography}
           />

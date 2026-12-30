@@ -8,6 +8,7 @@ const {
   normalizeImportedWatchlistItems,
   parseWatchlistImportJson,
   stringifyWatchlistExport,
+  summarizeBackupImport,
   watchlistEntryKey,
 } = require(path.join(__dirname, '..', 'src', 'lib', 'watchlistBackup.js'));
 
@@ -79,4 +80,184 @@ test('mergeCollectionsNoDuplicates preserves local collections first', () => {
   assert.equal(merged.length, 2);
   assert.equal(merged[0].name, 'Local');
   assert.equal(merged[1].id, 'custom_b');
+});
+
+test('mergeWatchlistsNoDuplicates unions collectionIds across devices', () => {
+  const existing = [
+    {
+      tmdbId: 10,
+      title: 'Dune',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next', 'custom_scifi'],
+    },
+  ];
+  const incoming = [
+    {
+      tmdbId: 10,
+      title: 'Dune',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next', 'custom_imax'],
+    },
+  ];
+
+  const merged = mergeWatchlistsNoDuplicates(existing, incoming);
+  assert.equal(merged.length, 1);
+  assert.deepEqual(merged[0].collectionIds, ['watch_next', 'custom_scifi', 'custom_imax']);
+  assert.equal(merged[0].status, 'saved');
+});
+
+test('mergeWatchlistsNoDuplicates upgrades status from watch_next to watched', () => {
+  const existing = [
+    {
+      tmdbId: 20,
+      title: 'Arrival',
+      mediaType: 'movie',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next', 'custom_favorites'],
+    },
+  ];
+  const incoming = [
+    {
+      tmdbId: 20,
+      title: 'Arrival',
+      mediaType: 'movie',
+      status: 'watched',
+      watchlistCategoryId: 'watched',
+      collectionIds: ['watched'],
+    },
+  ];
+
+  const merged = mergeWatchlistsNoDuplicates(existing, incoming);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].status, 'watched');
+  assert.equal(merged[0].watchlistCategoryId, 'watched');
+  assert.ok(merged[0].collectionIds.includes('custom_favorites'));
+  assert.ok(merged[0].collectionIds.includes('watched'));
+});
+
+test('mergeWatchlistsNoDuplicates lets newer updatedAt win status reconciliation', () => {
+  const existing = [
+    {
+      tmdbId: 30,
+      title: 'Severance',
+      mediaType: 'tv',
+      status: 'watched',
+      watchlistCategoryId: 'watched',
+      collectionIds: ['watched', 'custom_tv'],
+      updatedAt: '2026-01-10T10:00:00.000Z',
+    },
+    {
+      tmdbId: 31,
+      title: 'Andor',
+      mediaType: 'tv',
+      status: 'watching',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next'],
+      updatedAt: '2026-03-15T10:00:00.000Z',
+    },
+  ];
+  const incoming = [
+    {
+      tmdbId: 30,
+      title: 'Severance',
+      mediaType: 'tv',
+      status: 'watching',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next'],
+      updatedAt: '2026-02-20T10:00:00.000Z',
+    },
+    {
+      tmdbId: 31,
+      title: 'Andor',
+      mediaType: 'tv',
+      status: 'watched',
+      watchlistCategoryId: 'watched',
+      collectionIds: ['watched'],
+      updatedAt: '2026-02-01T10:00:00.000Z',
+    },
+  ];
+
+  const merged = mergeWatchlistsNoDuplicates(existing, incoming);
+  assert.equal(merged[0].status, 'watching');
+  assert.equal(merged[0].updatedAt, '2026-02-20T10:00:00.000Z');
+  assert.ok(!merged[0].collectionIds.includes('watched'));
+  assert.ok(merged[0].collectionIds.includes('custom_tv'));
+
+  // Older incoming updatedAt does not override newer existing status
+  assert.equal(merged[1].status, 'watching');
+  assert.equal(merged[1].updatedAt, '2026-03-15T10:00:00.000Z');
+});
+
+test('summarizeBackupImport reports added, updated, and unchanged counts accurately', () => {
+  const existing = [
+    {
+      tmdbId: 1,
+      title: 'Unchanged Film',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next'],
+    },
+    {
+      tmdbId: 2,
+      title: 'Status Upgraded Film',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next'],
+    },
+    {
+      tmdbId: 3,
+      title: 'Collection Union Film',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next', 'custom_a'],
+    },
+  ];
+  const incoming = [
+    {
+      tmdbId: 1,
+      title: 'Unchanged Film',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next'],
+    },
+    {
+      tmdbId: 2,
+      title: 'Status Upgraded Film',
+      mediaType: 'movie',
+      status: 'watched',
+      watchlistCategoryId: 'watched',
+      collectionIds: ['watched'],
+    },
+    {
+      tmdbId: 3,
+      title: 'Collection Union Film',
+      mediaType: 'movie',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next', 'custom_b'],
+    },
+    {
+      tmdbId: 4,
+      title: 'Brand New Show',
+      mediaType: 'tv',
+      status: 'saved',
+      watchlistCategoryId: 'watch_next',
+      collectionIds: ['watch_next'],
+    },
+  ];
+
+  const diff = summarizeBackupImport(existing, incoming);
+  assert.deepEqual(diff, {
+    addedCount: 1,
+    updatedCount: 2,
+    unchangedCount: 1,
+  });
 });
