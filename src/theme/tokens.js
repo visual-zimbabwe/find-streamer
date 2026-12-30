@@ -75,6 +75,12 @@ export const typography = {
     fontWeight: '700',
     fontFamily: fonts.heading,
   },
+  titleMedium: {
+    fontSize: scaleFont(18),
+    lineHeight: scaleFont(24),
+    fontWeight: '700',
+    fontFamily: fonts.heading,
+  },
   bodyLg: {
     fontSize: scaleFont(18),
     lineHeight: scaleFont(28),
@@ -86,6 +92,13 @@ export const typography = {
     lineHeight: scaleFont(20),
     fontWeight: '400',
     fontFamily: fonts.body,
+  },
+  labelMd: {
+    fontSize: scaleFont(14),
+    lineHeight: scaleFont(20),
+    fontWeight: '600',
+    letterSpacing: 0.25,
+    fontFamily: fonts.label,
   },
   labelSm: {
     fontSize: scaleFont(11),

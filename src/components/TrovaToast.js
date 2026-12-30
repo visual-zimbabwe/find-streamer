@@ -71,20 +71,22 @@ export function TrovaToastPortal() {
   const scaleAnim = useSharedValue(0.92);
 
   useEffect(() => {
-    if (toastVisible && activeToast?.haptic !== false && activeToast?.haptic !== 'none') {
-      try {
-        const type = activeToast?.type;
-        if (type === 'success') {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        } else if (type === 'error') {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
-        } else if (type === 'warning') {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
-        } else {
-          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    if (toastVisible) {
+      if (activeToast?.haptic !== false && activeToast?.haptic !== 'none') {
+        try {
+          const type = activeToast?.type;
+          if (type === 'success') {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+          } else if (type === 'error') {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+          } else if (type === 'warning') {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+          } else {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+          }
+        } catch {
+          // graceful ignore
         }
-      } catch {
-        // graceful ignore
       }
 
       translateY.value = withSpring(0, {
