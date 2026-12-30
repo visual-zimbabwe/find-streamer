@@ -209,7 +209,7 @@ export function RailListScreen({
         ListEmptyComponent={listEmpty}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: insets.top + scale(8), paddingBottom: insets.bottom + SCROLL_BOTTOM_PAD },
+          { paddingBottom: insets.bottom + SCROLL_BOTTOM_PAD },
         ]}
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     top: 0,
   },
   scrollContent: {
-    paddingTop: scale(4),
+    paddingTop: scale(8),
   },
   gridColumnWrapper: {
     gap: GRID_GAP,

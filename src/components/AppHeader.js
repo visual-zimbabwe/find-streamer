@@ -6,19 +6,26 @@ import { fonts } from '../theme/tokens';
 
 const TAGLINE = 'What are you watching tonight?';
 
-export function AppHeader({ onBack, showBack, transparent, centeredTitleOnly }) {
+export function AppHeader({ onBack, showBack, transparent, centeredTitleOnly, title }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const showCenteredWordmark = Boolean(centeredTitleOnly && !showBack);
 
   return (
     <View
       style={[
         styles.header,
-        centeredTitleOnly && styles.headerCentered,
+        showCenteredWordmark && styles.headerCentered,
         { backgroundColor: transparent ? 'transparent' : colors.background },
       ]}
     >
-      <View style={[styles.brand, centeredTitleOnly && styles.brandCentered]}>
+      <View
+        style={[
+          styles.brand,
+          showBack && styles.brandWithBack,
+          showCenteredWordmark && styles.brandCentered,
+        ]}
+      >
         {showBack && (
           <TouchableOpacity
             onPress={onBack}
@@ -29,7 +36,16 @@ export function AppHeader({ onBack, showBack, transparent, centeredTitleOnly }) 
             <Ionicons name="arrow-back" size={24} color={colors.onSurface} />
           </TouchableOpacity>
         )}
-        {!showBack && centeredTitleOnly && (
+        {showBack && title ? (
+          <Text
+            style={[styles.screenTitle, { color: colors.onSurface, ...typography.titleMd }]}
+            numberOfLines={1}
+            accessibilityRole="header"
+          >
+            {title}
+          </Text>
+        ) : null}
+        {showCenteredWordmark && (
           <Text
             style={[styles.centeredWordmark, { color: colors.onSurface }]}
             accessibilityRole="header"
@@ -67,6 +83,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  brandWithBack: {
+    flex: 1,
+  },
   brandCentered: {
     flex: 1,
     justifyContent: 'center',
@@ -77,6 +96,9 @@ const styles = StyleSheet.create({
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  screenTitle: {
+    flexShrink: 1,
   },
 
   titleContainer: {
