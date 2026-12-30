@@ -21,6 +21,12 @@ import {
 } from '../lib/torrentSearchEngine';
 import { launchStream } from '../lib/streamLauncher';
 import { useDownloads } from '../lib/downloadManager';
+import {
+  isEpisodeWatched,
+  loadShowEpisodeProgress,
+  saveShowEpisodeProgress,
+  toggleEpisodeWatched,
+} from '../lib/episodeProgress';
 
 function pluralize(count, singular, plural = `${singular}s`) {
   return `${count || 0} ${(count || 0) === 1 ? singular : plural}`;
@@ -55,9 +61,12 @@ export function SeasonDetailSheetContent({
   seriesPosterUrl,
   colors,
   typography,
+  onProgressChange,
 }) {
   const [episodes, setEpisodes] = useState([]);
   const [episodesLoading, setEpisodesLoading] = useState(true);
+  const [episodeProgress, setEpisodeProgress] = useState({ watched: [], lastWatched: null });
+  const [launchingStreamKey, setLaunchingStreamKey] = useState(null);
 
   // Season Pack state
   const [seasonPacks, setSeasonPacks] = useState([]);
@@ -107,6 +116,37 @@ export function SeasonDetailSheetContent({
     };
   }, [seriesTmdbId, season?.seasonNumber]);
 
+  // Load persisted watched progress for this show
+  useEffect(() => {
+    let cancelled = false;
+    if (seriesTmdbId != null) {
+      loadShowEpisodeProgress(seriesTmdbId).then((progress) => {
+        if (!cancelled) {
+          setEpisodeProgress(progress);
+        }
+      });
+    } else {
+      setEpisodeProgress({ watched: [], lastWatched: null });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [seriesTmdbId]);
+
+  const handleToggleWatched = useCallback(
+    async (episodeNum) => {
+      if (season?.seasonNumber == null) return;
+      Haptics.selectionAsync();
+      const updated = toggleEpisodeWatched(episodeProgress, season.seasonNumber, episodeNum);
+      setEpisodeProgress(updated);
+      if (seriesTmdbId != null) {
+        await saveShowEpisodeProgress(seriesTmdbId, updated);
+        onProgressChange?.(updated);
+      }
+    },
+    [episodeProgress, season?.seasonNumber, seriesTmdbId, onProgressChange],
+  );
+
   // Pre-fetch top season pack in the background
   useEffect(() => {
     let cancelled = false;
@@ -146,22 +186,37 @@ export function SeasonDetailSheetContent({
 
   // Stream launch helper (auto opens mpv.android with auto-play in landscape)
   const handleLaunchStream = useCallback(
-    async (magnetUrl, releaseName, fileIdx, episodeNum) => {
+    async (magnetUrl, releaseName, fileIdx, episodeNum, streamKey) => {
+      if (launchingStreamKey) return;
+      const key = streamKey || `${episodeNum ?? 'season'}:${magnetUrl}`;
       Haptics.selectionAsync();
-      await launchStream({
-        magnetUrl,
-        title: releaseName,
-        mediaTitle: seriesTitle,
-        originalTitle,
-        year: seriesYear,
-        tmdbId: seriesTmdbId,
-        fileIdx,
-        imdbId,
-        season: season?.seasonNumber,
-        episode: episodeNum,
-      });
+      setLaunchingStreamKey(key);
+      try {
+        await launchStream({
+          magnetUrl,
+          title: releaseName,
+          mediaTitle: seriesTitle,
+          originalTitle,
+          year: seriesYear,
+          tmdbId: seriesTmdbId,
+          fileIdx,
+          imdbId,
+          season: season?.seasonNumber,
+          episode: episodeNum,
+        });
+      } finally {
+        setLaunchingStreamKey(null);
+      }
     },
-    [imdbId, season?.seasonNumber, seriesTitle, originalTitle, seriesYear, seriesTmdbId],
+    [
+      launchingStreamKey,
+      imdbId,
+      season?.seasonNumber,
+      seriesTitle,
+      originalTitle,
+      seriesYear,
+      seriesTmdbId,
+    ],
   );
 
   const handleStartEpisodeDownload = useCallback(
@@ -232,8 +287,62 @@ export function SeasonDetailSheetContent({
     }
   }, [seasonPacks.length, seasonPackLoading, seriesTitle, originalTitle, season?.seasonNumber, imdbId]);
 
-  // Fetch and expand sources for an episode
-  const handleStreamEpisode = useCallback(
+  const fetchSourcesForEpisode = useCallback(
+    async (epNum) => {
+      if (episodeSources[epNum]) return episodeSources[epNum];
+      setLoadingEpisodes((prev) => ({ ...prev, [epNum]: true }));
+      try {
+        const sources = await searchEpisodeTorrents({
+          seriesTitle,
+          originalTitle,
+          seasonNumber: season.seasonNumber,
+          episodeNumber: epNum,
+          imdbId,
+        });
+        setEpisodeSources((prev) => ({ ...prev, [epNum]: sources }));
+        return sources;
+      } finally {
+        setLoadingEpisodes((prev) => ({ ...prev, [epNum]: false }));
+      }
+    },
+    [episodeSources, seriesTitle, originalTitle, season?.seasonNumber, imdbId],
+  );
+
+  // 1-tap smart launch: auto-picks & launches the best healthy stream for an episode
+  const handleQuickPlayEpisode = useCallback(
+    async (ep) => {
+      const epNum = ep.episodeNumber;
+      if (launchingStreamKey || loadingEpisodes[epNum]) return;
+      Haptics.selectionAsync();
+      try {
+        const sources = await fetchSourcesForEpisode(epNum);
+        const healthy = sources.filter((s) => !isDeadOrArchiveStream(s));
+        const best = healthy[0] || sources[0] || null;
+
+        if (!best) {
+          toastiva.info(`No sources found for Episode ${epNum}`);
+          return;
+        }
+        if (best.seeders === 0) {
+          toastiva.info('Warning: Swarm has 0 seeders. Buffering may fail.');
+        }
+
+        await handleLaunchStream(
+          best.magnetUrl,
+          best.name,
+          best.fileIdx,
+          epNum,
+          `ep-quick-${epNum}`,
+        );
+      } catch {
+        toastiva.info(`Unable to query sources for Episode ${epNum}`);
+      }
+    },
+    [launchingStreamKey, loadingEpisodes, fetchSourcesForEpisode, handleLaunchStream],
+  );
+
+  // Fetch and expand sources drawer for manual release selection
+  const handleToggleEpisodeSources = useCallback(
     async (ep) => {
       Haptics.selectionAsync();
       const epNum = ep.episodeNumber;
@@ -250,17 +359,8 @@ export function SeasonDetailSheetContent({
         return;
       }
 
-      setLoadingEpisodes((prev) => ({ ...prev, [epNum]: true }));
       try {
-        const sources = await searchEpisodeTorrents({
-          seriesTitle,
-          originalTitle,
-          seasonNumber: season.seasonNumber,
-          episodeNumber: epNum,
-          imdbId,
-        });
-
-        setEpisodeSources((prev) => ({ ...prev, [epNum]: sources }));
+        const sources = await fetchSourcesForEpisode(epNum);
         setExpandedEpisodeSources((prev) => ({ ...prev, [epNum]: true }));
 
         if (!sources.length) {
@@ -268,11 +368,9 @@ export function SeasonDetailSheetContent({
         }
       } catch {
         toastiva.info(`Unable to query sources for Episode ${epNum}`);
-      } finally {
-        setLoadingEpisodes((prev) => ({ ...prev, [epNum]: false }));
       }
     },
-    [expandedEpisodeSources, episodeSources, seriesTitle, originalTitle, season?.seasonNumber, imdbId],
+    [expandedEpisodeSources, episodeSources, fetchSourcesForEpisode],
   );
 
   if (!season) return null;
@@ -522,18 +620,30 @@ export function SeasonDetailSheetContent({
                     <View style={styles.sourceActionsRow}>
                       <TouchableOpacity
                         style={styles.streamPrimaryBtn}
+                        disabled={Boolean(launchingStreamKey)}
                         onPress={() => {
                           if (completedPackEps.length > 0) {
                             Haptics.selectionAsync();
                             playDownloaded(completedPackEps[0]);
                           } else {
-                            handleLaunchStream(pack.magnetUrl, pack.name, pack.fileIdx);
+                            handleLaunchStream(
+                              pack.magnetUrl,
+                              pack.name,
+                              pack.fileIdx,
+                              undefined,
+                              `pack-${pack.infoHash}`,
+                            );
                           }
                         }}
                         activeOpacity={0.7}
                       >
+                        {launchingStreamKey === `pack-${pack.infoHash}` ? (
+                          <ActivityIndicator size="small" color={GOLD_ACCENT} style={styles.inlineSpinner} />
+                        ) : null}
                         <Text style={[styles.streamPrimaryText, { color: GOLD_ACCENT, ...typography.labelSm }]}>
-                          {completedPackEps.length > 0
+                          {launchingStreamKey === `pack-${pack.infoHash}`
+                            ? 'Launching...'
+                            : completedPackEps.length > 0
                             ? `Play Episode ${completedPackEps[0].episode || 1}`
                             : 'Play Season'}
                         </Text>
@@ -747,6 +857,8 @@ export function SeasonDetailSheetContent({
             const isEpActive =
               epDownload?.state === 'downloading' || epDownload?.state === 'resolving';
             const isEpPaused = epDownload?.state === 'paused' || epDownload?.state === 'error';
+            const isWatched = isEpisodeWatched(episodeProgress, season.seasonNumber, epNum);
+            const isLaunchingQuick = launchingStreamKey === `ep-quick-${epNum}`;
 
             return (
               <View key={ep.id || epNum} style={styles.episodeCard}>
@@ -771,9 +883,36 @@ export function SeasonDetailSheetContent({
                   )}
 
                   <View style={styles.episodeBody}>
-                    <Text style={[styles.episodeNumTag, { color: GOLD_ACCENT }]}>
-                      EPISODE {String(epNum).padStart(2, '0')}
-                    </Text>
+                    <View style={styles.episodeHeaderRow}>
+                      <Text style={[styles.episodeNumTag, { color: GOLD_ACCENT }]}>
+                        EPISODE {String(epNum).padStart(2, '0')}
+                      </Text>
+                      <TouchableOpacity
+                        style={styles.watchedToggleBtn}
+                        onPress={() => handleToggleWatched(epNum)}
+                        activeOpacity={0.7}
+                        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          isWatched
+                            ? `Mark Episode ${epNum} unwatched`
+                            : `Mark Episode ${epNum} watched`
+                        }
+                        accessibilityState={{ checked: isWatched }}
+                      >
+                        <Text
+                          style={[
+                            styles.watchedToggleText,
+                            {
+                              color: isWatched ? GOLD_ACCENT : colors.onSurfaceVariant,
+                              ...typography.labelSm,
+                            },
+                          ]}
+                        >
+                          {isWatched ? '✓ Watched' : 'Mark Watched'}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
                     <Text
                       style={[
                         styles.episodeTitle,
@@ -935,30 +1074,62 @@ export function SeasonDetailSheetContent({
                     </TouchableOpacity>
                   )}
 
+                  {!isEpCompleted && (
+                    <TouchableOpacity
+                      style={styles.streamEpisodeButton}
+                      disabled={Boolean(launchingStreamKey) || isLoadingStream}
+                      onPress={() => handleQuickPlayEpisode(ep)}
+                      activeOpacity={0.7}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Play Episode ${epNum}`}
+                    >
+                      {isLoadingStream || isLaunchingQuick ? (
+                        <ActivityIndicator size="small" color={GOLD_ACCENT} />
+                      ) : null}
+                      <Text
+                        style={[
+                          styles.streamEpisodeButtonText,
+                          {
+                            color: GOLD_ACCENT,
+                            ...typography.labelMd,
+                          },
+                        ]}
+                      >
+                        {isLaunchingQuick
+                          ? 'Launching...'
+                          : isLoadingStream
+                          ? 'Searching Swarms...'
+                          : 'Play Episode'}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+
                   <TouchableOpacity
                     style={styles.streamEpisodeButton}
-                    onPress={() => handleStreamEpisode(ep)}
+                    disabled={isLoadingStream}
+                    onPress={() => handleToggleEpisodeSources(ep)}
                     activeOpacity={0.7}
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      isExpanded
+                        ? `Hide sources for Episode ${epNum}`
+                        : `Show sources for Episode ${epNum}`
+                    }
                   >
-                    {isLoadingStream ? (
-                      <ActivityIndicator size="small" color={GOLD_ACCENT} />
-                    ) : null}
                     <Text
                       style={[
                         styles.streamEpisodeButtonText,
                         {
-                          color: isEpCompleted ? colors.onSurface : GOLD_ACCENT,
+                          color: colors.onSurfaceVariant,
                           ...typography.labelMd,
                         },
                       ]}
                     >
-                      {isLoadingStream
-                        ? 'Searching Swarms...'
-                        : isExpanded
+                      {isExpanded
                         ? 'Hide Sources'
                         : isEpCompleted
                         ? 'Other Sources'
-                        : 'Play Episode'}
+                        : 'Sources'}
                     </Text>
                     {sources.length > 0 && !isExpanded && (
                       <Text
@@ -967,7 +1138,7 @@ export function SeasonDetailSheetContent({
                           { color: colors.onSurfaceVariant, ...typography.labelSm },
                         ]}
                       >
-                        {sources.length} sources
+                        {sources.length}
                       </Text>
                     )}
                   </TouchableOpacity>
@@ -1117,6 +1288,7 @@ export function SeasonDetailSheetContent({
                             <View style={styles.sourceActionsRow}>
                               <TouchableOpacity
                                 style={styles.streamPrimaryBtn}
+                                disabled={Boolean(launchingStreamKey)}
                                 onPress={() => {
                                   if (isSrcCompleted) {
                                     Haptics.selectionAsync();
@@ -1127,18 +1299,30 @@ export function SeasonDetailSheetContent({
                                       source.name,
                                       source.fileIdx,
                                       epNum,
+                                      `ep-${epNum}-${source.infoHash}`,
                                     );
                                   }
                                 }}
                                 activeOpacity={0.7}
                               >
+                                {launchingStreamKey === `ep-${epNum}-${source.infoHash}` ? (
+                                  <ActivityIndicator
+                                    size="small"
+                                    color={GOLD_ACCENT}
+                                    style={styles.inlineSpinner}
+                                  />
+                                ) : null}
                                 <Text
                                   style={[
                                     styles.streamPrimaryText,
                                     { color: GOLD_ACCENT, ...typography.labelSm },
                                   ]}
                                 >
-                                  {isSrcCompleted ? 'Play Downloaded' : 'Play'}
+                                  {launchingStreamKey === `ep-${epNum}-${source.infoHash}`
+                                    ? 'Launching...'
+                                    : isSrcCompleted
+                                    ? 'Play Downloaded'
+                                    : 'Play'}
                                 </Text>
                               </TouchableOpacity>
 
@@ -1425,6 +1609,23 @@ const styles = StyleSheet.create({
   episodeBody: {
     flex: 1,
     gap: 3,
+  },
+  episodeHeaderRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  watchedToggleBtn: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 2,
+  },
+  watchedToggleText: {
+    fontWeight: '700',
+  },
+  inlineSpinner: {
+    marginRight: 6,
   },
   episodeNumTag: {
     fontSize: 11,

@@ -39,6 +39,7 @@ import { WhereToWatchSection } from './WhereToWatchSection';
 import { SeasonDetailSheetContent } from './SeasonDetailSheet';
 import { MovieStreamSheetContent } from './MovieStreamSheet';
 import { useDownloads } from '../lib/downloadManager';
+import { getNextEpisodeToWatch, loadShowEpisodeProgress } from '../lib/episodeProgress';
 import { PersonRail } from './PersonRail';
 import { GlassIconButton } from './GlassIconButton';
 import { ContentRail } from './ContentRail';
@@ -614,6 +615,24 @@ export const ResultView = React.memo(function ResultView({
   const [railsRetryToken, setRailsRetryToken] = useState(0);
   const [activeTab, setActiveTab] = useState('watch');
   const [homeCountry, setHomeCountry] = useState(null);
+  const [tvProgress, setTvProgress] = useState(null);
+
+  useEffect(() => {
+    if (result?.mediaType !== 'tv' || !result?.tmdbId) {
+      setTvProgress(null);
+      return undefined;
+    }
+    if (!isFocused) return undefined;
+    let cancelled = false;
+    loadShowEpisodeProgress(result.tmdbId).then((progress) => {
+      if (!cancelled) {
+        setTvProgress(progress);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [result?.mediaType, result?.tmdbId, isFocused]);
 
   useEffect(() => {
     if (!isFocused) return undefined;
@@ -1181,6 +1200,7 @@ export const ResultView = React.memo(function ResultView({
           seriesPosterUrl={result?.posterUrl}
           colors={colors}
           typography={typography}
+          onProgressChange={setTvProgress}
         />,
         {
           title: season.name,
@@ -1194,6 +1214,7 @@ export const ResultView = React.memo(function ResultView({
     },
     [
       result?.title,
+      result?.originalTitle,
       result?.tmdbId,
       result?.imdbId,
       result?.year,
@@ -1203,6 +1224,33 @@ export const ResultView = React.memo(function ResultView({
       showSheet,
     ],
   );
+
+  const nextTvEpisode = useMemo(() => {
+    if (result?.mediaType !== 'tv') return null;
+    return getNextEpisodeToWatch(tvProgress, result?.seasons);
+  }, [result?.mediaType, tvProgress, result?.seasons]);
+
+  const handleTvHeroPlayPress = useCallback(() => {
+    Haptics.selectionAsync();
+    const seasons = Array.isArray(result?.seasons) ? result.seasons : [];
+    if (seasons.length > 0) {
+      setActiveTab('seasons');
+      const targetSeasonNumber = nextTvEpisode?.seasonNumber || 1;
+      const targetSeason =
+        seasons.find((s) => s.seasonNumber === targetSeasonNumber) ||
+        seasons.find((s) => (s.seasonNumber || 0) > 0) ||
+        seasons[0];
+      if (targetSeason) {
+        handleSeasonPress(targetSeason);
+        return;
+      }
+    }
+    setActiveTab('seasons');
+    scrollViewRef.current?.scrollTo?.({
+      y: Math.max(0, watchSectionYRef.current - 84),
+      animated: true,
+    });
+  }, [result?.seasons, nextTvEpisode?.seasonNumber, handleSeasonPress]);
 
   /** Tap Stream Movie for a film → open movie stream sheet with peer swarms */
   const handleMovieStreamPress = useCallback(() => {
@@ -1886,65 +1934,90 @@ export const ResultView = React.memo(function ResultView({
               ) : null}
             </View>
 
-            {/* Hero Actions: Play Now (primary gold CTA) and Watch Trailer (secondary) */}
-            {(!isTv || (result.trailer && result.trailer !== 'N/A')) && (
-              <View
-                style={[
-                  styles.heroActionRow,
-                  soundtrackRows.length > 0 && { marginBottom: 10 },
-                ]}
-              >
-                {!isTv && (
-                  <TouchableOpacity
-                    style={styles.heroPrimaryBtn}
-                    onPress={handleMovieStreamPress}
-                    activeOpacity={0.85}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Play ${result.title}`}
+            {/* Hero Actions: Play Now / Continue (primary gold CTA) and Watch Trailer (secondary) */}
+            <View
+              style={[
+                styles.heroActionRow,
+                soundtrackRows.length > 0 && { marginBottom: 10 },
+              ]}
+            >
+              {isTv ? (
+                <TouchableOpacity
+                  style={styles.heroPrimaryBtn}
+                  onPress={handleTvHeroPlayPress}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    tvProgress?.watched?.length && nextTvEpisode
+                      ? `Continue ${result.title} Season ${nextTvEpisode.seasonNumber} Episode ${nextTvEpisode.episodeNumber}`
+                      : `Play ${result.title} Season ${nextTvEpisode?.seasonNumber || 1} Episode ${nextTvEpisode?.episodeNumber || 1}`
+                  }
+                >
+                  <Ionicons
+                    name="play"
+                    size={16}
+                    color="#141414"
+                    importantForAccessibility="no"
+                  />
+                  <Text
+                    style={[styles.heroPrimaryBtnText, typography.labelLg]}
+                    numberOfLines={1}
                   >
-                    <Ionicons
-                      name="play"
-                      size={16}
-                      color="#141414"
-                      importantForAccessibility="no"
-                    />
-                    <Text
-                      style={[styles.heroPrimaryBtnText, typography.labelLg]}
-                      numberOfLines={1}
-                    >
-                      {movieDownload?.state === 'completed'
-                        ? 'Play Downloaded'
-                        : movieDownload?.state === 'downloading' ||
-                          movieDownload?.state === 'resolving'
-                        ? `Downloading ${Math.round((movieDownload.progress || 0) * 100)}%`
-                        : 'Play Now'}
-                    </Text>
-                  </TouchableOpacity>
-                )}
+                    {tvProgress?.watched?.length && nextTvEpisode
+                      ? `Continue S${nextTvEpisode.seasonNumber}E${nextTvEpisode.episodeNumber}`
+                      : `Play S${nextTvEpisode?.seasonNumber || 1}E${nextTvEpisode?.episodeNumber || 1}`}
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  style={styles.heroPrimaryBtn}
+                  onPress={handleMovieStreamPress}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Play ${result.title}`}
+                >
+                  <Ionicons
+                    name="play"
+                    size={16}
+                    color="#141414"
+                    importantForAccessibility="no"
+                  />
+                  <Text
+                    style={[styles.heroPrimaryBtnText, typography.labelLg]}
+                    numberOfLines={1}
+                  >
+                    {movieDownload?.state === 'completed'
+                      ? 'Play Downloaded'
+                      : movieDownload?.state === 'downloading' ||
+                        movieDownload?.state === 'resolving'
+                      ? `Downloading ${Math.round((movieDownload.progress || 0) * 100)}%`
+                      : 'Play Now'}
+                  </Text>
+                </TouchableOpacity>
+              )}
 
-                {result.trailer && result.trailer !== 'N/A' && (
-                  <TouchableOpacity
-                    style={styles.heroSecondaryBtn}
-                    onPress={() => {
-                      Haptics.selectionAsync();
-                      setTrailerVisible(true);
-                    }}
-                    activeOpacity={0.78}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Watch ${
-                      result.trailerType === 'Teaser' ? 'teaser' : 'trailer'
-                    } for ${result.title}`}
+              {result.trailer && result.trailer !== 'N/A' && (
+                <TouchableOpacity
+                  style={styles.heroSecondaryBtn}
+                  onPress={() => {
+                    Haptics.selectionAsync();
+                    setTrailerVisible(true);
+                  }}
+                  activeOpacity={0.78}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Watch ${
+                    result.trailerType === 'Teaser' ? 'teaser' : 'trailer'
+                  } for ${result.title}`}
+                >
+                  <Text
+                    style={[styles.heroActionBtnText, { color: '#ffffff', ...typography.labelLg }]}
+                    numberOfLines={1}
                   >
-                    <Text
-                      style={[styles.heroActionBtnText, { color: '#ffffff', ...typography.labelLg }]}
-                      numberOfLines={1}
-                    >
-                      {result.trailerType === 'Teaser' ? 'Watch Teaser' : 'Watch Trailer'}
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            )}
+                    {result.trailerType === 'Teaser' ? 'Watch Teaser' : 'Watch Trailer'}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
 
             {/*
               No loading skeleton: only a sliver of the catalogue has a
