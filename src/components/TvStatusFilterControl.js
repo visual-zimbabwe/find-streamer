@@ -5,6 +5,8 @@ import { TV_STATUS_PRESETS, getTvStatusMode } from '../lib/discoverRanges';
 import { GOLD_ACCENT } from '../theme/programme';
 import { scale } from '../utils/responsive';
 
+const TOUCH_HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
+
 /**
  * TV Show Status filter control.
  *
@@ -29,6 +31,7 @@ export const TvStatusFilterControl = memo(function TvStatusFilterControl({ tvSta
               }}
               activeOpacity={0.7}
               style={styles.modeBtn}
+              hitSlop={TOUCH_HIT_SLOP}
               accessibilityRole="button"
               accessibilityLabel={`${p.label} TV status preset`}
               accessibilityState={{ selected }}
@@ -66,8 +69,9 @@ const styles = StyleSheet.create({
     paddingVertical: scale(4),
   },
   modeBtn: {
-    paddingVertical: scale(4),
-    paddingHorizontal: scale(2),
+    minHeight: scale(36),
+    paddingVertical: scale(6),
+    paddingHorizontal: scale(4),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',

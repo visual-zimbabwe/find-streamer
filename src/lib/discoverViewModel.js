@@ -901,11 +901,15 @@ export function useDiscoverViewModel() {
 
   // ── Search (Page 1) ────────────────────────────────────────────────────────
 
-  const search = useCallback(async () => {
+  const search = useCallback(async (options) => {
     const err = validate(filters);
     if (err) {
       setValidationError(err);
-      return;
+      return false;
+    }
+
+    if (typeof options?.onStart === 'function') {
+      options.onStart();
     }
 
     const token = ++searchTokenRef.current;

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   SERVICE_LABELS,
   SERVICE_DEFAULT_REGION,
@@ -126,4 +127,40 @@ test('smartFilters: buildDiscoverQueryParams handles Kanopy multi-region query',
   assert.equal(queryKanopy.params.watch_region, 'CA');
   assert.equal(queryKanopy.params.with_watch_providers, '191');
   assert.equal(queryKanopy.params.with_watch_monetization_types, 'flatrate|free|ads');
+});
+
+test('DiscoverStreamingSheet supports 1-tap selection with saved defaultCountry and header country chip', () => {
+  const sheetSrc = fs.readFileSync(
+    new URL('../src/components/DiscoverStreamingSheet.js', import.meta.url),
+    'utf8',
+  );
+  assert.match(sheetSrc, /export function countryCodeToFlag\(/);
+  assert.match(sheetSrc, /export function resolveStreamingServiceTap\(/);
+  assert.match(sheetSrc, /defaultCountry\s*=\s*null/);
+  assert.match(sheetSrc, /countryChip/);
+  assert.match(sheetSrc, /handleOpenCountryPicker/);
+});
+
+test('DiscoverScreen implements auto-scroll, active filter pills, bordered Streaming row, no picker autoFocus, and TV-only Airing this week', () => {
+  const screenSrc = fs.readFileSync(
+    new URL('../src/components/DiscoverScreen.js', import.meta.url),
+    'utf8',
+  );
+  // Auto-scroll to results on Search
+  assert.match(screenSrc, /scrollToResults/);
+  assert.match(screenSrc, /handleResultsAnchorLayout/);
+  assert.match(screenSrc, /onSearch=\{handleSearch\}/);
+  // Active filter pill strip with Edit Filters
+  assert.match(screenSrc, /ActiveFilterPillStrip/);
+  assert.match(screenSrc, /Edit Filters/);
+  // Bordered InlinePickerButton for Streaming
+  assert.match(screenSrc, /icon="play-circle-outline"/);
+  assert.match(screenSrc, /onOpen=\{openStreamingSheet\}/);
+  // No autoFocus in SearchablePickerModal
+  assert.doesNotMatch(screenSrc, /\bautoFocus\b/);
+  // Airing this week gated on TV mediaType
+  assert.match(
+    screenSrc,
+    /filters\.mediaType === 'tv' && \(\s*<TriStateQuickPickChip[\s\S]*?label="Airing this week"/,
+  );
 });

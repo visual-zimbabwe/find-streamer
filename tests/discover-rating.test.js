@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   sanitizeRatingInput,
   normalizeAppliedRating,
@@ -34,4 +35,20 @@ test('validateRatingRange accepts partial and full ranges', () => {
   assert.equal(validateRatingRange('', '7.0'), null);
   assert.equal(validateRatingRange('', ''), null);
   assert.ok(validateRatingRange('8', '7'));
+});
+
+test('discover filter controls provide comfortable mobile touch targets (minHeight >= 36 + hitSlop)', () => {
+  const controlFiles = [
+    '../src/components/YearFilterControl.js',
+    '../src/components/RuntimeFilterControl.js',
+    '../src/components/RatingFilterControl.js',
+    '../src/components/SeasonsFilterControl.js',
+    '../src/components/TvStatusFilterControl.js',
+  ];
+
+  for (const relPath of controlFiles) {
+    const src = fs.readFileSync(new URL(relPath, import.meta.url), 'utf8');
+    assert.match(src, /minHeight:\s*scale\(36\)/, `${relPath} should set minHeight: scale(36)`);
+    assert.match(src, /hitSlop=\{TOUCH_HIT_SLOP\}/, `${relPath} should set hitSlop on buttons`);
+  }
 });
