@@ -58,6 +58,11 @@ import {
   rottenTomatoesUrl,
   metacriticUrl,
 } from '../lib/ratingBadges';
+import {
+  flagForCountryCode,
+  serviceLabelsForRow,
+} from '../lib/providerAvailability';
+import { loadWhereToWatchPrefs } from '../lib/whereToWatch';
 import { openSpotifyAlbum } from '../lib/spotify';
 import {
   buildSoundtrackRows,
@@ -452,6 +457,8 @@ export const ResultView = React.memo(function ResultView({
   const insets = useSafeAreaInsets();
   const { show: showSheet, dismiss: dismissSheet, updateOptions: updateSheetOptions } = useBottomSheet();
   const shareCardRef = useRef(null);
+  const scrollViewRef = useRef(null);
+  const watchSectionYRef = useRef(HERO_HEIGHT);
   const scrollY = useRef(new Animated.Value(0)).current;
 
   const { setVisible: setBottomNavVisible } = useBottomNavVisibility();
@@ -606,6 +613,29 @@ export const ResultView = React.memo(function ResultView({
   const [railsError, setRailsError] = useState(false);
   const [railsRetryToken, setRailsRetryToken] = useState(0);
   const [activeTab, setActiveTab] = useState('watch');
+  const [homeCountry, setHomeCountry] = useState(null);
+
+  useEffect(() => {
+    if (!isFocused) return undefined;
+    let cancelled = false;
+    loadWhereToWatchPrefs().then((prefs) => {
+      if (!cancelled && prefs?.countryCode) {
+        setHomeCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isFocused]);
+
+  const handleWatchVerdictPress = useCallback(() => {
+    Haptics.selectionAsync();
+    setActiveTab('watch');
+    scrollViewRef.current?.scrollTo?.({
+      y: Math.max(0, watchSectionYRef.current - 84),
+      animated: true,
+    });
+  }, []);
 
   // ── Franchise collection ─────────────────────────────────────────────────
   // Same treatment as the rails: `/collection/{id}` used to be a serial await
@@ -1550,12 +1580,25 @@ export const ResultView = React.memo(function ResultView({
     colors.background,
   ];
   // Prefer the curated textless still (pickHeroBackdrop), then TMDb's default
-  // backdrop, then the poster. `usingPoster` = no backdrop of any kind, so the
-  // poster (which always carries the title) is the hero — in which case we suppress
-  // our own title overlay below to avoid double-titling.
+  // backdrop, then the poster. Even on the poster fallback we keep the title
+  // overlay visible so the hero never loses its headline or hierarchy.
   const heroBackdrop = result.heroBackdropUrl || result.backdropUrl;
   const heroArtUri = heroBackdrop || tmdbPosterUrl(result.posterUrl, 'hero');
-  const usingPoster = !heroBackdrop && !!result.posterUrl;
+  const homeWatchRow =
+    hasAvailabilityData && homeCountry
+      ? result.rows.find((row) => row.code === homeCountry.code) || null
+      : null;
+  const homeWatchServices = serviceLabelsForRow(homeWatchRow);
+  const homeWatchFlag = homeCountry ? flagForCountryCode(homeCountry.code) : '';
+  const homeWatchVerdictLabel = homeCountry
+    ? homeWatchServices.length > 0
+      ? `Streaming in ${homeCountry.label} · ${
+          homeWatchServices.length <= 2
+            ? homeWatchServices.join(', ')
+            : `${homeWatchServices.slice(0, 2).join(', ')} +${homeWatchServices.length - 2}`
+        }`
+      : `Not streaming in ${homeCountry.label}`
+    : null;
   const meshA = {
     backgroundColor: meshColors[0],
     transform: [
@@ -1684,6 +1727,7 @@ export const ResultView = React.memo(function ResultView({
       </Animated.View>
 
       <Animated.ScrollView
+        ref={scrollViewRef}
         style={[styles.container, { backgroundColor: colors.background }]}
         onScroll={scrollHandler}
         onScrollBeginDrag={handleNavScrollAnchor}
@@ -1751,55 +1795,50 @@ export const ResultView = React.memo(function ResultView({
               </ScrollView>
             </View>
 
-            {/* Title stays white — it always sits on top of the backdrop image.
+            {/* Title stays white — it always sits on top of the hero artwork.
                 Logo-first (title-treatment art), falling back to typeset text that
                 caps at 3 lines and auto-shrinks so long titles never blow out the
-                hero or push the ratings strip into the floating buttons.
-                Suppressed entirely on the poster fallback: a poster already carries
-                the title, so overlaying ours would double it (the poster's own title
-                remains the visible one; MediaArtwork's a11y label still names it). */}
-            {usingPoster ? null : (
-              <>
-                {/* The logo takes the layout slot only once it has painted;
-                    until then it loads out of flow behind the text title, so
-                    the title is readable from the first frame and the swap is
-                    text → logo art rather than text → nothing → logo art. */}
-                {heroLogo && !logoFailed ? (
-                  <ExpoImage
-                    source={heroLogo.url}
-                    style={[
-                      styles.titleLogo,
-                      { width: heroLogo.width, height: heroLogo.height },
-                      logoReady ? null : styles.titleLogoLoading,
-                    ]}
-                    contentFit="contain"
-                    contentPosition="left"
-                    transition={180}
-                    cachePolicy="memory-disk"
-                    allowDownscaling
-                    priority="high"
-                    recyclingKey={heroLogo.url}
-                    onLoad={() => setLogoReady(true)}
-                    onError={() => setLogoFailed(true)}
-                    accessible={logoReady}
-                    accessibilityRole="image"
-                    accessibilityLabel={result.title}
-                  />
-                ) : null}
-                {heroLogo && !logoFailed && logoReady ? null : (
-                  <Text
-                    style={[
-                      styles.title,
-                      { color: '#ffffff', ...typography.displayLg, ...titleFont },
-                    ]}
-                    numberOfLines={3}
-                    accessibilityRole="header"
-                  >
-                    {result.title}
-                  </Text>
-                )}
-              </>
-            )}
+                hero or push the ratings strip into the floating buttons. */}
+            <>
+              {/* The logo takes the layout slot only once it has painted;
+                  until then it loads out of flow behind the text title, so
+                  the title is readable from the first frame and the swap is
+                  text → logo art rather than text → nothing → logo art. */}
+              {heroLogo && !logoFailed ? (
+                <ExpoImage
+                  source={heroLogo.url}
+                  style={[
+                    styles.titleLogo,
+                    { width: heroLogo.width, height: heroLogo.height },
+                    logoReady ? null : styles.titleLogoLoading,
+                  ]}
+                  contentFit="contain"
+                  contentPosition="left"
+                  transition={180}
+                  cachePolicy="memory-disk"
+                  allowDownscaling
+                  priority="high"
+                  recyclingKey={heroLogo.url}
+                  onLoad={() => setLogoReady(true)}
+                  onError={() => setLogoFailed(true)}
+                  accessible={logoReady}
+                  accessibilityRole="image"
+                  accessibilityLabel={result.title}
+                />
+              ) : null}
+              {heroLogo && !logoFailed && logoReady ? null : (
+                <Text
+                  style={[
+                    styles.title,
+                    { color: '#ffffff', ...typography.displayLg, ...titleFont },
+                  ]}
+                  numberOfLines={3}
+                  accessibilityRole="header"
+                >
+                  {result.title}
+                </Text>
+              )}
+            </>
 
             {/* Consolidated studio-grade metadata strip */}
             <View
@@ -1847,7 +1886,7 @@ export const ResultView = React.memo(function ResultView({
               ) : null}
             </View>
 
-            {/* Hero Actions: Play Now and Watch Trailer */}
+            {/* Hero Actions: Play Now (primary gold CTA) and Watch Trailer (secondary) */}
             {(!isTv || (result.trailer && result.trailer !== 'N/A')) && (
               <View
                 style={[
@@ -1857,13 +1896,21 @@ export const ResultView = React.memo(function ResultView({
               >
                 {!isTv && (
                   <TouchableOpacity
-                    style={styles.heroActionBtn}
+                    style={styles.heroPrimaryBtn}
                     onPress={handleMovieStreamPress}
+                    activeOpacity={0.85}
                     accessibilityRole="button"
                     accessibilityLabel={`Play ${result.title}`}
                   >
+                    <Ionicons
+                      name="play"
+                      size={16}
+                      color="#141414"
+                      importantForAccessibility="no"
+                    />
                     <Text
-                      style={[styles.heroActionBtnText, { color: GOLD_ACCENT, ...typography.labelLg }]}
+                      style={[styles.heroPrimaryBtnText, typography.labelLg]}
+                      numberOfLines={1}
                     >
                       {movieDownload?.state === 'completed'
                         ? 'Play Downloaded'
@@ -1877,18 +1924,20 @@ export const ResultView = React.memo(function ResultView({
 
                 {result.trailer && result.trailer !== 'N/A' && (
                   <TouchableOpacity
-                    style={styles.heroActionBtn}
+                    style={styles.heroSecondaryBtn}
                     onPress={() => {
                       Haptics.selectionAsync();
                       setTrailerVisible(true);
                     }}
+                    activeOpacity={0.78}
                     accessibilityRole="button"
                     accessibilityLabel={`Watch ${
                       result.trailerType === 'Teaser' ? 'teaser' : 'trailer'
                     } for ${result.title}`}
                   >
                     <Text
-                      style={[styles.heroActionBtnText, { color: GOLD_ACCENT, ...typography.labelLg }]}
+                      style={[styles.heroActionBtnText, { color: '#ffffff', ...typography.labelLg }]}
+                      numberOfLines={1}
                     >
                       {result.trailerType === 'Teaser' ? 'Watch Teaser' : 'Watch Trailer'}
                     </Text>
@@ -1960,6 +2009,58 @@ export const ResultView = React.memo(function ResultView({
             <Animated.View style={[styles.meshOrb, styles.meshOrbC, meshC]} />
             <View style={[styles.meshVeil, { backgroundColor: colors.background + 'D9' }]} />
           </Animated.View>
+
+          {hasAvailabilityData && homeWatchVerdictLabel ? (
+            <TouchableOpacity
+              onPress={handleWatchVerdictPress}
+              activeOpacity={0.78}
+              style={[
+                styles.watchVerdictPill,
+                {
+                  backgroundColor:
+                    homeWatchServices.length > 0
+                      ? 'rgba(212, 168, 83, 0.12)'
+                      : colors.surfaceContainer,
+                  borderColor:
+                    homeWatchServices.length > 0 ? GOLD_DIM : colors.outlineVariant,
+                },
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={`${homeWatchVerdictLabel}. Jump to Where to Watch.`}
+            >
+              {homeWatchFlag ? (
+                <Text style={styles.watchVerdictFlag} importantForAccessibility="no">
+                  {homeWatchFlag}
+                </Text>
+              ) : (
+                <Ionicons
+                  name="tv-outline"
+                  size={15}
+                  color={homeWatchServices.length > 0 ? GOLD_ACCENT : colors.onSurfaceVariant}
+                  importantForAccessibility="no"
+                />
+              )}
+              <Text
+                style={[
+                  styles.watchVerdictText,
+                  {
+                    color:
+                      homeWatchServices.length > 0 ? GOLD_ACCENT : colors.onSurfaceVariant,
+                    ...typography.labelSm,
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {homeWatchVerdictLabel}
+              </Text>
+              <Ionicons
+                name="chevron-down"
+                size={14}
+                color={homeWatchServices.length > 0 ? GOLD_ACCENT : colors.onSurfaceVariant}
+                importantForAccessibility="no"
+              />
+            </TouchableOpacity>
+          ) : null}
 
           <View style={styles.section}>
             <ProgrammeEyebrowLabel eyebrow="Synopsis" />
@@ -2042,7 +2143,12 @@ export const ResultView = React.memo(function ResultView({
           </View>
 
           {/* ─── Detail Tabs (Netflix-grade content segmentation) ─── */}
-          <View style={styles.tabBarContainer}>
+          <View
+            style={styles.tabBarContainer}
+            onLayout={(event) => {
+              watchSectionYRef.current = HERO_HEIGHT + event.nativeEvent.layout.y;
+            }}
+          >
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -2101,10 +2207,14 @@ export const ResultView = React.memo(function ResultView({
                   providerSummary={result.providerSummary}
                   confidence={result.providerAvailabilityConfidence}
                   isTv={isTv}
+                  tmdbId={result.tmdbId}
+                  mediaType={result.mediaType}
                   colors={colors}
                   typography={typography}
                   showHeader={false}
                   onPlayNow={!isTv ? handleMovieStreamPress : undefined}
+                  homeCountry={homeCountry}
+                  onHomeCountryChange={setHomeCountry}
                 />
               ) : loading ? (
                 <View style={styles.section}>
@@ -3541,10 +3651,40 @@ const styles = StyleSheet.create({
   heroActionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 10,
     width: '100%',
     minHeight: verticalScale(44),
     marginBottom: 0,
+  },
+  heroPrimaryBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    backgroundColor: GOLD_ACCENT,
+    borderRadius: 12,
+    minHeight: verticalScale(44),
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  heroPrimaryBtnText: {
+    color: '#141414',
+    fontWeight: '800',
+    letterSpacing: 0.4,
+  },
+  heroSecondaryBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.10)',
+    borderColor: 'rgba(255, 255, 255, 0.28)',
+    borderWidth: 1,
+    borderRadius: 12,
+    minHeight: verticalScale(44),
+    paddingHorizontal: 14,
+    paddingVertical: 10,
   },
   heroActionBtn: {
     flexDirection: 'row',
@@ -3556,6 +3696,23 @@ const styles = StyleSheet.create({
   heroActionBtnText: {
     fontWeight: '800',
     letterSpacing: 0.5,
+  },
+  watchVerdictPill: {
+    alignItems: 'center',
+    borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 20,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  watchVerdictFlag: {
+    fontSize: 15,
+  },
+  watchVerdictText: {
+    flex: 1,
+    fontWeight: '700',
   },
   streamMovieButton: {
     flexDirection: 'row',

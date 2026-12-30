@@ -47,6 +47,61 @@ export function getServiceLabel(serviceKey) {
   return serviceKey ? SERVICE_LABELS[serviceKey] || serviceKey : 'Any Service';
 }
 
+export const SERVICE_WATCH_URLS = {
+  netflix: 'https://www.netflix.com/',
+  amazon_prime_video: 'https://www.primevideo.com/',
+  disney_plus: 'https://www.disneyplus.com/',
+  apple_tv_plus: 'https://tv.apple.com/',
+  max: 'https://www.max.com/',
+  hulu: 'https://www.hulu.com/',
+  paramount_plus: 'https://www.paramountplus.com/',
+  peacock: 'https://www.peacocktv.com/',
+  crunchyroll: 'https://www.crunchyroll.com/',
+  mubi: 'https://mubi.com/',
+  cbc_gem: 'https://gem.cbc.ca/',
+  bbc_iplayer: 'https://www.bbc.co.uk/iplayer',
+  channel_4: 'https://www.channel4.com/',
+  itvx: 'https://www.itv.com/',
+  sbs_on_demand: 'https://www.sbs.com.au/ondemand/',
+  abc_iview: 'https://iview.abc.net.au/',
+  kanopy: 'https://www.kanopy.com/',
+};
+
+/**
+ * Build a safe destination URL for a streaming provider badge or country row.
+ * Prefers TMDB's localized `/watch` hub when `tmdbId` is available so the user
+ * lands directly on the title's watch links for that country, falling back to
+ * the provider's homepage when `tmdbId` is absent.
+ *
+ * @param {{
+ *   tmdbId?: number | string | null,
+ *   mediaType?: string | null,
+ *   countryCode?: string | null,
+ *   serviceKey?: string | null,
+ * }} [options]
+ * @returns {string | null}
+ */
+export function buildWatchProviderUrl({
+  tmdbId = null,
+  mediaType = 'movie',
+  countryCode = null,
+  serviceKey = null,
+} = {}) {
+  const id = tmdbId != null && String(tmdbId).trim() ? String(tmdbId).trim() : null;
+  if (id) {
+    const kind = mediaType === 'tv' ? 'tv' : 'movie';
+    const locale =
+      typeof countryCode === 'string' && /^[A-Za-z]{2}$/.test(countryCode.trim())
+        ? `?locale=${countryCode.trim().toUpperCase()}`
+        : '';
+    return `https://www.themoviedb.org/${kind}/${encodeURIComponent(id)}/watch${locale}`;
+  }
+  if (serviceKey && SERVICE_WATCH_URLS[serviceKey]) {
+    return SERVICE_WATCH_URLS[serviceKey];
+  }
+  return null;
+}
+
 // Used when TMDB's `/watch/providers/regions` endpoint is unreachable. Covers
 // the markets of the ten tracked services plus the major streaming markets.
 export const FALLBACK_WATCH_REGIONS = [

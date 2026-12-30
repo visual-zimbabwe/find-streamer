@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AVAILABILITY_TTL_MS,
+  buildWatchProviderUrl,
   compactAvailabilityServices,
   createEmptyAvailabilityCache,
   ensureAvailabilityForItems,
@@ -248,4 +249,34 @@ test('prefs with an unknown service key fall back to any service', async () => {
   ]);
   const prefs = await loadWhereToWatchPrefs(storage);
   assert.deepEqual(prefs, { countryCode: 'US', countryLabel: 'United States', serviceKey: null });
+});
+
+// ─── Watch provider deep links ───────────────────────────────────────────────
+
+test('buildWatchProviderUrl builds localized TMDB watch page URLs when tmdbId is present', () => {
+  assert.equal(
+    buildWatchProviderUrl({ tmdbId: 155, mediaType: 'movie', countryCode: 'ca' }),
+    'https://www.themoviedb.org/movie/155/watch?locale=CA',
+  );
+  assert.equal(
+    buildWatchProviderUrl({ tmdbId: 1396, mediaType: 'tv', countryCode: 'US' }),
+    'https://www.themoviedb.org/tv/1396/watch?locale=US',
+  );
+  assert.equal(
+    buildWatchProviderUrl({ tmdbId: 155, mediaType: 'movie' }),
+    'https://www.themoviedb.org/movie/155/watch',
+  );
+});
+
+test('buildWatchProviderUrl falls back to provider homepage when tmdbId is missing', () => {
+  assert.equal(
+    buildWatchProviderUrl({ serviceKey: 'disney_plus' }),
+    'https://www.disneyplus.com/',
+  );
+  assert.equal(
+    buildWatchProviderUrl({ serviceKey: 'mubi' }),
+    'https://mubi.com/',
+  );
+  assert.equal(buildWatchProviderUrl({ serviceKey: 'unknown_service' }), null);
+  assert.equal(buildWatchProviderUrl(), null);
 });
