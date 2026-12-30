@@ -1,5 +1,5 @@
-import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { PanResponder, StyleSheet, Text, View } from 'react-native';
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { Animated, PanResponder, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { GOLD_ACCENT } from '../theme/programme';
 import { scale } from '../utils/responsive';
@@ -14,29 +14,63 @@ import { scale } from '../utils/responsive';
  *    displays an unobtrusive right-edge thumb track that zips across 2,000+
  *    franchises in a single finger drag with a live floating gold preview pill.
  */
-export const FranchiseFastScroller = memo(function FranchiseFastScroller({
-  mode = 'continuous', // 'stops' | 'continuous'
-  stops = [],
-  scrollProgress = 0, // 0..1
-  maxScrollOffset = 0,
-  totalCount = 0,
-  getPreviewForRatio,
-  onScrubToOffset,
-  topInset = 0,
-  bottomInset = 0,
-  colors,
-  typography,
-  radii,
-}) {
-  const trackRef = useRef(null);
-  const trackMetricsRef = useRef({ y: 0, height: 1 });
-  const lastStopKeyRef = useRef(null);
-  const lastHapticIndexRef = useRef(-1);
+export const FranchiseFastScroller = memo(
+  forwardRef(function FranchiseFastScroller(
+    {
+      mode = 'continuous', // 'stops' | 'continuous'
+      stops = [],
+      scrollProgress = 0, // 0..1 (optional fallback; prefer imperative ref.setScrollProgress)
+      maxScrollOffset = 0,
+      totalCount = 0,
+      getPreviewForRatio,
+      onScrubToOffset,
+      topInset = 0,
+      bottomInset = 0,
+      colors,
+      typography,
+      radii,
+    },
+    ref,
+  ) {
+    const trackRef = useRef(null);
+    const trackMetricsRef = useRef({ y: 0, height: 1 });
+    const lastStopKeyRef = useRef(null);
+    const lastHapticIndexRef = useRef(-1);
+    const draggingRef = useRef(false);
+    const progressAnim = useRef(new Animated.Value(Math.max(0, Math.min(1, scrollProgress)))).current;
 
-  const [dragging, setDragging] = useState(false);
-  const [dragRatio, setDragRatio] = useState(0);
-  const [hudLabel, setHudLabel] = useState('');
-  const [hudSublabel, setHudSublabel] = useState('');
+    const [dragging, setDragging] = useState(false);
+    const [dragRatio, setDragRatio] = useState(0);
+    const [hudLabel, setHudLabel] = useState('');
+    const [hudSublabel, setHudSublabel] = useState('');
+
+    useEffect(() => {
+      if (!draggingRef.current) {
+        progressAnim.setValue(Math.max(0, Math.min(1, scrollProgress)));
+      }
+    }, [scrollProgress, progressAnim]);
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        setScrollProgress(ratio) {
+          if (draggingRef.current) return;
+          const clamped = Number.isFinite(ratio) ? Math.max(0, Math.min(1, ratio)) : 0;
+          progressAnim.setValue(clamped);
+        },
+      }),
+      [progressAnim],
+    );
+
+    const thumbTop = useMemo(
+      () =>
+        progressAnim.interpolate({
+          inputRange: [0, 1],
+          outputRange: ['0%', '90%'],
+          extrapolate: 'clamp',
+        }),
+      [progressAnim],
+    );
 
   const visibleStops = useMemo(() => {
     if (mode !== 'stops' || !Array.isArray(stops) || stops.length === 0) return [];
@@ -56,6 +90,7 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
       const { y, height } = trackMetricsRef.current;
       if (height <= 0) return;
       const ratio = Math.max(0, Math.min(1, (pageY - y) / height));
+      progressAnim.setValue(ratio);
       setDragRatio(ratio);
 
       if (mode === 'stops' && visibleStops.length > 0) {
@@ -91,7 +126,7 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
         }
       }
     },
-    [mode, visibleStops, maxScrollOffset, onScrubToOffset, getPreviewForRatio],
+    [mode, visibleStops, maxScrollOffset, onScrubToOffset, getPreviewForRatio, progressAnim],
   );
 
   const panResponder = useMemo(
@@ -102,6 +137,7 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
         onPanResponderGrant: (evt) => {
           lastStopKeyRef.current = null;
           lastHapticIndexRef.current = -1;
+          draggingRef.current = true;
           setDragging(true);
           const pageY = evt.nativeEvent.pageY;
           trackRef.current?.measureInWindow?.((_x, y, _w, h) => {
@@ -115,10 +151,12 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
           handleTouchAtPageY(evt.nativeEvent.pageY);
         },
         onPanResponderRelease: () => {
+          draggingRef.current = false;
           setDragging(false);
           lastStopKeyRef.current = null;
         },
         onPanResponderTerminate: () => {
+          draggingRef.current = false;
           setDragging(false);
           lastStopKeyRef.current = null;
         },
@@ -128,8 +166,6 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
 
   // Hide scrubber if there are too few items to benefit from fast-scrolling
   if (totalCount < 8 && visibleStops.length < 3) return null;
-
-  const activeRatio = dragging ? dragRatio : Math.max(0, Math.min(1, scrollProgress));
 
   return (
     <View
@@ -151,7 +187,7 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
               backgroundColor: colors.surfaceContainerHigh || '#1B1B20',
               borderColor: GOLD_ACCENT + '66',
               borderRadius: radii.lg,
-              top: `${Math.max(4, Math.min(82, activeRatio * 100))}%`,
+              top: `${Math.max(4, Math.min(82, dragRatio * 100))}%`,
             },
           ]}
           pointerEvents="none"
@@ -214,12 +250,12 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
                 { backgroundColor: dragging ? GOLD_ACCENT + '38' : 'rgba(255,255,255,0.12)' },
               ]}
             />
-            <View
+            <Animated.View
               style={[
                 styles.thumb,
                 dragging && styles.thumbActive,
                 {
-                  top: `${Math.max(0, Math.min(90, activeRatio * 90))}%`,
+                  top: thumbTop,
                   backgroundColor: dragging ? GOLD_ACCENT : 'rgba(212, 168, 83, 0.65)',
                 },
               ]}
@@ -229,7 +265,8 @@ export const FranchiseFastScroller = memo(function FranchiseFastScroller({
       </View>
     </View>
   );
-});
+  }),
+);
 
 const styles = StyleSheet.create({
   container: {

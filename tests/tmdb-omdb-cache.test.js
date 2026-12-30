@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getRateQuotaSnapshot } from '../src/lib/apiRateQuota.js';
 import { fetchOmdbRatings } from '../src/lib/omdb.js';
 import { resolveMatch } from '../src/lib/tmdb.js';
 
@@ -135,6 +136,37 @@ test('resolveMatch executes independent TMDb legs concurrently and caches repeat
     const cachedResult = await resolveMatch('Test Film', match);
     assert.equal(fetchCount, callsAfterFirst, 're-opening the same title must serve from cache');
     assert.equal(cachedResult.director, 'Denis Villeneuve');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('fetchOmdbRatings records quota exhaustion on HTTP 200 Response:False limit/quota error', async () => {
+  const originalFetch = globalThis.fetch;
+
+  globalThis.fetch = async (url) => {
+    const target = String(url);
+    if (target.includes('tt9990002')) {
+      return jsonResponse({ Response: 'False', Error: 'Request limit reached!' });
+    }
+    return jsonResponse({ Response: 'False', Error: 'Movie not found!' });
+  };
+
+  try {
+    const limitResult = await fetchOmdbRatings('tt9990002');
+    assert.equal(limitResult.imdbRating, null);
+    assert.ok(
+      getRateQuotaSnapshot().omdb.rateLimitedAt != null,
+      'OMDb limit error on HTTP 200 must mark omdb quota as rate-limited',
+    );
+
+    const notFoundResult = await fetchOmdbRatings('tt9990003');
+    assert.equal(notFoundResult.imdbRating, null);
+    assert.equal(
+      getRateQuotaSnapshot().omdb.rateLimitedAt,
+      null,
+      'non-quota OMDb Response:False must not mark omdb as rate-limited',
+    );
   } finally {
     globalThis.fetch = originalFetch;
   }

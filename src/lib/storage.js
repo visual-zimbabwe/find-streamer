@@ -15,6 +15,7 @@ const KEYS = {
   watchlist: 'find-streamer/watchlist',
   watchlistChunks: 'find-streamer/watchlist/chunks',
   watchlistChunk: 'find-streamer/watchlist/chunk',
+  watchlistChunkOrder: 'find-streamer/watchlist/chunk-order',
   watchlistCollections: 'find-streamer/watchlist/collections',
   watchlistRecentDestinations: 'find-streamer/watchlist/recent-destinations',
   defaultWatchlistSeeded: 'find-streamer/default-watchlist-seeded',
@@ -36,6 +37,7 @@ function normalizeHomeSpotlightCache(raw) {
 }
 
 const WATCHLIST_CHUNK_SIZE = 25;
+const WATCHLIST_CHUNK_ORDER_TAIL = 'tail';
 const WATCHLIST_SYNOPSIS_STORAGE_MAX = 480;
 
 /** @type {Promise<unknown>} */
@@ -47,10 +49,13 @@ const warmCacheByStorage = new WeakMap();
 const warmPromiseByStorage = new WeakMap();
 /** @type {WeakMap<object, Map<string, string>>} */
 const lastWatchlistChunkByStorage = new WeakMap();
+/** @type {WeakSet<object>} */
+const legacyWatchlistClearedByStorage = new WeakSet();
 
 const STARTUP_WARM_KEYS = [
   KEYS.recentViewed,
   KEYS.watchlistChunks,
+  KEYS.watchlistChunkOrder,
   KEYS.watchlistCollections,
   KEYS.watchlistRecentDestinations,
   KEYS.watchlistImdbMigrated,
@@ -160,8 +165,14 @@ async function loadChunkedWatchlist(storage) {
   const chunkCount = Number.parseInt(rawChunkCount, 10);
   if (!Number.isInteger(chunkCount) || chunkCount < 0) return null;
 
+  const chunkOrder = await readItem(storage, KEYS.watchlistChunkOrder);
+  const isTailOrder = chunkOrder === WATCHLIST_CHUNK_ORDER_TAIL;
+
   const chunkCache = getWatchlistChunkCache(storage);
   chunkCache.set(KEYS.watchlistChunks, String(chunkCount));
+  if (isTailOrder) {
+    chunkCache.set(KEYS.watchlistChunkOrder, WATCHLIST_CHUNK_ORDER_TAIL);
+  }
   if (chunkCount === 0) return [];
 
   const chunkKeys = Array.from({ length: chunkCount }, (_, index) => watchlistChunkKey(index));
@@ -174,6 +185,10 @@ async function loadChunkedWatchlist(storage) {
     const parsed = JSON.parse(value);
     if (!Array.isArray(parsed)) continue;
     items.push(...parsed);
+  }
+
+  if (isTailOrder) {
+    items.reverse();
   }
 
   return normalizeWatchlistItems(items);
@@ -342,9 +357,12 @@ async function writeWatchlistToStorage(items, storage) {
   const normalizedItems = normalizeWatchlistItems(items);
   const compactItems = normalizedItems.map(compactWatchlistRowForStorage);
 
+  // Chunk oldest-first (from the tail) so prepending a new item only mutates
+  // the single newest chunk instead of shifting every chunk boundary.
+  const oldestFirst = [...compactItems].reverse();
   const chunks = [];
-  for (let index = 0; index < compactItems.length; index += WATCHLIST_CHUNK_SIZE) {
-    chunks.push(compactItems.slice(index, index + WATCHLIST_CHUNK_SIZE));
+  for (let index = 0; index < oldestFirst.length; index += WATCHLIST_CHUNK_SIZE) {
+    chunks.push(oldestFirst.slice(index, index + WATCHLIST_CHUNK_SIZE));
   }
 
   const chunkCache = getWatchlistChunkCache(storage);
@@ -378,6 +396,9 @@ async function writeWatchlistToStorage(items, storage) {
   if (chunkCache.get(KEYS.watchlistChunks) !== nextCountStr) {
     entries.push([KEYS.watchlistChunks, nextCountStr]);
   }
+  if (chunkCache.get(KEYS.watchlistChunkOrder) !== WATCHLIST_CHUNK_ORDER_TAIL) {
+    entries.push([KEYS.watchlistChunkOrder, WATCHLIST_CHUNK_ORDER_TAIL]);
+  }
   if (chunkCache.get(KEYS.defaultWatchlistSeeded) !== 'true') {
     entries.push([KEYS.defaultWatchlistSeeded, 'true']);
   }
@@ -389,9 +410,20 @@ async function writeWatchlistToStorage(items, storage) {
     chunkCache.set(key, value);
   }
   chunkCache.set(KEYS.watchlistChunks, nextCountStr);
+  chunkCache.set(KEYS.watchlistChunkOrder, WATCHLIST_CHUNK_ORDER_TAIL);
   chunkCache.set(KEYS.defaultWatchlistSeeded, 'true');
 
-  await removeMany(storage, [KEYS.watchlist, ...staleChunkKeys]);
+  const keysToRemove = [...staleChunkKeys];
+  const needsLegacyRemove = !legacyWatchlistClearedByStorage.has(storage);
+  if (needsLegacyRemove) {
+    keysToRemove.push(KEYS.watchlist);
+  }
+  if (keysToRemove.length > 0) {
+    await removeMany(storage, keysToRemove);
+    if (needsLegacyRemove) {
+      legacyWatchlistClearedByStorage.add(storage);
+    }
+  }
   for (const staleKey of staleChunkKeys) {
     chunkCache.delete(staleKey);
   }

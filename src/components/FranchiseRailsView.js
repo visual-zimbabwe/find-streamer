@@ -540,8 +540,10 @@ export function FranchiseRailsView({
 }) {
   const insets = useSafeAreaInsets();
   const listRef = useRef(null);
+  const fastScrollerRef = useRef(null);
   const searchInputRef = useRef(null);
   const headerScrolledRef = useRef(false);
+  const showScrollTopRef = useRef(false);
 
   const [scope, setScope] = useState('catalog'); // 'catalog' | 'library' | 'pinned'
   const [groupBy, setGroupBy] = useState('popular'); // 'popular' | 'type' | 'region' | 'az'
@@ -569,7 +571,6 @@ export function FranchiseRailsView({
   const [scopeSheetVisible, setScopeSheetVisible] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Load persisted search, pinned IDs, and view prefs
   useEffect(() => {
@@ -967,6 +968,7 @@ export function FranchiseRailsView({
   // Scroll to top when filter/sort/group changes
   useEffect(() => {
     listRef.current?.scrollToOffset?.({ offset: 0, animated: false });
+    fastScrollerRef.current?.setScrollProgress?.(0);
   }, [
     scope,
     groupBy,
@@ -995,9 +997,13 @@ export function FranchiseRailsView({
       headerScrolledRef.current = scrolled;
       setHeaderScrolled(scrolled);
     }
-    setShowScrollTop(y > 500);
+    const nextShowScrollTop = y > 500;
+    if (nextShowScrollTop !== showScrollTopRef.current) {
+      showScrollTopRef.current = nextShowScrollTop;
+      setShowScrollTop(nextShowScrollTop);
+    }
     if (totalContentHeight > 0) {
-      setScrollProgress(Math.max(0, Math.min(1, y / totalContentHeight)));
+      fastScrollerRef.current?.setScrollProgress?.(Math.max(0, Math.min(1, y / totalContentHeight)));
     }
     onHeaderScroll?.(event);
   });
@@ -1344,9 +1350,9 @@ export function FranchiseRailsView({
 
       {/* Right-edge fast-scroll scrubber */}
       <FranchiseFastScroller
+        ref={fastScrollerRef}
         mode={sectionStops.length >= 2 ? 'stops' : 'continuous'}
         stops={sectionStops}
-        scrollProgress={scrollProgress}
         maxScrollOffset={Math.max(0, totalContentHeight - 400)}
         totalCount={filteredRows.length}
         getPreviewForRatio={getPreviewForRatio}

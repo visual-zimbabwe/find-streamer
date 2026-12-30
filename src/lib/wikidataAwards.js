@@ -171,10 +171,11 @@ export async function fetchWikidataAwardBindings(imdbId, tmdbId, mediaType) {
   const unionClause = buildItemLookupClause(imdbId, tmdbId, mediaType);
   if (!unionClause) return { wins: [], nominations: [] };
 
-  const winSparql = `
-    SELECT DISTINCT ?award ?awardLabel ?awardIcon ?awardLogo ?awardImage ?awardParentIcon ?awardParentLogo ?awardParentImage WHERE {
+  const combinedSparql = `
+    SELECT DISTINCT ?prop ?award ?awardLabel ?awardIcon ?awardLogo ?awardImage ?awardParentIcon ?awardParentLogo ?awardParentImage WHERE {
       ${unionClause}
-      ?item wdt:P166 ?award .
+      VALUES ?prop { wdt:P166 wdt:P1411 }
+      ?item ?prop ?award .
       OPTIONAL { ?award wdt:P2910 ?awardIcon . }
       OPTIONAL { ?award wdt:P154 ?awardLogo . }
       OPTIONAL { ?award wdt:P18 ?awardImage . }
@@ -188,27 +189,18 @@ export async function fetchWikidataAwardBindings(imdbId, tmdbId, mediaType) {
     }
   `;
 
-  const nominationSparql = `
-    SELECT DISTINCT ?award ?awardLabel ?awardIcon ?awardLogo ?awardImage ?awardParentIcon ?awardParentLogo ?awardParentImage WHERE {
-      ${unionClause}
-      ?item wdt:P1411 ?award .
-      OPTIONAL { ?award wdt:P2910 ?awardIcon . }
-      OPTIONAL { ?award wdt:P154 ?awardLogo . }
-      OPTIONAL { ?award wdt:P18 ?awardImage . }
-      OPTIONAL {
-        ?award wdt:P361 ?awardParent .
-        OPTIONAL { ?awardParent wdt:P2910 ?awardParentIcon . }
-        OPTIONAL { ?awardParent wdt:P154 ?awardParentLogo . }
-        OPTIONAL { ?awardParent wdt:P18 ?awardParentImage . }
-      }
-      SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
-    }
-  `;
+  const rows = await runWikidataSparql(combinedSparql);
+  const wins = [];
+  const nominations = [];
 
-  const [wins, nominations] = await Promise.all([
-    runWikidataSparql(winSparql),
-    runWikidataSparql(nominationSparql),
-  ]);
+  for (const row of rows) {
+    const propUri = row.prop?.value || '';
+    if (propUri.endsWith('/P166')) {
+      wins.push(row);
+    } else if (propUri.endsWith('/P1411')) {
+      nominations.push(row);
+    }
+  }
 
   return { wins, nominations };
 }

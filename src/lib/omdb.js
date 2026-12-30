@@ -119,10 +119,21 @@ export async function fetchOmdbRatings(imdbId) {
         return EMPTY_OMDB_RATINGS;
       }
 
-      recordRateQuotaFromResponse('omdb', response);
       bumpOmdbSessionRequestCount();
       const data = await response.json();
-      if (data.Response === 'False') return EMPTY_OMDB_RATINGS;
+      if (data.Response === 'False') {
+        const errMsg = typeof data.Error === 'string' ? data.Error : '';
+        if (/limit|quota/i.test(errMsg)) {
+          recordRateQuota429(
+            'omdb',
+            response?.headers ? response : { headers: { get: () => null } },
+          );
+        } else {
+          recordRateQuotaFromResponse('omdb', response);
+        }
+        return EMPTY_OMDB_RATINGS;
+      }
+      recordRateQuotaFromResponse('omdb', response);
 
       const imdbRating =
         data.imdbRating && data.imdbRating !== 'N/A' ? `${data.imdbRating}/10` : null;

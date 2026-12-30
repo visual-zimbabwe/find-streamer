@@ -220,7 +220,6 @@ export function TrailerModal({
   const [frame, setFrame] = useState(null);
   const handleFrameLayout = useCallback((event) => {
     const { width, height } = event.nativeEvent.layout;
-    console.warn('[TrailerModal] frame layout', width, height);
     setFrame((previous) =>
       previous && previous.width === width && previous.height === height
         ? previous
@@ -264,8 +263,7 @@ export function TrailerModal({
     onClose?.();
   }, [onClose]);
 
-  // On mount, unlock to allow the WebView to mount in current orientation.
-  // When playback begins, handleMessage locks automatically to LANDSCAPE.
+  // On mount, unlock so the user can rotate freely or enter YouTube fullscreen.
   // Cleanup restores the app to PORTRAIT_UP on modal close or unmount.
   useEffect(() => {
     if (!visible) return undefined;
@@ -309,7 +307,6 @@ export function TrailerModal({
       // meant "the document parsed", which cleared the spinner over a still-black frame.
       if (message.t === 'playing') {
         setWebLoading(false);
-        ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE).catch(() => {});
         return;
       }
       if (message.t === 'timeout') {
@@ -483,15 +480,6 @@ export function TrailerModal({
                   ? { width: stageWidth, height: stageHeight }
                   : { width: stageWidth, height: Math.round((stageWidth * 9) / 16) },
               ]}
-              onLayout={(event) =>
-                console.warn(
-                  '[TrailerModal] stage layout',
-                  JSON.stringify(event.nativeEvent.layout),
-                  'window',
-                  window.width,
-                  window.height,
-                )
-              }
             >
               {orientationReady && current ? (
                 <WebView
