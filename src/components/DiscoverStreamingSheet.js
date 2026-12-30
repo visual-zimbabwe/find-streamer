@@ -43,7 +43,7 @@ export function countryCodeToFlag(code) {
 /**
  * Resolve what happens when a user taps a streaming service row in Step 1.
  * - Clearing (serviceKey == null) applies immediately.
- * - Region-locked services (Paramount+ US, CBC Gem CA, BBC iPlayer GB, etc.) apply immediately.
+ * - Region-locked services (CBC Gem CA, BBC iPlayer GB, etc.) apply immediately.
  * - Multi-region services apply in 1 tap when `activeCountry` is already known,
  *   otherwise they advance to Step 2 country selection.
  */
@@ -91,8 +91,14 @@ const CONTINENT_OPTIONS = [
 const DISCOVER_SERVICES = [
   { key: 'netflix', label: 'Netflix' },
   { key: 'amazon_prime_video', label: 'Prime Video' },
+  { key: 'disney_plus', label: 'Disney+' },
+  { key: 'apple_tv_plus', label: 'Apple TV+' },
   { key: 'max', label: 'Max' },
-  { key: 'paramount_plus', label: 'Paramount+', lockedCode: 'US', lockedLabel: 'United States' },
+  { key: 'hulu', label: 'Hulu' },
+  { key: 'paramount_plus', label: 'Paramount+' },
+  { key: 'peacock', label: 'Peacock' },
+  { key: 'crunchyroll', label: 'Crunchyroll' },
+  { key: 'mubi', label: 'MUBI' },
   { key: 'cbc_gem', label: 'CBC Gem', lockedCode: 'CA', lockedLabel: 'Canada' },
   { key: 'bbc_iplayer', label: 'BBC iPlayer', lockedCode: 'GB', lockedLabel: 'United Kingdom' },
   { key: 'channel_4', label: 'Channel 4', lockedCode: 'GB', lockedLabel: 'United Kingdom' },
@@ -499,7 +505,7 @@ export function DiscoverStreamingSheet({
         accessibilityLabel="Show all streaming services"
       />
 
-      {/* 11 Services — all services remain selectable so switching between
+      {/* 17 Services — all services remain selectable so switching between
           region-locked services (e.g. CBC Gem -> BBC iPlayer) works in one tap. */}
       {DISCOVER_SERVICES.map((service) => {
         const isSelected = service.key === selectedServiceKey;
