@@ -12,6 +12,10 @@ import { useTheme } from '../theme/ThemeProvider';
 import { fetchWatchProviderRegions } from '../lib/tmdb';
 import {
   FALLBACK_WATCH_REGIONS,
+  getActiveServiceKeys,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
 } from '../lib/whereToWatch';
 import { codesForCountryPreset } from '../lib/countryPresets';
 import {
@@ -27,6 +31,57 @@ const GOLD_ACCENT = '#D4A853';
 const COUNTRY_ROW_HEIGHT = 50;
 let cachedDiscoverRegions = null;
 
+/**
+ * Convert an ISO 3166-1 alpha-2 country code (e.g. 'US', 'CA') to its flag emoji.
+ */
+export function countryCodeToFlag(code) {
+  if (typeof code !== 'string') return '';
+  const trimmed = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(trimmed)) return '';
+  return String.fromCodePoint(
+    0x1f1e6 + (trimmed.charCodeAt(0) - 65),
+    0x1f1e6 + (trimmed.charCodeAt(1) - 65),
+  );
+}
+
+/**
+ * Resolve what happens when a user taps a streaming service row in Step 1.
+ * - Clearing (serviceKey == null) applies immediately.
+ * - Region-locked services (CBC Gem CA, BBC iPlayer GB, etc.) apply immediately.
+ * - Multi-region services apply in 1 tap when `activeCountry` is already known,
+ *   otherwise they advance to Step 2 country selection.
+ */
+export function resolveStreamingServiceTap({ serviceKey, activeCountry }) {
+  if (!serviceKey) {
+    return {
+      action: 'apply',
+      selection: { serviceKey: null, regionCode: null, regionLabel: null },
+    };
+  }
+  const lockedRegion = SERVICE_DEFAULT_REGION[serviceKey];
+  if (lockedRegion) {
+    return {
+      action: 'apply',
+      selection: {
+        serviceKey,
+        regionCode: lockedRegion.code,
+        regionLabel: lockedRegion.label,
+      },
+    };
+  }
+  if (activeCountry?.code) {
+    return {
+      action: 'apply',
+      selection: {
+        serviceKey,
+        regionCode: activeCountry.code,
+        regionLabel: activeCountry.label || activeCountry.code,
+      },
+    };
+  }
+  return { action: 'pick_country', serviceKey };
+}
+
 const CONTINENT_OPTIONS = [
   { id: 'all', label: 'All Continents' },
   { id: 'africa', label: 'Africa' },
@@ -40,8 +95,14 @@ const CONTINENT_OPTIONS = [
 const DISCOVER_SERVICES = [
   { key: 'netflix', label: 'Netflix' },
   { key: 'amazon_prime_video', label: 'Prime Video' },
+  { key: 'disney_plus', label: 'Disney+' },
+  { key: 'apple_tv_plus', label: 'Apple TV+' },
   { key: 'max', label: 'Max' },
-  { key: 'paramount_plus', label: 'Paramount+', lockedCode: 'US', lockedLabel: 'United States' },
+  { key: 'hulu', label: 'Hulu' },
+  { key: 'paramount_plus', label: 'Paramount+' },
+  { key: 'peacock', label: 'Peacock' },
+  { key: 'crunchyroll', label: 'Crunchyroll' },
+  { key: 'mubi', label: 'MUBI' },
   { key: 'cbc_gem', label: 'CBC Gem', lockedCode: 'CA', lockedLabel: 'Canada' },
   { key: 'bbc_iplayer', label: 'BBC iPlayer', lockedCode: 'GB', lockedLabel: 'United Kingdom' },
   { key: 'channel_4', label: 'Channel 4', lockedCode: 'GB', lockedLabel: 'United Kingdom' },
@@ -146,14 +207,60 @@ export function DiscoverStreamingSheet({
   selectedServiceKey = null,
   selectedRegionCode = null,
   selectedRegionLabel = null,
+  defaultCountry = null,
+  subscribedServices: controlledSubscribedServices,
   onSelect,
+  onChangeDefaultCountry,
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const [localSubscribedServices, setLocalSubscribedServices] = useState(null);
+  const subscribedServices =
+    controlledSubscribedServices !== undefined
+      ? controlledSubscribedServices
+      : localSubscribedServices;
+
+  useEffect(() => {
+    if (controlledSubscribedServices !== undefined) return undefined;
+    let alive = true;
+    loadWhereToWatchPrefs()
+      .then((prefs) => {
+        if (alive) setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+      })
+      .catch(() => {});
+    const unsubscribe = subscribeWhereToWatchPrefs((prefs) => {
+      if (alive) setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+    });
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
+  }, [controlledSubscribedServices]);
+
+  const visibleServices = useMemo(() => {
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    return DISCOVER_SERVICES.filter((service) => activeSet.has(service.key));
+  }, [subscribedServices]);
+
+  const isFilteredBySubs = !isAllServicesSelected(subscribedServices);
 
   // Step 1 = Service selection, Step 2 = Country selection
   const [step, setStep] = useState(1);
   const [pendingService, setPendingService] = useState(selectedServiceKey);
+  const [countryPickerMode, setCountryPickerMode] = useState('select_for_service');
+  const [activeCountry, setActiveCountry] = useState(() => {
+    const isCurrentLocked = selectedServiceKey && Boolean(SERVICE_DEFAULT_REGION[selectedServiceKey]);
+    if (!isCurrentLocked && selectedRegionCode) {
+      return { code: selectedRegionCode, label: selectedRegionLabel || selectedRegionCode };
+    }
+    if (defaultCountry?.code) {
+      return { code: defaultCountry.code, label: defaultCountry.label || defaultCountry.code };
+    }
+    if (selectedRegionCode) {
+      return { code: selectedRegionCode, label: selectedRegionLabel || selectedRegionCode };
+    }
+    return null;
+  });
 
   // Region picker states
   const [regions, setRegions] = useState(() => cachedDiscoverRegions);
@@ -205,53 +312,61 @@ export function DiscoverStreamingSheet({
 
   const handleSelectService = useCallback(
     (service) => {
-      if (!service) {
-        // Clear filter
-        onSelect({ serviceKey: null, regionCode: null, regionLabel: null });
+      const resolution = resolveStreamingServiceTap({
+        serviceKey: service?.key || null,
+        activeCountry,
+      });
+      if (resolution.action === 'apply') {
+        onSelect(resolution.selection);
         return;
       }
 
-      // Check if service is region-locked (Paramount+ US, CBC Gem CA, etc.)
-      const defaultRegion = SERVICE_DEFAULT_REGION[service.key];
-      if (defaultRegion) {
-        // Immediately lock and complete without prompting
-        onSelect({
-          serviceKey: service.key,
-          regionCode: defaultRegion.code,
-          regionLabel: defaultRegion.label,
-        });
-        return;
-      }
-
-      // Multi-region service (Netflix, Prime Video, Max) -> advance to country selection
-      setPendingService(service.key);
+      // Multi-region service with no saved country -> advance to country selection
+      setPendingService(resolution.serviceKey);
+      setCountryPickerMode('select_for_service');
       setStep(2);
     },
-    [onSelect],
+    [activeCountry, onSelect],
   );
+
+  const handleOpenCountryPicker = useCallback(() => {
+    setCountryPickerMode('change_default');
+    setStep(2);
+  }, []);
 
   const handleSelectCountry = useCallback(
     (region) => {
+      const nextCountry = { code: region.code, label: region.label };
+      setActiveCountry(nextCountry);
+
+      if (countryPickerMode === 'change_default') {
+        onChangeDefaultCountry?.(nextCountry);
+        setStep(1);
+        return;
+      }
+
       onSelect({
         serviceKey: pendingService,
         regionCode: region.code,
         regionLabel: region.label,
       });
     },
-    [pendingService, onSelect],
+    [countryPickerMode, onChangeDefaultCountry, pendingService, onSelect],
   );
+
+  const highlightedRegionCode = activeCountry?.code || selectedRegionCode;
 
   const renderCountryRow = useCallback(
     ({ item: region }) => (
       <CountryRow
         region={region}
-        isSelected={region.code === selectedRegionCode}
+        isSelected={region.code === highlightedRegionCode}
         onSelect={handleSelectCountry}
         textColor={colors.onSurface}
         typography={typography}
       />
     ),
-    [selectedRegionCode, handleSelectCountry, colors.onSurface, typography],
+    [highlightedRegionCode, handleSelectCountry, colors.onSurface, typography],
   );
 
   const countryKeyExtractor = useCallback((item) => item.code, []);
@@ -267,6 +382,10 @@ export function DiscoverStreamingSheet({
   if (step === 2) {
     const serviceObj = DISCOVER_SERVICES.find((s) => s.key === pendingService);
     const serviceTitle = serviceObj ? serviceObj.label : 'Streaming';
+    const step2Title =
+      countryPickerMode === 'change_default'
+        ? 'Select Streaming Country'
+        : `Select Country for ${serviceTitle}`;
 
     return (
       <View style={styles.sheetContent}>
@@ -285,7 +404,7 @@ export function DiscoverStreamingSheet({
             style={[styles.stepTitle, { color: colors.onSurface, ...typography.titleSmall }]}
             numberOfLines={1}
           >
-            Select Country for {serviceTitle}
+            {step2Title}
           </Text>
         </View>
 
@@ -365,12 +484,58 @@ export function DiscoverStreamingSheet({
   }
 
   // Step 1: Services List
+  const countryChipLabel = activeCountry?.code
+    ? `${countryCodeToFlag(activeCountry.code)} ${activeCountry.code.toUpperCase()} ▾`.trim()
+    : 'Select country ▾';
+
   return (
     <View style={styles.sheetContent}>
+      <View style={styles.regionHeaderRow}>
+        <Text
+          style={[
+            styles.regionHeaderLabel,
+            { color: colors.onSurfaceVariant, ...typography.labelSm },
+          ]}
+        >
+          REGION
+        </Text>
+        <TouchableOpacity
+          onPress={handleOpenCountryPicker}
+          style={[
+            styles.countryChip,
+            {
+              backgroundColor: colors.surfaceContainerHigh,
+              borderColor: 'rgba(212, 168, 83, 0.35)',
+            },
+          ]}
+          activeOpacity={0.75}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel={
+            activeCountry
+              ? `Streaming country ${activeCountry.label}. Tap to switch country`
+              : 'Select streaming country'
+          }
+        >
+          <Text
+            style={[
+              styles.countryChipText,
+              { color: colors.onSurface, ...typography.labelSm },
+            ]}
+          >
+            {countryChipLabel}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
       {/* Clear / All Services */}
       <ServiceRow
         label="All Services"
-        subtext="Browse full catalog without streaming provider filter"
+        subtext={
+          isFilteredBySubs
+            ? 'Browse full catalog without streaming provider filter'
+            : 'Browse full catalog without streaming provider filter'
+        }
         isSelected={!selectedServiceKey}
         onPress={() => handleSelectService(null)}
         colors={colors}
@@ -378,9 +543,8 @@ export function DiscoverStreamingSheet({
         accessibilityLabel="Show all streaming services"
       />
 
-      {/* 11 Services — all services remain selectable so switching between
-          region-locked services (e.g. CBC Gem -> BBC iPlayer) works in one tap. */}
-      {DISCOVER_SERVICES.map((service) => {
+      {/* Active streaming services (all 17 by default, or user's subscribed subset). */}
+      {visibleServices.map((service) => {
         const isSelected = service.key === selectedServiceKey;
         const subtext = service.lockedLabel ? `Available in ${service.lockedLabel} only` : null;
 
@@ -399,7 +563,9 @@ export function DiscoverStreamingSheet({
       })}
 
       <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-        Only includes titles streaming on subscription or free tiers. Rent and buy options are excluded.
+        {isFilteredBySubs
+          ? 'Showing your selected streaming services · Manage in Settings.\nOnly includes titles streaming on subscription or free tiers. Rent and buy options are excluded.'
+          : 'Only includes titles streaming on subscription or free tiers. Rent and buy options are excluded.'}
       </Text>
     </View>
   );
@@ -410,6 +576,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 24,
+  },
+  regionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+    marginBottom: 10,
+  },
+  regionHeaderLabel: {
+    fontWeight: '700',
+    letterSpacing: 1,
+  },
+  countryChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    minHeight: 34,
+    borderRadius: 999,
+    borderWidth: StyleSheet.hairlineWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  countryChipText: {
+    fontWeight: '700',
+    letterSpacing: 0.4,
   },
   stepHeaderRow: {
     flexDirection: 'row',

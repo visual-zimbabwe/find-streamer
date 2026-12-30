@@ -261,6 +261,7 @@ export function rankCollaborativeRecommendations(
     const results = Array.isArray(entry?.results) ? entry.results : [];
     const seedKey = watchlistEntryKey(seed);
     if (!seed || !seedKey) continue;
+    const seedTitle = typeof seed.title === 'string' ? seed.title.trim() : '';
 
     results.forEach((raw, position) => {
       const candidate = normalizeCandidate(raw, seed.mediaType);
@@ -275,6 +276,7 @@ export function rankCollaborativeRecommendations(
         bucket = {
           item: candidate,
           seedKeys: new Set(),
+          seedSources: [],
           rankBonusSum: 0,
         };
         buckets.set(key, bucket);
@@ -283,6 +285,9 @@ export function rankCollaborativeRecommendations(
       if (!bucket.seedKeys.has(seedKey)) {
         bucket.seedKeys.add(seedKey);
         bucket.rankBonusSum += 1 / (1 + position * 0.15);
+        if (seedTitle) {
+          bucket.seedSources.push({ title: seedTitle, position });
+        }
       }
     });
   }
@@ -317,19 +322,42 @@ export function rankCollaborativeRecommendations(
   sortEntries(primary);
   sortEntries(fallback);
 
-  return [...primary, ...fallback].slice(0, limit).map((entry) => entry.item);
+  return [...primary, ...fallback].slice(0, limit).map((entry) => {
+    const becauseOf = [];
+    const seenTitles = new Set();
+    const sortedSources = [...entry.seedSources].sort((a, b) => a.position - b.position);
+    for (const src of sortedSources) {
+      if (!src.title || seenTitles.has(src.title)) continue;
+      seenTitles.add(src.title);
+      becauseOf.push(src.title);
+      if (becauseOf.length >= 2) break;
+    }
+    return {
+      ...entry.item,
+      becauseOf,
+    };
+  });
 }
 
 /**
  * Live exclusion filter applied when reading cached or freshly fetched items,
- * so marking a title Watched/Removed hides it immediately with 0 network calls.
+ * so marking a title Watched/Removed or dismissing it hides it immediately
+ * with 0 network calls.
  */
-export function filterPickedForYouItems(items = [], watchlist = []) {
+export function filterPickedForYouItems(items = [], watchlist = [], dismissedKeys = null) {
   if (!Array.isArray(items) || items.length === 0) return [];
   const excluded = buildExcludedKeySet(watchlist);
+  const dismissedSet =
+    dismissedKeys instanceof Set
+      ? dismissedKeys
+      : Array.isArray(dismissedKeys)
+        ? new Set(dismissedKeys)
+        : null;
   return items.filter((item) => {
     const key = watchlistEntryKey(item);
-    return Boolean(key) && !excluded.has(key);
+    if (!key || excluded.has(key)) return false;
+    if (dismissedSet && dismissedSet.has(key)) return false;
+    return true;
   });
 }
 

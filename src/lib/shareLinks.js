@@ -53,3 +53,53 @@ export function parseTitleUrl(url) {
 
   return null;
 }
+
+/**
+ * Parse an incoming media deep link or external title URL.
+ *
+ * Supported formats:
+ *  - `trova://title/<movie|tv>/<tmdbId>`
+ *  - `trova://<movie|tv>/<tmdbId>`
+ *  - `https://www.themoviedb.org/movie/<id>-slug` (or without slug)
+ *  - `https://www.themoviedb.org/tv/<id>-slug` (or without slug)
+ *  - `https://www.imdb.com/title/tt<digits>/`
+ *
+ * @param {string} url
+ * @returns {{ source: 'trova' | 'tmdb', mediaType: 'movie' | 'tv', tmdbId: string } | { source: 'imdb', imdbId: string } | null}
+ */
+export function parseIncomingMediaUrl(url) {
+  if (!url || typeof url !== 'string') return null;
+
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+
+  const trova = trimmed.match(/^trova:\/\/\/?(?:title\/)?(movie|tv)\/(\d+)(?:$|[/?#])/i);
+  if (trova) {
+    return {
+      source: 'trova',
+      mediaType: trova[1].toLowerCase(),
+      tmdbId: trova[2],
+    };
+  }
+
+  const tmdb = trimmed.match(
+    /^https?:\/\/(?:www\.)?themoviedb\.org\/(movie|tv)\/(\d+)(?:$|[/?#-])/i,
+  );
+  if (tmdb) {
+    return {
+      source: 'tmdb',
+      mediaType: tmdb[1].toLowerCase(),
+      tmdbId: tmdb[2],
+    };
+  }
+
+  const imdb = trimmed.match(/^https?:\/\/(?:(?:www|m)\.)?imdb\.com\/title\/(tt\d+)(?:$|[/?#])/i);
+  if (imdb) {
+    return {
+      source: 'imdb',
+      imdbId: imdb[1].toLowerCase(),
+    };
+  }
+
+  return null;
+}

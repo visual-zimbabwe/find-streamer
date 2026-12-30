@@ -47,12 +47,20 @@ export function SkeletonBlock({ style }) {
     return () => loop.stop();
   }, [shimmerAnim]);
 
-  const backgroundColor = shimmerAnim.interpolate({
+  const opacity = shimmerAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [colors.surfaceContainerHigh, colors.surfaceContainerHighest],
+    outputRange: [0.55, 1],
   });
 
-  return <Animated.View style={[styles.block, { backgroundColor }, style]} />;
+  return (
+    <Animated.View
+      style={[
+        styles.block,
+        { backgroundColor: colors.surfaceContainerHighest, opacity },
+        style,
+      ]}
+    />
+  );
 }
 
 function GridPosterCardSkeleton({ captions = true }) {

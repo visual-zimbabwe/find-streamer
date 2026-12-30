@@ -208,6 +208,7 @@ export const ContentRail = memo(function ContentRail({
   radii,
   onSelectItem,
   onPress = null,
+  sortMode = null,
   onRemoveItem = null,
   headerRight = null,
   variant = 'section',
@@ -427,6 +428,21 @@ export const ContentRail = memo(function ContentRail({
               ) : null}
             </View>
           </View>
+          {onPress && sortMode ? (
+            <TouchableOpacity
+              style={styles.sortPill}
+              onPress={handleTitlePress}
+              activeOpacity={0.72}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel={`Sort ${title || 'rail'} by ${sortMode === 'year' ? 'rating' : 'year'}. Currently sorted by ${sortMode === 'year' ? 'year' : 'rating'}`}
+            >
+              <Ionicons name="swap-vertical" size={11} color={GOLD_ACCENT} />
+              <Text style={[styles.sortPillText, typography.labelSm]}>
+                {sortMode === 'year' ? 'Year' : 'Rating'}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
           {trailing}
         </View>
       ) : null}
@@ -547,6 +563,23 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 1.2,
     textTransform: 'uppercase',
+  },
+  sortPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: scale(8),
+    paddingVertical: scale(3),
+    borderRadius: 999,
+    backgroundColor: 'rgba(212, 168, 83, 0.10)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(212, 168, 83, 0.30)',
+  },
+  sortPillText: {
+    color: GOLD_ACCENT,
+    fontSize: scale(10.5),
+    fontWeight: '700',
+    letterSpacing: 0.3,
   },
   railErrorRow: {
     alignItems: 'center',

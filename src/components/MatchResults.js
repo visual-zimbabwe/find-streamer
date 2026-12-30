@@ -34,6 +34,7 @@ const TopMatchFeature = memo(function TopMatchFeature({
   typography,
   radii,
   saved,
+  yearBadge = null,
   onPress,
   onToggleWatchlist,
 }) {
@@ -47,7 +48,7 @@ const TopMatchFeature = memo(function TopMatchFeature({
         showCaption={true}
         showTitle={true}
         showMediaType={true}
-        yearBadge={null}
+        yearBadge={yearBadge}
         posterSize="w780"
         // The visible "TOP MATCH" eyebrow is gone with the rest of the caption
         // stack, so the label has to carry what it used to say — otherwise a
@@ -136,6 +137,7 @@ export function MatchResults({ matches, onSelect, onToggleWatchlist, watchlistId
   // the screen splits them rather than the search abandoning itself whenever a
   // person happened to rank first.
   const { people, titles, leadsWithPerson } = partitionSearchResults(matches);
+  const titleCollisions = collidingTitleNames(titles);
   // When a person is the #1 match (e.g. "Jason Statham"), do not promote an
   // obscure documentary/novelty title as a giant hero poster directly under the
   // person card — render titles in the "Also Matched" grid instead.
@@ -186,6 +188,7 @@ export function MatchResults({ matches, onSelect, onToggleWatchlist, watchlistId
           typography={typography}
           radii={radii}
           saved={savedIds.has(watchlistEntryKey(topMatch))}
+          yearBadge={yearBadgeFor(topMatch, titleCollisions)}
           onPress={() => onSelect(topMatch)}
           onToggleWatchlist={onToggleWatchlist}
         />
@@ -210,7 +213,7 @@ export function MatchResults({ matches, onSelect, onToggleWatchlist, watchlistId
                 showCaption={true}
                 showTitle={true}
                 showMediaType={true}
-                yearBadge={null}
+                yearBadge={yearBadgeFor(item, titleCollisions)}
                 saved={savedIds.has(watchlistEntryKey(item))}
                 onPress={() => onSelect(item)}
                 onToggleWatchlist={onToggleWatchlist}

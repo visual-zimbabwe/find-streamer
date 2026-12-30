@@ -4,7 +4,11 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { ProgrammeBadge } from './ProgrammeBadge';
-import { WATCHLIST_STATUSES } from '../lib/watchlistModel';
+import {
+  WATCHLIST_STATUSES,
+  isInUserLibrary,
+  itemInCollection,
+} from '../lib/watchlistModel';
 import {
   SHEET_GRADIENTS,
   SheetSearchInput,
@@ -14,8 +18,40 @@ import {
 // Show the filter field only once the list is long enough to warrant hunting.
 const SEARCH_THRESHOLD = 6;
 
+function resolveCollectionCount(collection, collectionCounts, watchlist) {
+  if (!collection) return null;
+  if (collectionCounts instanceof Map && collectionCounts.has(collection.id)) {
+    const val = collectionCounts.get(collection.id);
+    if (typeof val === 'number' && Number.isFinite(val)) return val;
+  } else if (
+    collectionCounts &&
+    typeof collectionCounts === 'object' &&
+    typeof collectionCounts[collection.id] === 'number' &&
+    Number.isFinite(collectionCounts[collection.id])
+  ) {
+    return collectionCounts[collection.id];
+  }
+  if (typeof collection.count === 'number' && Number.isFinite(collection.count)) {
+    return collection.count;
+  }
+  if (typeof collection.itemCount === 'number' && Number.isFinite(collection.itemCount)) {
+    return collection.itemCount;
+  }
+  if (Array.isArray(watchlist)) {
+    let count = 0;
+    for (const row of watchlist) {
+      if (isInUserLibrary(row) && itemInCollection(row, collection.id)) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+  return null;
+}
+
 const CollectionRow = memo(function CollectionRow({
   collection,
+  itemCount,
   isSelected,
   locked,
   onToggle,
@@ -23,6 +59,10 @@ const CollectionRow = memo(function CollectionRow({
   colors,
   typography,
 }) {
+  const isEditableCustom =
+    collection.source === 'custom' && !collection.immutable && Boolean(onEdit);
+  const titleLabel = itemCount != null ? `${collection.name} · ${itemCount}` : collection.name;
+
   return (
     <TouchableOpacity
       style={styles.categoryOption}
@@ -38,7 +78,7 @@ const CollectionRow = memo(function CollectionRow({
       }}
       delayLongPress={380}
       accessibilityRole="checkbox"
-      accessibilityLabel={`${isSelected ? 'Remove from' : 'Add to'} ${collection.name}${!collection.immutable ? ', long-press to edit' : ''}`}
+      accessibilityLabel={`${isSelected ? 'Remove from' : 'Add to'} ${collection.name}${itemCount != null ? `, ${itemCount} titles` : ''}${isEditableCustom ? ', long-press to edit' : ''}`}
       accessibilityState={{ checked: isSelected, disabled: locked }}
     >
       {isSelected ? <SheetSelectionSurface variant="selectedRow" borderRadius={14} /> : null}
@@ -54,7 +94,7 @@ const CollectionRow = memo(function CollectionRow({
               },
             ]}
           >
-            {collection.name}
+            {titleLabel}
           </Text>
           {locked && (
             <ProgrammeBadge
@@ -84,13 +124,35 @@ const CollectionRow = memo(function CollectionRow({
           </Text>
         )}
       </View>
-      {isSelected ? (
-        <Ionicons
-          name="checkmark"
-          size={22}
-          color={SHEET_GRADIENTS.selectedRow.iconColor}
-        />
-      ) : null}
+      <View style={styles.rowTrailing}>
+        {isEditableCustom ? (
+          <TouchableOpacity
+            style={styles.editIconButton}
+            onPress={(event) => {
+              event?.stopPropagation?.();
+              Haptics.selectionAsync();
+              onEdit(collection);
+            }}
+            activeOpacity={0.7}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            accessibilityRole="button"
+            accessibilityLabel={`Edit ${collection.name} list`}
+          >
+            <Ionicons
+              name="create-outline"
+              size={18}
+              color={isSelected ? SHEET_GRADIENTS.selectedRow.iconColor : colors.onSurfaceVariant}
+            />
+          </TouchableOpacity>
+        ) : null}
+        {isSelected ? (
+          <Ionicons
+            name="checkmark"
+            size={22}
+            color={SHEET_GRADIENTS.selectedRow.iconColor}
+          />
+        ) : null}
+      </View>
     </TouchableOpacity>
   );
 });
@@ -105,6 +167,8 @@ const CollectionRow = memo(function CollectionRow({
 export function WatchlistCollectionsSheet({
   item,
   collections,
+  collectionCounts,
+  watchlist,
   committed = false,
   recentCollectionIds = [],
   onCreateCollection,
@@ -226,10 +290,12 @@ export function WatchlistCollectionsSheet({
             {filteredCollections.map((collection) => {
               const isSelected = selectedCollectionIds.has(collection.id);
               const locked = collection.immutable && isSelected;
+              const itemCount = resolveCollectionCount(collection, collectionCounts, watchlist);
               return (
                 <CollectionRow
                   key={collection.id}
                   collection={collection}
+                  itemCount={itemCount}
                   isSelected={isSelected}
                   locked={locked}
                   onToggle={onToggleCollection}
@@ -306,7 +372,7 @@ export function WatchlistCollectionsSheet({
                   style={[
                     styles.statusChip,
                     {
-                      backgroundColor: selected ? 'transparent' : 'rgba(255, 255, 255, 0.08)',
+                      backgroundColor: selected ? 'transparent' : colors.surfaceContainerHighest,
                       borderRadius: radii.full,
                     },
                   ]}
@@ -445,6 +511,16 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
   },
+  rowTrailing: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 10,
+  },
+  editIconButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 4,
+  },
   categoryOptionTitle: {
     fontWeight: '600',
   },
@@ -532,6 +608,17 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 8,
   },
+  cancelButton: {
+    alignItems: 'center',
+    borderWidth: 1,
+    justifyContent: 'center',
+    minHeight: 46,
+    paddingHorizontal: 16,
+    flex: 1,
+  },
+  cancelButtonText: {
+    fontWeight: '800',
+  },
   deleteButton: {
     alignItems: 'center',
     borderWidth: 1,
@@ -541,6 +628,15 @@ const styles = StyleSheet.create({
     minHeight: 46,
     paddingHorizontal: 16,
     flex: 1,
+  },
+  deleteLinkButton: {
+    alignItems: 'center',
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 6,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 16,
   },
   deleteButtonText: {
     fontWeight: '800',
@@ -560,7 +656,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Minimalist sheet to rename or delete an existing custom watchlist.
+ * Minimalist sheet to rename or delete an existing custom list.
  */
 export function EditCollectionSheet({
   collection,
@@ -582,19 +678,19 @@ export function EditCollectionSheet({
   return (
     <View style={styles.editSheetRoot}>
       <Text style={[styles.hint, { color: colors.onSurfaceVariant, ...typography.bodyMd }]}>
-        Rename this watchlist or delete it. Saved titles will stay in your library.
+        Rename this list or delete it. Saved titles will stay in your library.
       </Text>
 
       <View style={styles.block}>
         <Text style={[styles.groupLabel, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-          Watchlist Name
+          List Name
         </Text>
         <SheetSearchInput
           value={name}
           onChangeText={setName}
-          placeholder="Watchlist name"
-          accessibilityLabel="Watchlist name"
-          clearAccessibilityLabel="Clear watchlist name"
+          placeholder="List name"
+          accessibilityLabel="List name"
+          clearAccessibilityLabel="Clear list name"
           icon={null}
           returnKeyType="done"
           autoCapitalize="sentences"
@@ -603,11 +699,72 @@ export function EditCollectionSheet({
         />
       </View>
 
-      <View style={styles.editActionsRow}>
-        {!confirmDelete ? (
+      {!confirmDelete ? (
+        <>
+          <View style={styles.editActionsRow}>
+            <TouchableOpacity
+              style={[
+                styles.cancelButton,
+                {
+                  borderColor: colors.outlineVariant,
+                  backgroundColor: colors.surfaceContainerHigh,
+                  borderRadius: radii.lg,
+                },
+              ]}
+              onPress={() => {
+                Haptics.selectionAsync();
+                onClose?.();
+              }}
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel="Cancel editing list"
+            >
+              <Text
+                style={[
+                  styles.cancelButtonText,
+                  { color: colors.onSurface, ...typography.labelSm },
+                ]}
+              >
+                Cancel
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[
+                styles.saveButton,
+                {
+                  backgroundColor: name.trim() ? 'transparent' : colors.surfaceContainerHigh,
+                  borderRadius: radii.lg,
+                  opacity: name.trim() ? 1 : 0.6,
+                },
+              ]}
+              disabled={!name.trim()}
+              onPress={() => {
+                Haptics.selectionAsync();
+                handleSave();
+              }}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Save list name"
+            >
+              {name.trim() ? <SheetSelectionSurface variant="selectedPill" borderRadius={radii.lg} /> : null}
+              <Text
+                style={[
+                  styles.saveButtonText,
+                  {
+                    color: name.trim() ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurfaceVariant,
+                    ...typography.labelSm,
+                  },
+                ]}
+              >
+                Save
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           <TouchableOpacity
             style={[
-              styles.deleteButton,
+              styles.deleteLinkButton,
               {
                 borderColor: (colors.error || '#CF6679') + '55',
                 backgroundColor: (colors.error || '#CF6679') + '12',
@@ -620,7 +777,7 @@ export function EditCollectionSheet({
             }}
             activeOpacity={0.8}
             accessibilityRole="button"
-            accessibilityLabel={`Delete ${collection?.name} watchlist`}
+            accessibilityLabel={`Delete ${collection?.name} list`}
           >
             <Text
               style={[
@@ -628,10 +785,39 @@ export function EditCollectionSheet({
                 { color: colors.error || '#CF6679', ...typography.labelSm },
               ]}
             >
-              Delete
+              Delete List
             </Text>
           </TouchableOpacity>
-        ) : (
+        </>
+      ) : (
+        <View style={styles.editActionsRow}>
+          <TouchableOpacity
+            style={[
+              styles.cancelButton,
+              {
+                borderColor: colors.outlineVariant,
+                backgroundColor: colors.surfaceContainerHigh,
+                borderRadius: radii.lg,
+              },
+            ]}
+            onPress={() => {
+              Haptics.selectionAsync();
+              setConfirmDelete(false);
+            }}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Cancel delete"
+          >
+            <Text
+              style={[
+                styles.cancelButtonText,
+                { color: colors.onSurface, ...typography.labelSm },
+              ]}
+            >
+              Cancel
+            </Text>
+          </TouchableOpacity>
+
           <TouchableOpacity
             style={[
               styles.deleteButton,
@@ -647,7 +833,7 @@ export function EditCollectionSheet({
             }}
             activeOpacity={0.8}
             accessibilityRole="button"
-            accessibilityLabel={`Confirm delete ${collection?.name} watchlist`}
+            accessibilityLabel={`Confirm delete ${collection?.name} list`}
           >
             <Text
               style={[
@@ -658,40 +844,8 @@ export function EditCollectionSheet({
               Confirm Delete
             </Text>
           </TouchableOpacity>
-        )}
-
-        <TouchableOpacity
-          style={[
-            styles.saveButton,
-            {
-              backgroundColor: name.trim() ? 'transparent' : colors.surfaceContainerHigh,
-              borderRadius: radii.lg,
-              opacity: name.trim() ? 1 : 0.6,
-            },
-          ]}
-          disabled={!name.trim()}
-          onPress={() => {
-            Haptics.selectionAsync();
-            handleSave();
-          }}
-          activeOpacity={0.85}
-          accessibilityRole="button"
-          accessibilityLabel="Save watchlist name"
-        >
-          {name.trim() ? <SheetSelectionSurface variant="selectedPill" borderRadius={radii.lg} /> : null}
-          <Text
-            style={[
-              styles.saveButtonText,
-              {
-                color: name.trim() ? SHEET_GRADIENTS.selectedPill.textColor : colors.onSurfaceVariant,
-                ...typography.labelSm,
-              },
-            ]}
-          >
-            Save
-          </Text>
-        </TouchableOpacity>
-      </View>
+        </View>
+      )}
     </View>
   );
 }

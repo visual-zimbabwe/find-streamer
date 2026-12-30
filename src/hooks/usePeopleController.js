@@ -4,6 +4,8 @@ import { pushOnCurrentTab } from '../navigation/navigationRef';
 
 const PEOPLE_CACHE_MAX = 30;
 const PEOPLE_CACHE_TTL_MS = 15 * 60 * 1000;
+const FILMOGRAPHY_STACK_MAX = 20;
+const EMPTY_LIST = [];
 
 /** @type {Map<string, { data: object, cachedAt: number }>} */
 const peopleCache = new Map();
@@ -31,10 +33,24 @@ function setCachedPeople(key, data) {
   peopleCache.set(key, { data, cachedAt: Date.now() });
 }
 
+function upsertFilmographyEntry(prev, filmographyId, entry) {
+  const next = { ...prev, [filmographyId]: entry };
+  const keys = Object.keys(next);
+  if (keys.length > FILMOGRAPHY_STACK_MAX) {
+    delete next[keys[0]];
+  }
+  return next;
+}
+
 /**
- * Owns the people/company filmography screen: the active subject, its results,
- * and the loading flag, plus the handlers that open a person's filmography, a
- * production company's catalog, and a selected title from those lists.
+ * Owns the people/company/collection filmography screens: one entry per
+ * navigation push (keyed by `filmographyId` in `filmographies`), mirroring
+ * `useDetailController`'s per-push map so navigating
+ * Person A -> Title -> Person B -> Back never overwrites Person A's screen.
+ *
+ * Also exposes the latest entry's flat fields (`filmographyPerson`,
+ * `filmographyResults`, `filmographyRails`, `filmographyLoading`) for backward
+ * compatibility with existing callers.
  *
  * @param {{
  *   openResolvedDetail: (queryTitle: string, match: object, navigation: object, fallbackMessage?: string) => Promise<void>,
@@ -43,128 +59,204 @@ function setCachedPeople(key, data) {
  * }} deps
  */
 export function usePeopleController({ openResolvedDetail, handleRequestError, setOfflineBanner }) {
-  const [filmographyPerson, setFilmographyPerson] = useState(null); // { id, name, role }
-  const [filmographyResults, setFilmographyResults] = useState([]);
-  const [filmographyRails, setFilmographyRails] = useState([]);
-  const [filmographyLoading, setFilmographyLoading] = useState(false);
-  const requestTokenRef = useRef(0);
+  /** `{ [filmographyId]: { person, results, rails, loading } }` — one entry per pushed screen. */
+  const [filmographies, setFilmographies] = useState({});
+  const filmographyIdRef = useRef(0);
+  const activeIdsRef = useRef(new Set());
 
-  const openFilmography = useCallback((navigation) => {
+  const nextFilmographyId = useCallback(() => {
+    filmographyIdRef.current += 1;
+    return `filmography-${filmographyIdRef.current}`;
+  }, []);
+
+  const pushFilmography = useCallback((filmographyId, navigation) => {
+    const params = filmographyId ? { filmographyId } : undefined;
     if (navigation) {
-      navigation.push('Filmography');
+      navigation.push('Filmography', params);
     } else {
-      pushOnCurrentTab('Filmography');
+      pushOnCurrentTab('Filmography', params);
     }
+  }, []);
+
+  const openFilmography = useCallback(
+    (navigation, filmographyId) => {
+      if (typeof navigation === 'string') {
+        pushFilmography(navigation, filmographyId);
+        return;
+      }
+      pushFilmography(filmographyId, navigation);
+    },
+    [pushFilmography],
+  );
+
+  /** Drop a screen's entry once it unmounts, so the map can't grow unbounded. */
+  const releaseFilmography = useCallback((filmographyId) => {
+    if (!filmographyId) return;
+    activeIdsRef.current.delete(filmographyId);
+    setFilmographies((prev) => {
+      if (!(filmographyId in prev)) return prev;
+      const next = { ...prev };
+      delete next[filmographyId];
+      return next;
+    });
   }, []);
 
   const handlePersonPress = useCallback(
     async (personId, personName, role, navigation) => {
-      const token = ++requestTokenRef.current;
+      const filmographyId = nextFilmographyId();
+      activeIdsRef.current.add(filmographyId);
       const cacheKey = `person:${personId}:${role || ''}`;
       const cached = getCachedPeople(cacheKey);
       if (cached) {
-        setFilmographyLoading(false);
-        setFilmographyPerson({
-          id: personId,
-          name: personName,
-          role,
-          profileUrl: cached.profileUrl ?? null,
-          total: cached.total ?? (cached.results ? cached.results.length : null),
-        });
-        setFilmographyResults(cached.results || []);
-        setFilmographyRails(cached.rails || []);
+        setFilmographies((prev) =>
+          upsertFilmographyEntry(prev, filmographyId, {
+            person: {
+              id: personId,
+              name: personName,
+              role,
+              profileUrl: cached.profileUrl ?? null,
+              total: cached.total ?? (cached.results ? cached.results.length : null),
+            },
+            results: cached.results || [],
+            rails: cached.rails || [],
+            loading: false,
+          }),
+        );
         setOfflineBanner(null);
-        openFilmography(navigation);
+        pushFilmography(filmographyId, navigation);
         return;
       }
 
-      setFilmographyLoading(true);
-      setFilmographyPerson({ id: personId, name: personName, role, profileUrl: null });
-      setFilmographyResults([]);
-      setFilmographyRails([]);
-      openFilmography(navigation);
+      setFilmographies((prev) =>
+        upsertFilmographyEntry(prev, filmographyId, {
+          person: { id: personId, name: personName, role, profileUrl: null },
+          results: [],
+          rails: [],
+          loading: true,
+        }),
+      );
+      pushFilmography(filmographyId, navigation);
       try {
         const data = await fetchPersonFilmography(personId, personName, role);
         setCachedPeople(cacheKey, data);
-        if (token !== requestTokenRef.current) return;
+        if (!activeIdsRef.current.has(filmographyId)) return;
         const { results, rails, profileUrl, total } = data;
-        setFilmographyResults(results);
-        setFilmographyRails(rails || []);
-        setFilmographyPerson((prev) => ({
-          ...prev,
-          profileUrl: profileUrl ?? prev?.profileUrl,
-          total: total ?? (results ? results.length : null),
-        }));
+        setFilmographies((prev) => {
+          const entry = prev[filmographyId];
+          if (!entry) return prev;
+          return {
+            ...prev,
+            [filmographyId]: {
+              ...entry,
+              person: {
+                ...entry.person,
+                profileUrl: profileUrl ?? entry.person?.profileUrl,
+                total: total ?? (results ? results.length : null),
+              },
+              results,
+              rails: rails || [],
+              loading: false,
+            },
+          };
+        });
         setOfflineBanner(null);
       } catch (err) {
-        if (token !== requestTokenRef.current) return;
+        if (!activeIdsRef.current.has(filmographyId)) return;
+        setFilmographies((prev) => {
+          const entry = prev[filmographyId];
+          if (!entry) return prev;
+          return {
+            ...prev,
+            [filmographyId]: { ...entry, loading: false },
+          };
+        });
         handleRequestError(err, 'Unable to fetch filmography.');
-      } finally {
-        if (token === requestTokenRef.current) {
-          setFilmographyLoading(false);
-        }
       }
     },
-    [openFilmography, handleRequestError, setOfflineBanner],
+    [nextFilmographyId, pushFilmography, handleRequestError, setOfflineBanner],
   );
 
   const handleCompanyPress = useCallback(
     async (companyId, companyName, logoUrl, navigation) => {
-      const token = ++requestTokenRef.current;
+      const filmographyId = nextFilmographyId();
+      activeIdsRef.current.add(filmographyId);
       const cacheKey = `company:${companyId}`;
       const cached = getCachedPeople(cacheKey);
       if (cached) {
-        setFilmographyLoading(false);
-        setFilmographyPerson({
-          id: companyId,
-          name: companyName,
-          role: 'company',
-          profileUrl: cached.profileUrl ?? logoUrl ?? null,
-          total: cached.total ?? null,
-        });
-        setFilmographyResults(cached.results || []);
-        setFilmographyRails([]);
+        setFilmographies((prev) =>
+          upsertFilmographyEntry(prev, filmographyId, {
+            person: {
+              id: companyId,
+              name: companyName,
+              role: 'company',
+              profileUrl: cached.profileUrl ?? logoUrl ?? null,
+              total: cached.total ?? null,
+            },
+            results: cached.results || [],
+            rails: [],
+            loading: false,
+          }),
+        );
         setOfflineBanner(null);
-        openFilmography(navigation);
+        pushFilmography(filmographyId, navigation);
         return;
       }
 
-      setFilmographyLoading(true);
-      setFilmographyPerson({
-        id: companyId,
-        name: companyName,
-        role: 'company',
-        profileUrl: logoUrl || null,
-        total: null,
-      });
-      setFilmographyResults([]);
-      setFilmographyRails([]);
-      openFilmography(navigation);
+      setFilmographies((prev) =>
+        upsertFilmographyEntry(prev, filmographyId, {
+          person: {
+            id: companyId,
+            name: companyName,
+            role: 'company',
+            profileUrl: logoUrl || null,
+            total: null,
+          },
+          results: [],
+          rails: [],
+          loading: true,
+        }),
+      );
+      pushFilmography(filmographyId, navigation);
       try {
         const data = await fetchProductionCompanyCatalog(companyId, companyName, logoUrl);
         setCachedPeople(cacheKey, data);
-        if (token !== requestTokenRef.current) return;
+        if (!activeIdsRef.current.has(filmographyId)) return;
         const { results, profileUrl, total } = data;
-        setFilmographyResults(results);
-        setFilmographyRails([]);
-        setFilmographyPerson((prev) => ({
-          ...prev,
-          profileUrl: profileUrl ?? prev.profileUrl,
-          // The grid is a page-1 slice; the header needs the real catalogue
-          // size to stop presenting that slice as the total.
-          total: total ?? null,
-        }));
+        setFilmographies((prev) => {
+          const entry = prev[filmographyId];
+          if (!entry) return prev;
+          return {
+            ...prev,
+            [filmographyId]: {
+              ...entry,
+              person: {
+                ...entry.person,
+                profileUrl: profileUrl ?? entry.person?.profileUrl,
+                // The grid is a page-1 slice; the header needs the real catalogue
+                // size to stop presenting that slice as the total.
+                total: total ?? null,
+              },
+              results,
+              rails: [],
+              loading: false,
+            },
+          };
+        });
         setOfflineBanner(null);
       } catch (err) {
-        if (token !== requestTokenRef.current) return;
+        if (!activeIdsRef.current.has(filmographyId)) return;
+        setFilmographies((prev) => {
+          const entry = prev[filmographyId];
+          if (!entry) return prev;
+          return {
+            ...prev,
+            [filmographyId]: { ...entry, loading: false },
+          };
+        });
         handleRequestError(err, 'Unable to load titles from this studio.');
-      } finally {
-        if (token === requestTokenRef.current) {
-          setFilmographyLoading(false);
-        }
       }
     },
-    [openFilmography, handleRequestError, setOfflineBanner],
+    [nextFilmographyId, pushFilmography, handleRequestError, setOfflineBanner],
   );
 
   /**
@@ -175,21 +267,26 @@ export function usePeopleController({ openResolvedDetail, handleRequestError, se
   const handleCollectionPress = useCallback(
     (collection, currentTmdbId, navigation) => {
       if (!collection?.parts?.length) return;
-      requestTokenRef.current += 1;
-      setFilmographyLoading(false);
-      setFilmographyPerson({
-        id: collection.id,
-        name: collection.name || 'Collection',
-        role: 'collection',
-        profileUrl: collection.posterUrl || null,
-        total: null,
-        currentTmdbId: currentTmdbId ?? null,
-      });
-      setFilmographyResults(collection.parts);
-      setFilmographyRails([]);
-      openFilmography(navigation);
+      const filmographyId = nextFilmographyId();
+      activeIdsRef.current.add(filmographyId);
+      setFilmographies((prev) =>
+        upsertFilmographyEntry(prev, filmographyId, {
+          person: {
+            id: collection.id,
+            name: collection.name || 'Collection',
+            role: 'collection',
+            profileUrl: collection.posterUrl || null,
+            total: null,
+            currentTmdbId: currentTmdbId ?? null,
+          },
+          results: collection.parts,
+          rails: [],
+          loading: false,
+        }),
+      );
+      pushFilmography(filmographyId, navigation);
     },
-    [openFilmography],
+    [nextFilmographyId, pushFilmography],
   );
 
   const handleSelectFilmographyItem = useCallback(
@@ -199,11 +296,18 @@ export function usePeopleController({ openResolvedDetail, handleRequestError, se
     [openResolvedDetail],
   );
 
+  const filmographyKeys = Object.keys(filmographies);
+  const latestEntry = filmographyKeys.length
+    ? filmographies[filmographyKeys[filmographyKeys.length - 1]]
+    : null;
+
   return {
-    filmographyPerson,
-    filmographyResults,
-    filmographyRails,
-    filmographyLoading,
+    filmographies,
+    releaseFilmography,
+    filmographyPerson: latestEntry?.person ?? null,
+    filmographyResults: latestEntry?.results ?? EMPTY_LIST,
+    filmographyRails: latestEntry?.rails ?? EMPTY_LIST,
+    filmographyLoading: Boolean(latestEntry?.loading),
     openFilmography,
     handlePersonPress,
     handleCompanyPress,

@@ -121,9 +121,8 @@ export function TrovaAlertPortal() {
 
   return (
     <View
-      style={StyleSheet.absoluteFillObject}
+      style={[StyleSheet.absoluteFillObject, { zIndex: 9998 }]}
       pointerEvents={alertVisible ? 'auto' : 'none'}
-      zIndex={9998}
     >
       <Reanimated.View style={[styles.backdrop, backdropStyle]}>
         <Pressable

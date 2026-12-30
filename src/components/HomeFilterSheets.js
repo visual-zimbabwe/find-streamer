@@ -14,7 +14,9 @@ import { GOLD_ACCENT } from '../theme/programme';
 import {
   FALLBACK_WATCH_REGIONS,
   WHERE_TO_WATCH_SERVICES,
+  getActiveServiceKeys,
   getServiceLabel,
+  isAllServicesSelected,
 } from '../lib/whereToWatch';
 import { fetchWatchProviderRegions } from '../lib/tmdb';
 import { resolveLanguageLabel } from '../lib/languages';
@@ -794,18 +796,21 @@ export function HomeCountrySheet({
 export function HomeServiceSheet({
   initialIncludeKeys = [],
   initialExcludeKeys = [],
+  subscribedServices = null,
   onChange,
   onDone,
 }) {
-  const options = useMemo(
-    () =>
-      WHERE_TO_WATCH_SERVICES.map((service) => ({
+  const isFilteredBySubs = !isAllServicesSelected(subscribedServices);
+  const options = useMemo(() => {
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    return WHERE_TO_WATCH_SERVICES.filter((service) => activeSet.has(service.key)).map(
+      (service) => ({
         value: service.key,
         label: service.label,
         searchKey: service.key,
-      })),
-    [],
-  );
+      }),
+    );
+  }, [subscribedServices]);
 
   return (
     <TriStateOptionList
@@ -813,8 +818,16 @@ export function HomeServiceSheet({
       initialInclude={initialIncludeKeys}
       initialExclude={initialExcludeKeys}
       allLabel="All Services"
-      allSublabel="Match titles across any streaming service"
-      footnote="Availability data by TMDB · JustWatch. Rent and buy options are not included."
+      allSublabel={
+        isFilteredBySubs
+          ? 'Match titles across your selected streaming services'
+          : 'Match titles across any streaming service'
+      }
+      footnote={
+        isFilteredBySubs
+          ? 'Showing your selected streaming services · Manage in Settings.'
+          : 'Availability data by TMDB · JustWatch. Rent and buy options are not included.'
+      }
       onChange={onChange}
       onDone={onDone}
     />

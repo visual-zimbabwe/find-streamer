@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {
   SERVICE_LABELS,
   STREAMING_PROVIDER_BUCKETS,
+  TMDB_SERVICE_PROVIDER_IDS,
+  getProviderIdsForService,
+  isRegionLockedService,
   serviceKey,
   directStreamingServices,
   isServiceAvailableInRegion,
@@ -55,15 +58,20 @@ test('BBC iPlayer, Channel 4, and ITVX are surfaced only for the UK', () => {
   assert.deepEqual(availability.itvx, ['GB']);
 });
 
-test('Paramount Plus Essential is surfaced only for the US', () => {
+test('Paramount+ is region-unlocked and surfaces in multiple regions', () => {
   const results = providersByCountry({
     US: { flatrate: ['Paramount Plus Essential'] },
-    CA: { flatrate: ['Paramount Plus Essential'] },
-    GB: { flatrate: ['Paramount Plus Essential'] },
+    CA: { flatrate: ['Paramount Plus'] },
+    GB: { flatrate: ['Paramount Plus'] },
+    AU: { flatrate: ['Paramount Plus'] },
   });
 
   const availability = availabilityFromResults(results);
-  assert.deepEqual(availability.paramount_plus, ['US']);
+  assert.deepEqual(availability.paramount_plus, ['AU', 'CA', 'GB', 'US']);
+  assert.equal(isRegionLockedService('paramount_plus'), false);
+  assert.equal(isServiceAvailableInRegion('paramount_plus', 'CA'), true);
+  assert.equal(isServiceAvailableInRegion('paramount_plus', 'GB'), true);
+  assert.equal(isServiceAvailableInRegion('paramount_plus', 'AU'), true);
 });
 
 test('Paramount Plus Premium and channel bundles are not mapped to paramount_plus', () => {
@@ -156,8 +164,42 @@ test('serviceKey maps known aliases and rejects unknown providers', () => {
   assert.equal(serviceKey('Max'), 'max');
   assert.equal(serviceKey('Amazon Prime Video'), 'amazon_prime_video');
   assert.equal(serviceKey('Kanopy'), 'kanopy');
-  assert.equal(serviceKey('Disney Plus'), null);
+  assert.equal(serviceKey('Disney Plus'), 'disney_plus');
+  assert.equal(serviceKey('Disney+'), 'disney_plus');
+  assert.equal(serviceKey('Apple TV Plus'), 'apple_tv_plus');
+  assert.equal(serviceKey('Apple TV+'), 'apple_tv_plus');
+  assert.equal(serviceKey('Hulu'), 'hulu');
+  assert.equal(serviceKey('Peacock'), 'peacock');
+  assert.equal(serviceKey('Peacock Premium'), 'peacock');
+  assert.equal(serviceKey('Crunchyroll'), 'crunchyroll');
+  assert.equal(serviceKey('MUBI'), 'mubi');
+  assert.equal(serviceKey('Unknown Streamer'), null);
   assert.equal(serviceKey(''), null);
+});
+
+test('expanded streaming providers expose labels, TMDB provider IDs, and multi-region availability', () => {
+  const expected = [
+    ['disney_plus', 'Disney+', 337, 'Disney Plus'],
+    ['apple_tv_plus', 'Apple TV+', 350, 'Apple TV Plus'],
+    ['hulu', 'Hulu', 15, 'Hulu'],
+    ['peacock', 'Peacock', 386, 'Peacock'],
+    ['crunchyroll', 'Crunchyroll', 283, 'Crunchyroll'],
+    ['mubi', 'MUBI', 11, 'MUBI'],
+  ];
+
+  for (const [key, label, tmdbId, providerName] of expected) {
+    assert.equal(SERVICE_LABELS[key], label);
+    assert.deepEqual(TMDB_SERVICE_PROVIDER_IDS[key], [tmdbId]);
+    assert.deepEqual(getProviderIdsForService(key), [tmdbId]);
+    assert.equal(isRegionLockedService(key), false);
+
+    const results = providersByCountry({
+      US: { flatrate: [providerName] },
+      CA: { flatrate: [providerName] },
+    });
+    const availability = availabilityFromResults(results);
+    assert.deepEqual(availability[key], ['CA', 'US']);
+  }
 });
 
 test('ad-supported Netflix tiers fold into the base Netflix service', () => {
@@ -207,13 +249,17 @@ test('the first non-null logo path is captured per service', () => {
 test('directStreamingServices returns matched service keys with their logos', () => {
   const matched = directStreamingServices({
     flatrate: [{ provider_name: 'Netflix', logo_path: '/n.png' }],
-    free: [{ provider_name: 'Disney Plus', logo_path: '/d.png' }],
+    free: [
+      { provider_name: 'Disney Plus', logo_path: '/d.png' },
+      { provider_name: 'Unknown Streamer', logo_path: '/u.png' },
+    ],
     rent: [{ provider_name: 'Max', logo_path: '/m.png' }],
   });
 
   assert.equal(matched.get('netflix'), '/n.png');
+  assert.equal(matched.get('disney_plus'), '/d.png');
   assert.equal(matched.has('max'), false, 'rent bucket must be ignored');
-  assert.equal(matched.has('disney'), false, 'unknown providers are dropped');
+  assert.equal(matched.has('unknown_streamer'), false, 'unknown providers are dropped');
 });
 
 // ─── Row presentation helpers ────────────────────────────────────────────────

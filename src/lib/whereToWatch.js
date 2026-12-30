@@ -43,8 +43,192 @@ export const WHERE_TO_WATCH_SERVICES = Object.entries(SERVICE_LABELS).map(([key,
   label,
 }));
 
+const ALL_SERVICE_KEYS = Object.keys(SERVICE_LABELS);
+
+/**
+ * Normalize a `subscribedServices` preference:
+ * - `null`, `undefined`, `'all'`, empty array, or selecting every supported
+ *   service all normalize to `null` ("All Available Services").
+ * - Otherwise returns a deduplicated array of valid `SERVICE_LABELS` keys in
+ *   canonical `SERVICE_LABELS` order.
+ *
+ * @param {string[] | 'all' | null | undefined} subscribedServices
+ * @returns {string[] | null}
+ */
+export function normalizeSubscribedServices(subscribedServices) {
+  if (subscribedServices == null || subscribedServices === 'all') return null;
+  if (!Array.isArray(subscribedServices)) return null;
+  const picked = new Set(
+    subscribedServices.filter((key) => typeof key === 'string' && Boolean(SERVICE_LABELS[key])),
+  );
+  if (picked.size === 0 || picked.size === ALL_SERVICE_KEYS.length) return null;
+  return ALL_SERVICE_KEYS.filter((key) => picked.has(key));
+}
+
+/**
+ * Returns true when the user has "All Available Services" enabled (no custom
+ * subset active).
+ *
+ * @param {string[] | 'all' | null | undefined} subscribedServices
+ * @returns {boolean}
+ */
+export function isAllServicesSelected(subscribedServices) {
+  return normalizeSubscribedServices(subscribedServices) === null;
+}
+
+/**
+ * Returns the active streaming service keys for the given preference: all 17
+ * `SERVICE_LABELS` keys when `null`/'all', or the validated subset.
+ *
+ * @param {string[] | 'all' | null | undefined} subscribedServices
+ * @returns {string[]}
+ */
+export function getActiveServiceKeys(subscribedServices) {
+  const normalized = normalizeSubscribedServices(subscribedServices);
+  return normalized === null ? [...ALL_SERVICE_KEYS] : normalized;
+}
+
+/**
+ * Filter availability data strictly to the user's active subscribed services.
+ * Supports:
+ * - A compact `ServiceCountryMap` (`{ netflix: ['CA'], max: ['US'] }`) or full
+ *   availability object (preserving filtered `logos` if present).
+ * - An array of Detail country rows (`[{ code, country, providers: {...} }]`),
+ *   pruning unsubscribed providers and dropping countries with none left.
+ * - An array of provider summary/option objects (`[{ key, ... }]`).
+ *
+ * @template T
+ * @param {T} availabilityMapOrList
+ * @param {string[] | 'all' | null | undefined} subscribedServices
+ * @returns {T}
+ */
+export function filterAvailabilityByServices(availabilityMapOrList, subscribedServices) {
+  if (availabilityMapOrList == null || isAllServicesSelected(subscribedServices)) {
+    return availabilityMapOrList;
+  }
+  const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+
+  if (Array.isArray(availabilityMapOrList)) {
+    const filtered = [];
+    for (const item of availabilityMapOrList) {
+      if (!item || typeof item !== 'object') continue;
+      if (item.providers && typeof item.providers === 'object') {
+        const nextProviders = {};
+        let hasAny = false;
+        for (const [key, val] of Object.entries(item.providers)) {
+          if (val && activeSet.has(key)) {
+            nextProviders[key] = val;
+            hasAny = true;
+          }
+        }
+        if (hasAny) {
+          filtered.push({ ...item, providers: nextProviders });
+        }
+      } else if (typeof item.key === 'string') {
+        if (activeSet.has(item.key)) {
+          filtered.push(item);
+        }
+      }
+    }
+    return /** @type {any} */ (filtered);
+  }
+
+  if (typeof availabilityMapOrList === 'object') {
+    /** @type {Record<string, any>} */
+    const next = {};
+    for (const [key, value] of Object.entries(availabilityMapOrList)) {
+      if (activeSet.has(key)) {
+        next[key] = value;
+      } else if (key === 'logos' && value && typeof value === 'object') {
+        /** @type {Record<string, any>} */
+        const nextLogos = {};
+        for (const [logoKey, logoVal] of Object.entries(value)) {
+          if (activeSet.has(logoKey)) {
+            nextLogos[logoKey] = logoVal;
+          }
+        }
+        next.logos = nextLogos;
+      }
+    }
+    return /** @type {any} */ (next);
+  }
+
+  return availabilityMapOrList;
+}
+
+/**
+ * Human-readable summary of subscribed services for Settings row display.
+ *
+ * @param {string[] | 'all' | null | undefined} subscribedServices
+ * @returns {string}
+ */
+export function formatSubscribedServicesSummary(subscribedServices) {
+  const normalized = normalizeSubscribedServices(subscribedServices);
+  if (normalized === null) {
+    return `All Services (${ALL_SERVICE_KEYS.length})`;
+  }
+  const labels = normalized.map((key) => SERVICE_LABELS[key] || key);
+  if (labels.length <= 2) return labels.join(', ');
+  return `${labels.slice(0, 2).join(', ')} +${labels.length - 2}`;
+}
+
 export function getServiceLabel(serviceKey) {
   return serviceKey ? SERVICE_LABELS[serviceKey] || serviceKey : 'Any Service';
+}
+
+export const SERVICE_WATCH_URLS = {
+  netflix: 'https://www.netflix.com/',
+  amazon_prime_video: 'https://www.primevideo.com/',
+  disney_plus: 'https://www.disneyplus.com/',
+  apple_tv_plus: 'https://tv.apple.com/',
+  max: 'https://www.max.com/',
+  hulu: 'https://www.hulu.com/',
+  paramount_plus: 'https://www.paramountplus.com/',
+  peacock: 'https://www.peacocktv.com/',
+  crunchyroll: 'https://www.crunchyroll.com/',
+  mubi: 'https://mubi.com/',
+  cbc_gem: 'https://gem.cbc.ca/',
+  bbc_iplayer: 'https://www.bbc.co.uk/iplayer',
+  channel_4: 'https://www.channel4.com/',
+  itvx: 'https://www.itv.com/',
+  sbs_on_demand: 'https://www.sbs.com.au/ondemand/',
+  abc_iview: 'https://iview.abc.net.au/',
+  kanopy: 'https://www.kanopy.com/',
+};
+
+/**
+ * Build a safe destination URL for a streaming provider badge or country row.
+ * Prefers TMDB's localized `/watch` hub when `tmdbId` is available so the user
+ * lands directly on the title's watch links for that country, falling back to
+ * the provider's homepage when `tmdbId` is absent.
+ *
+ * @param {{
+ *   tmdbId?: number | string | null,
+ *   mediaType?: string | null,
+ *   countryCode?: string | null,
+ *   serviceKey?: string | null,
+ * }} [options]
+ * @returns {string | null}
+ */
+export function buildWatchProviderUrl({
+  tmdbId = null,
+  mediaType = 'movie',
+  countryCode = null,
+  serviceKey = null,
+} = {}) {
+  const id = tmdbId != null && String(tmdbId).trim() ? String(tmdbId).trim() : null;
+  if (id) {
+    const kind = mediaType === 'tv' ? 'tv' : 'movie';
+    const locale =
+      typeof countryCode === 'string' && /^[A-Za-z]{2}$/.test(countryCode.trim())
+        ? `?locale=${countryCode.trim().toUpperCase()}`
+        : '';
+    return `https://www.themoviedb.org/${kind}/${encodeURIComponent(id)}/watch${locale}`;
+  }
+  if (serviceKey && SERVICE_WATCH_URLS[serviceKey]) {
+    return SERVICE_WATCH_URLS[serviceKey];
+  }
+  return null;
 }
 
 // Used when TMDB's `/watch/providers/regions` endpoint is unreachable. Covers
@@ -366,8 +550,27 @@ export async function ensureAvailabilityForItems(
 
 // ─── Filter preferences ──────────────────────────────────────────────────────
 
+/** @type {Set<(prefs: { countryCode: string, countryLabel: string, serviceKey: string | null, subscribedServices: string[] | null }) => void>} */
+const whereToWatchPrefsListeners = new Set();
+
 /**
- * Last-used country/service, so the filter opens the way the user left it.
+ * Subscribe to live updates whenever `saveWhereToWatchPrefs` persists changes.
+ * Returns an unsubscribe function.
+ *
+ * @param {(prefs: { countryCode: string, countryLabel: string, serviceKey: string | null, subscribedServices: string[] | null }) => void} listener
+ * @returns {() => void}
+ */
+export function subscribeWhereToWatchPrefs(listener) {
+  if (typeof listener !== 'function') return () => {};
+  whereToWatchPrefsListeners.add(listener);
+  return () => {
+    whereToWatchPrefsListeners.delete(listener);
+  };
+}
+
+/**
+ * Last-used country/service and subscribed streaming services, so filters and
+ * availability views stay in sync with the user's preferences.
  * Collection selection intentionally resets to "all" each session.
  */
 export async function loadWhereToWatchPrefs(storage = AsyncStorage) {
@@ -375,24 +578,26 @@ export async function loadWhereToWatchPrefs(storage = AsyncStorage) {
     countryCode: DEFAULT_WHERE_TO_WATCH_COUNTRY.code,
     countryLabel: DEFAULT_WHERE_TO_WATCH_COUNTRY.label,
     serviceKey: null,
+    subscribedServices: null,
   };
   try {
     const raw = await storage.getItem(PREFS_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed.countryCode !== 'string' || !parsed.countryCode.trim()) {
-      return fallback;
-    }
+    if (!parsed || typeof parsed !== 'object') return fallback;
+    const hasCountry = typeof parsed.countryCode === 'string' && Boolean(parsed.countryCode.trim());
     return {
-      countryCode: parsed.countryCode,
-      countryLabel:
-        typeof parsed.countryLabel === 'string' && parsed.countryLabel.trim()
+      countryCode: hasCountry ? parsed.countryCode : fallback.countryCode,
+      countryLabel: hasCountry
+        ? typeof parsed.countryLabel === 'string' && parsed.countryLabel.trim()
           ? parsed.countryLabel
-          : parsed.countryCode,
+          : parsed.countryCode
+        : fallback.countryLabel,
       serviceKey:
         typeof parsed.serviceKey === 'string' && SERVICE_LABELS[parsed.serviceKey]
           ? parsed.serviceKey
           : null,
+      subscribedServices: normalizeSubscribedServices(parsed.subscribedServices),
     };
   } catch {
     return fallback;
@@ -401,14 +606,49 @@ export async function loadWhereToWatchPrefs(storage = AsyncStorage) {
 
 export async function saveWhereToWatchPrefs(prefs, storage = AsyncStorage) {
   try {
-    await storage.setItem(
-      PREFS_STORAGE_KEY,
-      JSON.stringify({
-        countryCode: prefs.countryCode,
-        countryLabel: prefs.countryLabel,
-        serviceKey: prefs.serviceKey || null,
-      }),
-    );
+    const needsExisting =
+      !prefs ||
+      prefs.countryCode === undefined ||
+      prefs.subscribedServices === undefined;
+    const existing = needsExisting ? await loadWhereToWatchPrefs(storage) : null;
+
+    const countryCode =
+      typeof prefs?.countryCode === 'string' && prefs.countryCode.trim()
+        ? prefs.countryCode
+        : existing?.countryCode || DEFAULT_WHERE_TO_WATCH_COUNTRY.code;
+    const countryLabel =
+      typeof prefs?.countryLabel === 'string' && prefs.countryLabel.trim()
+        ? prefs.countryLabel
+        : prefs?.countryCode
+          ? prefs.countryCode
+          : existing?.countryLabel || DEFAULT_WHERE_TO_WATCH_COUNTRY.label;
+    const serviceKey =
+      prefs?.serviceKey !== undefined
+        ? typeof prefs.serviceKey === 'string' && SERVICE_LABELS[prefs.serviceKey]
+          ? prefs.serviceKey
+          : null
+        : existing?.serviceKey || null;
+    const subscribedServices =
+      prefs?.subscribedServices !== undefined
+        ? normalizeSubscribedServices(prefs.subscribedServices)
+        : existing?.subscribedServices ?? null;
+
+    const nextPrefs = {
+      countryCode,
+      countryLabel,
+      serviceKey,
+      subscribedServices,
+    };
+
+    await storage.setItem(PREFS_STORAGE_KEY, JSON.stringify(nextPrefs));
+
+    whereToWatchPrefsListeners.forEach((listener) => {
+      try {
+        listener(nextPrefs);
+      } catch {
+        // Isolate listener failures so one screen cannot block others.
+      }
+    });
   } catch {
     // Losing the pref only means the filter reopens with defaults.
   }

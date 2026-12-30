@@ -1,15 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import {
   SERVICE_LABELS,
+  flagForCountryCode,
   serviceLabelsForRow,
 } from '../lib/providerAvailability';
-import { loadWhereToWatchPrefs } from '../lib/whereToWatch';
+import {
+  buildWatchProviderUrl,
+  filterAvailabilityByServices,
+  getActiveServiceKeys,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  saveWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
+} from '../lib/whereToWatch';
 import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
 import { hugLabel } from '../utils/labelText';
 import { ProgrammeEyebrowLabel } from './ProgrammeSectionHeader';
+import { useBottomSheet } from './StackBottomSheet';
+import { WhereToWatchCountrySheet } from './WhereToWatchSheets';
 
 /** Countries rendered before the user asks for the full list. */
 const COLLAPSED_ROW_COUNT = 8;
@@ -35,38 +46,133 @@ export function WhereToWatchSection({
   providerSummary = [],
   confidence,
   isTv,
+  tmdbId,
+  mediaType,
   colors,
   typography,
   showHeader = false,
   onPlayNow,
+  homeCountry: controlledHomeCountry,
+  onHomeCountryChange,
+  subscribedServices: controlledSubscribedServices,
+  totalUnfilteredRowCount = 0,
 }) {
+  const { show: showSheet, dismiss: dismissSheet } = useBottomSheet();
   const [serviceFilter, setServiceFilter] = useState(null);
   const [showAllCountries, setShowAllCountries] = useState(false);
-  const [homeCountry, setHomeCountry] = useState(null);
+  const [localHomeCountry, setLocalHomeCountry] = useState(null);
+  const [localSubscribedServices, setLocalSubscribedServices] = useState(null);
+  const homeCountry = controlledHomeCountry ?? localHomeCountry;
+  const subscribedServices =
+    controlledSubscribedServices !== undefined
+      ? controlledSubscribedServices
+      : localSubscribedServices;
 
-  // Reuses the country the watchlist's Where-to-Watch filter last persisted.
+  // Reuses the country and subscribed services persisted in whereToWatchPrefs.
   useEffect(() => {
     let cancelled = false;
     loadWhereToWatchPrefs().then((prefs) => {
-      if (!cancelled && prefs?.countryCode) {
-        setHomeCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      if (cancelled) return;
+      if (!controlledHomeCountry && prefs?.countryCode) {
+        setLocalHomeCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      }
+      if (controlledSubscribedServices === undefined) {
+        setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+      }
+    });
+    const unsubscribe = subscribeWhereToWatchPrefs((prefs) => {
+      if (cancelled) return;
+      if (!controlledHomeCountry && prefs?.countryCode) {
+        setLocalHomeCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      }
+      if (controlledSubscribedServices === undefined) {
+        setLocalSubscribedServices(prefs?.subscribedServices ?? null);
       }
     });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
-  }, []);
+  }, [controlledHomeCountry, controlledSubscribedServices]);
 
-  const allRows = useMemo(() => rows || [], [rows]);
+  const activeServiceFilter =
+    serviceFilter &&
+    (isAllServicesSelected(subscribedServices) ||
+      getActiveServiceKeys(subscribedServices).includes(serviceFilter))
+      ? serviceFilter
+      : null;
 
-  const availableProviders = useMemo(
-    () => providerSummary.filter((provider) => provider.count > 0),
-    [providerSummary],
+  const handleOpenCountryPicker = useCallback(() => {
+    Haptics.selectionAsync();
+    let sheetId;
+    const handleSelectCountry = (region) => {
+      if (!region?.code) return;
+      const nextCountry = { code: region.code, label: region.label };
+      setLocalHomeCountry(nextCountry);
+      onHomeCountryChange?.(nextCountry);
+      loadWhereToWatchPrefs().then((prefs) => {
+        saveWhereToWatchPrefs({
+          countryCode: nextCountry.code,
+          countryLabel: nextCountry.label,
+          serviceKey: prefs?.serviceKey ?? null,
+        });
+      });
+      if (sheetId) dismissSheet(sheetId);
+    };
+    sheetId = showSheet(
+      <WhereToWatchCountrySheet
+        selectedCode={homeCountry?.code || null}
+        onSelect={handleSelectCountry}
+      />,
+      {
+        title: 'Your Country',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'large',
+        scrollable: true,
+        dismissOnBackdrop: true,
+      },
+    );
+  }, [dismissSheet, homeCountry?.code, onHomeCountryChange, showSheet]);
+
+  const handleOpenProvider = useCallback(
+    (countryCode, serviceKey = null) => {
+      const url = buildWatchProviderUrl({
+        tmdbId,
+        mediaType: mediaType || (isTv ? 'tv' : 'movie'),
+        countryCode,
+        serviceKey,
+      });
+      if (!url) return;
+      Haptics.selectionAsync();
+      Linking.openURL(url).catch(() => {});
+    },
+    [isTv, mediaType, tmdbId],
   );
 
+  const allRows = useMemo(
+    () => filterAvailabilityByServices(rows || [], subscribedServices),
+    [rows, subscribedServices],
+  );
+
+  const filteredProviderSummary = useMemo(
+    () => filterAvailabilityByServices(providerSummary, subscribedServices),
+    [providerSummary, subscribedServices],
+  );
+
+  const availableProviders = useMemo(
+    () => filteredProviderSummary.filter((provider) => provider.count > 0),
+    [filteredProviderSummary],
+  );
+
+  const hasUnsubscribedAvailability =
+    !isAllServicesSelected(subscribedServices) &&
+    allRows.length === 0 &&
+    (totalUnfilteredRowCount > 0 || (rows?.length || 0) > 0);
+
   const filteredRows = useMemo(
-    () => (serviceFilter ? allRows.filter((row) => row.providers[serviceFilter]) : allRows),
-    [allRows, serviceFilter],
+    () => (activeServiceFilter ? allRows.filter((row) => row.providers[activeServiceFilter]) : allRows),
+    [allRows, activeServiceFilter],
   );
 
   const visibleRows = showAllCountries ? filteredRows : filteredRows.slice(0, COLLAPSED_ROW_COUNT);
@@ -88,20 +194,20 @@ export function WhereToWatchSection({
     setShowAllCountries(true);
   }, []);
 
-  const filterLabel = serviceFilter ? SERVICE_LABELS[serviceFilter] : null;
+  const filterLabel = activeServiceFilter ? SERVICE_LABELS[activeServiceFilter] : null;
 
   // Availability in the viewer's own country, under the current filter.
   let homeStatus = null;
   if (homeCountry) {
     const homeServices = serviceLabelsForRow(homeRow);
-    const streamsHere = serviceFilter
-      ? Boolean(homeRow?.providers[serviceFilter])
+    const streamsHere = activeServiceFilter
+      ? Boolean(homeRow?.providers[activeServiceFilter])
       : homeServices.length > 0;
 
     let detail;
     if (streamsHere) {
-      detail = serviceFilter ? filterLabel : homeServices.join(', ');
-    } else if (serviceFilter) {
+      detail = activeServiceFilter ? filterLabel : homeServices.join(', ');
+    } else if (activeServiceFilter) {
       detail = `Not on ${filterLabel} here`;
     } else {
       detail = 'Not on subscription services here right now';
@@ -133,9 +239,20 @@ export function WhereToWatchSection({
                 { color: colors.onSurface, ...typography.bodyMd },
               ]}
             >
-              Not on major subscription services right now.
+              {hasUnsubscribedAvailability
+                ? 'Not on your selected streaming services.'
+                : 'Not on major subscription services right now.'}
             </Text>
-            {isTv ? (
+            {hasUnsubscribedAvailability ? (
+              <Text
+                style={[
+                  styles.availabilityEmptyText,
+                  { color: colors.onSurfaceVariant, ...typography.labelSm },
+                ]}
+              >
+                Not on your selected streaming services · Manage in Settings.
+              </Text>
+            ) : isTv ? (
               <Text
                 style={[
                   styles.availabilityEmptyText,
@@ -179,19 +296,19 @@ export function WhereToWatchSection({
                 style={[
                   styles.filterChip,
                   { borderColor: colors.outlineVariant },
-                  !serviceFilter && styles.filterChipActive,
+                  !activeServiceFilter && styles.filterChipActive,
                 ]}
                 onPress={() => handleServicePress(null)}
                 activeOpacity={0.78}
                 accessibilityRole="button"
                 accessibilityLabel={`Show all services, ${allRows.length} countries`}
-                accessibilityState={{ selected: !serviceFilter }}
+                accessibilityState={{ selected: !activeServiceFilter }}
               >
                 <Text
                   style={[
                     styles.filterChipText,
                     {
-                      color: !serviceFilter ? GOLD_ACCENT : colors.onSurfaceVariant,
+                      color: !activeServiceFilter ? GOLD_ACCENT : colors.onSurfaceVariant,
                       ...typography.labelSm,
                     },
                   ]}
@@ -201,7 +318,7 @@ export function WhereToWatchSection({
               </TouchableOpacity>
 
               {availableProviders.map((provider) => {
-                const isActive = serviceFilter === provider.key;
+                const isActive = activeServiceFilter === provider.key;
                 return (
                   <TouchableOpacity
                     key={provider.key}
@@ -248,7 +365,9 @@ export function WhereToWatchSection({
           ) : null}
 
           {homeStatus ? (
-            <View
+            <TouchableOpacity
+              onPress={handleOpenCountryPicker}
+              activeOpacity={0.78}
               style={[
                 styles.homeStatus,
                 {
@@ -257,7 +376,9 @@ export function WhereToWatchSection({
                 },
               ]}
               accessible
+              accessibilityRole="button"
               accessibilityLabel={`In your country, ${homeCountry.label}: ${homeStatus.detail}`}
+              accessibilityHint="Opens country picker to change your home country"
             >
               <View style={styles.homeStatusBody}>
                 <Text
@@ -266,7 +387,11 @@ export function WhereToWatchSection({
                     { color: colors.onSurfaceVariant, ...typography.labelSm },
                   ]}
                 >
-                  {`Your country · ${homeCountry.label}`}
+                  {`${
+                    flagForCountryCode(homeCountry.code)
+                      ? `${flagForCountryCode(homeCountry.code)} `
+                      : ''
+                  }Your country · ${homeCountry.label}`}
                 </Text>
                 <Text
                   style={[
@@ -281,13 +406,25 @@ export function WhereToWatchSection({
                   {homeStatus.detail}
                 </Text>
               </View>
-            </View>
+              <View style={styles.homeStatusAction} importantForAccessibility="no">
+                <Text
+                  style={[
+                    styles.homeStatusChangeText,
+                    { color: colors.onSurfaceVariant, ...typography.labelSm },
+                  ]}
+                >
+                  Change
+                </Text>
+                <Ionicons name="chevron-forward" size={14} color={colors.onSurfaceVariant} />
+              </View>
+            </TouchableOpacity>
           ) : null}
 
           <View style={styles.table}>
             {visibleRows.map((row, rowIndex) => {
               const isHome = homeCountry ? row.code === homeCountry.code : false;
               const rowServices = serviceLabelsForRow(row);
+              const flag = flagForCountryCode(row.code);
               return (
                 <View
                   key={row.code}
@@ -299,38 +436,56 @@ export function WhereToWatchSection({
                     },
                     isHome && styles.tableRowHome,
                   ]}
-                  accessible
-                  accessibilityLabel={`${row.country}${isHome ? ', your country' : ''}: ${rowServices.join(
-                    ', ',
-                  )}`}
                 >
-                  <Text
-                    style={[
-                      styles.countryName,
-                      {
-                        color: isHome ? GOLD_ACCENT : colors.onSurface,
-                        ...typography.bodyMd,
-                      },
-                    ]}
-                    numberOfLines={1}
+                  <TouchableOpacity
+                    onPress={() => handleOpenProvider(row.code, activeServiceFilter)}
+                    activeOpacity={0.72}
+                    style={styles.countryTrigger}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${row.country}${
+                      isHome ? ', your country' : ''
+                    }: ${rowServices.join(', ')}. Opens watch options.`}
                   >
-                    {row.country}
-                  </Text>
-                  <View style={styles.providerBadges} importantForAccessibility="no">
-                    {providerSummary.map((provider) =>
+                    {flag ? (
+                      <Text style={styles.countryFlag} importantForAccessibility="no">
+                        {flag}
+                      </Text>
+                    ) : null}
+                    <Text
+                      style={[
+                        styles.countryName,
+                        {
+                          color: isHome ? GOLD_ACCENT : colors.onSurface,
+                          ...typography.bodyMd,
+                        },
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {row.country}
+                    </Text>
+                  </TouchableOpacity>
+                  <View style={styles.providerBadges}>
+                    {filteredProviderSummary.map((provider) =>
                       row.providers[provider.key] ? (
-                        provider.logoUrl ? (
-                          <Image
-                            key={provider.key}
-                            source={{ uri: provider.logoUrl }}
-                            style={[styles.serviceLogo, { borderColor: provider.fallbackColor }]}
-                          />
-                        ) : (
-                          <View
-                            key={provider.key}
-                            style={[styles.dot, { backgroundColor: provider.fallbackColor }]}
-                          />
-                        )
+                        <TouchableOpacity
+                          key={provider.key}
+                          onPress={() => handleOpenProvider(row.code, provider.key)}
+                          activeOpacity={0.72}
+                          hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Watch on ${provider.label} in ${row.country}`}
+                        >
+                          {provider.logoUrl ? (
+                            <Image
+                              source={{ uri: provider.logoUrl }}
+                              style={[styles.serviceLogo, { borderColor: provider.fallbackColor }]}
+                            />
+                          ) : (
+                            <View
+                              style={[styles.dot, { backgroundColor: provider.fallbackColor }]}
+                            />
+                          )}
+                        </TouchableOpacity>
                       ) : null,
                     )}
                   </View>
@@ -421,6 +576,14 @@ const styles = StyleSheet.create({
   homeStatusDetail: {
     fontWeight: '700',
   },
+  homeStatusAction: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 2,
+  },
+  homeStatusChangeText: {
+    fontWeight: '700',
+  },
   table: {
     marginTop: 16,
     overflow: 'hidden',
@@ -436,6 +599,16 @@ const styles = StyleSheet.create({
     borderLeftColor: GOLD_ACCENT,
     borderLeftWidth: 2,
     paddingLeft: 10,
+  },
+  countryTrigger: {
+    alignItems: 'center',
+    flex: 1,
+    flexDirection: 'row',
+    gap: 8,
+    minWidth: 0,
+  },
+  countryFlag: {
+    fontSize: 16,
   },
   countryName: {
     flex: 1,

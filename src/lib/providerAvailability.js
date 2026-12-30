@@ -6,8 +6,14 @@
 export const SERVICE_LABELS = {
   netflix: 'Netflix',
   amazon_prime_video: 'Prime Video',
+  disney_plus: 'Disney+',
+  apple_tv_plus: 'Apple TV+',
   max: 'Max',
+  hulu: 'Hulu',
   paramount_plus: 'Paramount+',
+  peacock: 'Peacock',
+  crunchyroll: 'Crunchyroll',
+  mubi: 'MUBI',
   cbc_gem: 'CBC Gem',
   bbc_iplayer: 'BBC iPlayer',
   channel_4: 'Channel 4',
@@ -20,8 +26,14 @@ export const SERVICE_LABELS = {
 const DIRECT_SERVICE_NAMES = {
   netflix: new Set(['netflix', 'netflix standard with ads', 'netflix basic with ads']),
   amazon_prime_video: new Set(['amazon prime video']),
+  disney_plus: new Set(['disney plus', 'disney']),
+  apple_tv_plus: new Set(['apple tv plus', 'apple tv']),
   max: new Set(['max', 'hbo max']),
-  paramount_plus: new Set(['paramount plus essential']),
+  hulu: new Set(['hulu']),
+  paramount_plus: new Set(['paramount plus essential', 'paramount plus']),
+  peacock: new Set(['peacock', 'peacock premium', 'peacock premium plus']),
+  crunchyroll: new Set(['crunchyroll']),
+  mubi: new Set(['mubi']),
   cbc_gem: new Set(['cbc gem']),
   bbc_iplayer: new Set(['bbc iplayer']),
   channel_4: new Set(['channel 4']),
@@ -34,7 +46,6 @@ const DIRECT_SERVICE_NAMES = {
 // Services that only legitimately exist in a single market. TMDB occasionally
 // reports them in other regions; we hard-gate those to avoid misleading the user.
 const REGION_LOCKED_SERVICES = {
-  paramount_plus: new Set(['US']),
   cbc_gem: new Set(['CA']),
   bbc_iplayer: new Set(['GB']),
   channel_4: new Set(['GB']),
@@ -112,7 +123,6 @@ export function isServiceAvailableInRegion(key, countryCode) {
 }
 
 export const SERVICE_DEFAULT_REGION = {
-  paramount_plus: { code: 'US', label: 'United States' },
   cbc_gem: { code: 'CA', label: 'Canada' },
   bbc_iplayer: { code: 'GB', label: 'United Kingdom' },
   channel_4: { code: 'GB', label: 'United Kingdom' },
@@ -128,8 +138,14 @@ export function isRegionLockedService(key) {
 export const TMDB_SERVICE_PROVIDER_IDS = {
   netflix: [8, 1796],
   amazon_prime_video: [9, 119, 2100],
+  disney_plus: [337],
+  apple_tv_plus: [350],
   max: [1899, 1825],
+  hulu: [15],
   paramount_plus: [2303, 2616, 531, 582, 633, 1853],
+  peacock: [386],
+  crunchyroll: [283],
+  mubi: [11],
   cbc_gem: [314],
   bbc_iplayer: [38],
   channel_4: [103, 2311],

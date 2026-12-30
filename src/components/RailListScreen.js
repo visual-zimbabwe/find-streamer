@@ -23,6 +23,16 @@ import { GOLD_ACCENT, GRID_GAP, GRID_PAD, SCROLL_BOTTOM_PAD } from '../theme/pro
 
 const railItemKeyExtractor = (item) => `${item.mediaType || 'movie'}-${item.tmdbId}`;
 
+function formatBecauseOfCaption(becauseOf) {
+  if (!Array.isArray(becauseOf) || becauseOf.length === 0) return null;
+  const titles = becauseOf
+    .map((t) => (typeof t === 'string' ? t.trim() : ''))
+    .filter(Boolean);
+  if (titles.length === 0) return null;
+  if (titles.length === 1) return `Because you loved ${titles[0]}`;
+  return `Because you loved ${titles[0]} & ${titles[1]}`;
+}
+
 /**
  * The full list behind a rail's "See all".
  *
@@ -125,21 +135,27 @@ export function RailListScreen({
   const atmosphereColors = [colors.surfaceContainerHigh, colors.background];
 
   const renderItem = useCallback(
-    ({ item, index }) => (
-      <GridPosterCard
-        item={item}
-        colors={colors}
-        typography={typography}
-        radii={radii}
-        showCaption={false}
-        showRating={!showRank}
-        rankBadge={showRank ? index + 1 : null}
-        footnoteBadge={showRank ? formatWatchers(item.watchers) : null}
-        saved={savedSet.has(watchlistEntryKey(item))}
-        onToggleWatchlist={onToggleWatchlist}
-        onPress={() => onSelectItem(item)}
-      />
-    ),
+    ({ item, index }) => {
+      const becauseCaption =
+        item?.becauseOf?.length > 0 ? formatBecauseOfCaption(item.becauseOf) : null;
+      return (
+        <GridPosterCard
+          item={item}
+          colors={colors}
+          typography={typography}
+          radii={radii}
+          showCaption={Boolean(becauseCaption)}
+          showTitle={false}
+          metaText={becauseCaption}
+          showRating={!showRank}
+          rankBadge={showRank ? index + 1 : null}
+          footnoteBadge={showRank ? formatWatchers(item.watchers) : null}
+          saved={savedSet.has(watchlistEntryKey(item))}
+          onToggleWatchlist={onToggleWatchlist}
+          onPress={() => onSelectItem(item)}
+        />
+      );
+    },
     [colors, typography, radii, showRank, savedSet, onToggleWatchlist, onSelectItem],
   );
 
@@ -209,7 +225,7 @@ export function RailListScreen({
         ListEmptyComponent={listEmpty}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: insets.top + scale(8), paddingBottom: insets.bottom + SCROLL_BOTTOM_PAD },
+          { paddingBottom: insets.bottom + SCROLL_BOTTOM_PAD },
         ]}
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
@@ -235,7 +251,7 @@ const styles = StyleSheet.create({
     top: 0,
   },
   scrollContent: {
-    paddingTop: scale(4),
+    paddingTop: scale(8),
   },
   gridColumnWrapper: {
     gap: GRID_GAP,

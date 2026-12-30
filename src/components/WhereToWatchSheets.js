@@ -10,7 +10,14 @@ import { useTheme } from '../theme/ThemeProvider';
 import { GOLD_ACCENT } from '../theme/programme';
 import { ProgrammeBadge } from './ProgrammeBadge';
 import { fetchWatchProviderRegions } from '../lib/tmdb';
-import { FALLBACK_WATCH_REGIONS, WHERE_TO_WATCH_SERVICES } from '../lib/whereToWatch';
+import {
+  FALLBACK_WATCH_REGIONS,
+  WHERE_TO_WATCH_SERVICES,
+  getActiveServiceKeys,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
+} from '../lib/whereToWatch';
 import { resolveLanguageLabel } from '../lib/languages';
 import {
   SHEET_GRADIENTS,
@@ -153,20 +160,55 @@ export function WhereToWatchCountrySheet({ selectedCode, onSelect, allowAll = fa
   );
 }
 
-export function WhereToWatchServiceSheet({ selectedKey, onSelect }) {
+export function WhereToWatchServiceSheet({
+  selectedKey,
+  onSelect,
+  subscribedServices: controlledSubscribedServices,
+}) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const [localSubscribedServices, setLocalSubscribedServices] = useState(null);
+  const subscribedServices =
+    controlledSubscribedServices !== undefined
+      ? controlledSubscribedServices
+      : localSubscribedServices;
+
+  useEffect(() => {
+    if (controlledSubscribedServices !== undefined) return undefined;
+    let alive = true;
+    loadWhereToWatchPrefs().then((prefs) => {
+      if (alive) setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+    });
+    const unsubscribe = subscribeWhereToWatchPrefs((prefs) => {
+      if (alive) setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+    });
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
+  }, [controlledSubscribedServices]);
+
+  const visibleServices = useMemo(() => {
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    return WHERE_TO_WATCH_SERVICES.filter((service) => activeSet.has(service.key));
+  }, [subscribedServices]);
+
+  const isFilteredBySubs = !isAllServicesSelected(subscribedServices);
 
   return (
     <View style={styles.sheetContent}>
       <OptionRow
         label="Any Service"
-        sublabel="Match titles on any tracked streaming service"
+        sublabel={
+          isFilteredBySubs
+            ? 'Match titles on any of your selected streaming services'
+            : 'Match titles on any tracked streaming service'
+        }
         selected={!selectedKey}
         onPress={() => onSelect(null)}
         accessibilityLabel="Match any streaming service"
       />
-      {WHERE_TO_WATCH_SERVICES.map((service) => (
+      {visibleServices.map((service) => (
         <OptionRow
           key={service.key}
           label={service.label}
@@ -176,7 +218,9 @@ export function WhereToWatchServiceSheet({ selectedKey, onSelect }) {
         />
       ))}
       <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-        Availability data by TMDB · JustWatch. Rent and buy options are not included.
+        {isFilteredBySubs
+          ? 'Showing your selected streaming services · Manage in Settings.'
+          : 'Availability data by TMDB · JustWatch. Rent and buy options are not included.'}
       </Text>
     </View>
   );

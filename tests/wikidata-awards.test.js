@@ -6,6 +6,7 @@ const {
   buildAwardCeremonies,
   categoryNameFromLabel,
   ceremonyNameFromLabel,
+  fetchWikidataAwardBindings,
   formatAwardCounts,
   formatAwardTotals,
   groupAwardsByCeremony,
@@ -428,4 +429,48 @@ test('sortAwardGroups orders by wins then nominations then label', () => {
     sorted.map((item) => item.label),
     ['Gamma', 'Alpha', 'Beta'],
   );
+});
+
+test('fetchWikidataAwardBindings combines P166 and P1411 into a single SPARQL request', async () => {
+  const originalFetch = globalThis.fetch;
+  const requestedUrls = [];
+
+  globalThis.fetch = async (url) => {
+    requestedUrls.push(String(url));
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          results: {
+            bindings: [
+              {
+                prop: { value: 'http://www.wikidata.org/prop/direct/P166' },
+                award: { value: 'http://www.wikidata.org/entity/Q103618' },
+                awardLabel: { value: 'Academy Award for Best Picture' },
+              },
+              {
+                prop: { value: 'http://www.wikidata.org/prop/direct/P1411' },
+                award: { value: 'http://www.wikidata.org/entity/Q488645' },
+                awardLabel: { value: 'Academy Award for Best Sound' },
+              },
+            ],
+          },
+        };
+      },
+    };
+  };
+
+  try {
+    const result = await fetchWikidataAwardBindings('tt0133093', 603, 'movie');
+    assert.equal(requestedUrls.length, 1, 'should execute exactly one combined SPARQL query');
+    const decodedQuery = decodeURIComponent(requestedUrls[0]);
+    assert.match(decodedQuery, /VALUES\s+\?prop\s+\{\s*wdt:P166\s+wdt:P1411\s*\}/);
+    assert.equal(result.wins.length, 1);
+    assert.equal(result.wins[0].awardLabel.value, 'Academy Award for Best Picture');
+    assert.equal(result.nominations.length, 1);
+    assert.equal(result.nominations[0].awardLabel.value, 'Academy Award for Best Sound');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

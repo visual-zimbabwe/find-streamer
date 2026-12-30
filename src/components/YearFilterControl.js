@@ -13,6 +13,8 @@ import { RulerScrubber } from './RulerScrubber';
 import { GOLD_ACCENT } from '../theme/programme';
 import { scale } from '../utils/responsive';
 
+const TOUCH_HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
+
 /**
  * Decoupled operator mode selector & haptic ruler dial for Release Year.
  *
@@ -132,6 +134,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
               onPress={() => handleSelectMode(m.id)}
               activeOpacity={0.7}
               style={styles.modeBtn}
+              hitSlop={TOUCH_HIT_SLOP}
               accessibilityRole="button"
               accessibilityLabel={`${m.label} year mode`}
               accessibilityState={{ selected }}
@@ -158,6 +161,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
         <View style={styles.subBoundRow}>
           <TouchableOpacity
             style={styles.boundBtn}
+            hitSlop={TOUCH_HIT_SLOP}
             onPress={() => {
               Haptics.selectionAsync();
               setActiveBound('low');
@@ -184,6 +188,7 @@ export const YearFilterControl = memo(function YearFilterControl({ fromYear, toY
 
           <TouchableOpacity
             style={styles.boundBtn}
+            hitSlop={TOUCH_HIT_SLOP}
             onPress={() => {
               Haptics.selectionAsync();
               setActiveBound('high');
@@ -251,8 +256,9 @@ const styles = StyleSheet.create({
     paddingVertical: scale(4),
   },
   modeBtn: {
-    paddingVertical: scale(4),
-    paddingHorizontal: scale(2),
+    minHeight: scale(36),
+    paddingVertical: scale(6),
+    paddingHorizontal: scale(4),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
@@ -283,11 +289,13 @@ const styles = StyleSheet.create({
     marginVertical: scale(4),
   },
   boundBtn: {
-    paddingVertical: scale(3),
-    paddingHorizontal: scale(2),
+    minHeight: scale(36),
+    paddingVertical: scale(6),
+    paddingHorizontal: scale(4),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   boundLabel: {
     fontSize: scale(10),

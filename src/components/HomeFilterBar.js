@@ -1,5 +1,13 @@
 import React, { memo, useCallback } from 'react';
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
@@ -84,14 +92,20 @@ export const HomeFilterBar = memo(function HomeFilterBar({
   onMediaFilterChange,
   onOpenCollections,
   activeFilterCount = 0,
+  activeFilterPills = [],
+  onClearAllFilters,
+  checkingLabel = null,
   onOpenFilters,
   onWordmarkPress,
 }) {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
-  const { colors, fonts } = theme;
+  const { colors, fonts, typography } = theme;
 
   const filtersActive = activeFilterCount > 0;
+  const showActiveStrip =
+    (filtersActive && Array.isArray(activeFilterPills) && activeFilterPills.length > 0) ||
+    Boolean(checkingLabel);
 
   const toggleMovies = useCallback(() => {
     onMediaFilterChange?.(mediaFilter === 'movie' ? null : 'movie');
@@ -201,6 +215,68 @@ export const HomeFilterBar = memo(function HomeFilterBar({
           ) : null}
         </TouchableOpacity>
       </View>
+
+      {showActiveStrip ? (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.activeStrip}
+          contentContainerStyle={styles.activeStripContent}
+          accessibilityRole="region"
+          accessibilityLabel="Active home filters"
+        >
+          {checkingLabel ? (
+            <View
+              style={styles.checkingPill}
+              accessibilityRole="progressbar"
+              accessibilityLabel={checkingLabel}
+            >
+              <ActivityIndicator size="small" color={GOLD_ACCENT} style={styles.checkingSpinner} />
+              <Text
+                style={[styles.checkingPillText, typography.labelSm]}
+                numberOfLines={1}
+              >
+                {checkingLabel}
+              </Text>
+            </View>
+          ) : null}
+
+          {filtersActive
+            ? activeFilterPills.map((pill) => (
+                <TouchableOpacity
+                  key={pill.key}
+                  style={styles.activePill}
+                  activeOpacity={0.75}
+                  onPress={pill.onRemove}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${pill.label} filter`}
+                >
+                  <Text
+                    style={[styles.activePillText, typography.labelSm]}
+                    numberOfLines={1}
+                  >
+                    {pill.label}
+                  </Text>
+                  <Ionicons name="close" size={12} color="#F2CF83" />
+                </TouchableOpacity>
+              ))
+            : null}
+
+          {filtersActive && onClearAllFilters ? (
+            <TouchableOpacity
+              style={styles.clearAllPill}
+              activeOpacity={0.75}
+              onPress={onClearAllFilters}
+              accessibilityRole="button"
+              accessibilityLabel="Clear all home filters"
+            >
+              <Text style={[styles.clearAllPillText, typography.labelSm]} numberOfLines={1}>
+                Clear all
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+        </ScrollView>
+      ) : null}
     </View>
   );
 });
@@ -303,5 +379,62 @@ const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
     fontWeight: '800',
+  },
+  activeStrip: {
+    marginTop: scale(6),
+    maxHeight: scale(32),
+  },
+  activeStripContent: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: scale(8),
+    paddingHorizontal: scale(16),
+    paddingVertical: scale(2),
+  },
+  activePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: scale(10),
+    paddingVertical: scale(4),
+    borderRadius: 999,
+    backgroundColor: 'rgba(212, 168, 83, 0.16)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(212, 168, 83, 0.42)',
+  },
+  activePillText: {
+    color: '#F2CF83',
+    fontWeight: '700',
+    maxWidth: scale(180),
+  },
+  clearAllPill: {
+    paddingHorizontal: scale(10),
+    paddingVertical: scale(4),
+    borderRadius: 999,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255, 255, 255, 0.18)',
+  },
+  clearAllPillText: {
+    color: 'rgba(254, 251, 246, 0.88)',
+    fontWeight: '700',
+  },
+  checkingPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: scale(10),
+    paddingVertical: scale(4),
+    borderRadius: 999,
+    backgroundColor: 'rgba(18, 16, 14, 0.72)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(212, 168, 83, 0.32)',
+  },
+  checkingSpinner: {
+    transform: [{ scale: 0.72 }],
+  },
+  checkingPillText: {
+    color: 'rgba(254, 251, 246, 0.85)',
+    fontWeight: '600',
   },
 });

@@ -176,24 +176,26 @@ export function removeItem(watchlist, key) {
 }
 
 /**
- * Mark an item watched by entry key. Mirrors the lightweight in-place status
- * flip used by the row action (no normalization, no collection sync). Returns
- * the same array reference when the status was already `watched`.
+ * Mark an item watched by entry key, keeping `collectionIds` in sync with
+ * `status: 'watched'` (matching `applySetStatus` / `applyToggleCollection`).
+ * Returns the same array reference when the item is already watched and synced.
  * @param {WatchlistItem[]} watchlist
  * @param {string | null} key
  * @returns {WatchlistItem[]}
  */
 export function markItemWatched(watchlist, key) {
   if (!key) return watchlist;
-  const next = watchlist.map((item) =>
-    watchlistEntryKey(item) === key
-      ? /** @type {WatchlistItem} */ ({ ...item, status: 'watched' })
-      : item,
-  );
-  const changed = next.some(
-    (item, index) =>
-      watchlistEntryKey(item) === key && item.status !== watchlist[index]?.status,
-  );
+  let changed = false;
+  const next = watchlist.map((item) => {
+    if (watchlistEntryKey(item) !== key) return item;
+    const alreadyWatched =
+      item.status === 'watched' &&
+      Array.isArray(item.collectionIds) &&
+      item.collectionIds.includes('watched');
+    if (alreadyWatched) return item;
+    changed = true;
+    return applySetStatus(item, 'watched') || item;
+  });
   return changed ? next : watchlist;
 }
 

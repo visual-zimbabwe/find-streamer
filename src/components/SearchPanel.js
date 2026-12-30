@@ -21,8 +21,8 @@ import { LiveMatchesSkeleton } from './SkeletonLoaders';
 import { SearchResultRow } from './SearchResultRow';
 import { SearchPosterGrid } from './SearchPosterGrid';
 import {
-  MIN_SEARCH_QUERY_LENGTH,
   SEARCH_PANEL_MAX_ROWS,
+  isSearchableQuery,
   partitionSearchResults,
 } from '../lib/searchRanker';
 
@@ -124,6 +124,8 @@ export const SearchPanel = memo(function SearchPanel({
   hideHistory,
   typeResults,
   typeLoading,
+  liveSearchError = null,
+  onRetryLiveSearch,
   onTypeSelect,
   submittedQuery,
   onToggleWatchlist,
@@ -142,14 +144,18 @@ export const SearchPanel = memo(function SearchPanel({
   const hasRecentViewed = recentViewed && recentViewed.length > 0;
   const trimmedValue = (value || '').trim();
   // Below the minimum the controller never fires a request, so the panel must
-  // not claim to be looking for anything.
-  const querySearchable = trimmedValue.length >= MIN_SEARCH_QUERY_LENGTH;
+  // not claim to be looking for anything. Match the controller's normalised
+  // length check so punctuation-only or single-letter inputs like "a." never
+  // flash a false "No matches" row.
+  const querySearchable = isSearchableQuery(value);
   const isSubmittedQuery = Boolean(submittedQuery) && trimmedValue === submittedQuery;
+  const showLiveError = querySearchable && !typeLoading && Boolean(liveSearchError);
   // The third state the panel never had. It used to render only while loading
   // or while it had rows, so a query TMDb has no answer for — 20 of 25 realistic
   // typos return literally zero results — made the whole block disappear and the
   // screen looked exactly as if nothing had been typed.
-  const showNoMatches = querySearchable && !typeLoading && visibleTypeResults.length === 0;
+  const showNoMatches =
+    querySearchable && !typeLoading && !showLiveError && visibleTypeResults.length === 0;
   // Once a query has been submitted, its answer is the results section below —
   // the panel would otherwise announce "no matches" for a query whose matches
   // are on screen, because submitting clears the suggestions but keeps the text.
@@ -157,7 +163,7 @@ export const SearchPanel = memo(function SearchPanel({
   const showPanel =
     !isSubmittedQuery &&
     querySearchable &&
-    (typeLoading || visibleTypeResults.length > 0 || showNoMatches);
+    (typeLoading || showLiveError || visibleTypeResults.length > 0 || showNoMatches);
   // Each rail carries its own status. Collapsing a failure into an empty array
   // used to make "offline", "rate-limited" and "still loading" render as the
   // same thing — nothing — so the only conclusion available to the user was
@@ -224,6 +230,57 @@ export const SearchPanel = memo(function SearchPanel({
           </Text>
           {typeLoading && visibleTypeResults.length === 0 ? (
             <LiveMatchesSkeleton />
+          ) : showLiveError ? (
+            <View style={styles.liveErrorRow}>
+              <Ionicons
+                name={
+                  liveSearchError?.severity === 'offline'
+                    ? 'cloud-offline-outline'
+                    : 'alert-circle-outline'
+                }
+                size={18}
+                color={colors.onSurfaceVariant}
+              />
+              <View style={styles.liveErrorCopy}>
+                <Text
+                  style={[styles.liveErrorTitle, { color: colors.onSurface, ...typography.labelSm }]}
+                  numberOfLines={1}
+                >
+                  {liveSearchError?.title ||
+                    (liveSearchError?.severity === 'offline'
+                      ? 'No internet connection'
+                      : 'Unable to load matches')}
+                </Text>
+                <Text
+                  style={[
+                    styles.noMatchText,
+                    { color: colors.onSurfaceVariant, ...typography.bodyMd },
+                  ]}
+                  numberOfLines={2}
+                >
+                  {liveSearchError?.message || 'Check your connection and try again.'}
+                </Text>
+              </View>
+              {onRetryLiveSearch ? (
+                <TouchableOpacity
+                  onPress={() => onRetryLiveSearch(value)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Retry search for ${trimmedValue}`}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                  style={[
+                    styles.liveRetryButton,
+                    { borderColor: GOLD_DIM, borderRadius: radii.md },
+                  ]}
+                >
+                  <Ionicons name="refresh-outline" size={14} color={GOLD_ACCENT} />
+                  <Text
+                    style={[styles.liveRetryText, { color: GOLD_ACCENT, ...typography.labelSm }]}
+                  >
+                    Retry
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+            </View>
           ) : showNoMatches ? (
             <View style={styles.noMatchRow}>
               <Ionicons name="search-outline" size={16} color={colors.onSurfaceVariant} />
@@ -523,5 +580,32 @@ const styles = StyleSheet.create({
   noMatchText: {
     flex: 1,
     fontWeight: '500',
+  },
+  liveErrorRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: scale(10),
+    minHeight: 56,
+    paddingBottom: scale(12),
+    paddingHorizontal: scale(16),
+    paddingTop: scale(4),
+  },
+  liveErrorCopy: {
+    flex: 1,
+    gap: scale(2),
+  },
+  liveErrorTitle: {
+    fontWeight: '700',
+  },
+  liveRetryButton: {
+    alignItems: 'center',
+    borderWidth: StyleSheet.hairlineWidth,
+    flexDirection: 'row',
+    gap: scale(4),
+    paddingHorizontal: scale(10),
+    paddingVertical: scale(6),
+  },
+  liveRetryText: {
+    fontWeight: '700',
   },
 });

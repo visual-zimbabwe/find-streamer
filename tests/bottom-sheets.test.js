@@ -114,3 +114,17 @@ test('Detail media sheets apply ExpoImage downscaling and recyclingKey', () => {
     assert.match(src, /recyclingKey=/, `${file} ExpoImage should set recyclingKey`);
   }
 });
+
+test('StackBottomSheet respects showCloseButton: false even when centerTitle is true', () => {
+  const src = readComponent('StackBottomSheet.js');
+  assert.match(
+    src,
+    /sheet\.options\.showCloseButton === undefined \? true : Boolean\(sheet\.options\.showCloseButton\)/,
+    'showCloseButton must only default to true when undefined and must not be forced on by centerTitle',
+  );
+  assert.doesNotMatch(
+    src,
+    /Boolean\(sheet\.options\.showCloseButton \|\| centerTitle\)/,
+    'centerTitle must not override explicit showCloseButton: false',
+  );
+});

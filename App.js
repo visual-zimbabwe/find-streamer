@@ -149,6 +149,8 @@ function MobileApp() {
       submittedQuery: search.submittedQuery,
       typeResults: search.typeResults,
       typeLoading: search.typeLoading,
+      liveSearchError: search.liveSearchError,
+      retryLiveSearch: search.retryLiveSearch,
       searchFocusSignal: search.searchFocusSignal,
       requestSearchFocus: search.requestSearchFocus,
       handleQueryChange: search.handleQueryChange,
@@ -168,6 +170,8 @@ function MobileApp() {
       search.submittedQuery,
       search.typeResults,
       search.typeLoading,
+      search.liveSearchError,
+      search.retryLiveSearch,
       search.searchFocusSignal,
       search.requestSearchFocus,
       search.handleQueryChange,
@@ -208,6 +212,7 @@ function MobileApp() {
       watchlistCollections: watchlistCtl.watchlistCollections,
       userWatchlistCollections: watchlistCtl.userWatchlistCollections,
       savedWatchlistKeys: watchlistCtl.savedWatchlistKeys,
+      savedWatchlistKeySet: watchlistCtl.savedWatchlistKeySet,
       handleToggleWatchlist: watchlistCtl.handleToggleWatchlist,
       handleSaveWholeCollection: watchlistCtl.handleSaveWholeCollection,
       handleEnrichWatchlistItem: watchlistCtl.handleEnrichWatchlistItem,
@@ -223,6 +228,7 @@ function MobileApp() {
       watchlistCtl.watchlistCollections,
       watchlistCtl.userWatchlistCollections,
       watchlistCtl.savedWatchlistKeys,
+      watchlistCtl.savedWatchlistKeySet,
       watchlistCtl.handleToggleWatchlist,
       watchlistCtl.handleSaveWholeCollection,
       watchlistCtl.handleEnrichWatchlistItem,
@@ -237,6 +243,8 @@ function MobileApp() {
 
   const peopleValue = useMemo(
     () => ({
+      filmographies: people.filmographies,
+      releaseFilmography: people.releaseFilmography,
       filmographyPerson: people.filmographyPerson,
       filmographyResults: people.filmographyResults,
       filmographyRails: people.filmographyRails,
@@ -247,6 +255,8 @@ function MobileApp() {
       handleCollectionPress: people.handleCollectionPress,
     }),
     [
+      people.filmographies,
+      people.releaseFilmography,
       people.filmographyPerson,
       people.filmographyResults,
       people.filmographyRails,

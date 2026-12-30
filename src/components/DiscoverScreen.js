@@ -96,7 +96,14 @@ import { ProgrammeHairline } from './ProgrammeHairline';
 import { GridPosterCard } from './GridPosterCard';
 import { useBottomSheet } from './StackBottomSheet';
 import { DiscoverStreamingSheet } from './DiscoverStreamingSheet';
-import { getServiceLabel, loadWhereToWatchPrefs, saveWhereToWatchPrefs } from '../lib/whereToWatch';
+import {
+  getActiveServiceKeys,
+  getServiceLabel,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  saveWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
+} from '../lib/whereToWatch';
 
 // ─── Sort Options (media-type-aware) ──────────────────────────────────────────
 const SORT_OPTIONS_MOVIE = [
@@ -534,7 +541,6 @@ function SearchablePickerModal({
                 textAlignVertical="center"
                 value={query}
                 onChangeText={setQuery}
-                autoFocus
                 autoCorrect={false}
               />
               {query.length > 0 && (
@@ -762,6 +768,33 @@ export function DiscoverScreen({
     setFooterH(e.nativeEvent.layout.height);
   }, []);
 
+  // Y offset of the results section inside ListHeaderComponent so tapping
+  // Search smoothly scrolls past the filter controls straight to the results.
+  const resultsAnchorYRef = useRef(0);
+  const handleResultsAnchorLayout = useCallback((e) => {
+    resultsAnchorYRef.current = e.nativeEvent.layout.y;
+  }, []);
+
+  const scrollToResults = useCallback(() => {
+    const y = resultsAnchorYRef.current;
+    if (y > 0 && scrollRef.current?.scrollToOffset) {
+      scrollRef.current.scrollToOffset({
+        offset: Math.max(0, y - scale(8)),
+        animated: true,
+      });
+    }
+  }, []);
+
+  const handleSearch = useCallback(() => {
+    vm.search({
+      onStart: () => {
+        requestAnimationFrame(() => {
+          scrollToResults();
+        });
+      },
+    });
+  }, [vm.search, scrollToResults]);
+
   // Sort options depend on mediaType and airing filter
   const sortOptions = useMemo(() => {
     const base = vm.filters.mediaType === 'movie' ? SORT_OPTIONS_MOVIE : SORT_OPTIONS_TV;
@@ -885,29 +918,59 @@ export function DiscoverScreen({
   }, [activeCountryScopedTags, excludeSmartTags, selectedOriginCountries, vm.countries]);
 
   const [defaultCountry, setDefaultCountry] = useState(null);
+  const [subscribedServices, setSubscribedServices] = useState(null);
 
-  // Load remembered country preference
+  // Load remembered country & subscribed services preferences and react live
   useEffect(() => {
     let alive = true;
+    const applyPrefs = (prefs) => {
+      if (!alive || !prefs) return;
+      if (prefs.countryCode) {
+        setDefaultCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      }
+      setSubscribedServices(prefs.subscribedServices ?? null);
+    };
     loadWhereToWatchPrefs()
-      .then((prefs) => {
-        if (alive && prefs?.countryCode) {
-          setDefaultCountry({ code: prefs.countryCode, label: prefs.countryLabel });
-        }
-      })
+      .then(applyPrefs)
       .catch(() => {});
+    const unsubscribe = subscribeWhereToWatchPrefs(applyPrefs);
     return () => {
       alive = false;
+      unsubscribe();
     };
   }, []);
 
+  // Clear active streaming service filter if the user unsubscribed from it in Settings
+  useEffect(() => {
+    const activeServiceKey = vm.filters.watchServiceKey;
+    if (!activeServiceKey || isAllServicesSelected(subscribedServices)) return;
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    if (!activeSet.has(activeServiceKey)) {
+      vm.updateFilters({
+        watchServiceKey: null,
+        watchRegion: null,
+        watchRegionLabel: null,
+      });
+    }
+  }, [subscribedServices, vm.filters.watchServiceKey, vm.updateFilters]);
+
   const streamingActive = Boolean(vm.filters.watchServiceKey);
   const streamingLabel = useMemo(() => {
-    if (!vm.filters.watchServiceKey) return 'Streaming: All';
+    if (!vm.filters.watchServiceKey) return 'All Services';
     const sName = getServiceLabel(vm.filters.watchServiceKey);
     const rName = vm.filters.watchRegionLabel || vm.filters.watchRegion || '';
-    return rName ? `Streaming: ${sName} · ${rName}` : `Streaming: ${sName}`;
+    return rName ? `${sName} · ${rName}` : sName;
   }, [vm.filters.watchServiceKey, vm.filters.watchRegion, vm.filters.watchRegionLabel]);
+
+  const handleChangeDefaultCountry = useCallback((country) => {
+    if (!country?.code) return;
+    setDefaultCountry(country);
+    saveWhereToWatchPrefs({
+      countryCode: country.code,
+      countryLabel: country.label || country.code,
+      serviceKey: filtersRef.current?.watchServiceKey || null,
+    });
+  }, []);
 
   const openStreamingSheet = useCallback(() => {
     bottomSheet.show(
@@ -916,6 +979,9 @@ export function DiscoverScreen({
           selectedServiceKey={vm.filters.watchServiceKey}
           selectedRegionCode={vm.filters.watchRegion || defaultCountry?.code}
           selectedRegionLabel={vm.filters.watchRegionLabel || defaultCountry?.label}
+          defaultCountry={defaultCountry}
+          subscribedServices={subscribedServices}
+          onChangeDefaultCountry={handleChangeDefaultCountry}
           onSelect={({ serviceKey, regionCode, regionLabel }) => {
             vm.updateFilters({
               watchServiceKey: serviceKey,
@@ -923,6 +989,7 @@ export function DiscoverScreen({
               watchRegionLabel: regionLabel,
             });
             if (regionCode && regionLabel) {
+              setDefaultCountry({ code: regionCode, label: regionLabel });
               saveWhereToWatchPrefs({
                 countryCode: regionCode,
                 countryLabel: regionLabel,
@@ -948,6 +1015,8 @@ export function DiscoverScreen({
     vm.filters.watchRegionLabel,
     vm.updateFilters,
     defaultCountry,
+    subscribedServices,
+    handleChangeDefaultCountry,
   ]);
 
   const advancedCriteriaActive =
@@ -1184,7 +1253,216 @@ export function DiscoverScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vm.hasSearched, vm.loading, vm.loadingMore, vm.loadMoreError, vm.hasMore, vm.loadMore]);
 
-  const rv = buildResultsView({ vm, colors: c, typography, radii });
+  const activeFilterPills = useMemo(() => {
+    const pills = [];
+    const f = vm.filters;
+    const genreNameById = new Map((vm.genres || []).map((g) => [g.id, g.name]));
+    const smartByKey = new Map(
+      [...REGION_QUICK_PICK_FILTERS, ...VIBE_QUICK_PICK_FILTERS].map((s) => [s.key, s.label]),
+    );
+    const countryNameByCode = new Map((vm.countries || []).map((ct) => [ct.code, ct.label]));
+
+    (f.includeSmartTags || []).forEach((key) => {
+      pills.push({
+        key: `inc-smart:${key}`,
+        label: smartByKey.get(key) || key,
+        excluded: false,
+        onRemove: () => vm.toggleIncludeSmartTag(key),
+      });
+    });
+    (f.excludeSmartTags || []).forEach((key) => {
+      pills.push({
+        key: `exc-smart:${key}`,
+        label: `Not ${smartByKey.get(key) || key}`,
+        excluded: true,
+        onRemove: () => vm.toggleSmartTag(key),
+      });
+    });
+
+    if (f.mediaType === 'tv' && f.airingThisWeek) {
+      pills.push({
+        key: 'airing:inc',
+        label: 'Airing this week',
+        excluded: false,
+        onRemove: () => vm.setAiringState('neutral'),
+      });
+    } else if (f.mediaType === 'tv' && f.excludeAiringThisWeek) {
+      pills.push({
+        key: 'airing:exc',
+        label: 'Not airing this week',
+        excluded: true,
+        onRemove: () => vm.setAiringState('neutral'),
+      });
+    }
+
+    (f.genreIds || []).forEach((id) => {
+      pills.push({
+        key: `inc-genre:${id}`,
+        label: genreNameById.get(id) || `Genre ${id}`,
+        excluded: false,
+        onRemove: () => vm.toggleGenre(id),
+      });
+    });
+    (f.excludeGenreIds || []).forEach((id) => {
+      pills.push({
+        key: `exc-genre:${id}`,
+        label: `Not ${genreNameById.get(id) || `Genre ${id}`}`,
+        excluded: true,
+        onRemove: () => vm.toggleExcludeGenre(id),
+      });
+    });
+
+    const ratingText = formatRatingRange(f.minRating, f.maxRating);
+    if (ratingText && ratingText !== 'Any') {
+      pills.push({
+        key: 'rating',
+        label: `Rating ${ratingText}`,
+        excluded: false,
+        onRemove: () => vm.updateFilters({ minRating: '0', maxRating: '10.0' }),
+      });
+    }
+
+    if (f.mediaType === 'tv' && f.tvStatus) {
+      const statusText = formatTvStatus(f.tvStatus);
+      if (statusText && statusText !== 'Any') {
+        pills.push({
+          key: 'tv-status',
+          label: statusText,
+          excluded: false,
+          onRemove: () => vm.updateFilter('tvStatus', ''),
+        });
+      }
+    }
+
+    if (f.mediaType === 'tv' && (f.minSeasons || f.maxSeasons)) {
+      const seasonsText = formatSeasonsRange(f.minSeasons, f.maxSeasons);
+      if (seasonsText && seasonsText !== 'Any') {
+        pills.push({
+          key: 'seasons',
+          label: seasonsText,
+          excluded: false,
+          onRemove: () => vm.updateFilters({ minSeasons: '', maxSeasons: '' }),
+        });
+      }
+    }
+
+    (f.languageCodes || []).forEach((code) => {
+      pills.push({
+        key: `inc-lang:${code}`,
+        label: labelForLanguageCode(code, vm.languages),
+        excluded: false,
+        onRemove: () => vm.toggleIncludeLanguage(code),
+      });
+    });
+    (f.excludeLanguageCodes || []).forEach((code) => {
+      pills.push({
+        key: `exc-lang:${code}`,
+        label: `Not ${labelForLanguageCode(code, vm.languages)}`,
+        excluded: true,
+        onRemove: () => vm.toggleExcludeLanguage(code),
+      });
+    });
+    if (
+      f.excludeEnglish &&
+      !(f.includeSmartTags || []).includes('non_english') &&
+      !(f.excludeLanguageCodes || []).includes('en')
+    ) {
+      pills.push({
+        key: 'exc-en',
+        label: 'Non-English',
+        excluded: false,
+        onRemove: () => vm.updateFilters({ excludeEnglish: false, activePreset: null }),
+      });
+    }
+
+    (f.originCountries || []).forEach((code) => {
+      pills.push({
+        key: `country:${code}`,
+        label: countryNameByCode.get(code) || code,
+        excluded: false,
+        onRemove: () => vm.toggleFilterValue('originCountries', code),
+      });
+    });
+
+    if (f.watchServiceKey) {
+      const sName = getServiceLabel(f.watchServiceKey);
+      const rCode = f.watchRegion || '';
+      pills.push({
+        key: 'streaming',
+        label: rCode ? `${sName} · ${rCode}` : sName,
+        excluded: false,
+        onRemove: handleClearStreaming,
+      });
+    }
+
+    if (f.fromYear || f.toYear) {
+      const yearText = formatYearRange(f.fromYear, f.toYear);
+      if (yearText && yearText !== 'Any') {
+        pills.push({
+          key: 'year',
+          label: yearText,
+          excluded: false,
+          onRemove: () => vm.updateFilters({ fromYear: '', toYear: '' }),
+        });
+      }
+    }
+
+    if (f.mediaType === 'movie' && (f.minRuntime || f.maxRuntime)) {
+      const runtimeText = formatRuntimeRange(f.minRuntime, f.maxRuntime);
+      if (runtimeText && runtimeText !== 'Any') {
+        pills.push({
+          key: 'runtime',
+          label: runtimeText,
+          excluded: false,
+          onRemove: () => vm.updateFilters({ minRuntime: '', maxRuntime: '' }),
+        });
+      }
+    }
+
+    if (
+      displayedSortBy !== 'popularity.desc' &&
+      !(f.mediaType === 'tv' && f.airingThisWeek && displayedSortBy === 'air_date.asc')
+    ) {
+      const sortOpt = sortOptions.find((o) => o.value === displayedSortBy);
+      if (sortOpt) {
+        pills.push({
+          key: 'sort',
+          label: sortOpt.label,
+          excluded: false,
+          onRemove: () => vm.updateFilter('sortBy', 'popularity.desc'),
+        });
+      }
+    }
+
+    return pills;
+  }, [
+    vm.filters,
+    vm.genres,
+    vm.languages,
+    vm.countries,
+    vm.toggleIncludeSmartTag,
+    vm.toggleSmartTag,
+    vm.setAiringState,
+    vm.toggleGenre,
+    vm.toggleExcludeGenre,
+    vm.updateFilters,
+    vm.updateFilter,
+    vm.toggleIncludeLanguage,
+    vm.toggleExcludeLanguage,
+    vm.toggleFilterValue,
+    handleClearStreaming,
+    displayedSortBy,
+    sortOptions,
+  ]);
+
+  const rv = buildResultsView({
+    vm,
+    colors: c,
+    typography,
+    radii,
+    activeFilterPills,
+    onEditFilters: scrollToTop,
+  });
 
   const renderGridItem = useCallback(
     ({ item }) => (
@@ -1360,40 +1638,19 @@ export function DiscoverScreen({
             colors={c}
             typography={typography}
           />
-          <View style={styles.streamingTextButton}>
-            <TouchableOpacity
-              onPress={openStreamingSheet}
-              activeOpacity={0.7}
-              accessibilityRole="button"
-              accessibilityLabel={`Streaming service, ${streamingLabel}`}
-              style={{ flex: 1 }}
-            >
-              <Text
-                style={[
-                  styles.streamingTextLabel,
-                  {
-                    color: streamingActive ? GOLD_ACCENT : c.onSurfaceVariant,
-                    ...typography.bodyMd,
-                    fontWeight: streamingActive ? '600' : '400',
-                  },
-                ]}
-                numberOfLines={1}
-              >
-                {streamingLabel}
-              </Text>
-            </TouchableOpacity>
-            {streamingActive ? (
-              <TouchableOpacity
-                onPress={handleClearStreaming}
-                style={styles.streamingClearButton}
-                accessibilityRole="button"
-                accessibilityLabel="Clear streaming filter"
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              >
-                <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm }]}>Clear</Text>
-              </TouchableOpacity>
-            ) : null}
-          </View>
+          <InlinePickerButton
+            icon="play-circle-outline"
+            label={streamingLabel}
+            active={streamingActive}
+            onOpen={openStreamingSheet}
+            onClear={handleClearStreaming}
+            accessibilityLabel={`Streaming service, ${streamingLabel}`}
+            clearAccessibilityLabel="Clear streaming filter"
+            surface={filterSurface}
+            colors={c}
+            typography={typography}
+            radii={radii}
+          />
         </View>
 
         <FilterDivider />
@@ -1488,9 +1745,10 @@ export function DiscoverScreen({
           </>
         )}
 
-        <ProgrammeHairline style={styles.resultsHairline} />
-
-        {rv.headerNode}
+        <View onLayout={handleResultsAnchorLayout}>
+          <ProgrammeHairline style={styles.resultsHairline} />
+          {rv.headerNode}
+        </View>
       </>
     ),
     [
@@ -1533,6 +1791,7 @@ export function DiscoverScreen({
       sortOptions,
       displayedSortBy,
       handleSortChange,
+      handleResultsAnchorLayout,
       rv.headerNode,
     ],
   );
@@ -1623,7 +1882,7 @@ export function DiscoverScreen({
         onFooterLayout={handleFooterLayout}
         validationError={vm.validationError}
         onReset={vm.resetFilters}
-        onSearch={vm.search}
+        onSearch={handleSearch}
         loading={vm.loading}
         zeroMatches={zeroMatches}
         searchDisabled={searchDisabled}
@@ -1892,16 +2151,18 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
         VIBES & FORMATS
       </Text>
       <View style={styles.chipWrap}>
-        <TriStateQuickPickChip
-          key="airing-this-week"
-          label="Airing this week"
-          state={airingState}
-          onGesture={onApplyAiring}
-          accessibilityCategory="schedule filter"
-          colors={c}
-          typography={typography}
-          radii={radii}
-        />
+        {filters.mediaType === 'tv' && (
+          <TriStateQuickPickChip
+            key="airing-this-week"
+            label="Airing this week"
+            state={airingState}
+            onGesture={onApplyAiring}
+            accessibilityCategory="schedule filter"
+            colors={c}
+            typography={typography}
+            radii={radii}
+          />
+        )}
         {vibeFilters.map((vibe) => (
           <TriStateQuickPickChip
             key={vibe.key}
@@ -2312,13 +2573,109 @@ const GenreFilterSection = React.memo(function GenreFilterSection({
   );
 });
 
+// ─── Active Filter Pill Strip ─────────────────────────────────────────────────
+const ActiveFilterPillStrip = React.memo(function ActiveFilterPillStrip({
+  pills,
+  onEditFilters,
+  colors: c,
+  typography,
+  radii,
+}) {
+  if (!pills || pills.length === 0) return null;
+
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.activePillsScroll}
+      contentContainerStyle={styles.activePillsRow}
+    >
+      <TouchableOpacity
+        onPress={() => {
+          Haptics.selectionAsync();
+          onEditFilters?.();
+        }}
+        activeOpacity={0.8}
+        style={[
+          styles.editFiltersPill,
+          {
+            backgroundColor: GOLD_ACCENT + '18',
+            borderColor: GOLD_ACCENT + '55',
+            borderRadius: radii.full,
+          },
+        ]}
+        accessibilityRole="button"
+        accessibilityLabel="Edit filters, scroll to top"
+      >
+        <Ionicons
+          name="options-outline"
+          size={13}
+          color={GOLD_ACCENT}
+          style={{ marginRight: 5 }}
+        />
+        <Text style={[styles.activePillText, { color: GOLD_ACCENT, ...typography.labelSm }]}>
+          Edit Filters
+        </Text>
+      </TouchableOpacity>
+
+      {pills.map((pill) => (
+        <TouchableOpacity
+          key={pill.key}
+          onPress={() => {
+            Haptics.selectionAsync();
+            pill.onRemove?.();
+          }}
+          activeOpacity={0.8}
+          style={[
+            styles.activeFilterPill,
+            {
+              backgroundColor: pill.excluded ? EXCLUDED_CHIP_BG : c.surfaceContainerHigh,
+              borderColor: pill.excluded ? EXCLUDED_CHIP_BORDER : GOLD_DIM,
+              borderRadius: radii.full,
+            },
+          ]}
+          accessibilityRole="button"
+          accessibilityLabel={`Remove ${pill.label} filter`}
+        >
+          <Text
+            style={[
+              styles.activePillText,
+              {
+                color: pill.excluded ? EXCLUDED_CHIP_TEXT : c.onSurface,
+                ...typography.labelSm,
+              },
+              pill.excluded && styles.chipTextExcluded,
+            ]}
+            numberOfLines={1}
+          >
+            {pill.label}
+          </Text>
+          <Ionicons
+            name="close"
+            size={13}
+            color={pill.excluded ? EXCLUDED_CHIP_TEXT : c.onSurfaceVariant}
+            style={{ marginLeft: 5 }}
+          />
+        </TouchableOpacity>
+      ))}
+    </ScrollView>
+  );
+});
+
 // ─── Results View ─────────────────────────────────────────────────────────────
 // Computes the four FlatList slots — the grid data, the section header (rides in
 // ListHeaderComponent under the filters), the empty/placeholder node, and the
 // footer (load-more / retry / end-of-results) — for whichever state Discover is
 // in. Pure: it builds elements but mounts nothing, so the parent FlatList owns
 // scrolling and virtualization.
-function buildResultsView({ vm, colors: c, typography, radii }) {
+function buildResultsView({
+  vm,
+  colors: c,
+  typography,
+  radii,
+  activeFilterPills = [],
+  onEditFilters,
+}) {
   const {
     loading,
     error,
@@ -2476,85 +2833,94 @@ function buildResultsView({ vm, colors: c, typography, radii }) {
   const resultCount = totalResults;
 
   const headerNode = (
-    <View style={styles.resultsHeader}>
-      <ProgrammeSectionHeader eyebrow="RESULTS" title="Programme" />
-      <View style={styles.resultsHeaderBadges}>
-        {loading && (
-          <View
-            style={[
-              styles.enrichmentBadge,
-              {
-                backgroundColor: c.surfaceContainerHigh,
-                borderRadius: radii.full,
-                borderColor: GOLD_DIM,
-              },
-            ]}
-          >
-            <SkeletonBlock style={styles.enrichmentDot} />
-            <Text
+    <View>
+      <View style={styles.resultsHeader}>
+        <ProgrammeSectionHeader eyebrow="RESULTS" title="Programme" />
+        <View style={styles.resultsHeaderBadges}>
+          {loading && (
+            <View
               style={[
+                styles.enrichmentBadge,
                 {
-                  color: c.onSurfaceVariant,
-                  ...typography.labelSm,
-                  fontWeight: '700',
-                  marginLeft: 6,
+                  backgroundColor: c.surfaceContainerHigh,
+                  borderRadius: radii.full,
+                  borderColor: GOLD_DIM,
                 },
               ]}
             >
-              updating
-            </Text>
-          </View>
-        )}
-        {vm.resultsStale && !loading && (
+              <SkeletonBlock style={styles.enrichmentDot} />
+              <Text
+                style={[
+                  {
+                    color: c.onSurfaceVariant,
+                    ...typography.labelSm,
+                    fontWeight: '700',
+                    marginLeft: 6,
+                  },
+                ]}
+              >
+                updating
+              </Text>
+            </View>
+          )}
+          {vm.resultsStale && !loading && (
+            <View
+              style={[
+                styles.countBadge,
+                { backgroundColor: c.surfaceContainerHigh, borderRadius: radii.full },
+              ]}
+            >
+              <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, fontWeight: '700' }]}>
+                Filters changed
+              </Text>
+            </View>
+          )}
+          {enrichingResults && (
+            <View
+              style={[
+                styles.enrichmentBadge,
+                {
+                  backgroundColor: c.surfaceContainerHigh,
+                  borderRadius: radii.full,
+                  borderColor: GOLD_DIM,
+                },
+              ]}
+            >
+              <SkeletonBlock style={styles.enrichmentDot} />
+              <Text
+                style={[
+                  {
+                    color: c.onSurfaceVariant,
+                    ...typography.labelSm,
+                    fontWeight: '700',
+                    marginLeft: 6,
+                  },
+                ]}
+              >
+                ratings
+              </Text>
+            </View>
+          )}
           <View
             style={[
               styles.countBadge,
-              { backgroundColor: c.surfaceContainerHigh, borderRadius: radii.full },
+              { backgroundColor: GOLD_ACCENT + '18', borderRadius: radii.full },
             ]}
           >
-            <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, fontWeight: '700' }]}>
-              Filters changed
+            <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700' }]}>
+              {vm.totalResultsEstimated && resultCount > 0 ? '~' : ''}
+              {resultCount.toLocaleString()} found
             </Text>
           </View>
-        )}
-        {enrichingResults && (
-          <View
-            style={[
-              styles.enrichmentBadge,
-              {
-                backgroundColor: c.surfaceContainerHigh,
-                borderRadius: radii.full,
-                borderColor: GOLD_DIM,
-              },
-            ]}
-          >
-            <SkeletonBlock style={styles.enrichmentDot} />
-            <Text
-              style={[
-                {
-                  color: c.onSurfaceVariant,
-                  ...typography.labelSm,
-                  fontWeight: '700',
-                  marginLeft: 6,
-                },
-              ]}
-            >
-              ratings
-            </Text>
-          </View>
-        )}
-        <View
-          style={[
-            styles.countBadge,
-            { backgroundColor: GOLD_ACCENT + '18', borderRadius: radii.full },
-          ]}
-        >
-          <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700' }]}>
-            {vm.totalResultsEstimated && resultCount > 0 ? '~' : ''}
-            {resultCount.toLocaleString()} found
-          </Text>
         </View>
       </View>
+      <ActiveFilterPillStrip
+        pills={activeFilterPills}
+        onEditFilters={onEditFilters}
+        colors={c}
+        typography={typography}
+        radii={radii}
+      />
     </View>
   );
 
@@ -3142,8 +3508,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    marginBottom: scale(20),
+    marginBottom: scale(12),
     gap: 12,
+  },
+  activePillsScroll: {
+    marginBottom: scale(16),
+  },
+  activePillsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 2,
+    paddingRight: GRID_PAD,
+  },
+  editFiltersPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    minHeight: scale(34),
+    borderWidth: 1,
+  },
+  activeFilterPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    minHeight: scale(34),
+    borderWidth: 1,
+  },
+  activePillText: {
+    fontWeight: '700',
   },
   resultsHeaderBadges: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: scale(4) },
   countBadge: { paddingHorizontal: 12, paddingVertical: 5 },

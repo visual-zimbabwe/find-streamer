@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useReduceMotion } from '../hooks/useReduceMotion';
 import { useTheme } from '../theme/ThemeProvider';
 
 const VARIANTS = {
@@ -42,10 +43,16 @@ export function EmptyState({
   const { colors, typography, radii } = theme;
   const config = VARIANTS[variant] || VARIANTS.empty;
   const accent = colors[config.accent] || colors.primary;
+  const reduceMotion = useReduceMotion();
   const float = useRef(new Animated.Value(0)).current;
   const pulse = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    if (reduceMotion) {
+      float.setValue(0);
+      pulse.setValue(0);
+      return undefined;
+    }
     const floatAnimation = Animated.loop(
       Animated.sequence([
         Animated.timing(float, {
@@ -84,7 +91,7 @@ export function EmptyState({
       floatAnimation.stop();
       pulseAnimation.stop();
     };
-  }, [float, pulse]);
+  }, [float, pulse, reduceMotion]);
 
   const floatStyle = {
     transform: [

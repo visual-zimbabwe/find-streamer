@@ -15,9 +15,11 @@ const { normalizeWatchlistItems } = require(
 function createMemoryStorage(initialEntries = []) {
   const values = new Map(initialEntries);
   const writes = [];
+  const removes = [];
 
   return {
     writes,
+    removes,
     async getItem(key) {
       return values.has(key) ? values.get(key) : null;
     },
@@ -33,6 +35,7 @@ function createMemoryStorage(initialEntries = []) {
       return keys.map((key) => [key, values.has(key) ? values.get(key) : null]);
     },
     async multiRemove(keys) {
+      removes.push(...keys);
       keys.forEach((key) => values.delete(key));
     },
   };
@@ -349,4 +352,75 @@ test('rail sort preferences round-trip through storage and default to empty', as
   await storage.setItem('find-streamer/rail-sort-prefs', 'invalid-json{{{');
   const fallback = await loadRailSortPrefs(storage);
   assert.deepEqual(fallback, {});
+});
+
+test('prepending 1 item to a 60-item watchlist only writes 1 chunk and skips redundant legacy remove', async () => {
+  const storage = createMemoryStorage();
+  const initialItems = Array.from({ length: 60 }, (_, index) => ({
+    tmdbId: 2000 + index,
+    mediaType: 'movie',
+    title: `Watchlist Title ${index}`,
+    watchlistCategoryId: 'watch_next',
+  }));
+
+  await saveWatchlist(initialItems, storage);
+  assert.ok(
+    storage.removes.includes('find-streamer/watchlist'),
+    'first save clears legacy single-key watchlist once',
+  );
+
+  // Reset write/remove trackers before prepending a single newest item
+  storage.writes.length = 0;
+  storage.removes.length = 0;
+
+  const prepended = {
+    tmdbId: 99999,
+    mediaType: 'movie',
+    title: 'Brand New Addition',
+    watchlistCategoryId: 'watch_next',
+  };
+
+  await saveWatchlist([prepended, ...initialItems], storage);
+
+  const chunkWrites = storage.writes.filter(([key]) =>
+    key.startsWith('find-streamer/watchlist/chunk/'),
+  );
+  assert.equal(chunkWrites.length, 1, 'prepending 1 item must only mutate 1 chunk, not all 3');
+  assert.equal(chunkWrites[0][0], 'find-streamer/watchlist/chunk/2');
+  assert.equal(
+    storage.removes.length,
+    0,
+    'subsequent saves must not repeatedly remove the already-cleared legacy key',
+  );
+
+  const reloaded = await loadWatchlist(storage);
+  assert.equal(reloaded.length, 61);
+  assert.equal(reloaded[0].tmdbId, 99999);
+  assert.equal(reloaded[1].tmdbId, 2000);
+  assert.equal(reloaded[60].tmdbId, 2059);
+});
+
+test('legacy forward-ordered chunked watchlists still load in original newest-first order', async () => {
+  const storage = createMemoryStorage([
+    ['find-streamer/watchlist/chunks', '2'],
+    [
+      'find-streamer/watchlist/chunk/0',
+      JSON.stringify([
+        { tmdbId: 101, mediaType: 'movie', title: 'Newest Legacy', watchlistCategoryId: 'watch_next' },
+        { tmdbId: 102, mediaType: 'movie', title: 'Second Legacy', watchlistCategoryId: 'watch_next' },
+      ]),
+    ],
+    [
+      'find-streamer/watchlist/chunk/1',
+      JSON.stringify([
+        { tmdbId: 103, mediaType: 'movie', title: 'Oldest Legacy', watchlistCategoryId: 'watch_next' },
+      ]),
+    ],
+  ]);
+
+  const reloaded = await loadWatchlist(storage);
+  assert.deepEqual(
+    reloaded.map((item) => item.tmdbId),
+    [101, 102, 103],
+  );
 });

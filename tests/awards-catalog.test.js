@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const {
   getAwardsCeremonies,
@@ -181,4 +183,35 @@ test('getTvAwardCeremonyRows and getAllTvAwardWinners format TV series with orig
 
   const allHonorsWinners = getAllHonorsWinners();
   assert.equal(allHonorsWinners.length, getAllAwardWinners().length + allTv.length);
+});
+
+test('CollectionsScreen surfaces AwardsRailsView via Franchises | Awards segmented toggle defaulting to franchises', () => {
+  const src = fs.readFileSync(
+    path.resolve(__dirname, '..', 'src', 'components', 'CollectionsScreen.js'),
+    'utf8',
+  );
+
+  assert.match(src, /import\s+\{\s*AwardsRailsView\s*\}\s+from\s+'\.\/AwardsRailsView'/);
+  assert.match(src, /useState\('franchises'\)/);
+  assert.match(src, /id:\s*'franchises',\s*label:\s*'Franchises'/);
+  assert.match(src, /id:\s*'awards',\s*label:\s*'Awards'/);
+  assert.match(src, /activeMode === 'awards'\s*\?\s*\(\s*<AwardsRailsView/);
+});
+
+test('AwardsRailsView handleJumpToCeremony resets activeGroup and searchQuery when ceremony is filtered out', () => {
+  const src = fs.readFileSync(
+    path.resolve(__dirname, '..', 'src', 'components', 'AwardsRailsView.js'),
+    'utf8',
+  );
+
+  const jumpFnMatch = src.match(
+    /const handleJumpToCeremony = useCallback\([\s\S]*?\n\s*\],\n\s*\);/,
+  );
+  assert.ok(jumpFnMatch, 'handleJumpToCeremony should be defined');
+  const jumpFn = jumpFnMatch[0];
+
+  assert.match(jumpFn, /setActiveGroup\('all'\)/);
+  assert.match(jumpFn, /setSearchQuery\(''\)/);
+  assert.match(jumpFn, /pendingJumpCeremonyIdRef\.current = ceremonyId/);
+  assert.match(src, /onScrollToIndexFailed=\{handleScrollToIndexFailed\}/);
 });

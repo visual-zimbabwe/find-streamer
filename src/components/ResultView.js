@@ -39,6 +39,7 @@ import { WhereToWatchSection } from './WhereToWatchSection';
 import { SeasonDetailSheetContent } from './SeasonDetailSheet';
 import { MovieStreamSheetContent } from './MovieStreamSheet';
 import { useDownloads } from '../lib/downloadManager';
+import { getNextEpisodeToWatch, loadShowEpisodeProgress } from '../lib/episodeProgress';
 import { PersonRail } from './PersonRail';
 import { GlassIconButton } from './GlassIconButton';
 import { ContentRail } from './ContentRail';
@@ -58,6 +59,11 @@ import {
   rottenTomatoesUrl,
   metacriticUrl,
 } from '../lib/ratingBadges';
+import {
+  filterAvailabilityByServices,
+  loadWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
+} from '../lib/whereToWatch';
 import { openSpotifyAlbum } from '../lib/spotify';
 import {
   buildSoundtrackRows,
@@ -452,6 +458,8 @@ export const ResultView = React.memo(function ResultView({
   const insets = useSafeAreaInsets();
   const { show: showSheet, dismiss: dismissSheet, updateOptions: updateSheetOptions } = useBottomSheet();
   const shareCardRef = useRef(null);
+  const scrollViewRef = useRef(null);
+  const watchSectionYRef = useRef(HERO_HEIGHT);
   const scrollY = useRef(new Animated.Value(0)).current;
 
   const { setVisible: setBottomNavVisible } = useBottomNavVisibility();
@@ -606,6 +614,45 @@ export const ResultView = React.memo(function ResultView({
   const [railsError, setRailsError] = useState(false);
   const [railsRetryToken, setRailsRetryToken] = useState(0);
   const [activeTab, setActiveTab] = useState('watch');
+  const [homeCountry, setHomeCountry] = useState(null);
+  const [subscribedServices, setSubscribedServices] = useState(null);
+  const [tvProgress, setTvProgress] = useState(null);
+
+  useEffect(() => {
+    if (result?.mediaType !== 'tv' || !result?.tmdbId) {
+      setTvProgress(null);
+      return undefined;
+    }
+    if (!isFocused) return undefined;
+    let cancelled = false;
+    loadShowEpisodeProgress(result.tmdbId).then((progress) => {
+      if (!cancelled) {
+        setTvProgress(progress);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [result?.mediaType, result?.tmdbId, isFocused]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const applyPrefs = (prefs) => {
+      if (cancelled || !prefs) return;
+      if (prefs.countryCode) {
+        setHomeCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      }
+      setSubscribedServices(prefs.subscribedServices ?? null);
+    };
+    if (isFocused) {
+      loadWhereToWatchPrefs().then(applyPrefs);
+    }
+    const unsubscribe = subscribeWhereToWatchPrefs(applyPrefs);
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [isFocused]);
 
   // ── Franchise collection ─────────────────────────────────────────────────
   // Same treatment as the rails: `/collection/{id}` used to be a serial await
@@ -1151,6 +1198,7 @@ export const ResultView = React.memo(function ResultView({
           seriesPosterUrl={result?.posterUrl}
           colors={colors}
           typography={typography}
+          onProgressChange={setTvProgress}
         />,
         {
           title: season.name,
@@ -1164,6 +1212,7 @@ export const ResultView = React.memo(function ResultView({
     },
     [
       result?.title,
+      result?.originalTitle,
       result?.tmdbId,
       result?.imdbId,
       result?.year,
@@ -1173,6 +1222,33 @@ export const ResultView = React.memo(function ResultView({
       showSheet,
     ],
   );
+
+  const nextTvEpisode = useMemo(() => {
+    if (result?.mediaType !== 'tv') return null;
+    return getNextEpisodeToWatch(tvProgress, result?.seasons);
+  }, [result?.mediaType, tvProgress, result?.seasons]);
+
+  const handleTvHeroPlayPress = useCallback(() => {
+    Haptics.selectionAsync();
+    const seasons = Array.isArray(result?.seasons) ? result.seasons : [];
+    if (seasons.length > 0) {
+      setActiveTab('seasons');
+      const targetSeasonNumber = nextTvEpisode?.seasonNumber || 1;
+      const targetSeason =
+        seasons.find((s) => s.seasonNumber === targetSeasonNumber) ||
+        seasons.find((s) => (s.seasonNumber || 0) > 0) ||
+        seasons[0];
+      if (targetSeason) {
+        handleSeasonPress(targetSeason);
+        return;
+      }
+    }
+    setActiveTab('seasons');
+    scrollViewRef.current?.scrollTo?.({
+      y: Math.max(0, watchSectionYRef.current - 84),
+      animated: true,
+    });
+  }, [result?.seasons, nextTvEpisode?.seasonNumber, handleSeasonPress]);
 
   /** Tap Stream Movie for a film → open movie stream sheet with peer swarms */
   const handleMovieStreamPress = useCallback(() => {
@@ -1550,12 +1626,16 @@ export const ResultView = React.memo(function ResultView({
     colors.background,
   ];
   // Prefer the curated textless still (pickHeroBackdrop), then TMDb's default
-  // backdrop, then the poster. `usingPoster` = no backdrop of any kind, so the
-  // poster (which always carries the title) is the hero — in which case we suppress
-  // our own title overlay below to avoid double-titling.
+  // backdrop, then the poster. Even on the poster fallback we keep the title
+  // overlay visible so the hero never loses its headline or hierarchy.
   const heroBackdrop = result.heroBackdropUrl || result.backdropUrl;
   const heroArtUri = heroBackdrop || tmdbPosterUrl(result.posterUrl, 'hero');
-  const usingPoster = !heroBackdrop && !!result.posterUrl;
+  const filteredWatchRows = hasAvailabilityData
+    ? filterAvailabilityByServices(result.rows, subscribedServices)
+    : [];
+  const filteredProviderSummary = Array.isArray(result.providerSummary)
+    ? filterAvailabilityByServices(result.providerSummary, subscribedServices)
+    : [];
   const meshA = {
     backgroundColor: meshColors[0],
     transform: [
@@ -1684,6 +1764,7 @@ export const ResultView = React.memo(function ResultView({
       </Animated.View>
 
       <Animated.ScrollView
+        ref={scrollViewRef}
         style={[styles.container, { backgroundColor: colors.background }]}
         onScroll={scrollHandler}
         onScrollBeginDrag={handleNavScrollAnchor}
@@ -1751,55 +1832,50 @@ export const ResultView = React.memo(function ResultView({
               </ScrollView>
             </View>
 
-            {/* Title stays white — it always sits on top of the backdrop image.
+            {/* Title stays white — it always sits on top of the hero artwork.
                 Logo-first (title-treatment art), falling back to typeset text that
                 caps at 3 lines and auto-shrinks so long titles never blow out the
-                hero or push the ratings strip into the floating buttons.
-                Suppressed entirely on the poster fallback: a poster already carries
-                the title, so overlaying ours would double it (the poster's own title
-                remains the visible one; MediaArtwork's a11y label still names it). */}
-            {usingPoster ? null : (
-              <>
-                {/* The logo takes the layout slot only once it has painted;
-                    until then it loads out of flow behind the text title, so
-                    the title is readable from the first frame and the swap is
-                    text → logo art rather than text → nothing → logo art. */}
-                {heroLogo && !logoFailed ? (
-                  <ExpoImage
-                    source={heroLogo.url}
-                    style={[
-                      styles.titleLogo,
-                      { width: heroLogo.width, height: heroLogo.height },
-                      logoReady ? null : styles.titleLogoLoading,
-                    ]}
-                    contentFit="contain"
-                    contentPosition="left"
-                    transition={180}
-                    cachePolicy="memory-disk"
-                    allowDownscaling
-                    priority="high"
-                    recyclingKey={heroLogo.url}
-                    onLoad={() => setLogoReady(true)}
-                    onError={() => setLogoFailed(true)}
-                    accessible={logoReady}
-                    accessibilityRole="image"
-                    accessibilityLabel={result.title}
-                  />
-                ) : null}
-                {heroLogo && !logoFailed && logoReady ? null : (
-                  <Text
-                    style={[
-                      styles.title,
-                      { color: '#ffffff', ...typography.displayLg, ...titleFont },
-                    ]}
-                    numberOfLines={3}
-                    accessibilityRole="header"
-                  >
-                    {result.title}
-                  </Text>
-                )}
-              </>
-            )}
+                hero or push the ratings strip into the floating buttons. */}
+            <>
+              {/* The logo takes the layout slot only once it has painted;
+                  until then it loads out of flow behind the text title, so
+                  the title is readable from the first frame and the swap is
+                  text → logo art rather than text → nothing → logo art. */}
+              {heroLogo && !logoFailed ? (
+                <ExpoImage
+                  source={heroLogo.url}
+                  style={[
+                    styles.titleLogo,
+                    { width: heroLogo.width, height: heroLogo.height },
+                    logoReady ? null : styles.titleLogoLoading,
+                  ]}
+                  contentFit="contain"
+                  contentPosition="left"
+                  transition={180}
+                  cachePolicy="memory-disk"
+                  allowDownscaling
+                  priority="high"
+                  recyclingKey={heroLogo.url}
+                  onLoad={() => setLogoReady(true)}
+                  onError={() => setLogoFailed(true)}
+                  accessible={logoReady}
+                  accessibilityRole="image"
+                  accessibilityLabel={result.title}
+                />
+              ) : null}
+              {heroLogo && !logoFailed && logoReady ? null : (
+                <Text
+                  style={[
+                    styles.title,
+                    { color: '#ffffff', ...typography.displayLg, ...titleFont },
+                  ]}
+                  numberOfLines={3}
+                  accessibilityRole="header"
+                >
+                  {result.title}
+                </Text>
+              )}
+            </>
 
             {/* Consolidated studio-grade metadata strip */}
             <View
@@ -1847,55 +1923,90 @@ export const ResultView = React.memo(function ResultView({
               ) : null}
             </View>
 
-            {/* Hero Actions: Play Now and Watch Trailer */}
-            {(!isTv || (result.trailer && result.trailer !== 'N/A')) && (
-              <View
-                style={[
-                  styles.heroActionRow,
-                  soundtrackRows.length > 0 && { marginBottom: 10 },
-                ]}
-              >
-                {!isTv && (
-                  <TouchableOpacity
-                    style={styles.heroActionBtn}
-                    onPress={handleMovieStreamPress}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Play ${result.title}`}
+            {/* Hero Actions: Play Now / Continue (primary gold CTA) and Watch Trailer (secondary) */}
+            <View
+              style={[
+                styles.heroActionRow,
+                soundtrackRows.length > 0 && { marginBottom: 10 },
+              ]}
+            >
+              {isTv ? (
+                <TouchableOpacity
+                  style={styles.heroPrimaryBtn}
+                  onPress={handleTvHeroPlayPress}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    tvProgress?.watched?.length && nextTvEpisode
+                      ? `Continue ${result.title} Season ${nextTvEpisode.seasonNumber} Episode ${nextTvEpisode.episodeNumber}`
+                      : `Play ${result.title} Season ${nextTvEpisode?.seasonNumber || 1} Episode ${nextTvEpisode?.episodeNumber || 1}`
+                  }
+                >
+                  <Ionicons
+                    name="play"
+                    size={16}
+                    color="#141414"
+                    importantForAccessibility="no"
+                  />
+                  <Text
+                    style={[styles.heroPrimaryBtnText, typography.labelLg]}
+                    numberOfLines={1}
                   >
-                    <Text
-                      style={[styles.heroActionBtnText, { color: GOLD_ACCENT, ...typography.labelLg }]}
-                    >
-                      {movieDownload?.state === 'completed'
-                        ? 'Play Downloaded'
-                        : movieDownload?.state === 'downloading' ||
-                          movieDownload?.state === 'resolving'
-                        ? `Downloading ${Math.round((movieDownload.progress || 0) * 100)}%`
-                        : 'Play Now'}
-                    </Text>
-                  </TouchableOpacity>
-                )}
+                    {tvProgress?.watched?.length && nextTvEpisode
+                      ? `Continue S${nextTvEpisode.seasonNumber}E${nextTvEpisode.episodeNumber}`
+                      : `Play S${nextTvEpisode?.seasonNumber || 1}E${nextTvEpisode?.episodeNumber || 1}`}
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  style={styles.heroPrimaryBtn}
+                  onPress={handleMovieStreamPress}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Play ${result.title}`}
+                >
+                  <Ionicons
+                    name="play"
+                    size={16}
+                    color="#141414"
+                    importantForAccessibility="no"
+                  />
+                  <Text
+                    style={[styles.heroPrimaryBtnText, typography.labelLg]}
+                    numberOfLines={1}
+                  >
+                    {movieDownload?.state === 'completed'
+                      ? 'Play Downloaded'
+                      : movieDownload?.state === 'downloading' ||
+                        movieDownload?.state === 'resolving'
+                      ? `Downloading ${Math.round((movieDownload.progress || 0) * 100)}%`
+                      : 'Play Now'}
+                  </Text>
+                </TouchableOpacity>
+              )}
 
-                {result.trailer && result.trailer !== 'N/A' && (
-                  <TouchableOpacity
-                    style={styles.heroActionBtn}
-                    onPress={() => {
-                      Haptics.selectionAsync();
-                      setTrailerVisible(true);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Watch ${
-                      result.trailerType === 'Teaser' ? 'teaser' : 'trailer'
-                    } for ${result.title}`}
+              {result.trailer && result.trailer !== 'N/A' && (
+                <TouchableOpacity
+                  style={styles.heroSecondaryBtn}
+                  onPress={() => {
+                    Haptics.selectionAsync();
+                    setTrailerVisible(true);
+                  }}
+                  activeOpacity={0.78}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Watch ${
+                    result.trailerType === 'Teaser' ? 'teaser' : 'trailer'
+                  } for ${result.title}`}
+                >
+                  <Text
+                    style={[styles.heroActionBtnText, { color: '#ffffff', ...typography.labelLg }]}
+                    numberOfLines={1}
                   >
-                    <Text
-                      style={[styles.heroActionBtnText, { color: GOLD_ACCENT, ...typography.labelLg }]}
-                    >
-                      {result.trailerType === 'Teaser' ? 'Watch Teaser' : 'Watch Trailer'}
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            )}
+                    {result.trailerType === 'Teaser' ? 'Watch Teaser' : 'Watch Trailer'}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
 
             {/*
               No loading skeleton: only a sliver of the catalogue has a
@@ -2042,7 +2153,12 @@ export const ResultView = React.memo(function ResultView({
           </View>
 
           {/* ─── Detail Tabs (Netflix-grade content segmentation) ─── */}
-          <View style={styles.tabBarContainer}>
+          <View
+            style={styles.tabBarContainer}
+            onLayout={(event) => {
+              watchSectionYRef.current = HERO_HEIGHT + event.nativeEvent.layout.y;
+            }}
+          >
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -2097,14 +2213,20 @@ export const ResultView = React.memo(function ResultView({
               {hasAvailabilityData ? (
                 <WhereToWatchSection
                   key={`where-to-watch-${result.tmdbId}`}
-                  rows={result.rows}
-                  providerSummary={result.providerSummary}
+                  rows={filteredWatchRows}
+                  providerSummary={filteredProviderSummary}
+                  totalUnfilteredRowCount={result.rows.length}
+                  subscribedServices={subscribedServices}
                   confidence={result.providerAvailabilityConfidence}
                   isTv={isTv}
+                  tmdbId={result.tmdbId}
+                  mediaType={result.mediaType}
                   colors={colors}
                   typography={typography}
                   showHeader={false}
                   onPlayNow={!isTv ? handleMovieStreamPress : undefined}
+                  homeCountry={homeCountry}
+                  onHomeCountryChange={setHomeCountry}
                 />
               ) : loading ? (
                 <View style={styles.section}>
@@ -3541,10 +3663,40 @@ const styles = StyleSheet.create({
   heroActionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 10,
     width: '100%',
     minHeight: verticalScale(44),
     marginBottom: 0,
+  },
+  heroPrimaryBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    backgroundColor: GOLD_ACCENT,
+    borderRadius: 12,
+    minHeight: verticalScale(44),
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  heroPrimaryBtnText: {
+    color: '#141414',
+    fontWeight: '800',
+    letterSpacing: 0.4,
+  },
+  heroSecondaryBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.10)',
+    borderColor: 'rgba(255, 255, 255, 0.28)',
+    borderWidth: 1,
+    borderRadius: 12,
+    minHeight: verticalScale(44),
+    paddingHorizontal: 14,
+    paddingVertical: 10,
   },
   heroActionBtn: {
     flexDirection: 'row',

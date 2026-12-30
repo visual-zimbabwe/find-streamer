@@ -8,15 +8,19 @@ import {
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { buildScorecardItems } from '../lib/programmeScorecardModel';
+import { metacriticBadge, rottenTomatoesFresh } from '../lib/ratingBadges';
+
+const RT_FRESH_COLOR = '#FF5238';
+const RT_ROTTEN_COLOR = '#6AC24B';
 
 /**
  * ProgrammeScorecard
  *
- * Monochromatic, high-discipline multi-source rating scorecard for Trova's
- * Programme Detail view. Unifies disparate third-party rating services (TMDb,
- * IMDb, Rotten Tomatoes, Metacritic) into a single horizontal surface pill with
- * subtle vertical dividers and clean typography, eliminating clashing brand colors
- * while preserving multi-source depth and deep linking.
+ * High-discipline multi-source rating scorecard for Trova's Programme Detail
+ * view. Unifies third-party rating services (TMDb, IMDb, Rotten Tomatoes,
+ * Metacritic) into a single horizontal strip with subtle vertical dividers,
+ * restrained Fresh/Rotten and Metacritic green/yellow/red color cues, and
+ * deep linking.
  */
 export const ProgrammeScorecard = memo(function ProgrammeScorecard({
   tmdbRating,
@@ -59,6 +63,15 @@ export const ProgrammeScorecard = memo(function ProgrammeScorecard({
           Linking.openURL(item.url).catch(() => {});
         };
 
+        const isRt = item.key === 'rt';
+        const isMeta = item.key === 'meta';
+        const rtAccent = isRt
+          ? rottenTomatoesFresh(item.value)
+            ? RT_FRESH_COLOR
+            : RT_ROTTEN_COLOR
+          : null;
+        const metaColors = isMeta ? metacriticBadge(item.value) : null;
+
         return (
           <React.Fragment key={item.key}>
             {index > 0 && <View style={styles.divider} />}
@@ -70,8 +83,28 @@ export const ProgrammeScorecard = memo(function ProgrammeScorecard({
               accessibilityRole="button"
               accessibilityLabel={item.a11yLabel}
             >
+              {isRt ? (
+                <View
+                  style={[styles.rtDot, { backgroundColor: rtAccent }]}
+                  importantForAccessibility="no"
+                />
+              ) : null}
               <Text style={styles.label}>{item.label}</Text>
-              <Text style={styles.value}>{item.value}</Text>
+              {isMeta ? (
+                <View
+                  style={[
+                    styles.metaPill,
+                    {
+                      backgroundColor: `${metaColors.bg}24`,
+                      borderColor: `${metaColors.bg}88`,
+                    },
+                  ]}
+                >
+                  <Text style={[styles.value, { color: metaColors.bg }]}>{item.value}</Text>
+                </View>
+              ) : (
+                <Text style={[styles.value, isRt && { color: rtAccent }]}>{item.value}</Text>
+              )}
             </TouchableOpacity>
           </React.Fragment>
         );
@@ -115,5 +148,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '800',
     letterSpacing: -0.2,
+  },
+  rtDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  metaPill: {
+    borderRadius: 4,
+    borderWidth: 1,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
   },
 });

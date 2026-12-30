@@ -12,14 +12,17 @@ import {
   Easing,
   PanResponder,
   StyleSheet,
+  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useIsFocused } from '@react-navigation/native';
 import { MediaArtwork } from './MediaArtwork';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
+import { GOLD_ACCENT } from '../theme/programme';
 import { tmdbImageAtSize } from '../lib/tmdbImages';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 import { usePosterTheme } from '../lib/usePosterTheme';
@@ -166,6 +169,36 @@ const getCardZIndex = (rel) => {
   return { zIndex: 1, elevation: 1 };
 };
 
+const HERO_CAPTION_GRADIENT = ['rgba(0,0,0,0)', 'rgba(6,5,4,0.72)', 'rgba(6,5,4,0.94)'];
+const HERO_CAPTION_LOCATIONS = [0, 0.45, 1];
+const MAX_VISIBLE_PIPS = 12;
+
+export function formatHeroCaptionParts(item) {
+  if (!item || typeof item !== 'object') return { title: '', meta: '' };
+  const title = String(item.title || item.name || '').trim();
+  const rawYear =
+    (item.year && item.year !== 'N/A' ? String(item.year) : '') ||
+    String(item.releaseDate || item.firstAirDate || '').slice(0, 4);
+  const yearMatch = rawYear.match(/\b(19\d\d|20\d\d)\b/);
+  const year = yearMatch ? yearMatch[1] : '';
+
+  let ratingStr = '';
+  const numericRating = Number(item.ratingValue ?? item.voteAverage ?? item.vote_average);
+  if (Number.isFinite(numericRating) && numericRating > 0) {
+    ratingStr = numericRating.toFixed(1);
+  } else if (typeof item.rating === 'string') {
+    const m = item.rating.match(/(\d+(?:\.\d+)?)/);
+    if (m && Number(m[1]) > 0) {
+      ratingStr = Number(m[1]).toFixed(1);
+    }
+  }
+
+  const metaParts = [];
+  if (year) metaParts.push(year);
+  if (ratingStr) metaParts.push(`★ ${ratingStr}`);
+  return { title, meta: metaParts.join(' · ') };
+}
+
 /**
  * DeckCard
  *
@@ -191,6 +224,9 @@ const DeckCard = memo(function DeckCard({
 
   const isFront = rel === 0;
   const isClickable = rel >= 0 && rel <= 3;
+  const caption = isFront ? formatHeroCaptionParts(item) : null;
+  const pipCount = Math.min(total, MAX_VISIBLE_PIPS);
+  const activePipIndex = pipCount > 0 ? index % pipCount : 0;
 
   return (
     <Animated.View
@@ -238,6 +274,38 @@ const DeckCard = memo(function DeckCard({
           title={item.title}
           instant={true}
         />
+        {isFront && (caption?.title || pipCount > 1) ? (
+          <LinearGradient
+            colors={HERO_CAPTION_GRADIENT}
+            locations={HERO_CAPTION_LOCATIONS}
+            style={styles.captionOverlay}
+            pointerEvents="none"
+          >
+            {caption?.title ? (
+              <Text style={styles.captionTitle} numberOfLines={1}>
+                {caption.title}
+              </Text>
+            ) : null}
+            {caption?.meta ? (
+              <Text style={styles.captionMeta} numberOfLines={1}>
+                {caption.meta}
+              </Text>
+            ) : null}
+            {pipCount > 1 ? (
+              <View style={styles.pipRow}>
+                {Array.from({ length: pipCount }).map((_, pipIdx) => (
+                  <View
+                    key={pipIdx}
+                    style={[
+                      styles.pip,
+                      pipIdx === activePipIndex && styles.pipActive,
+                    ]}
+                  />
+                ))}
+              </View>
+            ) : null}
+          </LinearGradient>
+        ) : null}
         <Animated.View
           style={[
             StyleSheet.absoluteFillObject,
@@ -503,5 +571,48 @@ const styles = StyleSheet.create({
   },
   depthScrim: {
     backgroundColor: '#000',
+  },
+  captionOverlay: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingTop: scale(34),
+    paddingBottom: scale(12),
+    paddingHorizontal: scale(14),
+    gap: 3,
+  },
+  captionTitle: {
+    color: '#FEFBF6',
+    fontSize: scale(15),
+    lineHeight: scale(19),
+    fontWeight: '700',
+    letterSpacing: -0.1,
+    textShadowColor: 'rgba(0,0,0,0.65)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
+  },
+  captionMeta: {
+    color: 'rgba(242, 207, 131, 0.92)',
+    fontSize: scale(11.5),
+    lineHeight: scale(15),
+    fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  pipRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: scale(5),
+  },
+  pip: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255, 255, 255, 0.34)',
+  },
+  pipActive: {
+    width: 14,
+    backgroundColor: GOLD_ACCENT,
   },
 });

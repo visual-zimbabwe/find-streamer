@@ -98,3 +98,33 @@ test('useWhereToWatchFilter gates 120ms progress state updates behind opt-in tra
   assert.match(src, /trackProgress = false/);
   assert.match(src, /if \(trackProgress && \(nowTs - lastProgressAt > 120/);
 });
+
+test('ContentRail renders a visible sort affordance pill next to sortable rail titles', () => {
+  const src = readSrc('components/ContentRail.js');
+  assert.match(src, /sortMode = null/);
+  assert.match(src, /onPress && sortMode/);
+  assert.match(src, /name="swap-vertical"/);
+  assert.match(src, /sortMode === 'year' \? 'Year' : 'Rating'/);
+});
+
+test('CinematicCardDeck formats editorial caption parts and renders pagination pips on the active hero card', () => {
+  const src = readSrc('components/CinematicCardDeck.js');
+  const formatHeroCaptionParts = loadExportedFn(src, 'formatHeroCaptionParts');
+
+  assert.deepEqual(
+    { ...formatHeroCaptionParts({ title: 'Parasite', year: '2019', ratingValue: 8.5 }) },
+    { title: 'Parasite', meta: '2019 · ★ 8.5' },
+  );
+  assert.deepEqual(
+    { ...formatHeroCaptionParts({ name: 'Shōgun', firstAirDate: '2024-02-27', rating: '8.7/10' }) },
+    { title: 'Shōgun', meta: '2024 · ★ 8.7' },
+  );
+  assert.deepEqual(
+    { ...formatHeroCaptionParts({ title: 'Untitled', year: 'N/A', ratingValue: 0 }) },
+    { title: 'Untitled', meta: '' },
+  );
+
+  assert.match(src, /styles\.captionOverlay/);
+  assert.match(src, /styles\.pipRow/);
+  assert.match(src, /styles\.pipActive/);
+});

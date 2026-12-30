@@ -721,9 +721,10 @@ const Sheet = memo(function Sheet({
   const { eyebrow, title, subtitle } = sheet.options;
   const centerTitle =
     sheet.options.centerTitle ?? (!eyebrow && !subtitle && !!title);
-  // Always provide a visible close button unless explicitly disabled on a custom headerless sheet
+  // Default to showing Close when unspecified, but respect explicit `showCloseButton: false`
+  // even when `centerTitle` is true (e.g. filter sheets that render their own Done action).
   const showCloseButton =
-    sheet.options.showCloseButton === undefined ? true : Boolean(sheet.options.showCloseButton || centerTitle);
+    sheet.options.showCloseButton === undefined ? true : Boolean(sheet.options.showCloseButton);
   const showHeader = eyebrow || title || subtitle || showCloseButton;
 
   return (

@@ -52,7 +52,7 @@ const ShellOfflineBanner = React.memo(function ShellOfflineBanner() {
 
   return (
     <ErrorBanner
-      placement="top"
+      placement="bottom"
       title={offlineBanner?.title}
       message={offlineBanner?.message}
       icon="cloud-offline-outline"
@@ -92,9 +92,6 @@ const ShellBottomNav = React.memo(function ShellBottomNav({
         }
       }
       handleTabPress(tab);
-      if (tab === 'search') {
-        requestSearchFocus();
-      }
     },
     [activeTab, focusedRoute, stackCanPop, handleTabPress, requestSearchFocus],
   );
