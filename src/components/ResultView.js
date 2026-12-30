@@ -60,12 +60,7 @@ import {
   metacriticUrl,
 } from '../lib/ratingBadges';
 import {
-  flagForCountryCode,
-  serviceLabelsForRow,
-} from '../lib/providerAvailability';
-import {
   filterAvailabilityByServices,
-  isAllServicesSelected,
   loadWhereToWatchPrefs,
   subscribeWhereToWatchPrefs,
 } from '../lib/whereToWatch';
@@ -658,15 +653,6 @@ export const ResultView = React.memo(function ResultView({
       unsubscribe();
     };
   }, [isFocused]);
-
-  const handleWatchVerdictPress = useCallback(() => {
-    Haptics.selectionAsync();
-    setActiveTab('watch');
-    scrollViewRef.current?.scrollTo?.({
-      y: Math.max(0, watchSectionYRef.current - 84),
-      animated: true,
-    });
-  }, []);
 
   // ── Franchise collection ─────────────────────────────────────────────────
   // Same treatment as the rails: `/collection/{id}` used to be a serial await
@@ -1650,34 +1636,6 @@ export const ResultView = React.memo(function ResultView({
   const filteredProviderSummary = Array.isArray(result.providerSummary)
     ? filterAvailabilityByServices(result.providerSummary, subscribedServices)
     : [];
-  const homeWatchRow =
-    hasAvailabilityData && homeCountry
-      ? filteredWatchRows.find((row) => row.code === homeCountry.code) || null
-      : null;
-  const homeWatchServices = serviceLabelsForRow(homeWatchRow);
-  const homeWatchFlag = homeCountry ? flagForCountryCode(homeCountry.code) : '';
-  const hasUnsubscribedOnly =
-    hasAvailabilityData &&
-    !isAllServicesSelected(subscribedServices) &&
-    result.rows.length > 0 &&
-    filteredWatchRows.length === 0;
-  const homeHasUnsubscribedOnly =
-    hasAvailabilityData &&
-    !isAllServicesSelected(subscribedServices) &&
-    Boolean(homeCountry) &&
-    !homeWatchRow &&
-    Boolean(result.rows.find((row) => row.code === homeCountry.code));
-  const homeWatchVerdictLabel = homeCountry
-    ? homeWatchServices.length > 0
-      ? `Streaming in ${homeCountry.label} · ${
-          homeWatchServices.length <= 2
-            ? homeWatchServices.join(', ')
-            : `${homeWatchServices.slice(0, 2).join(', ')} +${homeWatchServices.length - 2}`
-        }`
-      : homeHasUnsubscribedOnly || hasUnsubscribedOnly
-        ? `Not on your selected services in ${homeCountry.label}`
-        : `Not streaming in ${homeCountry.label}`
-    : null;
   const meshA = {
     backgroundColor: meshColors[0],
     transform: [
@@ -2113,58 +2071,6 @@ export const ResultView = React.memo(function ResultView({
             <Animated.View style={[styles.meshOrb, styles.meshOrbC, meshC]} />
             <View style={[styles.meshVeil, { backgroundColor: colors.background + 'D9' }]} />
           </Animated.View>
-
-          {hasAvailabilityData && homeWatchVerdictLabel ? (
-            <TouchableOpacity
-              onPress={handleWatchVerdictPress}
-              activeOpacity={0.78}
-              style={[
-                styles.watchVerdictPill,
-                {
-                  backgroundColor:
-                    homeWatchServices.length > 0
-                      ? 'rgba(212, 168, 83, 0.12)'
-                      : colors.surfaceContainer,
-                  borderColor:
-                    homeWatchServices.length > 0 ? GOLD_DIM : colors.outlineVariant,
-                },
-              ]}
-              accessibilityRole="button"
-              accessibilityLabel={`${homeWatchVerdictLabel}. Jump to Where to Watch.`}
-            >
-              {homeWatchFlag ? (
-                <Text style={styles.watchVerdictFlag} importantForAccessibility="no">
-                  {homeWatchFlag}
-                </Text>
-              ) : (
-                <Ionicons
-                  name="tv-outline"
-                  size={15}
-                  color={homeWatchServices.length > 0 ? GOLD_ACCENT : colors.onSurfaceVariant}
-                  importantForAccessibility="no"
-                />
-              )}
-              <Text
-                style={[
-                  styles.watchVerdictText,
-                  {
-                    color:
-                      homeWatchServices.length > 0 ? GOLD_ACCENT : colors.onSurfaceVariant,
-                    ...typography.labelSm,
-                  },
-                ]}
-                numberOfLines={1}
-              >
-                {homeWatchVerdictLabel}
-              </Text>
-              <Ionicons
-                name="chevron-down"
-                size={14}
-                color={homeWatchServices.length > 0 ? GOLD_ACCENT : colors.onSurfaceVariant}
-                importantForAccessibility="no"
-              />
-            </TouchableOpacity>
-          ) : null}
 
           <View style={styles.section}>
             <ProgrammeEyebrowLabel eyebrow="Synopsis" />
@@ -3802,23 +3708,6 @@ const styles = StyleSheet.create({
   heroActionBtnText: {
     fontWeight: '800',
     letterSpacing: 0.5,
-  },
-  watchVerdictPill: {
-    alignItems: 'center',
-    borderRadius: 999,
-    borderWidth: 1,
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-  },
-  watchVerdictFlag: {
-    fontSize: 15,
-  },
-  watchVerdictText: {
-    flex: 1,
-    fontWeight: '700',
   },
   streamMovieButton: {
     flexDirection: 'row',
