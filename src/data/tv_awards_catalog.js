@@ -1,8 +1,8 @@
 export const tvAwardsData = {
-  "updatedAt": "2026-11-04T20:06:50Z",
+  "updatedAt": "2026-12-30T16:26:31Z",
   "mediaType": "tv",
   "totalCeremonies": 40,
-  "totalUniqueWinners": 470,
+  "totalUniqueWinners": 487,
   "ceremonies": [
     {
       "id": "emmy_drama",
@@ -11770,7 +11770,7 @@ export const tvAwardsData = {
       "badgeColor": "#059669",
       "mediaType": "tv",
       "description": "Germany's most prestigious critics' and cultural television prize for groundbreaking serialized fiction.",
-      "winnersCount": 16,
+      "winnersCount": 21,
       "winners": [
         {
           "id": 251212,
@@ -12008,6 +12008,57 @@ export const tvAwardsData = {
           ]
         },
         {
+          "id": 78085,
+          "tmdbId": 78085,
+          "mediaType": "tv",
+          "title": "NSU German History X",
+          "originalTitle": "Mitten in Deutschland: NSU",
+          "year": "2016",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/mLaiQuRrwOXfxOJQ3RsXuxWPE5k.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/myqSDnpWuSoT8YTlZapzipSgc5x.jpg",
+          "rating": "6.8/10",
+          "ratingValue": 6.8,
+          "voteCount": 14,
+          "overview": "After German reunification, the neo-Nazi National Socialist Underground begins a killing spree while cops fight an uphill battle to catch them.",
+          "releaseDate": "2016-03-30",
+          "awardYear": "2017",
+          "award": "Grimme-Preis for Best Fiction",
+          "position": 1,
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18,
+            80
+          ]
+        },
+        {
+          "id": 41072,
+          "tmdbId": 41072,
+          "mediaType": "tv",
+          "title": "The Weissensee Saga",
+          "originalTitle": "Weissensee",
+          "year": "2010",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/9LctuJgMNBbcu2bx1Gg3O5Yxs2K.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/cn7nTBDIM68c72HswokI12ZIYmN.jpg",
+          "rating": "8.2/10",
+          "ratingValue": 8.18,
+          "voteCount": 37,
+          "overview": "Weissensee is a German television series. The series is set in East Berlin in 1980 and 1987 and follows two families.",
+          "releaseDate": "2010-09-14",
+          "awardYear": "2016",
+          "award": "Grimme-Preis for Best Fiction",
+          "position": 1,
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18
+          ]
+        },
+        {
           "id": 62681,
           "tmdbId": 62681,
           "mediaType": "tv",
@@ -12083,6 +12134,32 @@ export const tvAwardsData = {
             10768,
             18,
             10759
+          ]
+        },
+        {
+          "id": 46056,
+          "tmdbId": 46056,
+          "mediaType": "tv",
+          "title": "heute-show",
+          "originalTitle": "heute-show",
+          "year": "2009",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/y7SD3fDHBdhEyeXorsXVM5RKU4K.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/8xipQC0RfaMFsflRdVlIozAXlX7.jpg",
+          "rating": "7.0/10",
+          "ratingValue": 6.98,
+          "voteCount": 27,
+          "overview": "Oliver Welke and his team report on political topics as well as international news giving them their own satirical, comedic twist.",
+          "releaseDate": "2009-09-08",
+          "awardYear": "2012",
+          "award": "Grimme-Preis for Best Fiction",
+          "position": 1,
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            35,
+            10763
           ]
         },
         {
@@ -12163,6 +12240,57 @@ export const tvAwardsData = {
           ]
         },
         {
+          "id": 108113,
+          "tmdbId": 108113,
+          "mediaType": "tv",
+          "title": "The Great Bellheim",
+          "originalTitle": "Der große Bellheim",
+          "year": "1993",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/5UDUKRNeJ5xwzUlcJ6xbYfdXwC3.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/vLjhgVvqejmYZwZymbNS5bjsAxT.jpg",
+          "rating": "7.7/10",
+          "ratingValue": 7.7,
+          "voteCount": 3,
+          "overview": "When the long-established family business is threatened with bankruptcy, the former head of the department store chain leaves his retirement home and attempts to get the business back on track. Together with three friends who are also retired, all of whom are experts in their fields, he declares war on the banks, speculators, and a supermarket chain.",
+          "releaseDate": "1993-01-01",
+          "awardYear": "1994",
+          "award": "Grimme-Preis for Best Fiction",
+          "position": 1,
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            18,
+            10751
+          ]
+        },
+        {
+          "id": 40559,
+          "tmdbId": 40559,
+          "mediaType": "tv",
+          "title": "Total Normal",
+          "originalTitle": "Total Normal",
+          "year": "1989",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/cHuVKx1Agr5qHwsWQf0WqlOoYmk.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/lW7QLERVkt5hs691mhEipT7VPZu.jpg",
+          "rating": "8.7/10",
+          "ratingValue": 8.7,
+          "voteCount": 3,
+          "overview": "Total Normal is a German television series.",
+          "releaseDate": "1989-10-05",
+          "awardYear": "1990",
+          "award": "Grimme-Preis for Best Fiction",
+          "position": 1,
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "genreIds": [
+            35
+          ]
+        },
+        {
           "id": 43059,
           "tmdbId": 43059,
           "mediaType": "tv",
@@ -12202,7 +12330,7 @@ export const tvAwardsData = {
       "badgeColor": "#E11D48",
       "mediaType": "tv",
       "description": "Germany's premier annual television academy awards celebrating standout German series.",
-      "winnersCount": 15,
+      "winnersCount": 23,
       "winners": [
         {
           "id": 251212,
@@ -12282,6 +12410,32 @@ export const tvAwardsData = {
           ]
         },
         {
+          "id": 135387,
+          "tmdbId": 135387,
+          "mediaType": "tv",
+          "title": "Oh Hell!",
+          "originalTitle": "Oh Hell",
+          "year": "2022",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/o0EI6nLIOEnOLsAw9g0mNO6CV2v.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/gBWsHaNXVT4UmQ71QfYxKjF8E5x.jpg",
+          "rating": "5.5/10",
+          "ratingValue": 5.5,
+          "voteCount": 14,
+          "overview": "Follow Helene, who is in her mid-twenties and who is not nicknamed “Hell” for nothing. Her life is anything but relaxed, Helen jumps from one job to the next and privately she keeps stumbling into big and small blunders. Sometimes she wishes she were like her best friend Maike, who travels the world and has already had some success professionally. When she meets the cello teacher Oskar, something like consistency seems to develop for the first time. But can \"Hell\" lead a quiet and happy life - and does she even want it?",
+          "releaseDate": "2022-03-17",
+          "awardYear": "2022",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18,
+            35
+          ]
+        },
+        {
           "id": 123710,
           "tmdbId": 123710,
           "mediaType": "tv",
@@ -12330,6 +12484,59 @@ export const tvAwardsData = {
           "genreIds": [
             80,
             18
+          ]
+        },
+        {
+          "id": 88830,
+          "tmdbId": 88830,
+          "mediaType": "tv",
+          "title": "54 Hours: The Gladbeck Hostage Crisis",
+          "originalTitle": "Gladbeck",
+          "year": "2018",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/n9RblvVG7jWdHGjvBka1T7klFKt.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/3VMJnpjq6n8AtUHg3JCz9f5V7ps.jpg",
+          "rating": "7.7/10",
+          "ratingValue": 7.74,
+          "voteCount": 27,
+          "overview": "Based on the true story that shocked a nation in the summer of 1988. The Gladbeck Hostage Crisis exposed numerous errors and ethical lapses committed by the media and police amidst a hostage crisis and media frenzy.",
+          "releaseDate": "2018-03-07",
+          "awardYear": "2019",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18,
+            80
+          ]
+        },
+        {
+          "id": 79917,
+          "tmdbId": 79917,
+          "mediaType": "tv",
+          "title": "Bares für Rares",
+          "originalTitle": "Bares für Rares",
+          "year": "2013",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/j9SzcU00nl64FdgLs4otaHBfRkj.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/wNzhjVcigBJx3dATrlEmaoKbRpx.jpg",
+          "rating": "7.5/10",
+          "ratingValue": 7.5,
+          "voteCount": 10,
+          "overview": "In the show, selected applicants each present a curiosity, rarity or antique they have brought with them. Once they have received their expertise, they will have the opportunity on site to offer their exhibit to a changing five-person podium for sale and, ideally, to sell it to the highest bidder for „Bares“ (\"cash\").",
+          "releaseDate": "2013-08-04",
+          "awardYear": "2019",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            10767,
+            10764,
+            99
           ]
         },
         {
@@ -12566,6 +12773,57 @@ export const tvAwardsData = {
           ]
         },
         {
+          "id": 26313,
+          "tmdbId": 26313,
+          "mediaType": "tv",
+          "title": "Der Lehrer",
+          "originalTitle": "Der Lehrer",
+          "year": "2009",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/dG00QlI751w5sORloqYwiseryS7.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/u9PyACIVqVtOYiLAFwP0Xgvp0wz.jpg",
+          "rating": "7.8/10",
+          "ratingValue": 7.79,
+          "voteCount": 12,
+          "overview": "",
+          "releaseDate": "2009-08-10",
+          "awardYear": "2009",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            35
+          ]
+        },
+        {
+          "id": 46056,
+          "tmdbId": 46056,
+          "mediaType": "tv",
+          "title": "heute-show",
+          "originalTitle": "heute-show",
+          "year": "2009",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/y7SD3fDHBdhEyeXorsXVM5RKU4K.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/8xipQC0RfaMFsflRdVlIozAXlX7.jpg",
+          "rating": "7.0/10",
+          "ratingValue": 6.98,
+          "voteCount": 27,
+          "overview": "Oliver Welke and his team report on political topics as well as international news giving them their own satirical, comedic twist.",
+          "releaseDate": "2009-09-08",
+          "awardYear": "2009",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            35,
+            10763
+          ]
+        },
+        {
           "id": 6202,
           "tmdbId": 6202,
           "mediaType": "tv",
@@ -12588,6 +12846,82 @@ export const tvAwardsData = {
           "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
           "genreIds": [
             35
+          ]
+        },
+        {
+          "id": 127163,
+          "tmdbId": 127163,
+          "mediaType": "tv",
+          "title": "Das perfekte Dinner",
+          "originalTitle": "Das perfekte Dinner",
+          "year": "2005",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/1DTwcRiOMmn20hHLxKeiNoI0ux2.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/2CUdryUjbdOrWymDJSlHvlcoPsj.jpg",
+          "rating": "6.0/10",
+          "ratingValue": 6.0,
+          "voteCount": 1,
+          "overview": "",
+          "releaseDate": "2005-11-21",
+          "awardYear": "2007",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            10764
+          ]
+        },
+        {
+          "id": 33184,
+          "tmdbId": 33184,
+          "mediaType": "tv",
+          "title": "Einsatz in 4 Wänden",
+          "originalTitle": "Einsatz in 4 Wänden",
+          "year": "2003",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/ikFs0PkVcGHF7FJ54BAxtIFNVG2.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/Al5Cib8rphqVSUQmht2Kc4pFvAc.jpg",
+          "rating": "8.0/10",
+          "ratingValue": 8.0,
+          "voteCount": 1,
+          "overview": "The show relies heavily on product placement by the Swedish retailer IKEA. After the success of the daytime show, RTL launched the prime time version Einsatz in 4 Wänden Spezial - renovating whole houses instead of rooms.",
+          "releaseDate": "2003-10-13",
+          "awardYear": "2004",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            10764
+          ]
+        },
+        {
+          "id": 13945,
+          "tmdbId": 13945,
+          "mediaType": "tv",
+          "title": "Gute Zeiten, schlechte Zeiten",
+          "originalTitle": "Gute Zeiten, schlechte Zeiten",
+          "year": "1992",
+          "originalLanguage": "de",
+          "originalLanguageCode": "de",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/qujVFLAlBnPU9mZElV4NZgL8iXT.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/ottT2Yt0OfHiHp3PHJTLNVV8JPE.jpg",
+          "rating": "5.4/10",
+          "ratingValue": 5.38,
+          "voteCount": 52,
+          "overview": "Gute Zeiten, schlechte Zeiten is a long-running German television soap opera, first broadcast on RTL in 1992. The programme concerns the lives of a fictional neighborhood in Germany's capital city Berlin. Over the years the soap opera tends to have an overhaul of young people in their late teens and early twenties; targeting a young viewership.",
+          "releaseDate": "1992-05-11",
+          "awardYear": "2003",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "position": 1,
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "genreIds": [
+            18,
+            10766
           ]
         }
       ]
@@ -15234,8 +15568,33 @@ export const tvAwardsData = {
       "badgeColor": "#EA580C",
       "mediaType": "tv",
       "description": "Spain's longest-running and most respected broadcasting and television awards.",
-      "winnersCount": 14,
+      "winnersCount": 18,
       "winners": [
+        {
+          "id": 258962,
+          "tmdbId": 258962,
+          "mediaType": "tv",
+          "title": "Pubertat",
+          "originalTitle": "Pubertat",
+          "year": "2025",
+          "originalLanguage": "ca",
+          "originalLanguageCode": "ca",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/3G1FWFOcFs9G7AwCTg9P3fFP0Gi.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/xZRd8neOT6kAef6OgO1ZLMP7ifp.jpg",
+          "rating": "7.1/10",
+          "ratingValue": 7.1,
+          "voteCount": 19,
+          "overview": "The harmony of a community is shattered by an allegation of sexual assault on social media that points to three teenagers as the main suspects.",
+          "releaseDate": "2025-09-24",
+          "awardYear": "2025",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "position": 1,
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            18
+          ]
+        },
         {
           "id": 201420,
           "tmdbId": 201420,
@@ -15597,6 +15956,79 @@ export const tvAwardsData = {
           "ceremonyName": "Premios Ondas – Mejor Serie Española",
           "genreIds": [
             18,
+            35
+          ]
+        },
+        {
+          "id": 65754,
+          "tmdbId": 65754,
+          "mediaType": "tv",
+          "title": "23 F: El Día Más Difícil del Rey",
+          "originalTitle": "23 F: El Día Más Difícil del Rey",
+          "year": "2009",
+          "originalLanguage": "es",
+          "originalLanguageCode": "es",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/k5NJSBn6VXK8fBQsboxUoXTwgVF.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/501EXqKaS8yHFjHoI9lNL3I32dt.jpg",
+          "rating": "6.0/10",
+          "ratingValue": 6.0,
+          "voteCount": 1,
+          "overview": "",
+          "releaseDate": "2009-02-10",
+          "awardYear": "2009",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "position": 1,
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": []
+        },
+        {
+          "id": 74497,
+          "tmdbId": 74497,
+          "mediaType": "tv",
+          "title": "Polònia",
+          "originalTitle": "Polònia",
+          "year": "2006",
+          "originalLanguage": "ca",
+          "originalLanguageCode": "ca",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/zhPDIF94lCzAXrnOqd9aWG7yObA.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/lvA0peuyxC3Gcff4EA4EX6dCpw6.jpg",
+          "rating": "7.6/10",
+          "ratingValue": 7.6,
+          "voteCount": 5,
+          "overview": "\"Polonia\" is a humorous space based on political satire. Each week, an analysis of current events is carried out through a series of sketches where the protagonists are politicians, journalists and media people. \"Polonia\" was released on TV3 on February 16, 2006. In 2007, he won the Ondas Award for the best local television show. In 2011 he won the ATV Make-up Award. In 2012 he won the Zapping award for the best entertainment program. At the moment its eighth season is emitting. The seventh season closed with an average of 595,000 spectators and 18% share of screen. Seven years later, the program has almost 8,400 minutes of gags, more than 350 imitated characters and more than 3,850 sketches written, recorded and emitted. If you want to know more about this program, visit the official website of \"Polonia\"",
+          "releaseDate": "2006-02-16",
+          "awardYear": "2007",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "position": 1,
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
+            35
+          ]
+        },
+        {
+          "id": 325062,
+          "tmdbId": 325062,
+          "mediaType": "tv",
+          "title": "Doctor Caparrós",
+          "originalTitle": "Doctor Caparrós",
+          "year": "1979",
+          "originalLanguage": "ca",
+          "originalLanguageCode": "ca",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/92rnsxLIP0UfImCkXWLPjdAG168.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/5PfcyrzxXSGTsAOle2u9Lx6OmY6.jpg",
+          "rating": "NR",
+          "ratingValue": 0.0,
+          "voteCount": 0,
+          "overview": "",
+          "releaseDate": "1979-10-03",
+          "awardYear": "1980",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "position": 1,
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "genreIds": [
             35
           ]
         }
@@ -19341,7 +19773,7 @@ export const tvAwardsData = {
       "badgeColor": "#C5A059",
       "mediaType": "tv",
       "description": "Peer-voted by SAG-AFTRA actors to recognize extraordinary collective ensemble acting in television.",
-      "winnersCount": 22,
+      "winnersCount": 24,
       "winners": [
         {
           "id": 76331,
@@ -19779,6 +20211,31 @@ export const tvAwardsData = {
           ]
         },
         {
+          "id": 1416,
+          "tmdbId": 1416,
+          "mediaType": "tv",
+          "title": "Grey's Anatomy",
+          "originalTitle": "Grey's Anatomy",
+          "year": "2005",
+          "originalLanguage": "en",
+          "originalLanguageCode": "en",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/A4NwkQXTXElE5iAsne5RpvS8R2Z.jpg",
+          "rating": "8.2/10",
+          "ratingValue": 8.2,
+          "voteCount": 11188,
+          "overview": "Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital.",
+          "releaseDate": "2005-03-27",
+          "awardYear": "2006",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "position": 1,
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            18
+          ]
+        },
+        {
           "id": 4607,
           "tmdbId": 4607,
           "mediaType": "tv",
@@ -19803,6 +20260,33 @@ export const tvAwardsData = {
             9648,
             10759,
             18
+          ]
+        },
+        {
+          "id": 1431,
+          "tmdbId": 1431,
+          "mediaType": "tv",
+          "title": "CSI: Crime Scene Investigation",
+          "originalTitle": "CSI: Crime Scene Investigation",
+          "year": "2000",
+          "originalLanguage": "en",
+          "originalLanguageCode": "en",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/i5hmoRjHNWady4AtAGICTUXknKH.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/cvlLBcQWpO9X21jDHhgPJnE2aVq.jpg",
+          "rating": "7.6/10",
+          "ratingValue": 7.6,
+          "voteCount": 1474,
+          "overview": "A Las Vegas team of forensic investigators are trained to solve criminal cases by scouring the crime scene, collecting irrefutable evidence and finding the missing pieces that solve the mystery.",
+          "releaseDate": "2000-10-06",
+          "awardYear": "2005",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "position": 1,
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "genreIds": [
+            80,
+            18,
+            9648
           ]
         },
         {
@@ -20430,7 +20914,7 @@ export const tvAwardsData = {
       "badgeColor": "#F97316",
       "mediaType": "tv",
       "description": "The combined global standard of excellence in international animated series from Annecy and ASIFA-Hollywood.",
-      "winnersCount": 17,
+      "winnersCount": 18,
       "winners": [
         {
           "id": 225180,
@@ -20665,6 +21149,33 @@ export const tvAwardsData = {
           "overview": "Young Finn and his shape-shifting dog buddy, Jake, go on a series of surreal adventures as they journey through the postapocalyptic Land of Ooo.",
           "releaseDate": "2010-04-05",
           "awardYear": "2014",
+          "award": "Cristal for a TV Production & Best Animated Series",
+          "position": 1,
+          "ceremonyId": "annecy_annie_tv_animation",
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "genreIds": [
+            16,
+            35,
+            10765
+          ]
+        },
+        {
+          "id": 615,
+          "tmdbId": 615,
+          "mediaType": "tv",
+          "title": "Futurama",
+          "originalTitle": "Futurama",
+          "year": "1999",
+          "originalLanguage": "en",
+          "originalLanguageCode": "en",
+          "posterUrl": "https://image.tmdb.org/t/p/w500/eM8bbTn8C8vUwwS6upzzm7gX31u.jpg",
+          "backdropUrl": "https://image.tmdb.org/t/p/original/4xKG4S1IyLIglHbCYGJDsptgQNh.jpg",
+          "rating": "8.4/10",
+          "ratingValue": 8.36,
+          "voteCount": 4063,
+          "overview": "The adventures of a late-20th-century New York City pizza delivery boy, Philip J. Fry, who, after being unwittingly cryogenically frozen for one thousand years, finds employment at Planet Express, an interplanetary delivery company in the retro-futuristic 31st century.",
+          "releaseDate": "1999-03-28",
+          "awardYear": "2013",
           "award": "Cristal for a TV Production & Best Animated Series",
           "position": 1,
           "ceremonyId": "annecy_annie_tv_animation",
@@ -22230,65 +22741,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4607,
-      "tmdbId": 4607,
-      "mediaType": "tv",
-      "title": "Lost",
-      "originalTitle": "Lost",
-      "year": "2004",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/og6S0aTZU6YUJAbqxeKjCa3kY1E.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/yUOFocKDW7MCC5isx4FK8A68QFp.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 7.96,
-      "voteCount": 5447,
-      "overview": "Stripped of everything, the survivors of a horrific plane crash must work together to stay alive. But the island holds many secrets.",
-      "releaseDate": "2004-09-22",
-      "awards": [
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "2005",
-          "position": 1
-        },
-        {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "2006",
-          "position": 1
-        },
-        {
-          "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
-          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
-          "year": "2007",
-          "position": 1
-        },
-        {
-          "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
-          "award": "Outstanding Performance by an Ensemble in a Series",
-          "year": "2006",
-          "position": 1
-        },
-        {
-          "ceremonyId": "wga_pga_tv_drama",
-          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
-          "award": "Best Dramatic & Episodic Series",
-          "year": "2006",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        9648,
-        10759,
-        18
-      ]
-    },
-    {
       "id": 61244,
       "tmdbId": 61244,
       "mediaType": "tv",
@@ -22345,6 +22797,65 @@ export const tvAwardsData = {
         80,
         18,
         9648
+      ]
+    },
+    {
+      "id": 4607,
+      "tmdbId": 4607,
+      "mediaType": "tv",
+      "title": "Lost",
+      "originalTitle": "Lost",
+      "year": "2004",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/og6S0aTZU6YUJAbqxeKjCa3kY1E.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/yUOFocKDW7MCC5isx4FK8A68QFp.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 7.96,
+      "voteCount": 5447,
+      "overview": "Stripped of everything, the survivors of a horrific plane crash must work together to stay alive. But the island holds many secrets.",
+      "releaseDate": "2004-09-22",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "2005",
+          "position": 1
+        },
+        {
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "2006",
+          "position": 1
+        },
+        {
+          "ceremonyId": "monte_carlo_tv",
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
+          "year": "2007",
+          "position": 1
+        },
+        {
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "year": "2006",
+          "position": 1
+        },
+        {
+          "ceremonyId": "wga_pga_tv_drama",
+          "ceremonyName": "Writers Guild (WGA) & Producers Guild (PGA) TV Honors",
+          "award": "Best Dramatic & Episodic Series",
+          "year": "2006",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        9648,
+        10759,
+        18
       ]
     },
     {
@@ -22884,56 +23395,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 3050,
-      "tmdbId": 3050,
-      "mediaType": "tv",
-      "title": "The Practice",
-      "originalTitle": "The Practice",
-      "year": "1997",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/7OKZSUIWhjFP0F2s478zTrAYwDB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/wnAboUyDiTILkZfPhFyVIiY87Fa.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 114,
-      "overview": "A provocative legal drama focused on young associates at a bare-bones Boston firm and their scrappy boss, Bobby Donnell. The show's forte is its storylines about “people who walk a moral tightrope.”",
-      "releaseDate": "1997-03-04",
-      "awards": [
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1999",
-          "position": 1
-        },
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1998",
-          "position": 1
-        },
-        {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "1998",
-          "position": 1
-        },
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "1998",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
       "id": 17340,
       "tmdbId": 17340,
       "mediaType": "tv",
@@ -22976,6 +23437,56 @@ export const tvAwardsData = {
           "ceremonyName": "Royal Television Society (RTS) Programme Awards",
           "award": "RTS Award for Best Drama Series",
           "year": "2008",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 3050,
+      "tmdbId": 3050,
+      "mediaType": "tv",
+      "title": "The Practice",
+      "originalTitle": "The Practice",
+      "year": "1997",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7OKZSUIWhjFP0F2s478zTrAYwDB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/wnAboUyDiTILkZfPhFyVIiY87Fa.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 114,
+      "overview": "A provocative legal drama focused on young associates at a bare-bones Boston firm and their scrappy boss, Bobby Donnell. The show's forte is its storylines about “people who walk a moral tightrope.”",
+      "releaseDate": "1997-03-04",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1999",
+          "position": 1
+        },
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1998",
+          "position": 1
+        },
+        {
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "1998",
+          "position": 1
+        },
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "1998",
           "position": 1
         }
       ],
@@ -23392,6 +23903,51 @@ export const tvAwardsData = {
       "genreIds": [
         18,
         9648,
+        10765
+      ]
+    },
+    {
+      "id": 615,
+      "tmdbId": 615,
+      "mediaType": "tv",
+      "title": "Futurama",
+      "originalTitle": "Futurama",
+      "year": "1999",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/eM8bbTn8C8vUwwS6upzzm7gX31u.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/4xKG4S1IyLIglHbCYGJDsptgQNh.jpg",
+      "rating": "8.4/10",
+      "ratingValue": 8.36,
+      "voteCount": 3975,
+      "overview": "The adventures of a late-20th-century New York City pizza delivery boy, Philip J. Fry, who, after being unwittingly cryogenically frozen for one thousand years, finds employment at Planet Express, an interplanetary delivery company in the retro-futuristic 31st century.",
+      "releaseDate": "1999-03-28",
+      "awards": [
+        {
+          "ceremonyId": "emmy_animation",
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "award": "Outstanding Animated Program",
+          "year": "2010",
+          "position": 1
+        },
+        {
+          "ceremonyId": "emmy_animation",
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "award": "Outstanding Animated Program",
+          "year": "2002",
+          "position": 1
+        },
+        {
+          "ceremonyId": "annecy_annie_tv_animation",
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "award": "Cristal for a TV Production & Best Animated Series",
+          "year": "2013",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        16,
+        35,
         10765
       ]
     },
@@ -23920,6 +24476,49 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 125935,
+      "tmdbId": 125935,
+      "mediaType": "tv",
+      "title": "Abbott Elementary",
+      "originalTitle": "Abbott Elementary",
+      "year": "2021",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zk2aNVIHoapdWKOcaYp7PhX9SxD.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/s3owzvmihtDrunVxB2DyGjn9iJt.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 358,
+      "overview": "In this workplace comedy, a group of dedicated, passionate teachers — and a slightly tone-deaf principal — are brought together in a Philadelphia public school where, despite the odds stacked against them, they are determined to help their students succeed in life. Though these incredible public servants may be outnumbered and underfunded, they love what they do — even if they don’t love the school district’s less-than-stellar attitude toward educating children.",
+      "releaseDate": "2021-12-07",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_comedy",
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "award": "Best Television Series – Musical or Comedy",
+          "year": "2023",
+          "position": 1
+        },
+        {
+          "ceremonyId": "critics_choice_tv",
+          "ceremonyName": "Critics' Choice Television Awards",
+          "award": "Best Drama & Comedy Series",
+          "year": "2023",
+          "position": 1
+        },
+        {
+          "ceremonyId": "tca_program_of_year",
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "award": "Program of the Year",
+          "year": "2022",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 2947,
       "tmdbId": 2947,
       "mediaType": "tv",
@@ -23961,49 +24560,6 @@ export const tvAwardsData = {
       "genreIds": [
         35,
         10768
-      ]
-    },
-    {
-      "id": 125935,
-      "tmdbId": 125935,
-      "mediaType": "tv",
-      "title": "Abbott Elementary",
-      "originalTitle": "Abbott Elementary",
-      "year": "2021",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zk2aNVIHoapdWKOcaYp7PhX9SxD.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/s3owzvmihtDrunVxB2DyGjn9iJt.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 358,
-      "overview": "In this workplace comedy, a group of dedicated, passionate teachers — and a slightly tone-deaf principal — are brought together in a Philadelphia public school where, despite the odds stacked against them, they are determined to help their students succeed in life. Though these incredible public servants may be outnumbered and underfunded, they love what they do — even if they don’t love the school district’s less-than-stellar attitude toward educating children.",
-      "releaseDate": "2021-12-07",
-      "awards": [
-        {
-          "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
-          "award": "Best Television Series – Musical or Comedy",
-          "year": "2023",
-          "position": 1
-        },
-        {
-          "ceremonyId": "critics_choice_tv",
-          "ceremonyName": "Critics' Choice Television Awards",
-          "award": "Best Drama & Comedy Series",
-          "year": "2023",
-          "position": 1
-        },
-        {
-          "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards",
-          "award": "Program of the Year",
-          "year": "2022",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
       ]
     },
     {
@@ -24690,44 +25246,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 2723,
-      "tmdbId": 2723,
-      "mediaType": "tv",
-      "title": "Samurai Jack",
-      "originalTitle": "Samurai Jack",
-      "year": "2001",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/ddZ7Q2WZ0xAHkVXYvcEgNGFgVkw.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/CrVAqxtdmvelqVcj8pVeQg7wNV.jpg",
-      "rating": "8.4/10",
-      "ratingValue": 8.4,
-      "voteCount": 949,
-      "overview": "A great warrior is displaced to the distant future by the evil shape-shifting wizard Aku. The world has become a bleak place under the rule of Aku, segregated into fantastic tribes and ruled by Aku's evil robot warlords. Jack travels this foreign landscape in search of a time portal that can return him to his home time so he can \"undo the future that is Aku!\".",
-      "releaseDate": "2001-08-10",
-      "awards": [
-        {
-          "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program",
-          "award": "Outstanding Animated Program",
-          "year": "2004",
-          "position": 1
-        },
-        {
-          "ceremonyId": "annecy_annie_tv_animation",
-          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
-          "award": "Cristal for a TV Production & Best Animated Series",
-          "year": "2003",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10765,
-        10759,
-        16
-      ]
-    },
-    {
       "id": 100088,
       "tmdbId": 100088,
       "mediaType": "tv",
@@ -24764,41 +25282,41 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 615,
-      "tmdbId": 615,
+      "id": 2723,
+      "tmdbId": 2723,
       "mediaType": "tv",
-      "title": "Futurama",
-      "originalTitle": "Futurama",
-      "year": "1999",
+      "title": "Samurai Jack",
+      "originalTitle": "Samurai Jack",
+      "year": "2001",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/eM8bbTn8C8vUwwS6upzzm7gX31u.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/4xKG4S1IyLIglHbCYGJDsptgQNh.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ddZ7Q2WZ0xAHkVXYvcEgNGFgVkw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/CrVAqxtdmvelqVcj8pVeQg7wNV.jpg",
       "rating": "8.4/10",
-      "ratingValue": 8.36,
-      "voteCount": 3975,
-      "overview": "The adventures of a late-20th-century New York City pizza delivery boy, Philip J. Fry, who, after being unwittingly cryogenically frozen for one thousand years, finds employment at Planet Express, an interplanetary delivery company in the retro-futuristic 31st century.",
-      "releaseDate": "1999-03-28",
+      "ratingValue": 8.4,
+      "voteCount": 949,
+      "overview": "A great warrior is displaced to the distant future by the evil shape-shifting wizard Aku. The world has become a bleak place under the rule of Aku, segregated into fantastic tribes and ruled by Aku's evil robot warlords. Jack travels this foreign landscape in search of a time portal that can return him to his home time so he can \"undo the future that is Aku!\".",
+      "releaseDate": "2001-08-10",
       "awards": [
         {
           "ceremonyId": "emmy_animation",
           "ceremonyName": "Primetime Emmy Awards – Animated Program",
           "award": "Outstanding Animated Program",
-          "year": "2010",
+          "year": "2004",
           "position": 1
         },
         {
-          "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program",
-          "award": "Outstanding Animated Program",
-          "year": "2002",
+          "ceremonyId": "annecy_annie_tv_animation",
+          "ceremonyName": "Annecy Festival & Annie Awards – Animated Series",
+          "award": "Cristal for a TV Production & Best Animated Series",
+          "year": "2003",
           "position": 1
         }
       ],
       "genreIds": [
-        16,
-        35,
-        10765
+        10765,
+        10759,
+        16
       ]
     },
     {
@@ -24949,6 +25467,42 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 1416,
+      "tmdbId": 1416,
+      "mediaType": "tv",
+      "title": "Grey's Anatomy",
+      "originalTitle": "Grey's Anatomy",
+      "year": "2005",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/A4NwkQXTXElE5iAsne5RpvS8R2Z.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 11119,
+      "overview": "Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital.",
+      "releaseDate": "2005-03-27",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "2007",
+          "position": 1
+        },
+        {
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "year": "2006",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
       "id": 76148,
       "tmdbId": 76148,
       "mediaType": "tv",
@@ -24986,34 +25540,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 1274,
-      "tmdbId": 1274,
+      "id": 78154,
+      "tmdbId": 78154,
       "mediaType": "tv",
-      "title": "Six Feet Under",
-      "originalTitle": "Six Feet Under",
-      "year": "2001",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/sCgzLaVlFy8KxtxRPvt1V5MNTDb.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5NOQNDMVXe8t5wIuY6r6b6iUXcc.jpg",
+      "title": "My Brilliant Friend",
+      "originalTitle": "L'amica geniale",
+      "year": "2018",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/73JsZG2jXe5yYZ5k49HP8oPh7rq.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/iIYR1FuBD5ma2L2KjbHHWYgFu6Y.jpg",
       "rating": "8.1/10",
       "ratingValue": 8.1,
-      "voteCount": 1192,
-      "overview": "When death is your business, what is your life? For the Fisher family, the world outside of their family-owned funeral home continues to be at least as challenging as—and far less predictable than—the one inside.",
-      "releaseDate": "2001-06-03",
+      "voteCount": 246,
+      "overview": "When the most important friend in her life seems to have disappeared without a trace, Elena Greco, a now-elderly woman immersed in a house full of books, turns on her computer and starts writing the story of their friendship.",
+      "releaseDate": "2018-11-27",
       "awards": [
         {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "2002",
+          "ceremonyId": "monte_carlo_tv",
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
+          "year": "2019",
           "position": 1
         },
         {
-          "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
-          "award": "Outstanding Performance by an Ensemble in a Series",
-          "year": "2004",
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2022",
           "position": 1
         }
       ],
@@ -25060,34 +25614,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 78154,
-      "tmdbId": 78154,
+      "id": 1274,
+      "tmdbId": 1274,
       "mediaType": "tv",
-      "title": "My Brilliant Friend",
-      "originalTitle": "L'amica geniale",
-      "year": "2018",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/73JsZG2jXe5yYZ5k49HP8oPh7rq.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/iIYR1FuBD5ma2L2KjbHHWYgFu6Y.jpg",
+      "title": "Six Feet Under",
+      "originalTitle": "Six Feet Under",
+      "year": "2001",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/sCgzLaVlFy8KxtxRPvt1V5MNTDb.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5NOQNDMVXe8t5wIuY6r6b6iUXcc.jpg",
       "rating": "8.1/10",
       "ratingValue": 8.1,
-      "voteCount": 246,
-      "overview": "When the most important friend in her life seems to have disappeared without a trace, Elena Greco, a now-elderly woman immersed in a house full of books, turns on her computer and starts writing the story of their friendship.",
-      "releaseDate": "2018-11-27",
+      "voteCount": 1192,
+      "overview": "When death is your business, what is your life? For the Fisher family, the world outside of their family-owned funeral home continues to be at least as challenging as—and far less predictable than—the one inside.",
+      "releaseDate": "2001-06-03",
       "awards": [
         {
-          "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
-          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
-          "year": "2019",
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "2002",
           "position": 1
         },
         {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2022",
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "year": "2004",
           "position": 1
         }
       ],
@@ -25206,43 +25760,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 1621,
-      "tmdbId": 1621,
-      "mediaType": "tv",
-      "title": "Boardwalk Empire",
-      "originalTitle": "Boardwalk Empire",
-      "year": "2010",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zyHLWVmqS8m7bxABJjcDFMYLdF8.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/q5S5k0iI2yq6Q2qShFSwwRTFMtH.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 8.0,
-      "voteCount": 1359,
-      "overview": "Atlantic City at the dawn of Prohibition is a place where the rules don't apply. And the man who runs things -- legally and otherwise -- is the town's treasurer, Enoch \"Nucky\" Thompson, who is equal parts politician and gangster.",
-      "releaseDate": "2010-09-19",
-      "awards": [
-        {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "2011",
-          "position": 1
-        },
-        {
-          "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
-          "award": "Outstanding Performance by an Ensemble in a Series",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
       "id": 79830,
       "tmdbId": 79830,
       "mediaType": "tv",
@@ -25277,6 +25794,43 @@ export const tvAwardsData = {
       "genreIds": [
         18,
         35
+      ]
+    },
+    {
+      "id": 1621,
+      "tmdbId": 1621,
+      "mediaType": "tv",
+      "title": "Boardwalk Empire",
+      "originalTitle": "Boardwalk Empire",
+      "year": "2010",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zyHLWVmqS8m7bxABJjcDFMYLdF8.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/q5S5k0iI2yq6Q2qShFSwwRTFMtH.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.0,
+      "voteCount": 1359,
+      "overview": "Atlantic City at the dawn of Prohibition is a place where the rules don't apply. And the man who runs things -- legally and otherwise -- is the town's treasurer, Enoch \"Nucky\" Thompson, who is equal parts politician and gangster.",
+      "releaseDate": "2010-09-19",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "2011",
+          "position": 1
+        },
+        {
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -25315,6 +25869,45 @@ export const tvAwardsData = {
         18,
         10759,
         80
+      ]
+    },
+    {
+      "id": 11726,
+      "tmdbId": 11726,
+      "mediaType": "tv",
+      "title": "Spiral",
+      "originalTitle": "Engrenages",
+      "year": "2005",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/t4i4wJCRUDkblYaqp3ln4vENQdC.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/gQr75UrfUsu799Xwzic1TYtZGTD.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.9,
+      "voteCount": 98,
+      "overview": "This gritty crime drama set in the dark underbelly of Paris follows police officers and lawyers as they investigate and prosecute crimes. Throw any romantic notion of Paris out the window. Crime is dark. The legal system is darker. This is Spiral.",
+      "releaseDate": "2005-12-13",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2015",
+          "position": 1
+        },
+        {
+          "ceremonyId": "acs_france",
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "award": "Meilleure Série (Best French Series)",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        10759,
+        80,
+        18,
+        9648
       ]
     },
     {
@@ -25391,45 +25984,6 @@ export const tvAwardsData = {
         18,
         10759,
         10765
-      ]
-    },
-    {
-      "id": 11726,
-      "tmdbId": 11726,
-      "mediaType": "tv",
-      "title": "Spiral",
-      "originalTitle": "Engrenages",
-      "year": "2005",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/t4i4wJCRUDkblYaqp3ln4vENQdC.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/gQr75UrfUsu799Xwzic1TYtZGTD.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.9,
-      "voteCount": 98,
-      "overview": "This gritty crime drama set in the dark underbelly of Paris follows police officers and lawyers as they investigate and prosecute crimes. Throw any romantic notion of Paris out the window. Crime is dark. The legal system is darker. This is Spiral.",
-      "releaseDate": "2005-12-13",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2015",
-          "position": 1
-        },
-        {
-          "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
-          "award": "Meilleure Série (Best French Series)",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10759,
-        80,
-        18,
-        9648
       ]
     },
     {
@@ -25544,42 +26098,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4588,
-      "tmdbId": 4588,
-      "mediaType": "tv",
-      "title": "ER",
-      "originalTitle": "ER",
-      "year": "1994",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/fuS63AoFTkprf8PFeL1f8z68zJr.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/en3zftWPQb5Ue6aA8W88RQbtqzd.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.81,
-      "voteCount": 978,
-      "overview": "ER explores the inner workings of an urban teaching hospital and the critical issues faced by the dedicated physicians and staff of its overburdened emergency room.",
-      "releaseDate": "1994-09-19",
-      "awards": [
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1996",
-          "position": 1
-        },
-        {
-          "ceremonyId": "sag_tv_drama",
-          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
-          "award": "Outstanding Performance by an Ensemble in a Series",
-          "year": "1996",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
       "id": 61662,
       "tmdbId": 61662,
       "mediaType": "tv",
@@ -25613,6 +26131,42 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         35
+      ]
+    },
+    {
+      "id": 4588,
+      "tmdbId": 4588,
+      "mediaType": "tv",
+      "title": "ER",
+      "originalTitle": "ER",
+      "year": "1994",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fuS63AoFTkprf8PFeL1f8z68zJr.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/en3zftWPQb5Ue6aA8W88RQbtqzd.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.81,
+      "voteCount": 978,
+      "overview": "ER explores the inner workings of an urban teaching hospital and the critical issues faced by the dedicated physicians and staff of its overburdened emergency room.",
+      "releaseDate": "1994-09-19",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1996",
+          "position": 1
+        },
+        {
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "year": "1996",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -26022,34 +26576,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 21276,
-      "tmdbId": 21276,
+      "id": 201420,
+      "tmdbId": 201420,
       "mediaType": "tv",
-      "title": "Anne Frank: The Whole Story",
-      "originalTitle": "Anne Frank: The Whole Story",
-      "year": "2001",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/fr2RNdYjLsdb5vDrIY9dvmgYPfs.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/A3syFarKR4UhBXVpdz7TRmvmlUP.jpg",
+      "title": "La Mesías",
+      "originalTitle": "La mesías",
+      "year": "2023",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3RG1JkUj42H2VqIUdUMAkZ0m4YB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/iD37swNJML4LvhQSKcijxfsSLAI.jpg",
       "rating": "7.5/10",
       "ratingValue": 7.5,
-      "voteCount": 43,
-      "overview": "The life of Anne Frank and her family from 1939 to 1945: pre-war fears, invasion of Netherlands by German troops, hiding in Amsterdam, deportation to the camps, return of Anne's father.",
-      "releaseDate": "2001-05-20",
+      "voteCount": 60,
+      "overview": "The viral video of a Christian pop group made up of several sisters has an enormous effect on the life of Enric, a man tormented by a childhood marked by religious fanaticism and the yoke of a mother with messianic delirium.",
+      "releaseDate": "2023-10-11",
       "awards": [
         {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2001",
+          "ceremonyId": "premios_feroz_tv",
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "award": "Best Drama & Comedy Series (Spain)",
+          "year": "2024",
           "position": 1
         },
         {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2001",
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2024",
           "position": 1
         }
       ],
@@ -26094,34 +26648,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 201420,
-      "tmdbId": 201420,
+      "id": 21276,
+      "tmdbId": 21276,
       "mediaType": "tv",
-      "title": "La Mesías",
-      "originalTitle": "La mesías",
-      "year": "2023",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/3RG1JkUj42H2VqIUdUMAkZ0m4YB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/iD37swNJML4LvhQSKcijxfsSLAI.jpg",
+      "title": "Anne Frank: The Whole Story",
+      "originalTitle": "Anne Frank: The Whole Story",
+      "year": "2001",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fr2RNdYjLsdb5vDrIY9dvmgYPfs.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/A3syFarKR4UhBXVpdz7TRmvmlUP.jpg",
       "rating": "7.5/10",
       "ratingValue": 7.5,
-      "voteCount": 60,
-      "overview": "The viral video of a Christian pop group made up of several sisters has an enormous effect on the life of Enric, a man tormented by a childhood marked by religious fanaticism and the yoke of a mother with messianic delirium.",
-      "releaseDate": "2023-10-11",
+      "voteCount": 43,
+      "overview": "The life of Anne Frank and her family from 1939 to 1945: pre-war fears, invasion of Netherlands by German troops, hiding in Amsterdam, deportation to the camps, return of Anne's father.",
+      "releaseDate": "2001-05-20",
       "awards": [
         {
-          "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
-          "award": "Best Drama & Comedy Series (Spain)",
-          "year": "2024",
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2001",
           "position": 1
         },
         {
-          "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española",
-          "award": "Ondas Award for Best Spanish Drama & Comedy",
-          "year": "2024",
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2001",
           "position": 1
         }
       ],
@@ -26167,40 +26721,78 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 46616,
-      "tmdbId": 46616,
+      "id": 114502,
+      "tmdbId": 114502,
       "mediaType": "tv",
-      "title": "The Returned",
-      "originalTitle": "Les Revenants",
-      "year": "2012",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/x6B2UTMMU06GNzRgbDfaObuWFT6.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/g64LG7nV1vpRPTmNxM1oTkf0pWq.jpg",
+      "title": "Cars on the Road",
+      "originalTitle": "Cars on the Road",
+      "year": "2022",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6QXirTPUQecr1BAEfgVSXPD1np0.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/u2s4grihC8ayQFf9y9bc7fM7PUq.jpg",
       "rating": "7.4/10",
       "ratingValue": 7.4,
-      "voteCount": 316,
-      "overview": "In the shadow of an enormous hydraulic dam, the lives of the residents of a small French town are changed to their core when hundreds of previously dead relatives all return home on the same day.",
-      "releaseDate": "2012-11-26",
+      "voteCount": 315,
+      "overview": "Lightning McQueen and his best friend Mater head east from Radiator Springs on a cross-country road trip to meet up with Mater’s sister.",
+      "releaseDate": "2022-09-08",
       "awards": [
         {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2013",
+          "ceremonyId": "premios_feroz_tv",
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "award": "Best Drama & Comedy Series (Spain)",
+          "year": "2023",
           "position": 1
         },
         {
-          "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize",
-          "award": "International Competition Grand Prize",
-          "year": "2013",
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
-        9648,
-        10765,
+        10751,
+        35,
+        10762,
+        16,
+        10759
+      ]
+    },
+    {
+      "id": 130842,
+      "tmdbId": 130842,
+      "mediaType": "tv",
+      "title": "The Newsreader",
+      "originalTitle": "The Newsreader",
+      "year": "2021",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/aHl6HgHcFLfe68E7uiq8NRDCXOv.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/aGLAJddCYwKhnGZeJdtOEhBGYsr.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 59,
+      "overview": "An unconventional relationship in a world on the cusp of change; a star newsreader and an ambitious bisexual reporter join forces in a ruthless 1986 newsroom, as events unfold that will change their lives.",
+      "releaseDate": "2021-08-15",
+      "awards": [
+        {
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2024",
+          "position": 1
+        },
+        {
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2022",
+          "position": 1
+        }
+      ],
+      "genreIds": [
         18
       ]
     },
@@ -26233,42 +26825,6 @@ export const tvAwardsData = {
           "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
           "award": "Best Dramatic Series (formerly Gemini Award)",
           "year": "2021",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 130842,
-      "tmdbId": 130842,
-      "mediaType": "tv",
-      "title": "The Newsreader",
-      "originalTitle": "The Newsreader",
-      "year": "2021",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/aHl6HgHcFLfe68E7uiq8NRDCXOv.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/aGLAJddCYwKhnGZeJdtOEhBGYsr.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 59,
-      "overview": "An unconventional relationship in a world on the cusp of change; a star newsreader and an ambitious bisexual reporter join forces in a ruthless 1986 newsroom, as events unfold that will change their lives.",
-      "releaseDate": "2021-08-15",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2024",
-          "position": 1
-        },
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2022",
           "position": 1
         }
       ],
@@ -26314,43 +26870,41 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 114502,
-      "tmdbId": 114502,
+      "id": 46616,
+      "tmdbId": 46616,
       "mediaType": "tv",
-      "title": "Cars on the Road",
-      "originalTitle": "Cars on the Road",
-      "year": "2022",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/6QXirTPUQecr1BAEfgVSXPD1np0.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/u2s4grihC8ayQFf9y9bc7fM7PUq.jpg",
+      "title": "The Returned",
+      "originalTitle": "Les Revenants",
+      "year": "2012",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/x6B2UTMMU06GNzRgbDfaObuWFT6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/g64LG7nV1vpRPTmNxM1oTkf0pWq.jpg",
       "rating": "7.4/10",
       "ratingValue": 7.4,
-      "voteCount": 315,
-      "overview": "Lightning McQueen and his best friend Mater head east from Radiator Springs on a cross-country road trip to meet up with Mater’s sister.",
-      "releaseDate": "2022-09-08",
+      "voteCount": 316,
+      "overview": "In the shadow of an enormous hydraulic dam, the lives of the residents of a small French town are changed to their core when hundreds of previously dead relatives all return home on the same day.",
+      "releaseDate": "2012-11-26",
       "awards": [
         {
-          "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
-          "award": "Best Drama & Comedy Series (Spain)",
-          "year": "2023",
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2013",
           "position": 1
         },
         {
-          "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española",
-          "award": "Ondas Award for Best Spanish Drama & Comedy",
-          "year": "2023",
+          "ceremonyId": "series_mania",
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "award": "International Competition Grand Prize",
+          "year": "2013",
           "position": 1
         }
       ],
       "genreIds": [
-        10751,
-        35,
-        10762,
-        16,
-        10759
+        9648,
+        10765,
+        18
       ]
     },
     {
@@ -26390,43 +26944,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 105,
-      "tmdbId": 105,
-      "mediaType": "tv",
-      "title": "Sex and the City",
-      "originalTitle": "Sex and the City",
-      "year": "1998",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/jfLp8gTfdi9d8onEFJ60kp1Bl1e.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/jvHw1zF20kYA9gbF2VprXD6uJpq.jpg",
-      "rating": "7.3/10",
-      "ratingValue": 7.35,
-      "voteCount": 2220,
-      "overview": "Based on the bestselling book by Candace Bushnell, Sex and the City tells the story of four best friends, all single and in their late thirties, as they pursue their careers and talk about their sex lives, all while trying to survive the New York social scene. ",
-      "releaseDate": "1998-06-06",
-      "awards": [
-        {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "2001",
-          "position": 1
-        },
-        {
-          "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
-          "award": "Best Television Series – Musical or Comedy",
-          "year": "2000",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35
-      ]
-    },
-    {
       "id": 96005,
       "tmdbId": 96005,
       "mediaType": "tv",
@@ -26461,6 +26978,43 @@ export const tvAwardsData = {
       "genreIds": [
         18,
         80
+      ]
+    },
+    {
+      "id": 105,
+      "tmdbId": 105,
+      "mediaType": "tv",
+      "title": "Sex and the City",
+      "originalTitle": "Sex and the City",
+      "year": "1998",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jfLp8gTfdi9d8onEFJ60kp1Bl1e.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/jvHw1zF20kYA9gbF2VprXD6uJpq.jpg",
+      "rating": "7.3/10",
+      "ratingValue": 7.35,
+      "voteCount": 2220,
+      "overview": "Based on the bestselling book by Candace Bushnell, Sex and the City tells the story of four best friends, all single and in their late thirties, as they pursue their careers and talk about their sex lives, all while trying to survive the New York social scene. ",
+      "releaseDate": "1998-06-06",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "2001",
+          "position": 1
+        },
+        {
+          "ceremonyId": "gg_tv_comedy",
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "award": "Best Television Series – Musical or Comedy",
+          "year": "2000",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        35
       ]
     },
     {
@@ -26649,6 +27203,42 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 66806,
+      "tmdbId": 66806,
+      "mediaType": "tv",
+      "title": "Paquita Salas",
+      "originalTitle": "Paquita Salas",
+      "year": "2016",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gp2LneVGFlMxoU7N4uUc0OmnKHB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/r7eGdrN6Zt7YjhQl2UEOfBk0xgP.jpg",
+      "rating": "7.0/10",
+      "ratingValue": 7.0,
+      "voteCount": 65,
+      "overview": "One of Spain's best talent agents in the '90s, Paquita now finds herself searching desperately for new stars after suddenly losing her biggest client.",
+      "releaseDate": "2016-07-06",
+      "awards": [
+        {
+          "ceremonyId": "premios_feroz_tv",
+          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
+          "award": "Best Drama & Comedy Series (Spain)",
+          "year": "2017",
+          "position": 1
+        },
+        {
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2018",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 46638,
       "tmdbId": 46638,
       "mediaType": "tv",
@@ -26687,39 +27277,81 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 66806,
-      "tmdbId": 66806,
+      "id": 46056,
+      "tmdbId": 46056,
       "mediaType": "tv",
-      "title": "Paquita Salas",
-      "originalTitle": "Paquita Salas",
-      "year": "2016",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/gp2LneVGFlMxoU7N4uUc0OmnKHB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/r7eGdrN6Zt7YjhQl2UEOfBk0xgP.jpg",
+      "title": "heute-show",
+      "originalTitle": "heute-show",
+      "year": "2009",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/y7SD3fDHBdhEyeXorsXVM5RKU4K.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/8xipQC0RfaMFsflRdVlIozAXlX7.jpg",
       "rating": "7.0/10",
-      "ratingValue": 7.0,
-      "voteCount": 65,
-      "overview": "One of Spain's best talent agents in the '90s, Paquita now finds herself searching desperately for new stars after suddenly losing her biggest client.",
-      "releaseDate": "2016-07-06",
+      "ratingValue": 6.98,
+      "voteCount": 27,
+      "overview": "Oliver Welke and his team report on political topics as well as international news giving them their own satirical, comedic twist.",
+      "releaseDate": "2009-09-08",
+      "awardYear": "2012",
+      "award": "Grimme-Preis for Best Fiction",
+      "position": 1,
+      "ceremonyId": "grimme_preis",
+      "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+      "genreIds": [
+        35,
+        10763
+      ],
       "awards": [
         {
-          "ceremonyId": "premios_feroz_tv",
-          "ceremonyName": "Premios Feroz – Mejor Serie Dramática",
-          "award": "Best Drama & Comedy Series (Spain)",
-          "year": "2017",
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "2012",
           "position": 1
         },
         {
-          "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española",
-          "award": "Ondas Award for Best Spanish Drama & Comedy",
-          "year": "2018",
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2009",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 146128,
+      "tmdbId": 146128,
+      "mediaType": "tv",
+      "title": "Faking Hitler",
+      "originalTitle": "Faking Hitler",
+      "year": "2021",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yqUDmy7Vcg5c5yQYA8k5vKGm0oP.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/zM9IbqxO3OF2hO45Mmcp0eeZSab.jpg",
+      "rating": "6.9/10",
+      "ratingValue": 6.9,
+      "voteCount": 29,
+      "overview": "Journalist Gerd Heidemann always gets his story. When he hears of a diary written by Hitler, he can’t resist the scoop of the century. Except the diary is the creation of charismatic art dealer, petty criminal and prolific forger.",
+      "releaseDate": "2021-11-30",
+      "awards": [
+        {
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "2022",
+          "position": 1
+        },
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2022",
           "position": 1
         }
       ],
       "genreIds": [
-        35
+        18
       ]
     },
     {
@@ -26758,42 +27390,6 @@ export const tvAwardsData = {
         9648,
         18,
         80
-      ]
-    },
-    {
-      "id": 146128,
-      "tmdbId": 146128,
-      "mediaType": "tv",
-      "title": "Faking Hitler",
-      "originalTitle": "Faking Hitler",
-      "year": "2021",
-      "originalLanguage": "de",
-      "originalLanguageCode": "de",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/yqUDmy7Vcg5c5yQYA8k5vKGm0oP.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/zM9IbqxO3OF2hO45Mmcp0eeZSab.jpg",
-      "rating": "6.9/10",
-      "ratingValue": 6.9,
-      "voteCount": 29,
-      "overview": "Journalist Gerd Heidemann always gets his story. When he hears of a diary written by Hitler, he can’t resist the scoop of the century. Except the diary is the creation of charismatic art dealer, petty criminal and prolific forger.",
-      "releaseDate": "2021-11-30",
-      "awards": [
-        {
-          "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
-          "award": "Grimme-Preis for Best Fiction",
-          "year": "2022",
-          "position": 1
-        },
-        {
-          "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
-          "award": "Beste Drama-Serie (Best Drama Series)",
-          "year": "2022",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
       ]
     },
     {
@@ -27049,64 +27645,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 15986,
-      "tmdbId": 15986,
-      "mediaType": "tv",
-      "title": "The Lives of Benjamin Franklin",
-      "originalTitle": "The Lives of Benjamin Franklin",
-      "year": "1974",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/7v55uLRR2nMsX0BqYlpJR0ZfVJ9.jpg",
-      "backdropUrl": null,
-      "rating": "9.0/10",
-      "ratingValue": 9.0,
-      "voteCount": 1,
-      "overview": "Benjamin Franklin is a 1974 American television miniseries that chronicles the life of Benjamin Franklin. It was broadcast by CBS. It won the Emmy Award for Outstanding Limited Series.",
-      "releaseDate": "1974-11-21",
-      "awards": [
-        {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "1975",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 75608,
-      "tmdbId": 75608,
-      "mediaType": "tv",
-      "title": "Nevsu",
-      "originalTitle": "נֶבְסוּ",
-      "year": "2017",
-      "originalLanguage": "he",
-      "originalLanguageCode": "he",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/p9cBf6Hpsczpkq96vziEtYHlumo.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/j6tcli9ttxpIevwGR7JxGuAAidu.jpg",
-      "rating": "9.0/10",
-      "ratingValue": 9.0,
-      "voteCount": 2,
-      "overview": "An Israeli sitcom focusing on a Jewish-Ethiopian-Israeli family whose son is married to a Jewish-Ashkenazi-Israeli woman.  The mixed family navigates the prejudices and tensions involved in raising their five-year old daughter. What ensues is a clash of modern day cultures.",
-      "releaseDate": "2017-03-09",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series",
-          "award": "International Emmy for Best Comedy Series",
-          "year": "2018",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
       "id": 134254,
       "tmdbId": 134254,
       "mediaType": "tv",
@@ -27164,6 +27702,64 @@ export const tvAwardsData = {
       "genreIds": [
         9648,
         10765,
+        18
+      ]
+    },
+    {
+      "id": 75608,
+      "tmdbId": 75608,
+      "mediaType": "tv",
+      "title": "Nevsu",
+      "originalTitle": "נֶבְסוּ",
+      "year": "2017",
+      "originalLanguage": "he",
+      "originalLanguageCode": "he",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/p9cBf6Hpsczpkq96vziEtYHlumo.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/j6tcli9ttxpIevwGR7JxGuAAidu.jpg",
+      "rating": "9.0/10",
+      "ratingValue": 9.0,
+      "voteCount": 2,
+      "overview": "An Israeli sitcom focusing on a Jewish-Ethiopian-Israeli family whose son is married to a Jewish-Ashkenazi-Israeli woman.  The mixed family navigates the prejudices and tensions involved in raising their five-year old daughter. What ensues is a clash of modern day cultures.",
+      "releaseDate": "2017-03-09",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_comedy",
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "award": "International Emmy for Best Comedy Series",
+          "year": "2018",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 15986,
+      "tmdbId": 15986,
+      "mediaType": "tv",
+      "title": "The Lives of Benjamin Franklin",
+      "originalTitle": "The Lives of Benjamin Franklin",
+      "year": "1974",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7v55uLRR2nMsX0BqYlpJR0ZfVJ9.jpg",
+      "backdropUrl": null,
+      "rating": "9.0/10",
+      "ratingValue": 9.0,
+      "voteCount": 1,
+      "overview": "Benjamin Franklin is a 1974 American television miniseries that chronicles the life of Benjamin Franklin. It was broadcast by CBS. It won the Emmy Award for Outstanding Limited Series.",
+      "releaseDate": "1974-11-21",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "1975",
+          "position": 1
+        }
+      ],
+      "genreIds": [
         18
       ]
     },
@@ -27258,6 +27854,40 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 40559,
+      "tmdbId": 40559,
+      "mediaType": "tv",
+      "title": "Total Normal",
+      "originalTitle": "Total Normal",
+      "year": "1989",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cHuVKx1Agr5qHwsWQf0WqlOoYmk.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/lW7QLERVkt5hs691mhEipT7VPZu.jpg",
+      "rating": "8.7/10",
+      "ratingValue": 8.7,
+      "voteCount": 3,
+      "overview": "Total Normal is a German television series.",
+      "releaseDate": "1989-10-05",
+      "awardYear": "1990",
+      "award": "Grimme-Preis for Best Fiction",
+      "position": 1,
+      "ceremonyId": "grimme_preis",
+      "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+      "genreIds": [
+        35
+      ],
+      "awards": [
+        {
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "1990",
+          "position": 1
+        }
+      ]
+    },
+    {
       "id": 67915,
       "tmdbId": 67915,
       "mediaType": "tv",
@@ -27322,36 +27952,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 61617,
-      "tmdbId": 61617,
+      "id": 87969,
+      "tmdbId": 87969,
       "mediaType": "tv",
-      "title": "Over the Garden Wall",
-      "originalTitle": "Over the Garden Wall",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/m3lU8n7WxzMecxKZcqhq5y5ESy.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hozufHEzqIRpqJrlyGDqnsyFrAQ.jpg",
+      "title": "The World Between Us",
+      "originalTitle": "我們與惡的距離",
+      "year": "2019",
+      "originalLanguage": "zh",
+      "originalLanguageCode": "zh",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/79SrWiXdxuEmhpXY2MD2e6HPLKs.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/xqj7weNzGm9DteG09bqpKsbpzwY.jpg",
       "rating": "8.6/10",
       "ratingValue": 8.6,
-      "voteCount": 1854,
-      "overview": "Two brothers, Wirt and Greg, find themselves lost in the Unknown; a strange forest adrift in time. With the help of a wise old Woodsman and a foul-tempered bluebird named Beatrice, Wirt and Greg must travel across this strange land, in hope of finding their way home. Join them as they encounter surprises and obstacles on their journey through the wood.",
-      "releaseDate": "2014-11-03",
+      "voteCount": 60,
+      "overview": "A ten-part hour-long series that follows the aftermath of a mass-shooting where all parties involved - the killer, the victims, the victims’ families, the media and the defense teams, whose fates are all intertwined.",
+      "releaseDate": "2019-03-24",
       "awards": [
         {
-          "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program",
-          "award": "Outstanding Animated Program",
-          "year": "2015",
+          "ceremonyId": "golden_bell_tv",
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "award": "Best Television Series (戲劇節目獎)",
+          "year": "2019",
           "position": 1
         }
       ],
       "genreIds": [
-        9648,
-        10765,
-        16,
-        10751,
-        35
+        18
       ]
     },
     {
@@ -27387,32 +28013,36 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 87969,
-      "tmdbId": 87969,
+      "id": 61617,
+      "tmdbId": 61617,
       "mediaType": "tv",
-      "title": "The World Between Us",
-      "originalTitle": "我們與惡的距離",
-      "year": "2019",
-      "originalLanguage": "zh",
-      "originalLanguageCode": "zh",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/79SrWiXdxuEmhpXY2MD2e6HPLKs.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/xqj7weNzGm9DteG09bqpKsbpzwY.jpg",
+      "title": "Over the Garden Wall",
+      "originalTitle": "Over the Garden Wall",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/m3lU8n7WxzMecxKZcqhq5y5ESy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hozufHEzqIRpqJrlyGDqnsyFrAQ.jpg",
       "rating": "8.6/10",
       "ratingValue": 8.6,
-      "voteCount": 60,
-      "overview": "A ten-part hour-long series that follows the aftermath of a mass-shooting where all parties involved - the killer, the victims, the victims’ families, the media and the defense teams, whose fates are all intertwined.",
-      "releaseDate": "2019-03-24",
+      "voteCount": 1854,
+      "overview": "Two brothers, Wirt and Greg, find themselves lost in the Unknown; a strange forest adrift in time. With the help of a wise old Woodsman and a foul-tempered bluebird named Beatrice, Wirt and Greg must travel across this strange land, in hope of finding their way home. Join them as they encounter surprises and obstacles on their journey through the wood.",
+      "releaseDate": "2014-11-03",
       "awards": [
         {
-          "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series",
-          "award": "Best Television Series (戲劇節目獎)",
-          "year": "2019",
+          "ceremonyId": "emmy_animation",
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "award": "Outstanding Animated Program",
+          "year": "2015",
           "position": 1
         }
       ],
       "genreIds": [
-        18
+        9648,
+        10765,
+        16,
+        10751,
+        35
       ]
     },
     {
@@ -27686,32 +28316,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 1668,
-      "tmdbId": 1668,
+      "id": 135918,
+      "tmdbId": 135918,
       "mediaType": "tv",
-      "title": "Friends",
-      "originalTitle": "Friends",
-      "year": "1994",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/l0qVZIpXtIo7km9u5Yqh0nKPOr5.jpg",
+      "title": "Tear Along the Dotted Line",
+      "originalTitle": "Strappare lungo i bordi",
+      "year": "2021",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jD8abZSQ9zMOsqr1M7zButnzCuz.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/myb7MZ8L1YxX2MFSHuxann6pVxk.jpg",
       "rating": "8.4/10",
       "ratingValue": 8.4,
-      "voteCount": 9553,
-      "overview": "Six young people from New York City, on their own and struggling to survive in the real world, find the companionship, comfort and support they get from each other to be the perfect antidote to the pressures of life.",
-      "releaseDate": "1994-09-22",
+      "voteCount": 544,
+      "overview": "A cartoonist in Rome with his armadillo-for-a-conscience reflects on his path in life and a would-be love as he and his friends travel outside the city.",
+      "releaseDate": "2021-11-17",
       "awards": [
         {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "2002",
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2022",
           "position": 1
         }
       ],
       "genreIds": [
-        35
+        16,
+        35,
+        18
       ]
     },
     {
@@ -27745,37 +28377,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 135918,
-      "tmdbId": 135918,
-      "mediaType": "tv",
-      "title": "Tear Along the Dotted Line",
-      "originalTitle": "Strappare lungo i bordi",
-      "year": "2021",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/jD8abZSQ9zMOsqr1M7zButnzCuz.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/myb7MZ8L1YxX2MFSHuxann6pVxk.jpg",
-      "rating": "8.4/10",
-      "ratingValue": 8.4,
-      "voteCount": 544,
-      "overview": "A cartoonist in Rome with his armadillo-for-a-conscience reflects on his path in life and a would-be love as he and his friends travel outside the city.",
-      "releaseDate": "2021-11-17",
-      "awards": [
-        {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2022",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        16,
-        35,
-        18
-      ]
-    },
-    {
       "id": 70432,
       "tmdbId": 70432,
       "mediaType": "tv",
@@ -27806,34 +28407,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 94997,
-      "tmdbId": 94997,
+      "id": 1668,
+      "tmdbId": 1668,
       "mediaType": "tv",
-      "title": "House of the Dragon",
-      "originalTitle": "House of the Dragon",
-      "year": "2022",
+      "title": "Friends",
+      "originalTitle": "Friends",
+      "year": "1994",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/l0qVZIpXtIo7km9u5Yqh0nKPOr5.jpg",
       "rating": "8.4/10",
-      "ratingValue": 8.38,
-      "voteCount": 7282,
-      "overview": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
-      "releaseDate": "2022-08-21",
+      "ratingValue": 8.4,
+      "voteCount": 9553,
+      "overview": "Six young people from New York City, on their own and struggling to survive in the real world, find the companionship, comfort and support they get from each other to be the perfect antidote to the pressures of life.",
+      "releaseDate": "1994-09-22",
       "awards": [
         {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "2023",
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "2002",
           "position": 1
         }
       ],
       "genreIds": [
-        10765,
-        18,
-        10759
+        35
       ]
     },
     {
@@ -27868,34 +28467,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4087,
-      "tmdbId": 4087,
+      "id": 94997,
+      "tmdbId": 94997,
       "mediaType": "tv",
-      "title": "The X-Files",
-      "originalTitle": "The X-Files",
-      "year": "1993",
+      "title": "House of the Dragon",
+      "originalTitle": "House of the Dragon",
+      "year": "2022",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/rcBx0p8h51LHceyhquYMxbspJQu.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/w00lfexrsOeR25dO4hsWhbcUnmD.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
       "rating": "8.4/10",
-      "ratingValue": 8.37,
-      "voteCount": 3775,
-      "overview": "The exploits of FBI Special Agents Fox Mulder and Dana Scully who investigate X-Files: marginalized, unsolved cases involving paranormal phenomena. Mulder believes in the existence of aliens and the paranormal while Scully, a skeptic, is assigned to make scientific analyses of Mulder's discoveries that debunk Mulder's work and thus return him to mainstream cases.",
-      "releaseDate": "1993-09-10",
+      "ratingValue": 8.38,
+      "voteCount": 7282,
+      "overview": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
+      "releaseDate": "2022-08-21",
       "awards": [
         {
           "ceremonyId": "gg_tv_drama",
           "ceremonyName": "Golden Globe Awards – Best Drama Series",
           "award": "Best Television Series – Drama",
-          "year": "1997",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
-        9648,
         10765,
-        80
+        18,
+        10759
       ]
     },
     {
@@ -27926,6 +28525,37 @@ export const tvAwardsData = {
       "genreIds": [
         18,
         35
+      ]
+    },
+    {
+      "id": 4087,
+      "tmdbId": 4087,
+      "mediaType": "tv",
+      "title": "The X-Files",
+      "originalTitle": "The X-Files",
+      "year": "1993",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/rcBx0p8h51LHceyhquYMxbspJQu.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/w00lfexrsOeR25dO4hsWhbcUnmD.jpg",
+      "rating": "8.4/10",
+      "ratingValue": 8.37,
+      "voteCount": 3775,
+      "overview": "The exploits of FBI Special Agents Fox Mulder and Dana Scully who investigate X-Files: marginalized, unsolved cases involving paranormal phenomena. Mulder believes in the existence of aliens and the paranormal while Scully, a skeptic, is assigned to make scientific analyses of Mulder's discoveries that debunk Mulder's work and thus return him to mainstream cases.",
+      "releaseDate": "1993-09-10",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "1997",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        9648,
+        10765,
+        80
       ]
     },
     {
@@ -28081,94 +28711,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 9554,
-      "tmdbId": 9554,
-      "mediaType": "tv",
-      "title": "The Life of Birds",
-      "originalTitle": "The Life of Birds",
-      "year": "1998",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/vZ8jprJrmd9c4RZl1AjHzGraZaB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/tojqnnZHVW5uMT4cZzjINUMysEL.jpg",
-      "rating": "8.3/10",
-      "ratingValue": 8.3,
-      "voteCount": 43,
-      "overview": "In the documentary series produced by the BBC, The Life of Birds, Sir David Attenborough unveils a new investigation into the behaviour of birds, perfectly adapted animals that conquer the air. This ten-part series reveals the secret of the birds' great success, their remarkable strategies for finding food, their complex social systems, and their ingenious and often bizarre ways of mating and breeding. From the high speed of large airborne hunters to long distance migrations or the bright colors of nectar feeding hummingbirds, this is the ultimate bird series that every ornithologist should not miss.",
-      "releaseDate": "1998-10-21",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "1999",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        99
-      ]
-    },
-    {
-      "id": 2207,
-      "tmdbId": 2207,
-      "mediaType": "tv",
-      "title": "Fawlty Towers",
-      "originalTitle": "Fawlty Towers",
-      "year": "1975",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/tvTYIjujN87dcKAmSLqcvAahykH.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/3G1uNDOGJWLNTOzjkdVphVlRmli.jpg",
-      "rating": "8.3/10",
-      "ratingValue": 8.3,
-      "voteCount": 867,
-      "overview": "Owner Basil Fawlty, his wife Sybil, a chambermaid Polly, and Spanish waiter Manuel attempt to run their hotel amidst farcical situations and an array of demanding guests.",
-      "releaseDate": "1975-09-19",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "1980",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 21631,
-      "tmdbId": 21631,
-      "mediaType": "tv",
-      "title": "Física o química",
-      "originalTitle": "Física o química",
-      "year": "2008",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5KLAEArPsbnbdNQ1hKjNDbzHbNU.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/f2VzuELh4EWeKrbd5VwQ5ecbJVS.jpg",
-      "rating": "8.3/10",
-      "ratingValue": 8.3,
-      "voteCount": 306,
-      "overview": "It tells the stories of a group of teachers and students from a central fictional school in Madrid. Under the gaze of some new teachers, newcomers to the center, we will know the passions, interests, aspirations and dreams of a group of rebellious teenagers who are in their last years of high school.",
-      "releaseDate": "2008-02-04",
-      "awards": [
-        {
-          "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española",
-          "award": "Ondas Award for Best Spanish Drama & Comedy",
-          "year": "2009",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35
-      ]
-    },
-    {
       "id": 228963,
       "tmdbId": 228963,
       "mediaType": "tv",
@@ -28318,6 +28860,94 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 21631,
+      "tmdbId": 21631,
+      "mediaType": "tv",
+      "title": "Física o química",
+      "originalTitle": "Física o química",
+      "year": "2008",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5KLAEArPsbnbdNQ1hKjNDbzHbNU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/f2VzuELh4EWeKrbd5VwQ5ecbJVS.jpg",
+      "rating": "8.3/10",
+      "ratingValue": 8.3,
+      "voteCount": 306,
+      "overview": "It tells the stories of a group of teachers and students from a central fictional school in Madrid. Under the gaze of some new teachers, newcomers to the center, we will know the passions, interests, aspirations and dreams of a group of rebellious teenagers who are in their last years of high school.",
+      "releaseDate": "2008-02-04",
+      "awards": [
+        {
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2009",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        35
+      ]
+    },
+    {
+      "id": 9554,
+      "tmdbId": 9554,
+      "mediaType": "tv",
+      "title": "The Life of Birds",
+      "originalTitle": "The Life of Birds",
+      "year": "1998",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vZ8jprJrmd9c4RZl1AjHzGraZaB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/tojqnnZHVW5uMT4cZzjINUMysEL.jpg",
+      "rating": "8.3/10",
+      "ratingValue": 8.3,
+      "voteCount": 43,
+      "overview": "In the documentary series produced by the BBC, The Life of Birds, Sir David Attenborough unveils a new investigation into the behaviour of birds, perfectly adapted animals that conquer the air. This ten-part series reveals the secret of the birds' great success, their remarkable strategies for finding food, their complex social systems, and their ingenious and often bizarre ways of mating and breeding. From the high speed of large airborne hunters to long distance migrations or the bright colors of nectar feeding hummingbirds, this is the ultimate bird series that every ornithologist should not miss.",
+      "releaseDate": "1998-10-21",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "1999",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        99
+      ]
+    },
+    {
+      "id": 2207,
+      "tmdbId": 2207,
+      "mediaType": "tv",
+      "title": "Fawlty Towers",
+      "originalTitle": "Fawlty Towers",
+      "year": "1975",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tvTYIjujN87dcKAmSLqcvAahykH.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/3G1uNDOGJWLNTOzjkdVphVlRmli.jpg",
+      "rating": "8.3/10",
+      "ratingValue": 8.3,
+      "voteCount": 867,
+      "overview": "Owner Basil Fawlty, his wife Sybil, a chambermaid Polly, and Spanish waiter Manuel attempt to run their hotel amidst farcical situations and an array of demanding guests.",
+      "releaseDate": "1975-09-19",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "1980",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 42009,
       "tmdbId": 42009,
       "mediaType": "tv",
@@ -28349,35 +28979,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 79084,
-      "tmdbId": 79084,
-      "mediaType": "tv",
-      "title": "POSE",
-      "originalTitle": "POSE",
-      "year": "2018",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5f23i30nFJz0nrd3DGheOCqXa2P.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/qEviP7N0j9tQa4jkgYqy689IKbq.jpg",
-      "rating": "8.3/10",
-      "ratingValue": 8.28,
-      "voteCount": 639,
-      "overview": "A dance musical that explores the juxtaposition of several segments of 1980s life and society in New York: the ball culture world, the rise of the luxury Trump-era universe and the downtown social and literary scene.",
-      "releaseDate": "2018-06-03",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2019",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
       "id": 205319,
       "tmdbId": 205319,
       "mediaType": "tv",
@@ -28399,6 +29000,35 @@ export const tvAwardsData = {
           "ceremonyName": "Blue Dragon Series Awards – Best Drama",
           "award": "Best Drama & Daesang (최우수 작품상)",
           "year": "2024",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 79084,
+      "tmdbId": 79084,
+      "mediaType": "tv",
+      "title": "POSE",
+      "originalTitle": "POSE",
+      "year": "2018",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5f23i30nFJz0nrd3DGheOCqXa2P.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/qEviP7N0j9tQa4jkgYqy689IKbq.jpg",
+      "rating": "8.3/10",
+      "ratingValue": 8.28,
+      "voteCount": 639,
+      "overview": "A dance musical that explores the juxtaposition of several segments of 1980s life and society in New York: the ball culture world, the rise of the luxury Trump-era universe and the downtown social and literary scene.",
+      "releaseDate": "2018-06-03",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2019",
           "position": 1
         }
       ],
@@ -28499,31 +29129,212 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 1416,
-      "tmdbId": 1416,
+      "id": 219102,
+      "tmdbId": 219102,
       "mediaType": "tv",
-      "title": "Grey's Anatomy",
-      "originalTitle": "Grey's Anatomy",
-      "year": "2005",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/A4NwkQXTXElE5iAsne5RpvS8R2Z.jpg",
+      "title": "Actor",
+      "originalTitle": "آکتور",
+      "year": "2023",
+      "originalLanguage": "fa",
+      "originalLanguageCode": "fa",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/eMiIALhCGY8eNMI7zJijGQZdsK8.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/i4KBQVU4Qvrj9MVpPL74lpwzMwG.jpg",
       "rating": "8.2/10",
       "ratingValue": 8.2,
-      "voteCount": 11119,
-      "overview": "Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital.",
-      "releaseDate": "2005-03-27",
+      "voteCount": 6,
+      "overview": "Ali and Morteza, two talented theater actors who live in an abandoned theater enter complex adventures to achieve their dreams.",
+      "releaseDate": "2023-01-26",
       "awards": [
         {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "2007",
+          "ceremonyId": "series_mania",
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "award": "International Competition Grand Prize",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
+        18,
+        10751
+      ]
+    },
+    {
+      "id": 81355,
+      "tmdbId": 81355,
+      "mediaType": "tv",
+      "title": "When They See Us",
+      "originalTitle": "When They See Us",
+      "year": "2019",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/oPv3nNtkuc6EPEql5lgdOuQNHuG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5IIg0PhE764qVuKICgmSAE0Jotx.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 1084,
+      "overview": "Five teens from Harlem become trapped in a nightmare when they're falsely accused of a brutal attack in Central Park.",
+      "releaseDate": "2019-05-31",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_international",
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "award": "BAFTA TV Award for Best International Programme",
+          "year": "2020",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 93097,
+      "tmdbId": 93097,
+      "mediaType": "tv",
+      "title": "When the Camellia Blooms",
+      "originalTitle": "동백꽃 필 무렵",
+      "year": "2019",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bCrYA7xyHJtPnTWZU60pVBRSFZc.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/7OCAlRz13R9HZIbXTNUfyEAYyvf.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 70,
+      "overview": "Dongbaek is a single mother. When a potential new love enters her life, she finds ways to defy the social stigmas surrounding her.",
+      "releaseDate": "2019-09-18",
+      "awards": [
+        {
+          "ceremonyId": "baeksang_tv_drama",
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "award": "Best Drama (TV 부문 작품상)",
+          "year": "2020",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        35
+      ]
+    },
+    {
+      "id": 61828,
+      "tmdbId": 61828,
+      "mediaType": "tv",
+      "title": "Detectorists",
+      "originalTitle": "Detectorists",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5BCQaZ8HrLjq6diLsIQxZuzXqiK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/AcwI0dQaPEiU4a4l3kQqUI1070.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 202,
+      "overview": "The lives of two eccentric metal detectorists, who spend their days plodding along ploughed tracks and open fields, hoping to disturb the tedium by unearthing the fortune of a lifetime.",
+      "releaseDate": "2014-10-02",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 43982,
+      "tmdbId": 43982,
+      "mediaType": "tv",
+      "title": "Line of Duty",
+      "originalTitle": "Line of Duty",
+      "year": "2012",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/pBAp7VfKVQKQIiLRJHZSMGtyXAB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5ZLEFPayOJr3KhXPoAnLWdVQJem.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 506,
+      "overview": "A drama about the investigations of AC-12, a controversial police anticorruption unit.",
+      "releaseDate": "2012-06-26",
+      "awards": [
+        {
+          "ceremonyId": "rts_drama",
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "award": "RTS Award for Best Drama Series",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
+      ]
+    },
+    {
+      "id": 32940,
+      "tmdbId": 32940,
+      "mediaType": "tv",
+      "title": "Accused",
+      "originalTitle": "Accused",
+      "year": "2010",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cNTmeTD26zh3IGmWbiByHdsk8Ky.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/oY2gPpKUhfUOK2i4Jr7xs0LXLhH.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 59,
+      "overview": "How certain people end up being accused of a crime.",
+      "releaseDate": "2010-11-15",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2011",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": 1972,
+      "tmdbId": 1972,
+      "mediaType": "tv",
+      "title": "Battlestar Galactica",
+      "originalTitle": "Battlestar Galactica",
+      "year": "2004",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/99PJSbcO2LeM10uOGWeFihNp77j.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/sEjNaoENrqIZONKNn1iLFB0Us9k.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.2,
+      "voteCount": 1893,
+      "overview": "When an old enemy, the Cylons, resurface and obliterate the 12 colonies, the crew of the aged Galactica protect a small civilian fleet - the last of humanity - as they journey toward the fabled 13th colony, Earth.",
+      "releaseDate": "2004-10-18",
+      "awards": [
+        {
+          "ceremonyId": "tca_program_of_year",
+          "ceremonyName": "Television Critics Association (TCA) Awards",
+          "award": "Program of the Year",
+          "year": "2009",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        10765,
+        10759,
         18
       ]
     },
@@ -28559,65 +29370,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 32940,
-      "tmdbId": 32940,
-      "mediaType": "tv",
-      "title": "Accused",
-      "originalTitle": "Accused",
-      "year": "2010",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/cNTmeTD26zh3IGmWbiByHdsk8Ky.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/oY2gPpKUhfUOK2i4Jr7xs0LXLhH.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 59,
-      "overview": "How certain people end up being accused of a crime.",
-      "releaseDate": "2010-11-15",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2011",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80
-      ]
-    },
-    {
-      "id": 61828,
-      "tmdbId": 61828,
-      "mediaType": "tv",
-      "title": "Detectorists",
-      "originalTitle": "Detectorists",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5BCQaZ8HrLjq6diLsIQxZuzXqiK.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/AcwI0dQaPEiU4a4l3kQqUI1070.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 202,
-      "overview": "The lives of two eccentric metal detectorists, who spend their days plodding along ploughed tracks and open fields, hoping to disturb the tedium by unearthing the fortune of a lifetime.",
-      "releaseDate": "2014-10-02",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
       "id": 1813,
       "tmdbId": 1813,
       "mediaType": "tv",
@@ -28644,157 +29396,6 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         35
-      ]
-    },
-    {
-      "id": 81355,
-      "tmdbId": 81355,
-      "mediaType": "tv",
-      "title": "When They See Us",
-      "originalTitle": "When They See Us",
-      "year": "2019",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/oPv3nNtkuc6EPEql5lgdOuQNHuG.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5IIg0PhE764qVuKICgmSAE0Jotx.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 1084,
-      "overview": "Five teens from Harlem become trapped in a nightmare when they're falsely accused of a brutal attack in Central Park.",
-      "releaseDate": "2019-05-31",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme",
-          "award": "BAFTA TV Award for Best International Programme",
-          "year": "2020",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 43982,
-      "tmdbId": 43982,
-      "mediaType": "tv",
-      "title": "Line of Duty",
-      "originalTitle": "Line of Duty",
-      "year": "2012",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/pBAp7VfKVQKQIiLRJHZSMGtyXAB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5ZLEFPayOJr3KhXPoAnLWdVQJem.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 506,
-      "overview": "A drama about the investigations of AC-12, a controversial police anticorruption unit.",
-      "releaseDate": "2012-06-26",
-      "awards": [
-        {
-          "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
-          "award": "RTS Award for Best Drama Series",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18,
-        9648
-      ]
-    },
-    {
-      "id": 219102,
-      "tmdbId": 219102,
-      "mediaType": "tv",
-      "title": "Actor",
-      "originalTitle": "آکتور",
-      "year": "2023",
-      "originalLanguage": "fa",
-      "originalLanguageCode": "fa",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/eMiIALhCGY8eNMI7zJijGQZdsK8.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/i4KBQVU4Qvrj9MVpPL74lpwzMwG.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 6,
-      "overview": "Ali and Morteza, two talented theater actors who live in an abandoned theater enter complex adventures to achieve their dreams.",
-      "releaseDate": "2023-01-26",
-      "awards": [
-        {
-          "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize",
-          "award": "International Competition Grand Prize",
-          "year": "2023",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10751
-      ]
-    },
-    {
-      "id": 93097,
-      "tmdbId": 93097,
-      "mediaType": "tv",
-      "title": "When the Camellia Blooms",
-      "originalTitle": "동백꽃 필 무렵",
-      "year": "2019",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/bCrYA7xyHJtPnTWZU60pVBRSFZc.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/7OCAlRz13R9HZIbXTNUfyEAYyvf.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 70,
-      "overview": "Dongbaek is a single mother. When a potential new love enters her life, she finds ways to defy the social stigmas surrounding her.",
-      "releaseDate": "2019-09-18",
-      "awards": [
-        {
-          "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
-          "award": "Best Drama (TV 부문 작품상)",
-          "year": "2020",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35
-      ]
-    },
-    {
-      "id": 1972,
-      "tmdbId": 1972,
-      "mediaType": "tv",
-      "title": "Battlestar Galactica",
-      "originalTitle": "Battlestar Galactica",
-      "year": "2004",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/99PJSbcO2LeM10uOGWeFihNp77j.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/sEjNaoENrqIZONKNn1iLFB0Us9k.jpg",
-      "rating": "8.2/10",
-      "ratingValue": 8.2,
-      "voteCount": 1893,
-      "overview": "When an old enemy, the Cylons, resurface and obliterate the 12 colonies, the crew of the aged Galactica protect a small civilian fleet - the last of humanity - as they journey toward the fabled 13th colony, Earth.",
-      "releaseDate": "2004-10-18",
-      "awards": [
-        {
-          "ceremonyId": "tca_program_of_year",
-          "ceremonyName": "Television Critics Association (TCA) Awards",
-          "award": "Program of the Year",
-          "year": "2009",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10765,
-        10759,
-        18
       ]
     },
     {
@@ -28858,32 +29459,69 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4556,
-      "tmdbId": 4556,
+      "id": 41072,
+      "tmdbId": 41072,
       "mediaType": "tv",
-      "title": "Scrubs",
-      "originalTitle": "Scrubs",
-      "year": "2001",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/w7ri7byEYLdciSZOwWHj6TUAX7j.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/rRKTV46DKVP8AfdCQDyQMAtJeCl.jpg",
+      "title": "The Weissensee Saga",
+      "originalTitle": "Weissensee",
+      "year": "2010",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/9LctuJgMNBbcu2bx1Gg3O5Yxs2K.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/cn7nTBDIM68c72HswokI12ZIYmN.jpg",
       "rating": "8.2/10",
-      "ratingValue": 8.17,
-      "voteCount": 297,
-      "overview": "In the unreal world of Sacred Heart Hospital, John \"J.D.\" Dorian learns the ways of medicine, friendship and life.",
-      "releaseDate": "2001-10-02",
+      "ratingValue": 8.18,
+      "voteCount": 37,
+      "overview": "Weissensee is a German television series. The series is set in East Berlin in 1980 and 1987 and follows two families.",
+      "releaseDate": "2010-09-14",
+      "awardYear": "2016",
+      "award": "Grimme-Preis for Best Fiction",
+      "position": 1,
+      "ceremonyId": "grimme_preis",
+      "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+      "genreIds": [
+        18
+      ],
       "awards": [
         {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2006",
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "2016",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 64840,
+      "tmdbId": 64840,
+      "mediaType": "tv",
+      "title": "Signal",
+      "originalTitle": "시그널",
+      "year": "2016",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uIskxIo84jexPhnrzm1TpsUCI9w.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/i8DVzXlPYZnJANEoLja1ysXtJ3K.jpg",
+      "rating": "8.2/10",
+      "ratingValue": 8.17,
+      "voteCount": 208,
+      "overview": " Detectives from the present and a detective from the past communicate via walkie-talkie to solve a long-time unsolved case.",
+      "releaseDate": "2016-01-22",
+      "awards": [
+        {
+          "ceremonyId": "baeksang_tv_drama",
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "award": "Best Drama (TV 부문 작품상)",
+          "year": "2016",
           "position": 1
         }
       ],
       "genreIds": [
-        35
+        80,
+        9648,
+        10765,
+        18
       ]
     },
     {
@@ -28917,35 +29555,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 64840,
-      "tmdbId": 64840,
+      "id": 4556,
+      "tmdbId": 4556,
       "mediaType": "tv",
-      "title": "Signal",
-      "originalTitle": "시그널",
-      "year": "2016",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/uIskxIo84jexPhnrzm1TpsUCI9w.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/i8DVzXlPYZnJANEoLja1ysXtJ3K.jpg",
+      "title": "Scrubs",
+      "originalTitle": "Scrubs",
+      "year": "2001",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/w7ri7byEYLdciSZOwWHj6TUAX7j.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/rRKTV46DKVP8AfdCQDyQMAtJeCl.jpg",
       "rating": "8.2/10",
       "ratingValue": 8.17,
-      "voteCount": 208,
-      "overview": " Detectives from the present and a detective from the past communicate via walkie-talkie to solve a long-time unsolved case.",
-      "releaseDate": "2016-01-22",
+      "voteCount": 297,
+      "overview": "In the unreal world of Sacred Heart Hospital, John \"J.D.\" Dorian learns the ways of medicine, friendship and life.",
+      "releaseDate": "2001-10-02",
       "awards": [
         {
-          "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
-          "award": "Best Drama (TV 부문 작품상)",
-          "year": "2016",
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2006",
           "position": 1
         }
       ],
       "genreIds": [
-        80,
-        9648,
-        10765,
-        18
+        35
       ]
     },
     {
@@ -29009,6 +29644,35 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 89905,
+      "tmdbId": 89905,
+      "mediaType": "tv",
+      "title": "Normal People",
+      "originalTitle": "Normal People",
+      "year": "2020",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tbKSsFd4ImzUgbYolttkq4pmOPQ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/w8rTBScgj2MON7eGN7raoU5qChJ.jpg",
+      "rating": "8.1/10",
+      "ratingValue": 8.12,
+      "voteCount": 1424,
+      "overview": "Marianne and Connell weave in and out of each other's lives in this exploration of sex, power and the desire to love and be loved.",
+      "releaseDate": "2020-04-26",
+      "awards": [
+        {
+          "ceremonyId": "rose_dor",
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "award": "Golden Rose for Best Drama & Comedy",
+          "year": "2021",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
       "id": 1406,
       "tmdbId": 1406,
       "mediaType": "tv",
@@ -29040,149 +29704,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 89905,
-      "tmdbId": 89905,
+      "id": 221847,
+      "tmdbId": 221847,
       "mediaType": "tv",
-      "title": "Normal People",
-      "originalTitle": "Normal People",
-      "year": "2020",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/tbKSsFd4ImzUgbYolttkq4pmOPQ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/w8rTBScgj2MON7eGN7raoU5qChJ.jpg",
-      "rating": "8.1/10",
-      "ratingValue": 8.12,
-      "voteCount": 1424,
-      "overview": "Marianne and Connell weave in and out of each other's lives in this exploration of sex, power and the desire to love and be loved.",
-      "releaseDate": "2020-04-26",
-      "awards": [
-        {
-          "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
-          "award": "Golden Rose for Best Drama & Comedy",
-          "year": "2021",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 3556,
-      "tmdbId": 3556,
-      "mediaType": "tv",
-      "title": "From the Earth to the Moon",
-      "originalTitle": "From the Earth to the Moon",
-      "year": "1998",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/sSnYvoVT2PYWJbF0aWdUFvLqKhR.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/6bSYn0NCdVqDuBdwqPvulsNstLA.jpg",
+      "title": "Living",
+      "originalTitle": "有生之年",
+      "year": "2023",
+      "originalLanguage": "zh",
+      "originalLanguageCode": "zh",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/A7BGl85huzvUFdcdy5iui5rSdaB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/4huAKM7I2VA60vDv4m3TO9iX7aw.jpg",
       "rating": "8.1/10",
       "ratingValue": 8.1,
-      "voteCount": 138,
-      "overview": "The story of the United States' space program, from its beginnings in 1961 to the final moon mission in 1972.",
-      "releaseDate": "1998-04-05",
+      "voteCount": 17,
+      "overview": "The defeated Kao Jia Yue suddenly comes back home after many years. Many people feel awkward about his return, and hope he will leave soon. His nephew Cheng Yu is the only exception, as he finds Jia Yue different from other adults. Jia Yue realizes everyone, including himself, is struggling in life with so many challenges. His parents have an unhappy marriage, his second brother doesn’t feel he belongs at home, and his third brother is bewildered about his future. However, they continue to stumble and move on in life. Witnessing how everyone works hard to survive, Jia Yue also starts to plan his next step. He thought it was time to carry out his suicide plan…",
+      "releaseDate": "2023-09-17",
       "awards": [
         {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "1998",
+          "ceremonyId": "golden_bell_tv",
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "award": "Best Television Series (戲劇節目獎)",
+          "year": "2024",
           "position": 1
         }
       ],
       "genreIds": [
-        10759,
-        18
-      ]
-    },
-    {
-      "id": 4546,
-      "tmdbId": 4546,
-      "mediaType": "tv",
-      "title": "Curb Your Enthusiasm",
-      "originalTitle": "Curb Your Enthusiasm",
-      "year": "2000",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/pjRRB1NCFJzCb0euvpia4rKDov1.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/u98PeujOJCXCowph9mxRzo9Nw1s.jpg",
-      "rating": "8.1/10",
-      "ratingValue": 8.1,
-      "voteCount": 997,
-      "overview": "The off-kilter, unscripted comic vision of Larry David, who plays himself in a parallel universe in which he can't seem to do anything right, and, by his standards, neither can anyone else.",
-      "releaseDate": "2000-10-15",
-      "awards": [
-        {
-          "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
-          "award": "Best Television Series – Musical or Comedy",
-          "year": "2003",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 4507,
-      "tmdbId": 4507,
-      "mediaType": "tv",
-      "title": "The Thick of It",
-      "originalTitle": "The Thick of It",
-      "year": "2005",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/xuOz95tUuXclfnlOID7ejtREYqf.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/rReAn187hBmmk5YoWA7I3amfaUK.jpg",
-      "rating": "8.1/10",
-      "ratingValue": 8.1,
-      "voteCount": 227,
-      "overview": "Set in the corridors of power and spin, the Minister for Social Affairs is continually harassed by Number 10's policy enforcer and dependent on his not-so-reliable team of civil servants.",
-      "releaseDate": "2005-05-19",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "2010",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 72,
-      "tmdbId": 72,
-      "mediaType": "tv",
-      "title": "Only Fools and Horses",
-      "originalTitle": "Only Fools and Horses",
-      "year": "1981",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/8QznQBwr4aqPIQTiymL7obM3qOK.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/K8oVAMcE19IvzJsPlRVfDnB4Zq.jpg",
-      "rating": "8.1/10",
-      "ratingValue": 8.1,
-      "voteCount": 324,
-      "overview": "Only Fools and Horses.... Is a British sitcom created and written by John Sullivan. Seven series were originally transmitted on BBC One from 1981 to 1991, with sixteen sporadic Christmas specials aired until 2003.\n\nIn working-class Peckham in south-east London, ambitious market trader Derek 'Del Boy' Trotter and his younger half-brother Rodney, explore their highs and lows in life, in particular their attempts to get rich.\n\nInitially not an immediate hit and receiving little promotion early on, it later achieved consistently high ratings, and the 1996 episode \"Time on Our Hands\" (originally billed as the series finale) holds the record for the biggest UK audience for a sitcom episode, attracting 24.3 million viewers. The series bears a significant influence on British culture, contributing several words and phrases to the English language.",
-      "releaseDate": "1981-09-08",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "1982",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
+        18,
+        35,
+        10751
       ]
     },
     {
@@ -29246,6 +29795,37 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 101174,
+      "tmdbId": 101174,
+      "mediaType": "tv",
+      "title": "The Magician on the Skywalk",
+      "originalTitle": "天橋上的魔術師",
+      "year": "2021",
+      "originalLanguage": "zh",
+      "originalLanguageCode": "zh",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/q6IaCJToDKRbAqSJh9p7ERQBCMZ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/dUKbojeBXX4cAvnZzxp7sN79jIH.jpg",
+      "rating": "8.1/10",
+      "ratingValue": 8.1,
+      "voteCount": 9,
+      "overview": "Through the stories of nine kids living in the Chinese Shopping Mall, this film depicts their diverse and magical life experiences.\n\nIn the summer of 1985, while Xiaobudian (the tiny one) was at the fourth grade, he was already a convincing street vendor, who sold stuff for allowance on a skywalk every day. Xiaobudian’s father is a shoe shop owner who was doing business in the Chinese Shopping Mall. One day, a magician from nowhere showed up in the mall. He had a treasure bowl and a zebra capable of emitting colorful lights, and he was able to make countless magic tricks. Xiaobudian admired this magician, and bought magic props for practice every day. At the same time, more and more boys and girls in the mall have met this mysterious magician, and gained life-changing power after they watched the magic show.",
+      "releaseDate": "2021-02-20",
+      "awards": [
+        {
+          "ceremonyId": "golden_bell_tv",
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "award": "Best Television Series (戲劇節目獎)",
+          "year": "2021",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        9648,
+        10765
+      ]
+    },
+    {
       "id": 85529,
       "tmdbId": 85529,
       "mediaType": "tv",
@@ -29277,65 +29857,120 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 221847,
-      "tmdbId": 221847,
+      "id": 4507,
+      "tmdbId": 4507,
       "mediaType": "tv",
-      "title": "Living",
-      "originalTitle": "有生之年",
-      "year": "2023",
-      "originalLanguage": "zh",
-      "originalLanguageCode": "zh",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/A7BGl85huzvUFdcdy5iui5rSdaB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/4huAKM7I2VA60vDv4m3TO9iX7aw.jpg",
+      "title": "The Thick of It",
+      "originalTitle": "The Thick of It",
+      "year": "2005",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xuOz95tUuXclfnlOID7ejtREYqf.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/rReAn187hBmmk5YoWA7I3amfaUK.jpg",
       "rating": "8.1/10",
       "ratingValue": 8.1,
-      "voteCount": 17,
-      "overview": "The defeated Kao Jia Yue suddenly comes back home after many years. Many people feel awkward about his return, and hope he will leave soon. His nephew Cheng Yu is the only exception, as he finds Jia Yue different from other adults. Jia Yue realizes everyone, including himself, is struggling in life with so many challenges. His parents have an unhappy marriage, his second brother doesn’t feel he belongs at home, and his third brother is bewildered about his future. However, they continue to stumble and move on in life. Witnessing how everyone works hard to survive, Jia Yue also starts to plan his next step. He thought it was time to carry out his suicide plan…",
-      "releaseDate": "2023-09-17",
+      "voteCount": 227,
+      "overview": "Set in the corridors of power and spin, the Minister for Social Affairs is continually harassed by Number 10's policy enforcer and dependent on his not-so-reliable team of civil servants.",
+      "releaseDate": "2005-05-19",
       "awards": [
         {
-          "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series",
-          "award": "Best Television Series (戲劇節目獎)",
-          "year": "2024",
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "2010",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
-        35,
-        10751
+        35
       ]
     },
     {
-      "id": 101174,
-      "tmdbId": 101174,
+      "id": 4546,
+      "tmdbId": 4546,
       "mediaType": "tv",
-      "title": "The Magician on the Skywalk",
-      "originalTitle": "天橋上的魔術師",
-      "year": "2021",
-      "originalLanguage": "zh",
-      "originalLanguageCode": "zh",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/q6IaCJToDKRbAqSJh9p7ERQBCMZ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/dUKbojeBXX4cAvnZzxp7sN79jIH.jpg",
+      "title": "Curb Your Enthusiasm",
+      "originalTitle": "Curb Your Enthusiasm",
+      "year": "2000",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/pjRRB1NCFJzCb0euvpia4rKDov1.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/u98PeujOJCXCowph9mxRzo9Nw1s.jpg",
       "rating": "8.1/10",
       "ratingValue": 8.1,
-      "voteCount": 9,
-      "overview": "Through the stories of nine kids living in the Chinese Shopping Mall, this film depicts their diverse and magical life experiences.\n\nIn the summer of 1985, while Xiaobudian (the tiny one) was at the fourth grade, he was already a convincing street vendor, who sold stuff for allowance on a skywalk every day. Xiaobudian’s father is a shoe shop owner who was doing business in the Chinese Shopping Mall. One day, a magician from nowhere showed up in the mall. He had a treasure bowl and a zebra capable of emitting colorful lights, and he was able to make countless magic tricks. Xiaobudian admired this magician, and bought magic props for practice every day. At the same time, more and more boys and girls in the mall have met this mysterious magician, and gained life-changing power after they watched the magic show.",
-      "releaseDate": "2021-02-20",
+      "voteCount": 997,
+      "overview": "The off-kilter, unscripted comic vision of Larry David, who plays himself in a parallel universe in which he can't seem to do anything right, and, by his standards, neither can anyone else.",
+      "releaseDate": "2000-10-15",
       "awards": [
         {
-          "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series",
-          "award": "Best Television Series (戲劇節目獎)",
-          "year": "2021",
+          "ceremonyId": "gg_tv_comedy",
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "award": "Best Television Series – Musical or Comedy",
+          "year": "2003",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
-        9648,
-        10765
+        35
+      ]
+    },
+    {
+      "id": 3556,
+      "tmdbId": 3556,
+      "mediaType": "tv",
+      "title": "From the Earth to the Moon",
+      "originalTitle": "From the Earth to the Moon",
+      "year": "1998",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/sSnYvoVT2PYWJbF0aWdUFvLqKhR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/6bSYn0NCdVqDuBdwqPvulsNstLA.jpg",
+      "rating": "8.1/10",
+      "ratingValue": 8.1,
+      "voteCount": 138,
+      "overview": "The story of the United States' space program, from its beginnings in 1961 to the final moon mission in 1972.",
+      "releaseDate": "1998-04-05",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "1998",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        10759,
+        18
+      ]
+    },
+    {
+      "id": 72,
+      "tmdbId": 72,
+      "mediaType": "tv",
+      "title": "Only Fools and Horses",
+      "originalTitle": "Only Fools and Horses",
+      "year": "1981",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8QznQBwr4aqPIQTiymL7obM3qOK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/K8oVAMcE19IvzJsPlRVfDnB4Zq.jpg",
+      "rating": "8.1/10",
+      "ratingValue": 8.1,
+      "voteCount": 324,
+      "overview": "Only Fools and Horses.... Is a British sitcom created and written by John Sullivan. Seven series were originally transmitted on BBC One from 1981 to 1991, with sixteen sporadic Christmas specials aired until 2003.\n\nIn working-class Peckham in south-east London, ambitious market trader Derek 'Del Boy' Trotter and his younger half-brother Rodney, explore their highs and lows in life, in particular their attempts to get rich.\n\nInitially not an immediate hit and receiving little promotion early on, it later achieved consistently high ratings, and the 1996 episode \"Time on Our Hands\" (originally billed as the series finale) holds the record for the biggest UK audience for a sitcom episode, attracting 24.3 million viewers. The series bears a significant influence on British culture, contributing several words and phrases to the English language.",
+      "releaseDate": "1981-09-08",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "1982",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -29462,36 +30097,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 110695,
-      "tmdbId": 110695,
-      "mediaType": "tv",
-      "title": "Dopesick",
-      "originalTitle": "Dopesick",
-      "year": "2021",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/qW8Gpddy29faTcD7VuyKjwLXbKU.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/uJxG5mIb6gUuFt9OGUUCVikserY.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 8.04,
-      "voteCount": 565,
-      "overview": "The story of how one company triggered the worst drug epidemic in American history. Look into the epicenter of America's struggle with opioid addiction, from a distressed Virginia mining community, to the hallways of the DEA, and to the opulence of \"one percenter\" Big Pharma Manhattan.",
-      "releaseDate": "2021-10-13",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2022",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
       "id": 219066,
       "tmdbId": 219066,
       "mediaType": "tv",
@@ -29519,6 +30124,36 @@ export const tvAwardsData = {
       "genreIds": [
         35,
         80
+      ]
+    },
+    {
+      "id": 110695,
+      "tmdbId": 110695,
+      "mediaType": "tv",
+      "title": "Dopesick",
+      "originalTitle": "Dopesick",
+      "year": "2021",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qW8Gpddy29faTcD7VuyKjwLXbKU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/uJxG5mIb6gUuFt9OGUUCVikserY.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.04,
+      "voteCount": 565,
+      "overview": "The story of how one company triggered the worst drug epidemic in American history. Look into the epicenter of America's struggle with opioid addiction, from a distressed Virginia mining community, to the hallways of the DEA, and to the opulence of \"one percenter\" Big Pharma Manhattan.",
+      "releaseDate": "2021-10-13",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2022",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
       ]
     },
     {
@@ -29611,151 +30246,33 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 16532,
-      "tmdbId": 16532,
+      "id": 153496,
+      "tmdbId": 153496,
       "mediaType": "tv",
-      "title": "Buried",
-      "originalTitle": "Buried",
-      "year": "2003",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zDHyP5724tx7JocKq7p1gda2gwH.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/qSiZuj4BnxejGK220nwa9JlI4dz.jpg",
+      "title": "Reborn Rich",
+      "originalTitle": "재벌집 막내아들",
+      "year": "2022",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6vs7qtD5KUwijUhpthuhA6PkwxI.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/clGOzO82lN4gPI4Fon7wNVXS90i.jpg",
       "rating": "8.0/10",
       "ratingValue": 8.0,
-      "voteCount": 2,
-      "overview": "Buried is a British television drama series, produced by World Productions for Channel 4 and originally screened in 2003. The programme starred Lennie James as Lee Kingley, who is serving a long prison sentence in order to protect a member of his family from a violent criminal. Critically well-received, the programme won the Best Drama Series category at the British Academy Television Awards in 2004.",
-      "releaseDate": "2003-01-14",
+      "voteCount": 125,
+      "overview": "After ten years, a loyal employee is framed for embezzlement, then murdered by his employers, only to be reborn as their youngest son, with a yearn for revenge guiding his hostile takeover.",
+      "releaseDate": "2022-11-18",
       "awards": [
         {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "2004",
+          "ceremonyId": "seoul_drama_awards",
+          "ceremonyName": "Seoul International Drama Awards",
+          "award": "Grand Prize (Daesang) & Golden Bird Prize",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
         18,
-        80,
-        99
-      ]
-    },
-    {
-      "id": 7246,
-      "tmdbId": 7246,
-      "mediaType": "tv",
-      "title": "Blackadder",
-      "originalTitle": "Blackadder",
-      "year": "1983",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/y3rXOeklqhZ7BTBveW5WLJqyjgU.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ArLn4fRjLqqMtyPTB22qaTK4Cxt.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 8.0,
-      "voteCount": 587,
-      "overview": "Blackadder traces the deeply cynical and self-serving lineage of various Edmund Blackadders throughout British history, from the muck of the Middle Ages to the frontline of The Great War.",
-      "releaseDate": "1983-06-15",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "1990",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 44856,
-      "tmdbId": 44856,
-      "mediaType": "tv",
-      "title": "Wentworth",
-      "originalTitle": "Wentworth",
-      "year": "2013",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/3nikr0NE3t8UMgI1Ba6hXaeEgKr.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/bPJ6t9O4pFlpZ5OvauM5EGBOd0L.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 8.0,
-      "voteCount": 300,
-      "overview": "Bea Smith is locked up while awaiting trial for the attempted murder of her husband and must learn how life works in prison. A modern adaptation and sequel of the iconic Prisoner series.",
-      "releaseDate": "2013-05-01",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2016",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80
-      ]
-    },
-    {
-      "id": 46402,
-      "tmdbId": 46402,
-      "mediaType": "tv",
-      "title": "Redfern Now",
-      "originalTitle": "Redfern Now",
-      "year": "2012",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/8UF7osfdKX4ZQsFLzOoAm1fg3iC.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/z6CKdssIdzKFho6UCfLcujWzZkP.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 8.0,
-      "voteCount": 4,
-      "overview": "Six extraordinary stories one unmissable series. Redfern Now is the first drama series written, directed and produced by Indigenous Australians.",
-      "releaseDate": "2012-11-01",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2013",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 43059,
-      "tmdbId": 43059,
-      "mediaType": "tv",
-      "title": "Heimat",
-      "originalTitle": "Heimat",
-      "year": "1984",
-      "originalLanguage": "de",
-      "originalLanguageCode": "de",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/GDFS4Ud7a7cjv9evYXfFGVG4u7.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ajjzelQQ9QJG2vJm2k400QmVQ6l.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 8.0,
-      "voteCount": 42,
-      "overview": "Spanning 1919 to 1982, in the fictional village of Schabbach, live Maria Simon and her family, whose lives and community are changed by historical events around them.",
-      "releaseDate": "1984-09-16",
-      "awards": [
-        {
-          "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
-          "award": "Grimme-Preis for Best Fiction",
-          "year": "1985",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
+        10765
       ]
     },
     {
@@ -29789,6 +30306,36 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 44856,
+      "tmdbId": 44856,
+      "mediaType": "tv",
+      "title": "Wentworth",
+      "originalTitle": "Wentworth",
+      "year": "2013",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3nikr0NE3t8UMgI1Ba6hXaeEgKr.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/bPJ6t9O4pFlpZ5OvauM5EGBOd0L.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.0,
+      "voteCount": 300,
+      "overview": "Bea Smith is locked up while awaiting trial for the attempted murder of her husband and must learn how life works in prison. A modern adaptation and sequel of the iconic Prisoner series.",
+      "releaseDate": "2013-05-01",
+      "awards": [
+        {
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
       "id": 57647,
       "tmdbId": 57647,
       "mediaType": "tv",
@@ -29818,33 +30365,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 153496,
-      "tmdbId": 153496,
+      "id": 46402,
+      "tmdbId": 46402,
       "mediaType": "tv",
-      "title": "Reborn Rich",
-      "originalTitle": "재벌집 막내아들",
-      "year": "2022",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/6vs7qtD5KUwijUhpthuhA6PkwxI.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/clGOzO82lN4gPI4Fon7wNVXS90i.jpg",
+      "title": "Redfern Now",
+      "originalTitle": "Redfern Now",
+      "year": "2012",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8UF7osfdKX4ZQsFLzOoAm1fg3iC.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/z6CKdssIdzKFho6UCfLcujWzZkP.jpg",
       "rating": "8.0/10",
       "ratingValue": 8.0,
-      "voteCount": 125,
-      "overview": "After ten years, a loyal employee is framed for embezzlement, then murdered by his employers, only to be reborn as their youngest son, with a yearn for revenge guiding his hostile takeover.",
-      "releaseDate": "2022-11-18",
+      "voteCount": 4,
+      "overview": "Six extraordinary stories one unmissable series. Redfern Now is the first drama series written, directed and produced by Indigenous Australians.",
+      "releaseDate": "2012-11-01",
       "awards": [
         {
-          "ceremonyId": "seoul_drama_awards",
-          "ceremonyName": "Seoul International Drama Awards",
-          "award": "Grand Prize (Daesang) & Golden Bird Prize",
-          "year": "2023",
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2013",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
-        10765
+        18
       ]
     },
     {
@@ -29940,6 +30486,129 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 16532,
+      "tmdbId": 16532,
+      "mediaType": "tv",
+      "title": "Buried",
+      "originalTitle": "Buried",
+      "year": "2003",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zDHyP5724tx7JocKq7p1gda2gwH.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/qSiZuj4BnxejGK220nwa9JlI4dz.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.0,
+      "voteCount": 2,
+      "overview": "Buried is a British television drama series, produced by World Productions for Channel 4 and originally screened in 2003. The programme starred Lennie James as Lee Kingley, who is serving a long prison sentence in order to protect a member of his family from a violent criminal. Critically well-received, the programme won the Best Drama Series category at the British Academy Television Awards in 2004.",
+      "releaseDate": "2003-01-14",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "2004",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80,
+        99
+      ]
+    },
+    {
+      "id": 33184,
+      "tmdbId": 33184,
+      "mediaType": "tv",
+      "title": "Einsatz in 4 Wänden",
+      "originalTitle": "Einsatz in 4 Wänden",
+      "year": "2003",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ikFs0PkVcGHF7FJ54BAxtIFNVG2.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/Al5Cib8rphqVSUQmht2Kc4pFvAc.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.0,
+      "voteCount": 1,
+      "overview": "The show relies heavily on product placement by the Swedish retailer IKEA. After the success of the daytime show, RTL launched the prime time version Einsatz in 4 Wänden Spezial - renovating whole houses instead of rooms.",
+      "releaseDate": "2003-10-13",
+      "awardYear": "2004",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        10764
+      ],
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2004",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 43059,
+      "tmdbId": 43059,
+      "mediaType": "tv",
+      "title": "Heimat",
+      "originalTitle": "Heimat",
+      "year": "1984",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/GDFS4Ud7a7cjv9evYXfFGVG4u7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ajjzelQQ9QJG2vJm2k400QmVQ6l.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.0,
+      "voteCount": 42,
+      "overview": "Spanning 1919 to 1982, in the fictional village of Schabbach, live Maria Simon and her family, whose lives and community are changed by historical events around them.",
+      "releaseDate": "1984-09-16",
+      "awards": [
+        {
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "1985",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 7246,
+      "tmdbId": 7246,
+      "mediaType": "tv",
+      "title": "Blackadder",
+      "originalTitle": "Blackadder",
+      "year": "1983",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/y3rXOeklqhZ7BTBveW5WLJqyjgU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ArLn4fRjLqqMtyPTB22qaTK4Cxt.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 8.0,
+      "voteCount": 587,
+      "overview": "Blackadder traces the deeply cynical and self-serving lineage of various Edmund Blackadders throughout British history, from the muck of the Middle Ages to the frontline of The Great War.",
+      "releaseDate": "1983-06-15",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "1990",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 79008,
       "tmdbId": 79008,
       "mediaType": "tv",
@@ -30000,6 +30669,36 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 113988,
+      "tmdbId": 113988,
+      "mediaType": "tv",
+      "title": "DAHMER - Monster: The Jeffrey Dahmer Story",
+      "originalTitle": "DAHMER - Monster: The Jeffrey Dahmer Story",
+      "year": "2022",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/f2PVrphK0u81ES256lw3oAZuF3x.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5vUux2vNUTqwCzb7tVcH18XnsF.jpg",
+      "rating": "8.0/10",
+      "ratingValue": 7.96,
+      "voteCount": 2973,
+      "overview": "This series examines the gruesome and horrific true crimes of Jeffrey Dahmer and the systemic failures that enabled one of America’s most notorious serial killers to continue his murderous spree in plain sight for over a decade.",
+      "releaseDate": "2022-09-21",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_international",
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "award": "BAFTA TV Award for Best International Programme",
+          "year": "2023",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
       "id": 918,
       "tmdbId": 918,
       "mediaType": "tv",
@@ -30028,36 +30727,6 @@ export const tvAwardsData = {
         10768,
         18,
         35
-      ]
-    },
-    {
-      "id": 113988,
-      "tmdbId": 113988,
-      "mediaType": "tv",
-      "title": "DAHMER - Monster: The Jeffrey Dahmer Story",
-      "originalTitle": "DAHMER - Monster: The Jeffrey Dahmer Story",
-      "year": "2022",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/f2PVrphK0u81ES256lw3oAZuF3x.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5vUux2vNUTqwCzb7tVcH18XnsF.jpg",
-      "rating": "8.0/10",
-      "ratingValue": 7.96,
-      "voteCount": 2973,
-      "overview": "This series examines the gruesome and horrific true crimes of Jeffrey Dahmer and the systemic failures that enabled one of America’s most notorious serial killers to continue his murderous spree in plain sight for over a decade.",
-      "releaseDate": "2022-09-21",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme",
-          "award": "BAFTA TV Award for Best International Programme",
-          "year": "2023",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
       ]
     },
     {
@@ -30091,36 +30760,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 2730,
-      "tmdbId": 2730,
-      "mediaType": "tv",
-      "title": "I Love Lucy",
-      "originalTitle": "I Love Lucy",
-      "year": "1951",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/mPUSrFTvQqwEqTtfukxJBtkbxWj.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5tGYbT3irV4ZuO7M65HewlVT6fx.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.93,
-      "voteCount": 269,
-      "overview": "Cuban Bandleader Ricky Ricardo would be happy if his wife Lucy would just be a housewife. Instead she tries constantly to perform at the Tropicana where he works, and make life comically frantic in the apartment building they share with landlords Fred and Ethel Mertz, who also happen to be their best friends.",
-      "releaseDate": "1951-10-15",
-      "awards": [
-        {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1953",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        10751
-      ]
-    },
-    {
       "id": 10283,
       "tmdbId": 10283,
       "mediaType": "tv",
@@ -30149,6 +30788,36 @@ export const tvAwardsData = {
         35,
         10759,
         16
+      ]
+    },
+    {
+      "id": 2730,
+      "tmdbId": 2730,
+      "mediaType": "tv",
+      "title": "I Love Lucy",
+      "originalTitle": "I Love Lucy",
+      "year": "1951",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/mPUSrFTvQqwEqTtfukxJBtkbxWj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5tGYbT3irV4ZuO7M65HewlVT6fx.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.93,
+      "voteCount": 269,
+      "overview": "Cuban Bandleader Ricky Ricardo would be happy if his wife Lucy would just be a housewife. Instead she tries constantly to perform at the Tropicana where he works, and make life comically frantic in the apartment building they share with landlords Fred and Ethel Mertz, who also happen to be their best friends.",
+      "releaseDate": "1951-10-15",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1953",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -30210,6 +30879,36 @@ export const tvAwardsData = {
         35,
         80,
         18
+      ]
+    },
+    {
+      "id": 80968,
+      "tmdbId": 80968,
+      "mediaType": "tv",
+      "title": "Narcos: Mexico",
+      "originalTitle": "Narcos: Mexico",
+      "year": "2018",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/aXwMx8OvRFMfI1RmkbJm6Bq1jVg.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/64jEzC7YeKEpnn1YwjCGRo9ZvOX.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.92,
+      "voteCount": 1564,
+      "overview": "See the rise of the Guadalajara Cartel as an American DEA agent learns the danger of targeting narcos in 1980s Mexico.",
+      "releaseDate": "2018-11-16",
+      "awards": [
+        {
+          "ceremonyId": "premios_platino_tv",
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "award": "Mejor Miniserie o Teleserie Cinematográfica",
+          "year": "2019",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
       ]
     },
     {
@@ -30277,36 +30976,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 80968,
-      "tmdbId": 80968,
-      "mediaType": "tv",
-      "title": "Narcos: Mexico",
-      "originalTitle": "Narcos: Mexico",
-      "year": "2018",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/aXwMx8OvRFMfI1RmkbJm6Bq1jVg.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/64jEzC7YeKEpnn1YwjCGRo9ZvOX.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.92,
-      "voteCount": 1564,
-      "overview": "See the rise of the Guadalajara Cartel as an American DEA agent learns the danger of targeting narcos in 1980s Mexico.",
-      "releaseDate": "2018-11-16",
-      "awards": [
-        {
-          "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series",
-          "award": "Mejor Miniserie o Teleserie Cinematográfica",
-          "year": "2019",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80
-      ]
-    },
-    {
       "id": 4589,
       "tmdbId": 4589,
       "mediaType": "tv",
@@ -30336,150 +31005,92 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 41692,
-      "tmdbId": 41692,
+      "id": 222108,
+      "tmdbId": 222108,
       "mediaType": "tv",
-      "title": "Lonesome Dove",
-      "originalTitle": "Lonesome Dove",
-      "year": "1989",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/qK4iseZGf0YhYx53ecawSGhL0sl.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/grThKpUYZ5nHppqAEvmF0pTSJa0.jpg",
+      "title": "Exterior Night",
+      "originalTitle": "Esterno notte",
+      "year": "2022",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kc9Y2cswHuCOE8PkRytEoOLwOwA.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ncQqxOjLuT5Sae553epSTWK4ehX.jpg",
       "rating": "7.9/10",
       "ratingValue": 7.9,
-      "voteCount": 221,
-      "overview": "A pair of longtime friends and former Texas Rangers crave one last adventure before hanging-up their spurs. After stealing over a thousand head of cattle from rustlers south of the border, they recruit an unlikely crew of hands to drive the herd 3,000 miles north to the grasslands of Montana.",
-      "releaseDate": "1989-02-05",
+      "voteCount": 48,
+      "overview": "Italy, March 16, 1978. Aldo Moro, president of Christian Democracy, the ruling party, is kidnapped by the extreme left-wing terrorist gang Red Brigades. While the criminals put him on trial and condemn him, the Italian government and Pope Paul VI pull their twisted strings to save his life.",
+      "releaseDate": "2022-11-14",
       "awards": [
         {
-          "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
-          "award": "Best Limited or Anthology Series",
-          "year": "1989",
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
         18,
-        37
+        10768
       ]
     },
     {
-      "id": 17611,
-      "tmdbId": 17611,
+      "id": 116174,
+      "tmdbId": 116174,
       "mediaType": "tv",
-      "title": "Southland",
-      "originalTitle": "Southland",
-      "year": "2009",
+      "title": "It's a Sin",
+      "originalTitle": "It's a Sin",
+      "year": "2021",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/flj41WynQKea6DVHgRbbPSWOB1t.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/wjWyxg8bJATeYOUkNE2aUdYE0eh.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tUaNS4b5TIiP1SwpHCYCbUoGpHG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/pVkw6917LRh4mWkbDKe5sIMCzci.jpg",
       "rating": "7.9/10",
       "ratingValue": 7.9,
-      "voteCount": 231,
-      "overview": "A raw and authentic look into the Los Angeles crime scene, going far inside the lives of cops, criminals, victims and their families. The show centers on four main characters: Officer John Cooper, a seasoned cop who will have to prove himself again after recovering from surgery; Officer Ben Sherman, who still has much to learn after recently completing his training rotation; Detective Lydia Adams, whose unending caseload hits closer to home; and Sammy Bryant, a former detective who decided to go back to being a uniform cop after the traumatic death of his partner.",
-      "releaseDate": "2009-04-09",
+      "voteCount": 241,
+      "overview": "A chronicle of five friends during a decade in which everything changed, including the rise of AIDS.",
+      "releaseDate": "2021-01-22",
       "awards": [
         {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2012",
+          "ceremonyId": "monte_carlo_tv",
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
+          "year": "2021",
           "position": 1
         }
       ],
       "genreIds": [
+        35,
         18
       ]
     },
     {
-      "id": 3476,
-      "tmdbId": 3476,
+      "id": 117184,
+      "tmdbId": 117184,
       "mediaType": "tv",
-      "title": "Inspector Morse",
-      "originalTitle": "Inspector Morse",
-      "year": "1987",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/cvGqqBcCwahSQgLsCLdUKZG1Skq.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/xcvzQvQv6wsMPRyctek4jhDS8Yi.jpg",
+      "title": "Story of My Family!!!",
+      "originalTitle": "俺の家の話",
+      "year": "2021",
+      "originalLanguage": "ja",
+      "originalLanguageCode": "ja",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/sKYM0g7xzmy2DH68bsstUg2fRxy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/dUvBNyNBhw8UIlNQhtk5X6oCL3v.jpg",
       "rating": "7.9/10",
       "ratingValue": 7.9,
-      "voteCount": 148,
-      "overview": "Inspector Morse is a detective drama based on Colin Dexter's series of Chief Inspector Morse novels. The series starred John Thaw as Chief Inspector Morse and Kevin Whately as Sergeant Lewis, as well as a large cast of notable actors and actresses.",
-      "releaseDate": "1987-01-06",
+      "voteCount": 19,
+      "overview": "An aging pro wrestler returns to fight for his inheritance when his father — a respected Noh actor — threatens to leave his fortune to his caregiver.",
+      "releaseDate": "2021-01-22",
       "awards": [
         {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "1993",
+          "ceremonyId": "tokyo_drama_awards",
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
+          "year": "2021",
           "position": 1
         }
       ],
       "genreIds": [
-        80,
-        18,
-        9648
-      ]
-    },
-    {
-      "id": 70596,
-      "tmdbId": 70596,
-      "mediaType": "tv",
-      "title": "This Country",
-      "originalTitle": "This Country",
-      "year": "2017",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/iUjzx6qCPFBCoMA0YtEONew9NUE.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/kNgvL4met2JoLAZDVoGaWXXti16.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.9,
-      "voteCount": 60,
-      "overview": "The lives of cousins Kerry and Kurtan in the rural village of Cotswolds.",
-      "releaseDate": "2017-02-08",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "2018",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 44641,
-      "tmdbId": 44641,
-      "mediaType": "tv",
-      "title": "This Is England '90",
-      "originalTitle": "This Is England '90",
-      "year": "2015",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/6UabeTLTYBTFzZTTWrvXpgzrhb7.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/6eyGdyHDikkzOhUAxfgD1t4G4L.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.9,
-      "voteCount": 109,
-      "overview": "Shaun, Harvey, Gadget, Trev and Kelly hit up the nightlife of raves and ecstasy. Woody and Lol are happy, living together with their kids and Combo is still in prison. But things slowly change. This is the year 1990 and This is England.",
-      "releaseDate": "2015-09-13",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2016",
-          "position": 1
-        }
-      ],
-      "genreIds": [
+        35,
         18
       ]
     },
@@ -30542,123 +31153,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 116174,
-      "tmdbId": 116174,
+      "id": 70596,
+      "tmdbId": 70596,
       "mediaType": "tv",
-      "title": "It's a Sin",
-      "originalTitle": "It's a Sin",
-      "year": "2021",
+      "title": "This Country",
+      "originalTitle": "This Country",
+      "year": "2017",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/tUaNS4b5TIiP1SwpHCYCbUoGpHG.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/pVkw6917LRh4mWkbDKe5sIMCzci.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/iUjzx6qCPFBCoMA0YtEONew9NUE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/kNgvL4met2JoLAZDVoGaWXXti16.jpg",
       "rating": "7.9/10",
       "ratingValue": 7.9,
-      "voteCount": 241,
-      "overview": "A chronicle of five friends during a decade in which everything changed, including the rise of AIDS.",
-      "releaseDate": "2021-01-22",
+      "voteCount": 60,
+      "overview": "The lives of cousins Kerry and Kurtan in the rural village of Cotswolds.",
+      "releaseDate": "2017-02-08",
       "awards": [
         {
-          "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
-          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
-          "year": "2021",
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "2018",
           "position": 1
         }
       ],
       "genreIds": [
-        35,
-        18
-      ]
-    },
-    {
-      "id": 222108,
-      "tmdbId": 222108,
-      "mediaType": "tv",
-      "title": "Exterior Night",
-      "originalTitle": "Esterno notte",
-      "year": "2022",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/kc9Y2cswHuCOE8PkRytEoOLwOwA.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ncQqxOjLuT5Sae553epSTWK4ehX.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.9,
-      "voteCount": 48,
-      "overview": "Italy, March 16, 1978. Aldo Moro, president of Christian Democracy, the ruling party, is kidnapped by the extreme left-wing terrorist gang Red Brigades. While the criminals put him on trial and condemn him, the Italian government and Pope Paul VI pull their twisted strings to save his life.",
-      "releaseDate": "2022-11-14",
-      "awards": [
-        {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2023",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10768
-      ]
-    },
-    {
-      "id": 45579,
-      "tmdbId": 45579,
-      "mediaType": "tv",
-      "title": "Moon Embracing the Sun",
-      "originalTitle": "해를 품은 달",
-      "year": "2012",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zr6XJUtT61gWhWwjPIraY13SkAE.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/bIoTx0qKFYG7oYcCveV9APAtmM0.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.9,
-      "voteCount": 237,
-      "overview": "Years after she's assumed dead by the palace, a young noblewoman, now trained as a shaman, returns to court to reclaim her rightful position as queen.",
-      "releaseDate": "2012-01-04",
-      "awards": [
-        {
-          "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
-          "award": "Best Drama (TV 부문 작품상)",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10765
-      ]
-    },
-    {
-      "id": 117184,
-      "tmdbId": 117184,
-      "mediaType": "tv",
-      "title": "Story of My Family!!!",
-      "originalTitle": "俺の家の話",
-      "year": "2021",
-      "originalLanguage": "ja",
-      "originalLanguageCode": "ja",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/sKYM0g7xzmy2DH68bsstUg2fRxy.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/dUvBNyNBhw8UIlNQhtk5X6oCL3v.jpg",
-      "rating": "7.9/10",
-      "ratingValue": 7.9,
-      "voteCount": 19,
-      "overview": "An aging pro wrestler returns to fight for his inheritance when his father — a respected Noh actor — threatens to leave his fortune to his caregiver.",
-      "releaseDate": "2021-01-22",
-      "awards": [
-        {
-          "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
-          "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
-          "year": "2021",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        18
+        35
       ]
     },
     {
@@ -30692,6 +31212,155 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 44641,
+      "tmdbId": 44641,
+      "mediaType": "tv",
+      "title": "This Is England '90",
+      "originalTitle": "This Is England '90",
+      "year": "2015",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6UabeTLTYBTFzZTTWrvXpgzrhb7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/6eyGdyHDikkzOhUAxfgD1t4G4L.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.9,
+      "voteCount": 109,
+      "overview": "Shaun, Harvey, Gadget, Trev and Kelly hit up the nightlife of raves and ecstasy. Woody and Lol are happy, living together with their kids and Combo is still in prison. But things slowly change. This is the year 1990 and This is England.",
+      "releaseDate": "2015-09-13",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 45579,
+      "tmdbId": 45579,
+      "mediaType": "tv",
+      "title": "Moon Embracing the Sun",
+      "originalTitle": "해를 품은 달",
+      "year": "2012",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zr6XJUtT61gWhWwjPIraY13SkAE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/bIoTx0qKFYG7oYcCveV9APAtmM0.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.9,
+      "voteCount": 237,
+      "overview": "Years after she's assumed dead by the palace, a young noblewoman, now trained as a shaman, returns to court to reclaim her rightful position as queen.",
+      "releaseDate": "2012-01-04",
+      "awards": [
+        {
+          "ceremonyId": "baeksang_tv_drama",
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "award": "Best Drama (TV 부문 작품상)",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10765
+      ]
+    },
+    {
+      "id": 17611,
+      "tmdbId": 17611,
+      "mediaType": "tv",
+      "title": "Southland",
+      "originalTitle": "Southland",
+      "year": "2009",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/flj41WynQKea6DVHgRbbPSWOB1t.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/wjWyxg8bJATeYOUkNE2aUdYE0eh.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.9,
+      "voteCount": 231,
+      "overview": "A raw and authentic look into the Los Angeles crime scene, going far inside the lives of cops, criminals, victims and their families. The show centers on four main characters: Officer John Cooper, a seasoned cop who will have to prove himself again after recovering from surgery; Officer Ben Sherman, who still has much to learn after recently completing his training rotation; Detective Lydia Adams, whose unending caseload hits closer to home; and Sammy Bryant, a former detective who decided to go back to being a uniform cop after the traumatic death of his partner.",
+      "releaseDate": "2009-04-09",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 41692,
+      "tmdbId": 41692,
+      "mediaType": "tv",
+      "title": "Lonesome Dove",
+      "originalTitle": "Lonesome Dove",
+      "year": "1989",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qK4iseZGf0YhYx53ecawSGhL0sl.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/grThKpUYZ5nHppqAEvmF0pTSJa0.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.9,
+      "voteCount": 221,
+      "overview": "A pair of longtime friends and former Texas Rangers crave one last adventure before hanging-up their spurs. After stealing over a thousand head of cattle from rustlers south of the border, they recruit an unlikely crew of hands to drive the herd 3,000 miles north to the grasslands of Montana.",
+      "releaseDate": "1989-02-05",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_limited",
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "award": "Best Limited or Anthology Series",
+          "year": "1989",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        37
+      ]
+    },
+    {
+      "id": 3476,
+      "tmdbId": 3476,
+      "mediaType": "tv",
+      "title": "Inspector Morse",
+      "originalTitle": "Inspector Morse",
+      "year": "1987",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cvGqqBcCwahSQgLsCLdUKZG1Skq.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/xcvzQvQv6wsMPRyctek4jhDS8Yi.jpg",
+      "rating": "7.9/10",
+      "ratingValue": 7.9,
+      "voteCount": 148,
+      "overview": "Inspector Morse is a detective drama based on Colin Dexter's series of Chief Inspector Morse novels. The series starred John Thaw as Chief Inspector Morse and Kevin Whately as Sergeant Lewis, as well as a large cast of notable actors and actresses.",
+      "releaseDate": "1987-01-06",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "1993",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
+      ]
+    },
+    {
       "id": 110382,
       "tmdbId": 110382,
       "mediaType": "tv",
@@ -30718,6 +31387,35 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         18
+      ]
+    },
+    {
+      "id": 34435,
+      "tmdbId": 34435,
+      "mediaType": "tv",
+      "title": "Friday Night Dinner",
+      "originalTitle": "Friday Night Dinner",
+      "year": "2011",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/j4My4iWKhB8q1SgB8hfismiAp3V.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hp2aU3den3JaM1NDz1VCXjNvOHw.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.85,
+      "voteCount": 178,
+      "overview": "Two siblings share their Friday night dinners at their parents home and, somehow, something always goes wrong.",
+      "releaseDate": "2011-02-25",
+      "awards": [
+        {
+          "ceremonyId": "rose_dor",
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "award": "Golden Rose for Best Drama & Comedy",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -30752,35 +31450,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 34435,
-      "tmdbId": 34435,
-      "mediaType": "tv",
-      "title": "Friday Night Dinner",
-      "originalTitle": "Friday Night Dinner",
-      "year": "2011",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/j4My4iWKhB8q1SgB8hfismiAp3V.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hp2aU3den3JaM1NDz1VCXjNvOHw.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.85,
-      "voteCount": 178,
-      "overview": "Two siblings share their Friday night dinners at their parents home and, somehow, something always goes wrong.",
-      "releaseDate": "2011-02-25",
-      "awards": [
-        {
-          "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
-          "award": "Golden Rose for Best Drama & Comedy",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
       "id": 2583,
       "tmdbId": 2583,
       "mediaType": "tv",
@@ -30812,128 +31481,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4396,
-      "tmdbId": 4396,
-      "mediaType": "tv",
-      "title": "Northern Exposure",
-      "originalTitle": "Northern Exposure",
-      "year": "1990",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/BUSw61C2kNoMuKFQTamIgqMC5.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/fi2vspZ6xuHZF1kU8wVXmYzYCMi.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.8,
-      "voteCount": 211,
-      "overview": "After receiving a scholarship from the state, a recent Columbia University medical school graduate is required to set up his practice in an eccentric Alaskan town.",
-      "releaseDate": "1990-07-12",
-      "awards": [
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1992",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        18,
-        10765
-      ]
-    },
-    {
-      "id": 16997,
-      "tmdbId": 16997,
-      "mediaType": "tv",
-      "title": "The Pacific",
-      "originalTitle": "The Pacific",
-      "year": "2010",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/x9Y1IMFdY8Ma222KcQadFEau0EB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/nWfpVLgioDXQsAbfL6UJxYz6d3d.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.8,
-      "voteCount": 2617,
-      "overview": "Track the intertwined real-life stories of three U.S. Marines – Robert Leckie, John Basilone, and Eugene Sledge – across the vast canvas of the Pacific Theater during World War II. A companion piece to the 2001 miniseries Band of Brothers.",
-      "releaseDate": "2010-03-14",
-      "awards": [
-        {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2010",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10759,
-        10768
-      ]
-    },
-    {
-      "id": 14531,
-      "tmdbId": 14531,
-      "mediaType": "tv",
-      "title": "The Corner",
-      "originalTitle": "The Corner",
-      "year": "2000",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/mdZEDLbtbp9CUOFPTvrYh55G5V2.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/vwJ63ayvmWwaKjUzrkx2PCHjnLW.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.8,
-      "voteCount": 82,
-      "overview": "The Corner presents the world of Fayette Street using real names and real events. The miniseries tells the true story of men, women and children living amid the open-air drug markets of West Baltimore. It chronicles a year in the lives of 15-year-old DeAndre McCullough, his mother Fran Boyd, and his father Gary McCullough, as well as other addicts and low-level drug dealers caught up in the twin-engine economy of heroin and cocaine.",
-      "releaseDate": "2000-04-16",
-      "awards": [
-        {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2000",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
-      "id": 2942,
-      "tmdbId": 2942,
-      "mediaType": "tv",
-      "title": "The Tudors",
-      "originalTitle": "The Tudors",
-      "year": "2007",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/7pdeNK1CUqj1yuG9VMDeynnq9xK.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/cKsmzu5YpayNxc6Gs9KD8wyJV8M.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.8,
-      "voteCount": 874,
-      "overview": "The Tudors is a history-based drama series following the young, vibrant King Henry VIII, a competitive and lustful monarch who navigates the intrigues of the English court and the human heart with equal vigor and justifiable suspicion.",
-      "releaseDate": "2007-04-01",
-      "awards": [
-        {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "2010",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10749
-      ]
-    },
-    {
       "id": 212609,
       "tmdbId": 212609,
       "mediaType": "tv",
@@ -30960,36 +31507,6 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         80
-      ]
-    },
-    {
-      "id": 62265,
-      "tmdbId": 62265,
-      "mediaType": "tv",
-      "title": "Heard It Through the Grapevine",
-      "originalTitle": "풍문으로 들었소",
-      "year": "2015",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/E6a9nB7kNFj3DYN5jXMC7swz63.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/2gUROP2SI8duOUPGDDti6IcFUEe.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.8,
-      "voteCount": 6,
-      "overview": "Han In Sang and Seo Bom are young and in love, despite major differences in wealth and status. But all of that hangs in the balance when Han In Sang accidentally knocks up Seo Bom, setting off a comedic domino effect that reverberates throughout the snooty Han family and the modest Seo family. Between pride and humiliation, as well as love and duty, will this young couple be able to survive the storm and do what's right for their baby?",
-      "releaseDate": "2015-02-23",
-      "awards": [
-        {
-          "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
-          "award": "Best Drama (TV 부문 작품상)",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        18
       ]
     },
     {
@@ -31024,36 +31541,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 86014,
-      "tmdbId": 86014,
-      "mediaType": "tv",
-      "title": "Idaten: Tokyo Olympics Story",
-      "originalTitle": "いだてん〜東京オリムピック噺〜",
-      "year": "2019",
-      "originalLanguage": "ja",
-      "originalLanguageCode": "ja",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/484KuSBKc2PzFq81tq2KMotjlcx.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/3Sv2GjW3B7n3fvGiAkz6YFTuNTj.jpg",
-      "rating": "7.8/10",
-      "ratingValue": 7.8,
-      "voteCount": 5,
-      "overview": "Traces Japan’s history with the Olympic games and the 1964 Tokyo Olympics for viewers before Tokyo hosts the event again in 2020. The first half tells the story of marathon runner Kanakuri Shiso, who became one of the first Japanese nationals to participate in the Olympics in Stockholm in 1912. The second half features Tabata Masaji, the coach who laid the foundations of Japanese swimming and helped bring the games to Tokyo for the first time in 1964.",
-      "releaseDate": "2019-01-06",
-      "awards": [
-        {
-          "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
-          "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
-          "year": "2020",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10768
-      ]
-    },
-    {
       "id": 135360,
       "tmdbId": 135360,
       "mediaType": "tv",
@@ -31084,6 +31571,222 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 86014,
+      "tmdbId": 86014,
+      "mediaType": "tv",
+      "title": "Idaten: Tokyo Olympics Story",
+      "originalTitle": "いだてん〜東京オリムピック噺〜",
+      "year": "2019",
+      "originalLanguage": "ja",
+      "originalLanguageCode": "ja",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/484KuSBKc2PzFq81tq2KMotjlcx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/3Sv2GjW3B7n3fvGiAkz6YFTuNTj.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.8,
+      "voteCount": 5,
+      "overview": "Traces Japan’s history with the Olympic games and the 1964 Tokyo Olympics for viewers before Tokyo hosts the event again in 2020. The first half tells the story of marathon runner Kanakuri Shiso, who became one of the first Japanese nationals to participate in the Olympics in Stockholm in 1912. The second half features Tabata Masaji, the coach who laid the foundations of Japanese swimming and helped bring the games to Tokyo for the first time in 1964.",
+      "releaseDate": "2019-01-06",
+      "awards": [
+        {
+          "ceremonyId": "tokyo_drama_awards",
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
+          "year": "2020",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10768
+      ]
+    },
+    {
+      "id": 62265,
+      "tmdbId": 62265,
+      "mediaType": "tv",
+      "title": "Heard It Through the Grapevine",
+      "originalTitle": "풍문으로 들었소",
+      "year": "2015",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/E6a9nB7kNFj3DYN5jXMC7swz63.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/2gUROP2SI8duOUPGDDti6IcFUEe.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.8,
+      "voteCount": 6,
+      "overview": "Han In Sang and Seo Bom are young and in love, despite major differences in wealth and status. But all of that hangs in the balance when Han In Sang accidentally knocks up Seo Bom, setting off a comedic domino effect that reverberates throughout the snooty Han family and the modest Seo family. Between pride and humiliation, as well as love and duty, will this young couple be able to survive the storm and do what's right for their baby?",
+      "releaseDate": "2015-02-23",
+      "awards": [
+        {
+          "ceremonyId": "baeksang_tv_drama",
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "award": "Best Drama (TV 부문 작품상)",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18
+      ]
+    },
+    {
+      "id": 16997,
+      "tmdbId": 16997,
+      "mediaType": "tv",
+      "title": "The Pacific",
+      "originalTitle": "The Pacific",
+      "year": "2010",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/x9Y1IMFdY8Ma222KcQadFEau0EB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/nWfpVLgioDXQsAbfL6UJxYz6d3d.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.8,
+      "voteCount": 2617,
+      "overview": "Track the intertwined real-life stories of three U.S. Marines – Robert Leckie, John Basilone, and Eugene Sledge – across the vast canvas of the Pacific Theater during World War II. A companion piece to the 2001 miniseries Band of Brothers.",
+      "releaseDate": "2010-03-14",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        10768
+      ]
+    },
+    {
+      "id": 2942,
+      "tmdbId": 2942,
+      "mediaType": "tv",
+      "title": "The Tudors",
+      "originalTitle": "The Tudors",
+      "year": "2007",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7pdeNK1CUqj1yuG9VMDeynnq9xK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/cKsmzu5YpayNxc6Gs9KD8wyJV8M.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.8,
+      "voteCount": 874,
+      "overview": "The Tudors is a history-based drama series following the young, vibrant King Henry VIII, a competitive and lustful monarch who navigates the intrigues of the English court and the human heart with equal vigor and justifiable suspicion.",
+      "releaseDate": "2007-04-01",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10749
+      ]
+    },
+    {
+      "id": 14531,
+      "tmdbId": 14531,
+      "mediaType": "tv",
+      "title": "The Corner",
+      "originalTitle": "The Corner",
+      "year": "2000",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/mdZEDLbtbp9CUOFPTvrYh55G5V2.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/vwJ63ayvmWwaKjUzrkx2PCHjnLW.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.8,
+      "voteCount": 82,
+      "overview": "The Corner presents the world of Fayette Street using real names and real events. The miniseries tells the true story of men, women and children living amid the open-air drug markets of West Baltimore. It chronicles a year in the lives of 15-year-old DeAndre McCullough, his mother Fran Boyd, and his father Gary McCullough, as well as other addicts and low-level drug dealers caught up in the twin-engine economy of heroin and cocaine.",
+      "releaseDate": "2000-04-16",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2000",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
+      "id": 4396,
+      "tmdbId": 4396,
+      "mediaType": "tv",
+      "title": "Northern Exposure",
+      "originalTitle": "Northern Exposure",
+      "year": "1990",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/BUSw61C2kNoMuKFQTamIgqMC5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/fi2vspZ6xuHZF1kU8wVXmYzYCMi.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.8,
+      "voteCount": 211,
+      "overview": "After receiving a scholarship from the state, a recent Columbia University medical school graduate is required to set up his practice in an eccentric Alaskan town.",
+      "releaseDate": "1990-07-12",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1992",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18,
+        10765
+      ]
+    },
+    {
+      "id": 26313,
+      "tmdbId": 26313,
+      "mediaType": "tv",
+      "title": "Der Lehrer",
+      "originalTitle": "Der Lehrer",
+      "year": "2009",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dG00QlI751w5sORloqYwiseryS7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/u9PyACIVqVtOYiLAFwP0Xgvp0wz.jpg",
+      "rating": "7.8/10",
+      "ratingValue": 7.79,
+      "voteCount": 12,
+      "overview": "",
+      "releaseDate": "2009-08-10",
+      "awardYear": "2009",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        35
+      ],
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2009",
+          "position": 1
+        }
+      ]
+    },
+    {
       "id": 87508,
       "tmdbId": 87508,
       "mediaType": "tv",
@@ -31110,6 +31813,41 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         80
+      ]
+    },
+    {
+      "id": 88830,
+      "tmdbId": 88830,
+      "mediaType": "tv",
+      "title": "54 Hours: The Gladbeck Hostage Crisis",
+      "originalTitle": "Gladbeck",
+      "year": "2018",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/n9RblvVG7jWdHGjvBka1T7klFKt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/3VMJnpjq6n8AtUHg3JCz9f5V7ps.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.74,
+      "voteCount": 27,
+      "overview": "Based on the true story that shocked a nation in the summer of 1988. The Gladbeck Hostage Crisis exposed numerous errors and ethical lapses committed by the media and police amidst a hostage crisis and media frenzy.",
+      "releaseDate": "2018-03-07",
+      "awardYear": "2019",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        18,
+        80
+      ],
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2019",
+          "position": 1
+        }
       ]
     },
     {
@@ -31144,6 +31882,35 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 99581,
+      "tmdbId": 99581,
+      "mediaType": "tv",
+      "title": "Unorthodox",
+      "originalTitle": "Unorthodox",
+      "year": "2020",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5VxoSKUlNFOuqBaw8kAHwEAtuHE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/8R6xJGZuwr9Qj6dmSeCYw1WRNov.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.71,
+      "voteCount": 789,
+      "overview": "A Hasidic Jewish woman in Brooklyn flees to Berlin from an arranged marriage and is taken in by a group of musicians — until her past comes calling.",
+      "releaseDate": "2020-03-26",
+      "awards": [
+        {
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "2021",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
       "id": 3452,
       "tmdbId": 3452,
       "mediaType": "tv",
@@ -31174,127 +31941,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 99581,
-      "tmdbId": 99581,
-      "mediaType": "tv",
-      "title": "Unorthodox",
-      "originalTitle": "Unorthodox",
-      "year": "2020",
-      "originalLanguage": "de",
-      "originalLanguageCode": "de",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5VxoSKUlNFOuqBaw8kAHwEAtuHE.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/8R6xJGZuwr9Qj6dmSeCYw1WRNov.jpg",
-      "rating": "7.7/10",
-      "ratingValue": 7.71,
-      "voteCount": 789,
-      "overview": "A Hasidic Jewish woman in Brooklyn flees to Berlin from an arranged marriage and is taken in by a group of musicians — until her past comes calling.",
-      "releaseDate": "2020-03-26",
-      "awards": [
-        {
-          "ceremonyId": "grimme_preis",
-          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
-          "award": "Grimme-Preis for Best Fiction",
-          "year": "2021",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 2962,
-      "tmdbId": 2962,
-      "mediaType": "tv",
-      "title": "The Mary Tyler Moore Show",
-      "originalTitle": "The Mary Tyler Moore Show",
-      "year": "1970",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nFsgsmK7isjtdEVTL35mJEQZHuO.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hiReFpcc4NZOZdbtyOYrcZ5vCv3.jpg",
-      "rating": "7.7/10",
-      "ratingValue": 7.7,
-      "voteCount": 91,
-      "overview": "30-year-old single Mary Richards moves to Minneapolis to start a new life after a romantic break-up. There she reacquaints with Phyllis who rents her a room, and meets her upstairs neighbor and new best friend Rhoda. Mary unexpectedly lands a job as associate producer at the TV station WJM, where she works alongside her bristly boss, Lou; the comical newswriter, Murray; and the newscast's often-incompetent anchor, Ted.",
-      "releaseDate": "1970-09-19",
-      "awards": [
-        {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1975",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 2228,
-      "tmdbId": 2228,
-      "mediaType": "tv",
-      "title": "Pinky and the Brain",
-      "originalTitle": "Pinky and the Brain",
-      "year": "1995",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/69Hrbgi2qcy8xjcwad94VNHpXLI.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ifwnVxLzrvMSuTKUxvinpjDNov1.jpg",
-      "rating": "7.7/10",
-      "ratingValue": 7.7,
-      "voteCount": 778,
-      "overview": "Pinky and Brain are genetically enhanced laboratory mice who reside in a cage in the Acme Labs research facility. Brain is self-centered and scheming; Pinky is good-natured but feebleminded. In each episode, Brain devises a new plan to take over the world, which ultimately ends in failure, usually due to Pinky's idiocy, the impossibility of Brain's plan, Brain's own arrogance, or just circumstances beyond their control.",
-      "releaseDate": "1995-09-09",
-      "awards": [
-        {
-          "ceremonyId": "emmy_animation",
-          "ceremonyName": "Primetime Emmy Awards – Animated Program",
-          "award": "Outstanding Animated Program",
-          "year": "1995",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        16,
-        35,
-        10751,
-        10765,
-        10762
-      ]
-    },
-    {
-      "id": 16208,
-      "tmdbId": 16208,
-      "mediaType": "tv",
-      "title": "Men of a Certain Age",
-      "originalTitle": "Men of a Certain Age",
-      "year": "2009",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/8G9hjlji95ysRf2g32Dr6KU4btF.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/wnMP4jKSNHzprT9WMdfnTGccE4A.jpg",
-      "rating": "7.7/10",
-      "ratingValue": 7.7,
-      "voteCount": 32,
-      "overview": "Three male friends experience the changes and challenges of midlife.",
-      "releaseDate": "2009-12-07",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2010",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        18
-      ]
-    },
-    {
       "id": 131488,
       "tmdbId": 131488,
       "mediaType": "tv",
@@ -31321,66 +31967,6 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         18
-      ]
-    },
-    {
-      "id": 4046,
-      "tmdbId": 4046,
-      "mediaType": "tv",
-      "title": "Spooks",
-      "originalTitle": "Spooks",
-      "year": "2002",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5kODxCYihuM49oQWke6GfHdsRT6.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/w0PRJ5uOsfSGVrwxUhPmc6qIO8t.jpg",
-      "rating": "7.7/10",
-      "ratingValue": 7.7,
-      "voteCount": 154,
-      "overview": "Tense drama series about the different challenges faced by the British Security Service as they work against the clock to safeguard the nation. The title is a popular colloquialism for spies, and the series follows the work of a group of MI5 officers based at the service's Thames House headquarters, in a highly secure suite of offices known as The Grid.",
-      "releaseDate": "2002-05-13",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "2003",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10759,
-        80
-      ]
-    },
-    {
-      "id": 7317,
-      "tmdbId": 7317,
-      "mediaType": "tv",
-      "title": "The Inbetweeners",
-      "originalTitle": "The Inbetweeners",
-      "year": "2008",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/qNmcaXDndOkY6v9QiJjnxQD09GJ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/4NIZwLomPqU01RR24T0fWp3Rr6n.jpg",
-      "rating": "7.7/10",
-      "ratingValue": 7.7,
-      "voteCount": 545,
-      "overview": "Suburban teenage friends Will, Simon, Jay and Neil, students at Rudge Park Comprehensive, attempt to navigate the social scene, attract members of the gentler sex, and saunter amongst the cool crowd. However, despite their best efforts, the four hapless lads usually end up on the side of the nerds.",
-      "releaseDate": "2008-05-01",
-      "awards": [
-        {
-          "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
-          "award": "Golden Rose for Best Drama & Comedy",
-          "year": "2010",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
       ]
     },
     {
@@ -31473,6 +32059,193 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 16208,
+      "tmdbId": 16208,
+      "mediaType": "tv",
+      "title": "Men of a Certain Age",
+      "originalTitle": "Men of a Certain Age",
+      "year": "2009",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8G9hjlji95ysRf2g32Dr6KU4btF.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/wnMP4jKSNHzprT9WMdfnTGccE4A.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.7,
+      "voteCount": 32,
+      "overview": "Three male friends experience the changes and challenges of midlife.",
+      "releaseDate": "2009-12-07",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18
+      ]
+    },
+    {
+      "id": 7317,
+      "tmdbId": 7317,
+      "mediaType": "tv",
+      "title": "The Inbetweeners",
+      "originalTitle": "The Inbetweeners",
+      "year": "2008",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qNmcaXDndOkY6v9QiJjnxQD09GJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/4NIZwLomPqU01RR24T0fWp3Rr6n.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.7,
+      "voteCount": 545,
+      "overview": "Suburban teenage friends Will, Simon, Jay and Neil, students at Rudge Park Comprehensive, attempt to navigate the social scene, attract members of the gentler sex, and saunter amongst the cool crowd. However, despite their best efforts, the four hapless lads usually end up on the side of the nerds.",
+      "releaseDate": "2008-05-01",
+      "awards": [
+        {
+          "ceremonyId": "rose_dor",
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "award": "Golden Rose for Best Drama & Comedy",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 4046,
+      "tmdbId": 4046,
+      "mediaType": "tv",
+      "title": "Spooks",
+      "originalTitle": "Spooks",
+      "year": "2002",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5kODxCYihuM49oQWke6GfHdsRT6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/w0PRJ5uOsfSGVrwxUhPmc6qIO8t.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.7,
+      "voteCount": 154,
+      "overview": "Tense drama series about the different challenges faced by the British Security Service as they work against the clock to safeguard the nation. The title is a popular colloquialism for spies, and the series follows the work of a group of MI5 officers based at the service's Thames House headquarters, in a highly secure suite of offices known as The Grid.",
+      "releaseDate": "2002-05-13",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "2003",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        80
+      ]
+    },
+    {
+      "id": 2228,
+      "tmdbId": 2228,
+      "mediaType": "tv",
+      "title": "Pinky and the Brain",
+      "originalTitle": "Pinky and the Brain",
+      "year": "1995",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/69Hrbgi2qcy8xjcwad94VNHpXLI.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ifwnVxLzrvMSuTKUxvinpjDNov1.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.7,
+      "voteCount": 778,
+      "overview": "Pinky and Brain are genetically enhanced laboratory mice who reside in a cage in the Acme Labs research facility. Brain is self-centered and scheming; Pinky is good-natured but feebleminded. In each episode, Brain devises a new plan to take over the world, which ultimately ends in failure, usually due to Pinky's idiocy, the impossibility of Brain's plan, Brain's own arrogance, or just circumstances beyond their control.",
+      "releaseDate": "1995-09-09",
+      "awards": [
+        {
+          "ceremonyId": "emmy_animation",
+          "ceremonyName": "Primetime Emmy Awards – Animated Program",
+          "award": "Outstanding Animated Program",
+          "year": "1995",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        16,
+        35,
+        10751,
+        10765,
+        10762
+      ]
+    },
+    {
+      "id": 108113,
+      "tmdbId": 108113,
+      "mediaType": "tv",
+      "title": "The Great Bellheim",
+      "originalTitle": "Der große Bellheim",
+      "year": "1993",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5UDUKRNeJ5xwzUlcJ6xbYfdXwC3.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/vLjhgVvqejmYZwZymbNS5bjsAxT.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.7,
+      "voteCount": 3,
+      "overview": "When the long-established family business is threatened with bankruptcy, the former head of the department store chain leaves his retirement home and attempts to get the business back on track. Together with three friends who are also retired, all of whom are experts in their fields, he declares war on the banks, speculators, and a supermarket chain.",
+      "releaseDate": "1993-01-01",
+      "awardYear": "1994",
+      "award": "Grimme-Preis for Best Fiction",
+      "position": 1,
+      "ceremonyId": "grimme_preis",
+      "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+      "genreIds": [
+        18,
+        10751
+      ],
+      "awards": [
+        {
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "1994",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 2962,
+      "tmdbId": 2962,
+      "mediaType": "tv",
+      "title": "The Mary Tyler Moore Show",
+      "originalTitle": "The Mary Tyler Moore Show",
+      "year": "1970",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nFsgsmK7isjtdEVTL35mJEQZHuO.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hiReFpcc4NZOZdbtyOYrcZ5vCv3.jpg",
+      "rating": "7.7/10",
+      "ratingValue": 7.7,
+      "voteCount": 91,
+      "overview": "30-year-old single Mary Richards moves to Minneapolis to start a new life after a romantic break-up. There she reacquaints with Phyllis who rents her a room, and meets her upstairs neighbor and new best friend Rhoda. Mary unexpectedly lands a job as associate producer at the TV station WJM, where she works alongside her bristly boss, Lou; the comical newswriter, Murray; and the newscast's often-incompetent anchor, Ted.",
+      "releaseDate": "1970-09-19",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1975",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 54344,
       "tmdbId": 54344,
       "mediaType": "tv",
@@ -31534,37 +32307,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 57243,
-      "tmdbId": 57243,
-      "mediaType": "tv",
-      "title": "Doctor Who",
-      "originalTitle": "Doctor Who",
-      "year": "2005",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lHfmc6d8pOVFrD0eOKPiDbjeucG.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/vcFW09U4834DyFOeRZpsx9x1D3S.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.63,
-      "voteCount": 3496,
-      "overview": "The Doctor is a Time Lord: a 900 year old alien with 2 hearts, part of a gifted civilization who mastered time travel. The Doctor saves planets for a living—more of a hobby actually, and the Doctor's very, very good at it.",
-      "releaseDate": "2005-03-26",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "2006",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10759,
-        18,
-        10765
-      ]
-    },
-    {
       "id": 93166,
       "tmdbId": 93166,
       "mediaType": "tv",
@@ -31596,64 +32338,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 3828,
-      "tmdbId": 3828,
+      "id": 57243,
+      "tmdbId": 57243,
       "mediaType": "tv",
-      "title": "Hill Street Blues",
-      "originalTitle": "Hill Street Blues",
-      "year": "1981",
+      "title": "Doctor Who",
+      "originalTitle": "Doctor Who",
+      "year": "2005",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/elvCmYxmwVzv2va3rLKponOJOfm.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/Am2ZRSkoOQd00kmhUF7QtOFbLWQ.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lHfmc6d8pOVFrD0eOKPiDbjeucG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/vcFW09U4834DyFOeRZpsx9x1D3S.jpg",
       "rating": "7.6/10",
-      "ratingValue": 7.62,
-      "voteCount": 133,
-      "overview": "A realistic glimpse into the daily lives of the officers and detectives at an urban police station.",
-      "releaseDate": "1981-01-15",
+      "ratingValue": 7.63,
+      "voteCount": 3496,
+      "overview": "The Doctor is a Time Lord: a 900 year old alien with 2 hearts, part of a gifted civilization who mastered time travel. The Doctor saves planets for a living—more of a hobby actually, and the Doctor's very, very good at it.",
+      "releaseDate": "2005-03-26",
       "awards": [
         {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1981",
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "2006",
           "position": 1
         }
       ],
       "genreIds": [
+        10759,
         18,
-        80
-      ]
-    },
-    {
-      "id": 954,
-      "tmdbId": 954,
-      "mediaType": "tv",
-      "title": "The Rockford Files",
-      "originalTitle": "The Rockford Files",
-      "year": "1974",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/fniHEsTeqHMg41GlCYJxZVgtn7H.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/tUKU1WLqMtIZHUl8lP9bLAJx0nl.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.62,
-      "voteCount": 135,
-      "overview": "Cranky but likable L.A. PI Jim Rockford pulls no punches (but takes plenty of them). An ex-con sent to the slammer for a crime he didn't commit, Rockford takes on cases others don't want, aided by his tough old man, his lawyer girlfriend and some shady associates from his past.",
-      "releaseDate": "1974-09-13",
-      "awards": [
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1978",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18,
-        9648
+        10765
       ]
     },
     {
@@ -31717,205 +32429,27 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4357,
-      "tmdbId": 4357,
+      "id": 3828,
+      "tmdbId": 3828,
       "mediaType": "tv",
-      "title": "Mission: Impossible",
-      "originalTitle": "Mission: Impossible",
-      "year": "1966",
+      "title": "Hill Street Blues",
+      "originalTitle": "Hill Street Blues",
+      "year": "1981",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/1PnUBKbDR1F2w5qicblLg1QGTif.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/com4DoP6rNkf1fs5KiuLPCRVK6V.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/elvCmYxmwVzv2va3rLKponOJOfm.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/Am2ZRSkoOQd00kmhUF7QtOFbLWQ.jpg",
       "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 328,
-      "overview": "Mission: Impossible is an American television series that was created and initially produced by Bruce Geller. It chronicles the missions of a team of secret government agents known as the Impossible Missions Force. In the first season, the team is led by Dan Briggs, played by Steven Hill; Jim Phelps, played by Peter Graves, takes charge for the remaining seasons. A hallmark of the series shows Briggs or Phelps receiving his instructions on a recording that then self-destructs, followed by the theme music composed by Lalo Schifrin.\n\nThe series aired on the CBS network from September 1966 to March 1973, then returned to television for two seasons on ABC, from 1988 to 1990, retaining only Graves in the cast. It later inspired a popular series of theatrical motion pictures starring Tom Cruise, beginning in 1996.",
-      "releaseDate": "1966-09-17",
+      "ratingValue": 7.62,
+      "voteCount": 133,
+      "overview": "A realistic glimpse into the daily lives of the officers and detectives at an urban police station.",
+      "releaseDate": "1981-01-15",
       "awards": [
         {
           "ceremonyId": "emmy_drama",
           "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
           "award": "Outstanding Drama Series",
-          "year": "1967",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10759,
-        80,
-        18
-      ]
-    },
-    {
-      "id": 2132,
-      "tmdbId": 2132,
-      "mediaType": "tv",
-      "title": "The Dick Van Dyke Show",
-      "originalTitle": "The Dick Van Dyke Show",
-      "year": "1961",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/3eiFZrarzOd08323sHX7RbR7vdn.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/1t4m2WWx581A8jEwp2LG6cCjzrY.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 112,
-      "overview": "The Dick Van Dyke Show centers around the work and home life of television comedy writer Rob Petrie. The plots generally revolve around problems at work, where Rob got into various comedic jams with fellow writers Buddy Sorrell, Sally Rogers and producer Mel Cooley.",
-      "releaseDate": "1961-10-03",
-      "awards": [
-        {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1966",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 61585,
-      "tmdbId": 61585,
-      "mediaType": "tv",
-      "title": "Olive Kitteridge",
-      "originalTitle": "Olive Kitteridge",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/2tuB2kGd4is7tFMhcOTfEGB96lm.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/txEVdfRT16eT97zpKXqWKrc5UXO.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 332,
-      "overview": "A look at a seemingly placid New England town that is actually wrought with illicit affairs, crime and tragedy, all told through the lens of Olive, whose wicked wit and harsh demeanor mask a warm but troubled heart and staunch moral center. The story spans 25 years and focuses on Olive's relationships with her husband, Henry, the good-hearted and kindly town pharmacist; their son, Christopher, who resents his mother's approach to parenting; and other members of their community.",
-      "releaseDate": "2014-11-02",
-      "awards": [
-        {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 4493,
-      "tmdbId": 4493,
-      "mediaType": "tv",
-      "title": "Absolutely Fabulous",
-      "originalTitle": "Absolutely Fabulous",
-      "year": "1992",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/s6HrSQwSwtzLlJYq2yeur3J5iR9.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/Ahc9QBI1oTHkQMDza2Rr4JQWiup.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 198,
-      "overview": "Set in the world of fashion and PR, immature fun-loving mother Edina Monsoon and her best friend Patsy drive Eddie's sensible daughter, Saffron, up the wall with their constant drug abuse and outrageous selfishness. Numerous in-jokes and heavy doses of cruel humour have made this series a cult hit in the UK and abroad.",
-      "releaseDate": "1992-11-12",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "1995",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 7460,
-      "tmdbId": 7460,
-      "mediaType": "tv",
-      "title": "Criminal Justice",
-      "originalTitle": "Criminal Justice",
-      "year": "2008",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/b9eHNNoUGju7P5Q2Ez5Kxu4fzst.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/oeTTGsDwxmvUpE3dia5GBvwdTx1.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 29,
-      "overview": "Thriller by Peter Moffat about the challenges and politics of the criminal justice system seen through the eyes of the accused.",
-      "releaseDate": "2008-06-30",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2009",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
-      "id": 61546,
-      "tmdbId": 61546,
-      "mediaType": "tv",
-      "title": "19-2",
-      "originalTitle": "19-2",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/3UVgpebTCmlW8URV1Y7KlN1mWJl.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5DVbAk2jMZyNw1WFUKg2Eaeb3Xh.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 55,
-      "overview": "The day-to-day life of two unwilling partners of the Montreal Police Department, Officers Nick Barron and Ben Chartier. These two beat cops patrol the urban sprawl of downtown's 19th district, in cruiser No. 2. 19-2 is about the tensions and bonds that develop between two incompatible men of very different temperaments and life experiences. Over time, Nick and Ben's mistrust and antagonism for each other give way to moments of mutual respect and a wavering chance at a true partnership.",
-      "releaseDate": "2014-01-29",
-      "awards": [
-        {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "2016",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
-      "id": 33025,
-      "tmdbId": 33025,
-      "mediaType": "tv",
-      "title": "The Borgias",
-      "originalTitle": "The Borgias",
-      "year": "2011",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/y6CHDkNDhswuaqwQEC0wgC7MMox.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/mbQi8FC2Gk762plIcZfYCE2Kcmj.jpg",
-      "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 540,
-      "overview": "Set in 15th century Italy at the height of the Renaissance, The Borgias chronicles the corrupt rise of patriarch Rodrigo Borgia to the papacy, where he proceeds to commit every sin in the book to amass and retain power, influence and enormous wealth for himself and his family.",
-      "releaseDate": "2011-04-03",
-      "awards": [
-        {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "2011",
+          "year": "1981",
           "position": 1
         }
       ],
@@ -31925,34 +32459,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 1527,
-      "tmdbId": 1527,
+      "id": 954,
+      "tmdbId": 954,
       "mediaType": "tv",
-      "title": "Due South",
-      "originalTitle": "Due South",
-      "year": "1994",
+      "title": "The Rockford Files",
+      "originalTitle": "The Rockford Files",
+      "year": "1974",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5j0mNks65Py4fW1GeYpGHe7BN3V.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/cfpEjMTT3BZxa7ohtK4fY7ETL81.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fniHEsTeqHMg41GlCYJxZVgtn7H.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/tUKU1WLqMtIZHUl8lP9bLAJx0nl.jpg",
       "rating": "7.6/10",
-      "ratingValue": 7.6,
-      "voteCount": 85,
-      "overview": "Constable Benton Fraser, an officer of the Royal Canadian Mounted Police, is attached to the Canadian consulate but works with Chicago Police Department to solve crimes.",
-      "releaseDate": "1994-09-22",
+      "ratingValue": 7.62,
+      "voteCount": 135,
+      "overview": "Cranky but likable L.A. PI Jim Rockford pulls no punches (but takes plenty of them). An ex-con sent to the slammer for a crime he didn't commit, Rockford takes on cases others don't want, aided by his tough old man, his lawyer girlfriend and some shady associates from his past.",
+      "releaseDate": "1974-09-13",
       "awards": [
         {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "1996",
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1978",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
         80,
-        35
+        18,
+        9648
       ]
     },
     {
@@ -32044,6 +32578,159 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 61585,
+      "tmdbId": 61585,
+      "mediaType": "tv",
+      "title": "Olive Kitteridge",
+      "originalTitle": "Olive Kitteridge",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/2tuB2kGd4is7tFMhcOTfEGB96lm.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/txEVdfRT16eT97zpKXqWKrc5UXO.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 332,
+      "overview": "A look at a seemingly placid New England town that is actually wrought with illicit affairs, crime and tragedy, all told through the lens of Olive, whose wicked wit and harsh demeanor mask a warm but troubled heart and staunch moral center. The story spans 25 years and focuses on Olive's relationships with her husband, Henry, the good-hearted and kindly town pharmacist; their son, Christopher, who resents his mother's approach to parenting; and other members of their community.",
+      "releaseDate": "2014-11-02",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 61546,
+      "tmdbId": 61546,
+      "mediaType": "tv",
+      "title": "19-2",
+      "originalTitle": "19-2",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3UVgpebTCmlW8URV1Y7KlN1mWJl.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5DVbAk2jMZyNw1WFUKg2Eaeb3Xh.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 55,
+      "overview": "The day-to-day life of two unwilling partners of the Montreal Police Department, Officers Nick Barron and Ben Chartier. These two beat cops patrol the urban sprawl of downtown's 19th district, in cruiser No. 2. 19-2 is about the tensions and bonds that develop between two incompatible men of very different temperaments and life experiences. Over time, Nick and Ben's mistrust and antagonism for each other give way to moments of mutual respect and a wavering chance at a true partnership.",
+      "releaseDate": "2014-01-29",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
+      "id": 33025,
+      "tmdbId": 33025,
+      "mediaType": "tv",
+      "title": "The Borgias",
+      "originalTitle": "The Borgias",
+      "year": "2011",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/y6CHDkNDhswuaqwQEC0wgC7MMox.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/mbQi8FC2Gk762plIcZfYCE2Kcmj.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 540,
+      "overview": "Set in 15th century Italy at the height of the Renaissance, The Borgias chronicles the corrupt rise of patriarch Rodrigo Borgia to the papacy, where he proceeds to commit every sin in the book to amass and retain power, influence and enormous wealth for himself and his family.",
+      "releaseDate": "2011-04-03",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "2011",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": 7460,
+      "tmdbId": 7460,
+      "mediaType": "tv",
+      "title": "Criminal Justice",
+      "originalTitle": "Criminal Justice",
+      "year": "2008",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/b9eHNNoUGju7P5Q2Ez5Kxu4fzst.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/oeTTGsDwxmvUpE3dia5GBvwdTx1.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 29,
+      "overview": "Thriller by Peter Moffat about the challenges and politics of the criminal justice system seen through the eyes of the accused.",
+      "releaseDate": "2008-06-30",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2009",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
+      "id": 74497,
+      "tmdbId": 74497,
+      "mediaType": "tv",
+      "title": "Polònia",
+      "originalTitle": "Polònia",
+      "year": "2006",
+      "originalLanguage": "ca",
+      "originalLanguageCode": "ca",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zhPDIF94lCzAXrnOqd9aWG7yObA.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/lvA0peuyxC3Gcff4EA4EX6dCpw6.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 5,
+      "overview": "\"Polonia\" is a humorous space based on political satire. Each week, an analysis of current events is carried out through a series of sketches where the protagonists are politicians, journalists and media people. \"Polonia\" was released on TV3 on February 16, 2006. In 2007, he won the Ondas Award for the best local television show. In 2011 he won the ATV Make-up Award. In 2012 he won the Zapping award for the best entertainment program. At the moment its eighth season is emitting. The seventh season closed with an average of 595,000 spectators and 18% share of screen. Seven years later, the program has almost 8,400 minutes of gags, more than 350 imitated characters and more than 3,850 sketches written, recorded and emitted. If you want to know more about this program, visit the official website of \"Polonia\"",
+      "releaseDate": "2006-02-16",
+      "awardYear": "2007",
+      "award": "Ondas Award for Best Spanish Drama & Comedy",
+      "position": 1,
+      "ceremonyId": "premios_ondas_tv",
+      "ceremonyName": "Premios Ondas – Mejor Serie Española",
+      "genreIds": [
+        35
+      ],
+      "awards": [
+        {
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2007",
+          "position": 1
+        }
+      ]
+    },
+    {
       "id": 709,
       "tmdbId": 709,
       "mediaType": "tv",
@@ -32071,6 +32758,162 @@ export const tvAwardsData = {
       "genreIds": [
         35,
         16
+      ]
+    },
+    {
+      "id": 1431,
+      "tmdbId": 1431,
+      "mediaType": "tv",
+      "title": "CSI: Crime Scene Investigation",
+      "originalTitle": "CSI: Crime Scene Investigation",
+      "year": "2000",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/i5hmoRjHNWady4AtAGICTUXknKH.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/cvlLBcQWpO9X21jDHhgPJnE2aVq.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 1474,
+      "overview": "A Las Vegas team of forensic investigators are trained to solve criminal cases by scouring the crime scene, collecting irrefutable evidence and finding the missing pieces that solve the mystery.",
+      "releaseDate": "2000-10-06",
+      "awardYear": "2005",
+      "award": "Outstanding Performance by an Ensemble in a Series",
+      "position": 1,
+      "ceremonyId": "sag_tv_drama",
+      "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+      "genreIds": [
+        80,
+        18,
+        9648
+      ],
+      "awards": [
+        {
+          "ceremonyId": "sag_tv_drama",
+          "ceremonyName": "Screen Actors Guild (SAG) Awards – Drama & Comedy Ensemble",
+          "award": "Outstanding Performance by an Ensemble in a Series",
+          "year": "2005",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 1527,
+      "tmdbId": 1527,
+      "mediaType": "tv",
+      "title": "Due South",
+      "originalTitle": "Due South",
+      "year": "1994",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5j0mNks65Py4fW1GeYpGHe7BN3V.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/cfpEjMTT3BZxa7ohtK4fY7ETL81.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 85,
+      "overview": "Constable Benton Fraser, an officer of the Royal Canadian Mounted Police, is attached to the Canadian consulate but works with Chicago Police Department to solve crimes.",
+      "releaseDate": "1994-09-22",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "1996",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80,
+        35
+      ]
+    },
+    {
+      "id": 4493,
+      "tmdbId": 4493,
+      "mediaType": "tv",
+      "title": "Absolutely Fabulous",
+      "originalTitle": "Absolutely Fabulous",
+      "year": "1992",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/s6HrSQwSwtzLlJYq2yeur3J5iR9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/Ahc9QBI1oTHkQMDza2Rr4JQWiup.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 198,
+      "overview": "Set in the world of fashion and PR, immature fun-loving mother Edina Monsoon and her best friend Patsy drive Eddie's sensible daughter, Saffron, up the wall with their constant drug abuse and outrageous selfishness. Numerous in-jokes and heavy doses of cruel humour have made this series a cult hit in the UK and abroad.",
+      "releaseDate": "1992-11-12",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "1995",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 4357,
+      "tmdbId": 4357,
+      "mediaType": "tv",
+      "title": "Mission: Impossible",
+      "originalTitle": "Mission: Impossible",
+      "year": "1966",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1PnUBKbDR1F2w5qicblLg1QGTif.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/com4DoP6rNkf1fs5KiuLPCRVK6V.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 328,
+      "overview": "Mission: Impossible is an American television series that was created and initially produced by Bruce Geller. It chronicles the missions of a team of secret government agents known as the Impossible Missions Force. In the first season, the team is led by Dan Briggs, played by Steven Hill; Jim Phelps, played by Peter Graves, takes charge for the remaining seasons. A hallmark of the series shows Briggs or Phelps receiving his instructions on a recording that then self-destructs, followed by the theme music composed by Lalo Schifrin.\n\nThe series aired on the CBS network from September 1966 to March 1973, then returned to television for two seasons on ABC, from 1988 to 1990, retaining only Graves in the cast. It later inspired a popular series of theatrical motion pictures starring Tom Cruise, beginning in 1996.",
+      "releaseDate": "1966-09-17",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1967",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        10759,
+        80,
+        18
+      ]
+    },
+    {
+      "id": 2132,
+      "tmdbId": 2132,
+      "mediaType": "tv",
+      "title": "The Dick Van Dyke Show",
+      "originalTitle": "The Dick Van Dyke Show",
+      "year": "1961",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3eiFZrarzOd08323sHX7RbR7vdn.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/1t4m2WWx581A8jEwp2LG6cCjzrY.jpg",
+      "rating": "7.6/10",
+      "ratingValue": 7.6,
+      "voteCount": 112,
+      "overview": "The Dick Van Dyke Show centers around the work and home life of television comedy writer Rob Petrie. The plots generally revolve around problems at work, where Rob got into various comedic jams with fellow writers Buddy Sorrell, Sally Rogers and producer Mel Cooley.",
+      "releaseDate": "1961-10-03",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1966",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -32164,35 +33007,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 41889,
-      "tmdbId": 41889,
-      "mediaType": "tv",
-      "title": "Top Boy",
-      "originalTitle": "Top Boy",
-      "year": "2011",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/iBqgEMnbleoeLqdadlvBGDxVvKb.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/e0Xx0uaVBjvT07WgY6ukNonUlZs.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.55,
-      "voteCount": 160,
-      "overview": "A thrilling and raw crime drama following a gang of drug dealers in Hackney, London - an honest and gripping rendition of inner-city drug and gang culture.",
-      "releaseDate": "2011-10-31",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "2024",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
       "id": 61920,
       "tmdbId": 61920,
       "mediaType": "tv",
@@ -32222,33 +33036,31 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 484,
-      "tmdbId": 484,
+      "id": 41889,
+      "tmdbId": 41889,
       "mediaType": "tv",
-      "title": "Murder, She Wrote",
-      "originalTitle": "Murder, She Wrote",
-      "year": "1984",
+      "title": "Top Boy",
+      "originalTitle": "Top Boy",
+      "year": "2011",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/3UxBFG4fiuZ0P9n2sCrjXh64Avy.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/eciikZDLyEBQanGh3zpGNuYHtQ3.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/iBqgEMnbleoeLqdadlvBGDxVvKb.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/e0Xx0uaVBjvT07WgY6ukNonUlZs.jpg",
       "rating": "7.5/10",
-      "ratingValue": 7.52,
-      "voteCount": 478,
-      "overview": "An unassuming mystery writer turned sleuth uses her professional insight to help solve real-life homicide cases.",
-      "releaseDate": "1984-09-30",
+      "ratingValue": 7.55,
+      "voteCount": 160,
+      "overview": "A thrilling and raw crime drama following a gang of drug dealers in Hackney, London - an honest and gripping rendition of inner-city drug and gang culture.",
+      "releaseDate": "2011-10-31",
       "awards": [
         {
-          "ceremonyId": "gg_tv_drama",
-          "ceremonyName": "Golden Globe Awards – Best Drama Series",
-          "award": "Best Television Series – Drama",
-          "year": "1986",
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "2024",
           "position": 1
         }
       ],
       "genreIds": [
-        9648,
-        80,
         18
       ]
     },
@@ -32283,93 +33095,33 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 43016,
-      "tmdbId": 43016,
+      "id": 484,
+      "tmdbId": 484,
       "mediaType": "tv",
-      "title": "Hatfields & McCoys",
-      "originalTitle": "Hatfields & McCoys",
-      "year": "2012",
+      "title": "Murder, She Wrote",
+      "originalTitle": "Murder, She Wrote",
+      "year": "1984",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/ts6NhSkyn1GS3ZXYE7Z2jRUHRnT.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/iKpAp9R2yQbv4OW3U59H38HbSHp.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3UxBFG4fiuZ0P9n2sCrjXh64Avy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/eciikZDLyEBQanGh3zpGNuYHtQ3.jpg",
       "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 377,
-      "overview": "It’s the true American story of a legendary family feud—one that spanned decades and nearly launched a war between Kentucky and West Virginia. The Hatfield-McCoy saga begins with Devil Anse Hatfield and Randall McCoy.. Close friends and comrades until near the end of the Civil War, they return to their neighboring homes—Hatfield in West Virginia, McCoy just across the Tug River border in Kentucky—to increasing tensions, misunderstandings and resentments that soon explode into all-out warfare between their families. As hostilities grow, friends, neighbors and outside forces join the fight, bringing the two states to the brink of another civil war.",
-      "releaseDate": "2012-05-28",
+      "ratingValue": 7.52,
+      "voteCount": 478,
+      "overview": "An unassuming mystery writer turned sleuth uses her professional insight to help solve real-life homicide cases.",
+      "releaseDate": "1984-09-30",
       "awards": [
         {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2012",
+          "ceremonyId": "gg_tv_drama",
+          "ceremonyName": "Golden Globe Awards – Best Drama Series",
+          "award": "Best Television Series – Drama",
+          "year": "1986",
           "position": 1
         }
       ],
       "genreIds": [
-        37,
-        18
-      ]
-    },
-    {
-      "id": 2432,
-      "tmdbId": 2432,
-      "mediaType": "tv",
-      "title": "Taken",
-      "originalTitle": "Taken",
-      "year": "2002",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/dFMBPZvgbvhnpCW8YfYakNB2xrT.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/85VdFnoD33M9H2QW43QVOnpnKxU.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 439,
-      "overview": "The show takes place from 1944 to 2002 and follows the lives of three families: the Crawfords, who seek to cover up the Roswell crash and the existence of aliens; the Keys, who are subject to frequent experimentation by the aliens; and the Clarkes, who sheltered one of the surviving aliens from the crash.",
-      "releaseDate": "2002-12-02",
-      "awards": [
-        {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2003",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10765,
         9648,
-        80
-      ]
-    },
-    {
-      "id": 61744,
-      "tmdbId": 61744,
-      "mediaType": "tv",
-      "title": "Mozart in the Jungle",
-      "originalTitle": "Mozart in the Jungle",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/gPKPcFffmdZhu91Wa103GN5NLCZ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/2ROn7ZDAFIzZsFzqsNB7DsclPLE.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 269,
-      "overview": "In the tradition of Anthony Bourdain's \"Kitchen Confidential\" and Gelsey Kirkland's \"Dancing on my Grave\" comes an insider’s look into the secret world of classical musicians.\n\nFrom her debut recital at Carnegie Recital Hall to the Broadway pits of \"Les Miserables\" and \"Miss Saigon,\" Blair Tindall has played with some of the biggest names in classical music for twenty-five years. Now in \"Mozart in the Jungle,\" Tindall exposes the scandalous rock and roll lifestyles of the musicians, conductors, and administrators who inhabit the insular world of classical music.",
-      "releaseDate": "2014-02-06",
-      "awards": [
-        {
-          "ceremonyId": "gg_tv_comedy",
-          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
-          "award": "Best Television Series – Musical or Comedy",
-          "year": "2016",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
+        80,
         18
       ]
     },
@@ -32403,6 +33155,68 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 210876,
+      "tmdbId": 210876,
+      "mediaType": "tv",
+      "title": "Port of Lies",
+      "originalTitle": "八尺門的辯護人",
+      "year": "2023",
+      "originalLanguage": "zh",
+      "originalLanguageCode": "zh",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xcXgcIHL9MsgUDO8HwWIFKuUakp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/dXs8fEBHPM1huNGb8AM0XrnCRkp.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 23,
+      "overview": "",
+      "releaseDate": "2023-07-02",
+      "awards": [
+        {
+          "ceremonyId": "golden_bell_tv",
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "award": "Best Television Series (戲劇節目獎)",
+          "year": "2024",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
+      ]
+    },
+    {
+      "id": 158050,
+      "tmdbId": 158050,
+      "mediaType": "tv",
+      "title": "The Bad Guy",
+      "originalTitle": "The Bad Guy",
+      "year": "2022",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kmuWIy5MUY1rFp3C62BUl4pZ7HE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/1Q4iBuvXzOFBy0YyAm16ftfP8SA.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 72,
+      "overview": "The story of Nino Scotellaro, a Sicilian public prosecutor who devoted his entire life to fighting against the mafia and is suddenly accused of being one of the very men he has always fought against. After being condemned, and with nothing left to lose, Nino decides to pull off a Machiavellian revenge plan.",
+      "releaseDate": "2022-12-08",
+      "awards": [
+        {
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2022",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18,
+        35
+      ]
+    },
+    {
       "id": 103913,
       "tmdbId": 103913,
       "mediaType": "tv",
@@ -32428,6 +33242,280 @@ export const tvAwardsData = {
         }
       ],
       "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 72039,
+      "tmdbId": 72039,
+      "mediaType": "tv",
+      "title": "Escape at Dannemora",
+      "originalTitle": "Escape at Dannemora",
+      "year": "2018",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/odk6ccUtUJlGTzPApKS6s4CTTrK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/chu6bVjN5viCdfmzBcx5R3xYfTj.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 302,
+      "overview": "The stranger-than-fiction account of a prison break in upstate New York in the summer of 2015, which spawned a massive manhunt for two convicted murderers who were aided in their escape by a married female prison employee with whom they both became sexually entangled.",
+      "releaseDate": "2018-11-18",
+      "awards": [
+        {
+          "ceremonyId": "monte_carlo_tv",
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
+          "year": "2019",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": 66434,
+      "tmdbId": 66434,
+      "mediaType": "tv",
+      "title": "Dear My Friends",
+      "originalTitle": "디어 마이 프렌즈",
+      "year": "2016",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bTQk4YZMESbHs3NlhBPBpcQp1Tn.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/YV4J9zwuaFsGVMp7nGDL43MUFO.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 15,
+      "overview": "Life is ever-delightful — and ever-challenging — for a group of friends in their twilight years as they rediscover themselves through love and family.",
+      "releaseDate": "2016-05-13",
+      "awards": [
+        {
+          "ceremonyId": "baeksang_tv_drama",
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "award": "Best Drama (TV 부문 작품상)",
+          "year": "2017",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18
+      ]
+    },
+    {
+      "id": 62557,
+      "tmdbId": 62557,
+      "mediaType": "tv",
+      "title": "Peter Kay's Car Share",
+      "originalTitle": "Peter Kay's Car Share",
+      "year": "2015",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/mvhjwhldWSfslz1CUhDmU3NvZJ5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/nM7WjQmNeT8wCYzsTzlAfOatLaV.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 50,
+      "overview": "John Redmond and Kayleigh Kitson have been thrown together in a company car share scheme, forcing their paths to cross. Each trip brings fresh insight into John and Kayleigh's lives, with twists and turns in their unlikely relationship.",
+      "releaseDate": "2015-04-29",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 62620,
+      "tmdbId": 62620,
+      "mediaType": "tv",
+      "title": "No Offence",
+      "originalTitle": "No Offence",
+      "year": "2015",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/kzRPbMYm6ony1m0czLamZ15s0dk.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 75,
+      "overview": "Keeping these streets clean is a Herculean task, enough to demoralize even the keenest rookie – but there’s a reason why this hotchpotch of committed cops are on this force, on this side of town. Drug labs, arsonists, neo-Nazis and notorious murderers are all in a day’s work for this close-knit team, led by the dizzyingly capable but unquestionably unhinged DI Vivienne Deering. But when a particularly twisted serial killer emerges it leaves even the most hardened of these seasoned coppers reeling.",
+      "releaseDate": "2015-05-05",
+      "awards": [
+        {
+          "ceremonyId": "rts_drama",
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "award": "RTS Award for Best Drama Series",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        9648,
+        80,
+        18
+      ]
+    },
+    {
+      "id": 61744,
+      "tmdbId": 61744,
+      "mediaType": "tv",
+      "title": "Mozart in the Jungle",
+      "originalTitle": "Mozart in the Jungle",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gPKPcFffmdZhu91Wa103GN5NLCZ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/2ROn7ZDAFIzZsFzqsNB7DsclPLE.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 269,
+      "overview": "In the tradition of Anthony Bourdain's \"Kitchen Confidential\" and Gelsey Kirkland's \"Dancing on my Grave\" comes an insider’s look into the secret world of classical musicians.\n\nFrom her debut recital at Carnegie Recital Hall to the Broadway pits of \"Les Miserables\" and \"Miss Saigon,\" Blair Tindall has played with some of the biggest names in classical music for twenty-five years. Now in \"Mozart in the Jungle,\" Tindall exposes the scandalous rock and roll lifestyles of the musicians, conductors, and administrators who inhabit the insular world of classical music.",
+      "releaseDate": "2014-02-06",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_comedy",
+          "ceremonyName": "Golden Globe Awards – Best Musical or Comedy Series",
+          "award": "Best Television Series – Musical or Comedy",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18
+      ]
+    },
+    {
+      "id": 67468,
+      "tmdbId": 67468,
+      "mediaType": "tv",
+      "title": "People Just Do Nothing",
+      "originalTitle": "People Just Do Nothing",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uLUan19OV2aauGmpEU51Y5Ofez.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ar7HhZ2McVR2ORwQIuJrlobibCX.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 61,
+      "overview": "This mockumentary goes behind the microphone of Kurupt FM - the second most popular pirate radio station in West London, receiving up to eight texts per show and playing the finest in UK garage and drum 'n' bass. Co-founded by the MC Sniper and DJ Beats in 2002, the station has now built up a following of over a hundred people and has attracted the attention of the BBC who are making a documentary about the lives of those behind Kurupt FM",
+      "releaseDate": "2014-07-20",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "2017",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 61413,
+      "tmdbId": 61413,
+      "mediaType": "tv",
+      "title": "Toast of London",
+      "originalTitle": "Toast of London",
+      "year": "2013",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gmcw8XDLWUA6Na6khKJdawhI41v.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/uDLF6xioMLt3IF4yBDXZ5gpqcbx.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 111,
+      "overview": "Steven Toast, an eccentric middle-aged actor with a chequered past, spends more time dealing with his problems off stage than performing on it.",
+      "releaseDate": "2013-10-20",
+      "awards": [
+        {
+          "ceremonyId": "rose_dor",
+          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
+          "award": "Golden Rose for Best Drama & Comedy",
+          "year": "2014",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 79917,
+      "tmdbId": 79917,
+      "mediaType": "tv",
+      "title": "Bares für Rares",
+      "originalTitle": "Bares für Rares",
+      "year": "2013",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/j9SzcU00nl64FdgLs4otaHBfRkj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/wNzhjVcigBJx3dATrlEmaoKbRpx.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 10,
+      "overview": "In the show, selected applicants each present a curiosity, rarity or antique they have brought with them. Once they have received their expertise, they will have the opportunity on site to offer their exhibit to a changing five-person podium for sale and, ideally, to sell it to the highest bidder for „Bares“ (\"cash\").",
+      "releaseDate": "2013-08-04",
+      "awardYear": "2019",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        10767,
+        10764,
+        99
+      ],
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2019",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 43016,
+      "tmdbId": 43016,
+      "mediaType": "tv",
+      "title": "Hatfields & McCoys",
+      "originalTitle": "Hatfields & McCoys",
+      "year": "2012",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ts6NhSkyn1GS3ZXYE7Z2jRUHRnT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/iKpAp9R2yQbv4OW3U59H38HbSHp.jpg",
+      "rating": "7.5/10",
+      "ratingValue": 7.5,
+      "voteCount": 377,
+      "overview": "It’s the true American story of a legendary family feud—one that spanned decades and nearly launched a war between Kentucky and West Virginia. The Hatfield-McCoy saga begins with Devil Anse Hatfield and Randall McCoy.. Close friends and comrades until near the end of the Civil War, they return to their neighboring homes—Hatfield in West Virginia, McCoy just across the Tug River border in Kentucky—to increasing tensions, misunderstandings and resentments that soon explode into all-out warfare between their families. As hostilities grow, friends, neighbors and outside forces join the fight, bringing the two states to the brink of another civil war.",
+      "releaseDate": "2012-05-28",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        37,
         18
       ]
     },
@@ -32462,64 +33550,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 67468,
-      "tmdbId": 67468,
-      "mediaType": "tv",
-      "title": "People Just Do Nothing",
-      "originalTitle": "People Just Do Nothing",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/uLUan19OV2aauGmpEU51Y5Ofez.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ar7HhZ2McVR2ORwQIuJrlobibCX.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 61,
-      "overview": "This mockumentary goes behind the microphone of Kurupt FM - the second most popular pirate radio station in West London, receiving up to eight texts per show and playing the finest in UK garage and drum 'n' bass. Co-founded by the MC Sniper and DJ Beats in 2002, the station has now built up a following of over a hundred people and has attracted the attention of the BBC who are making a documentary about the lives of those behind Kurupt FM",
-      "releaseDate": "2014-07-20",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "2017",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 62557,
-      "tmdbId": 62557,
-      "mediaType": "tv",
-      "title": "Peter Kay's Car Share",
-      "originalTitle": "Peter Kay's Car Share",
-      "year": "2015",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/mvhjwhldWSfslz1CUhDmU3NvZJ5.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/nM7WjQmNeT8wCYzsTzlAfOatLaV.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 50,
-      "overview": "John Redmond and Kayleigh Kitson have been thrown together in a company car share scheme, forcing their paths to cross. Each trip brings fresh insight into John and Kayleigh's lives, with twists and turns in their unlikely relationship.",
-      "releaseDate": "2015-04-29",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "2016",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
       "id": 42174,
       "tmdbId": 42174,
       "mediaType": "tv",
@@ -32549,65 +33579,63 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4043,
-      "tmdbId": 4043,
+      "id": 41733,
+      "tmdbId": 41733,
       "mediaType": "tv",
-      "title": "State of Play",
-      "originalTitle": "State of Play",
-      "year": "2003",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/qjgtpbPdj0sfhiCa79M5pS1pydT.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/iRHtu9gEyYhyJW6VoIBvK0oqxu5.jpg",
+      "title": "I'm Mita, Your Housekeeper",
+      "originalTitle": "家政婦のミタ",
+      "year": "2011",
+      "originalLanguage": "ja",
+      "originalLanguageCode": "ja",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/186abs0w1P1ZXEOnAuEHbergHdV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ejMmxk9CexmSKKROwybK89GJ2N7.jpg",
       "rating": "7.5/10",
       "ratingValue": 7.5,
-      "voteCount": 118,
-      "overview": "The murder of Sonia Baker, a young political researcher, leads journalist Cal McCaffrey to uncover complex links between government and big business.",
-      "releaseDate": "2003-05-18",
+      "voteCount": 26,
+      "overview": "A family is grieving their mother's recent suicide. They hire Mita as a housekeeper to upkeep the house, which has been thrown into disarray. Mita will do anything that her employer orders her to do, except smiling or revealing her past.",
+      "releaseDate": "2011-10-12",
       "awards": [
         {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2004",
+          "ceremonyId": "tokyo_drama_awards",
+          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
+          "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
+          "year": "2012",
           "position": 1
         }
       ],
       "genreIds": [
-        9648,
-        18,
-        80
+        18
       ]
     },
     {
-      "id": 62620,
-      "tmdbId": 62620,
+      "id": 37636,
+      "tmdbId": 37636,
       "mediaType": "tv",
-      "title": "No Offence",
-      "originalTitle": "No Offence",
-      "year": "2015",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/kzRPbMYm6ony1m0czLamZ15s0dk.jpg",
+      "title": "Secret Garden",
+      "originalTitle": "시크릿 가든",
+      "year": "2010",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/2G5m6cMGN5DR5GsGGdg9OcgNNlG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/y3Xl4Q67VPoppDazY63XDvjKwle.jpg",
       "rating": "7.5/10",
       "ratingValue": 7.5,
-      "voteCount": 75,
-      "overview": "Keeping these streets clean is a Herculean task, enough to demoralize even the keenest rookie – but there’s a reason why this hotchpotch of committed cops are on this force, on this side of town. Drug labs, arsonists, neo-Nazis and notorious murderers are all in a day’s work for this close-knit team, led by the dizzyingly capable but unquestionably unhinged DI Vivienne Deering. But when a particularly twisted serial killer emerges it leaves even the most hardened of these seasoned coppers reeling.",
-      "releaseDate": "2015-05-05",
+      "voteCount": 144,
+      "overview": "A wealthy young man and a poor stunt woman fall for each other, but when their souls swap they soon learn how different their two worlds are.",
+      "releaseDate": "2010-11-13",
       "awards": [
         {
-          "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
-          "award": "RTS Award for Best Drama Series",
-          "year": "2016",
+          "ceremonyId": "baeksang_tv_drama",
+          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
+          "award": "Best Drama (TV 부문 작품상)",
+          "year": "2011",
           "position": 1
         }
       ],
       "genreIds": [
-        9648,
-        80,
-        18
+        35,
+        18,
+        10765
       ]
     },
     {
@@ -32670,214 +33698,65 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 61413,
-      "tmdbId": 61413,
+      "id": 4043,
+      "tmdbId": 4043,
       "mediaType": "tv",
-      "title": "Toast of London",
-      "originalTitle": "Toast of London",
-      "year": "2013",
+      "title": "State of Play",
+      "originalTitle": "State of Play",
+      "year": "2003",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/gmcw8XDLWUA6Na6khKJdawhI41v.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/uDLF6xioMLt3IF4yBDXZ5gpqcbx.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qjgtpbPdj0sfhiCa79M5pS1pydT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/iRHtu9gEyYhyJW6VoIBvK0oqxu5.jpg",
       "rating": "7.5/10",
       "ratingValue": 7.5,
-      "voteCount": 111,
-      "overview": "Steven Toast, an eccentric middle-aged actor with a chequered past, spends more time dealing with his problems off stage than performing on it.",
-      "releaseDate": "2013-10-20",
+      "voteCount": 118,
+      "overview": "The murder of Sonia Baker, a young political researcher, leads journalist Cal McCaffrey to uncover complex links between government and big business.",
+      "releaseDate": "2003-05-18",
       "awards": [
         {
-          "ceremonyId": "rose_dor",
-          "ceremonyName": "Rose d'Or Awards (European Broadcasting Union)",
-          "award": "Golden Rose for Best Drama & Comedy",
-          "year": "2014",
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2004",
           "position": 1
         }
       ],
       "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 72039,
-      "tmdbId": 72039,
-      "mediaType": "tv",
-      "title": "Escape at Dannemora",
-      "originalTitle": "Escape at Dannemora",
-      "year": "2018",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/odk6ccUtUJlGTzPApKS6s4CTTrK.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/chu6bVjN5viCdfmzBcx5R3xYfTj.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 302,
-      "overview": "The stranger-than-fiction account of a prison break in upstate New York in the summer of 2015, which spawned a massive manhunt for two convicted murderers who were aided in their escape by a married female prison employee with whom they both became sexually entangled.",
-      "releaseDate": "2018-11-18",
-      "awards": [
-        {
-          "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
-          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
-          "year": "2019",
-          "position": 1
-        }
-      ],
-      "genreIds": [
+        9648,
         18,
         80
       ]
     },
     {
-      "id": 158050,
-      "tmdbId": 158050,
+      "id": 2432,
+      "tmdbId": 2432,
       "mediaType": "tv",
-      "title": "The Bad Guy",
-      "originalTitle": "The Bad Guy",
-      "year": "2022",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/kmuWIy5MUY1rFp3C62BUl4pZ7HE.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/1Q4iBuvXzOFBy0YyAm16ftfP8SA.jpg",
+      "title": "Taken",
+      "originalTitle": "Taken",
+      "year": "2002",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dFMBPZvgbvhnpCW8YfYakNB2xrT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/85VdFnoD33M9H2QW43QVOnpnKxU.jpg",
       "rating": "7.5/10",
       "ratingValue": 7.5,
-      "voteCount": 72,
-      "overview": "The story of Nino Scotellaro, a Sicilian public prosecutor who devoted his entire life to fighting against the mafia and is suddenly accused of being one of the very men he has always fought against. After being condemned, and with nothing left to lose, Nino decides to pull off a Machiavellian revenge plan.",
-      "releaseDate": "2022-12-08",
+      "voteCount": 439,
+      "overview": "The show takes place from 1944 to 2002 and follows the lives of three families: the Crawfords, who seek to cover up the Roswell crash and the existence of aliens; the Keys, who are subject to frequent experimentation by the aliens; and the Clarkes, who sheltered one of the surviving aliens from the crash.",
+      "releaseDate": "2002-12-02",
       "awards": [
         {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2022",
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2003",
           "position": 1
         }
       ],
       "genreIds": [
-        80,
-        18,
-        35
-      ]
-    },
-    {
-      "id": 66434,
-      "tmdbId": 66434,
-      "mediaType": "tv",
-      "title": "Dear My Friends",
-      "originalTitle": "디어 마이 프렌즈",
-      "year": "2016",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/bTQk4YZMESbHs3NlhBPBpcQp1Tn.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/YV4J9zwuaFsGVMp7nGDL43MUFO.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 15,
-      "overview": "Life is ever-delightful — and ever-challenging — for a group of friends in their twilight years as they rediscover themselves through love and family.",
-      "releaseDate": "2016-05-13",
-      "awards": [
-        {
-          "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
-          "award": "Best Drama (TV 부문 작품상)",
-          "year": "2017",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        18
-      ]
-    },
-    {
-      "id": 37636,
-      "tmdbId": 37636,
-      "mediaType": "tv",
-      "title": "Secret Garden",
-      "originalTitle": "시크릿 가든",
-      "year": "2010",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/2G5m6cMGN5DR5GsGGdg9OcgNNlG.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/y3Xl4Q67VPoppDazY63XDvjKwle.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 144,
-      "overview": "A wealthy young man and a poor stunt woman fall for each other, but when their souls swap they soon learn how different their two worlds are.",
-      "releaseDate": "2010-11-13",
-      "awards": [
-        {
-          "ceremonyId": "baeksang_tv_drama",
-          "ceremonyName": "Baeksang Arts Awards – Best Drama (TV)",
-          "award": "Best Drama (TV 부문 작품상)",
-          "year": "2011",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        18,
-        10765
-      ]
-    },
-    {
-      "id": 41733,
-      "tmdbId": 41733,
-      "mediaType": "tv",
-      "title": "I'm Mita, Your Housekeeper",
-      "originalTitle": "家政婦のミタ",
-      "year": "2011",
-      "originalLanguage": "ja",
-      "originalLanguageCode": "ja",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/186abs0w1P1ZXEOnAuEHbergHdV.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ejMmxk9CexmSKKROwybK89GJ2N7.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 26,
-      "overview": "A family is grieving their mother's recent suicide. They hire Mita as a housekeeper to upkeep the house, which has been thrown into disarray. Mita will do anything that her employer orders her to do, except smiling or revealing her past.",
-      "releaseDate": "2011-10-12",
-      "awards": [
-        {
-          "ceremonyId": "tokyo_drama_awards",
-          "ceremonyName": "Tokyo Drama Awards (International Drama Festival)",
-          "award": "Grand Prix for Continuous Drama (作品賞・グランプリ)",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 210876,
-      "tmdbId": 210876,
-      "mediaType": "tv",
-      "title": "Port of Lies",
-      "originalTitle": "八尺門的辯護人",
-      "year": "2023",
-      "originalLanguage": "zh",
-      "originalLanguageCode": "zh",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/xcXgcIHL9MsgUDO8HwWIFKuUakp.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/dXs8fEBHPM1huNGb8AM0XrnCRkp.jpg",
-      "rating": "7.5/10",
-      "ratingValue": 7.5,
-      "voteCount": 23,
-      "overview": "",
-      "releaseDate": "2023-07-02",
-      "awards": [
-        {
-          "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series",
-          "award": "Best Television Series (戲劇節目獎)",
-          "year": "2024",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18,
-        9648
+        10765,
+        9648,
+        80
       ]
     },
     {
@@ -33030,58 +33909,27 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 206,
-      "tmdbId": 206,
+      "id": 218896,
+      "tmdbId": 218896,
       "mediaType": "tv",
-      "title": "Picket Fences",
-      "originalTitle": "Picket Fences",
-      "year": "1992",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/kXJggp02MtkGdEtBfMkjI2ie3Z5.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/jJHlswOAySQQijIoLqDFiIleWN6.jpg",
+      "title": "The Law According to Lidia Poët",
+      "originalTitle": "La legge di Lidia Poët",
+      "year": "2023",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bhTLskf3XNALpk3tZGm7lG2ChAx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/pA4t1a58gQPhzdKJMUjFvUYwmWu.jpg",
       "rating": "7.4/10",
       "ratingValue": 7.4,
-      "voteCount": 56,
-      "overview": "An aging Sheriff tries to keep the peace in Rome, Wisconsin, a small town plagued by bizarre and violent crimes.",
-      "releaseDate": "1992-09-18",
+      "voteCount": 178,
+      "overview": "In late 19th-century Turin, young Lidia Poët fights against everything and everyone to get what is rightfully hers: to be enrolled in the official register of lawyers; a profession, at the time, reserved exclusively for men. Nevertheless, nothing could stop her dream of becoming the first female lawyer in Italy.",
+      "releaseDate": "2023-02-15",
       "awards": [
         {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1994",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35,
-        80
-      ]
-    },
-    {
-      "id": 41693,
-      "tmdbId": 41693,
-      "mediaType": "tv",
-      "title": "Carlos",
-      "originalTitle": "Carlos",
-      "year": "2010",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/xvKyxoAgPbytXZvAtZdKNZAoCEB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/stjuta4DBFCMB5VulNJBjZy8qOQ.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 64,
-      "overview": "The story of the Venezuelan Ilich Ramirez Sanchez known as \"Carlos\", who was, for almost twenty years, one of the most wanted terrorists in the world.",
-      "releaseDate": "2010-05-19",
-      "awards": [
-        {
-          "ceremonyId": "gg_tv_limited",
-          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
-          "award": "Best Limited or Anthology Series",
-          "year": "2011",
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2024",
           "position": 1
         }
       ],
@@ -33092,213 +33940,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 7263,
-      "tmdbId": 7263,
+      "id": 218532,
+      "tmdbId": 218532,
       "mediaType": "tv",
-      "title": "Wallander",
-      "originalTitle": "Wallander",
-      "year": "2008",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/xK5jgSqoOfKwNG0WwrFObmIq0YJ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/iw1nqLAcPbsrcYYEgrkNKezWQDj.jpg",
+      "title": "Call My Agent: Italy",
+      "originalTitle": "Call My Agent: Italia",
+      "year": "2023",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dH4UW5bYjC1vKdOmbTxUgD31Xew.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/uJpO7AOYJKLC2HJEKdvxDpb2P6m.jpg",
       "rating": "7.4/10",
       "ratingValue": 7.4,
-      "voteCount": 156,
-      "overview": "This drama follows Inspector Kurt Wallander – a middle-aged everyman – as he struggles against a rising tide of violence in the apparently sleepy backwaters in and around Ystad in Skane, southern Sweden. Based on the international best-selling books by Henning Mankell.",
-      "releaseDate": "2008-11-30",
+      "voteCount": 34,
+      "overview": "Welcome behind the scenes of Italian show business from the point of view of those in charge of managing the careers - and lives - of the stars: the agents. Lea, Gabriele, Vittorio and Elvira are the soul of CMA and they give their souls to it, ready for anything to make their stars shine. Managers, friends, confidants and psychologists: a good agent is all that and more. And they, each with their own style, are the best. Between hectic days and mundane nights, it's their personal lives that lose out -- but deep down they have too much fun to notice. With the departure of founder Claudio Maiorana, however, things will get a little more complicated.",
+      "releaseDate": "2023-01-20",
       "awards": [
         {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "2009",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80,
-        9648
-      ]
-    },
-    {
-      "id": 38210,
-      "tmdbId": 38210,
-      "mediaType": "tv",
-      "title": "Twenty Twelve",
-      "originalTitle": "Twenty Twelve",
-      "year": "2011",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5O9uEXosgtvNmZyOYYh0DCdiHGY.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/AhiTWVsJA65IMgmMuKwYiOTK3Dz.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 37,
-      "overview": "A mock-documentary following the challenges - both personal and professional - faced by the team responsible for delivering the biggest show on Earth: the 2012 Olympics. From getting a busload of non-English speaking Brazilians from A to B, who to appoint to run the Cultural Olympiad and what to do when the much-vaunted wind turbines won't turn because there's no wind, it's all in a day's work for the men and women whose job it is to stage the greatest sporting event in the world.",
-      "releaseDate": "2011-03-14",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_comedy",
-          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
-          "award": "BAFTA TV Award for Best Scripted Comedy",
-          "year": "2013",
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2024",
           "position": 1
         }
       ],
       "genreIds": [
         35
-      ]
-    },
-    {
-      "id": 73605,
-      "tmdbId": 73605,
-      "mediaType": "tv",
-      "title": "The Lost Honour of Christopher Jefferies",
-      "originalTitle": "The Lost Honour of Christopher Jefferies",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/c8rB8k3iiUQZRi6ECo5VTlXoE6k.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/39JSFVgF9b8PTaLXfmUc1DClA4U.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 46,
-      "overview": "Christopher Jefferies's life is turned inside out when one of his tenants disappears without a trace just before Christmas.",
-      "releaseDate": "2014-12-10",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80
-      ]
-    },
-    {
-      "id": 44037,
-      "tmdbId": 44037,
-      "mediaType": "tv",
-      "title": "The Hollow Crown",
-      "originalTitle": "The Hollow Crown",
-      "year": "2012",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/1Q8m6nI5m66DjnQ5V661anWqpVu.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/6EqzzM5UW0MqNmYaJVCWc9fAIJR.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 86,
-      "overview": "A series of British television films featuring William Shakespeare's History Plays.",
-      "releaseDate": "2012-06-30",
-      "awards": [
-        {
-          "ceremonyId": "rts_drama",
-          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
-          "award": "RTS Award for Best Drama Series",
-          "year": "2013",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        36
-      ]
-    },
-    {
-      "id": 5829,
-      "tmdbId": 5829,
-      "mediaType": "tv",
-      "title": "Flashpoint",
-      "originalTitle": "Flashpoint",
-      "year": "2008",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/3Bp3vJrPxnrN8iRDaclsVUPwgWa.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/6SlgW0xylNr2NikrZvMRd5tTwAo.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 164,
-      "overview": "The Strategic Response Unit (SRU) is an elite team of cops who specialize in high-risk critical incidents. Trained in tactics and psychology, they deal with extreme situations, where split-second decisions could save a life...or cost one.",
-      "releaseDate": "2008-07-11",
-      "awards": [
-        {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "2013",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10759
-      ]
-    },
-    {
-      "id": 10851,
-      "tmdbId": 10851,
-      "mediaType": "tv",
-      "title": "Slings & Arrows",
-      "originalTitle": "Slings & Arrows",
-      "year": "2003",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/fRZycR6zj0kYn6ddpm9a6RCbNfN.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/kla1VFuq8p4yJx4U2WNNdmWw4Lj.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 25,
-      "overview": "This darkly comic Canadian series follows the fortunes of a dysfunctional Shakespearean theatre troupe at the fictional New Burbage Festival, exposing the high drama, scorching battles, and artistic miracles that happen behind the scenes.",
-      "releaseDate": "2003-11-03",
-      "awards": [
-        {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "2006",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35
-      ]
-    },
-    {
-      "id": 5566,
-      "tmdbId": 5566,
-      "mediaType": "tv",
-      "title": "Rush",
-      "originalTitle": "Rush",
-      "year": "2008",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nit525TLOlV560oXZDQawbcRiRl.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/2LaGkpz21G9dAaFepKmncJchwfT.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 14,
-      "overview": "A high-stakes Aussie police drama following the lives of Melbourne’s finest girls and boys in blue – members of a prestigious Tactical Response team.",
-      "releaseDate": "2008-09-02",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2010",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80
       ]
     },
     {
@@ -33362,27 +34029,116 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 218896,
-      "tmdbId": 218896,
+      "id": 73605,
+      "tmdbId": 73605,
       "mediaType": "tv",
-      "title": "The Law According to Lidia Poët",
-      "originalTitle": "La legge di Lidia Poët",
-      "year": "2023",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/bhTLskf3XNALpk3tZGm7lG2ChAx.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/pA4t1a58gQPhzdKJMUjFvUYwmWu.jpg",
+      "title": "The Lost Honour of Christopher Jefferies",
+      "originalTitle": "The Lost Honour of Christopher Jefferies",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/c8rB8k3iiUQZRi6ECo5VTlXoE6k.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/39JSFVgF9b8PTaLXfmUc1DClA4U.jpg",
       "rating": "7.4/10",
       "ratingValue": 7.4,
-      "voteCount": 178,
-      "overview": "In late 19th-century Turin, young Lidia Poët fights against everything and everyone to get what is rightfully hers: to be enrolled in the official register of lawyers; a profession, at the time, reserved exclusively for men. Nevertheless, nothing could stop her dream of becoming the first female lawyer in Italy.",
-      "releaseDate": "2023-02-15",
+      "voteCount": 46,
+      "overview": "Christopher Jefferies's life is turned inside out when one of his tenants disappears without a trace just before Christmas.",
+      "releaseDate": "2014-12-10",
       "awards": [
         {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2024",
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": 44037,
+      "tmdbId": 44037,
+      "mediaType": "tv",
+      "title": "The Hollow Crown",
+      "originalTitle": "The Hollow Crown",
+      "year": "2012",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1Q8m6nI5m66DjnQ5V661anWqpVu.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/6EqzzM5UW0MqNmYaJVCWc9fAIJR.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 86,
+      "overview": "A series of British television films featuring William Shakespeare's History Plays.",
+      "releaseDate": "2012-06-30",
+      "awards": [
+        {
+          "ceremonyId": "rts_drama",
+          "ceremonyName": "Royal Television Society (RTS) Programme Awards",
+          "award": "RTS Award for Best Drama Series",
+          "year": "2013",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        36
+      ]
+    },
+    {
+      "id": 38210,
+      "tmdbId": 38210,
+      "mediaType": "tv",
+      "title": "Twenty Twelve",
+      "originalTitle": "Twenty Twelve",
+      "year": "2011",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5O9uEXosgtvNmZyOYYh0DCdiHGY.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/AhiTWVsJA65IMgmMuKwYiOTK3Dz.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 37,
+      "overview": "A mock-documentary following the challenges - both personal and professional - faced by the team responsible for delivering the biggest show on Earth: the 2012 Olympics. From getting a busload of non-English speaking Brazilians from A to B, who to appoint to run the Cultural Olympiad and what to do when the much-vaunted wind turbines won't turn because there's no wind, it's all in a day's work for the men and women whose job it is to stage the greatest sporting event in the world.",
+      "releaseDate": "2011-03-14",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_comedy",
+          "ceremonyName": "BAFTA Television Awards – Best Scripted Comedy",
+          "award": "BAFTA TV Award for Best Scripted Comedy",
+          "year": "2013",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 41693,
+      "tmdbId": 41693,
+      "mediaType": "tv",
+      "title": "Carlos",
+      "originalTitle": "Carlos",
+      "year": "2010",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xvKyxoAgPbytXZvAtZdKNZAoCEB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/stjuta4DBFCMB5VulNJBjZy8qOQ.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 64,
+      "overview": "The story of the Venezuelan Ilich Ramirez Sanchez known as \"Carlos\", who was, for almost twenty years, one of the most wanted terrorists in the world.",
+      "releaseDate": "2010-05-19",
+      "awards": [
+        {
+          "ceremonyId": "gg_tv_limited",
+          "ceremonyName": "Golden Globe Awards – Best Limited & Anthology Series",
+          "award": "Best Limited or Anthology Series",
+          "year": "2011",
           "position": 1
         }
       ],
@@ -33390,35 +34146,6 @@ export const tvAwardsData = {
         18,
         80,
         10768
-      ]
-    },
-    {
-      "id": 218532,
-      "tmdbId": 218532,
-      "mediaType": "tv",
-      "title": "Call My Agent: Italy",
-      "originalTitle": "Call My Agent: Italia",
-      "year": "2023",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/dH4UW5bYjC1vKdOmbTxUgD31Xew.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/uJpO7AOYJKLC2HJEKdvxDpb2P6m.jpg",
-      "rating": "7.4/10",
-      "ratingValue": 7.4,
-      "voteCount": 34,
-      "overview": "Welcome behind the scenes of Italian show business from the point of view of those in charge of managing the careers - and lives - of the stars: the agents. Lea, Gabriele, Vittorio and Elvira are the soul of CMA and they give their souls to it, ready for anything to make their stars shine. Managers, friends, confidants and psychologists: a good agent is all that and more. And they, each with their own style, are the best. Between hectic days and mundane nights, it's their personal lives that lose out -- but deep down they have too much fun to notice. With the departure of founder Claudio Maiorana, however, things will get a little more complicated.",
-      "releaseDate": "2023-01-20",
-      "awards": [
-        {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2024",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
       ]
     },
     {
@@ -33452,6 +34179,158 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 7263,
+      "tmdbId": 7263,
+      "mediaType": "tv",
+      "title": "Wallander",
+      "originalTitle": "Wallander",
+      "year": "2008",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xK5jgSqoOfKwNG0WwrFObmIq0YJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/iw1nqLAcPbsrcYYEgrkNKezWQDj.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 156,
+      "overview": "This drama follows Inspector Kurt Wallander – a middle-aged everyman – as he struggles against a rising tide of violence in the apparently sleepy backwaters in and around Ystad in Skane, southern Sweden. Based on the international best-selling books by Henning Mankell.",
+      "releaseDate": "2008-11-30",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "2009",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80,
+        9648
+      ]
+    },
+    {
+      "id": 5829,
+      "tmdbId": 5829,
+      "mediaType": "tv",
+      "title": "Flashpoint",
+      "originalTitle": "Flashpoint",
+      "year": "2008",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3Bp3vJrPxnrN8iRDaclsVUPwgWa.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/6SlgW0xylNr2NikrZvMRd5tTwAo.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 164,
+      "overview": "The Strategic Response Unit (SRU) is an elite team of cops who specialize in high-risk critical incidents. Trained in tactics and psychology, they deal with extreme situations, where split-second decisions could save a life...or cost one.",
+      "releaseDate": "2008-07-11",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "2013",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10759
+      ]
+    },
+    {
+      "id": 5566,
+      "tmdbId": 5566,
+      "mediaType": "tv",
+      "title": "Rush",
+      "originalTitle": "Rush",
+      "year": "2008",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nit525TLOlV560oXZDQawbcRiRl.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/2LaGkpz21G9dAaFepKmncJchwfT.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 14,
+      "overview": "A high-stakes Aussie police drama following the lives of Melbourne’s finest girls and boys in blue – members of a prestigious Tactical Response team.",
+      "releaseDate": "2008-09-02",
+      "awards": [
+        {
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": 10851,
+      "tmdbId": 10851,
+      "mediaType": "tv",
+      "title": "Slings & Arrows",
+      "originalTitle": "Slings & Arrows",
+      "year": "2003",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fRZycR6zj0kYn6ddpm9a6RCbNfN.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/kla1VFuq8p4yJx4U2WNNdmWw4Lj.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 25,
+      "overview": "This darkly comic Canadian series follows the fortunes of a dysfunctional Shakespearean theatre troupe at the fictional New Burbage Festival, exposing the high drama, scorching battles, and artistic miracles that happen behind the scenes.",
+      "releaseDate": "2003-11-03",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "2006",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        35
+      ]
+    },
+    {
+      "id": 206,
+      "tmdbId": 206,
+      "mediaType": "tv",
+      "title": "Picket Fences",
+      "originalTitle": "Picket Fences",
+      "year": "1992",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kXJggp02MtkGdEtBfMkjI2ie3Z5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/jJHlswOAySQQijIoLqDFiIleWN6.jpg",
+      "rating": "7.4/10",
+      "ratingValue": 7.4,
+      "voteCount": 56,
+      "overview": "An aging Sheriff tries to keep the peace in Rome, Wisconsin, a small town plagued by bizarre and violent crimes.",
+      "releaseDate": "1992-09-18",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1994",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        35,
+        80
+      ]
+    },
+    {
       "id": 13555,
       "tmdbId": 13555,
       "mediaType": "tv",
@@ -33481,32 +34360,32 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 2251,
-      "tmdbId": 2251,
+      "id": 130364,
+      "tmdbId": 130364,
       "mediaType": "tv",
-      "title": "Taxi",
-      "originalTitle": "Taxi",
-      "year": "1978",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/pua3A2XSaO6bP6WhVDBRbcyRTAS.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/8Y8vn9feCVUoJRXpWK6xno5VrUz.jpg",
+      "title": "The Kingdom",
+      "originalTitle": "El Reino",
+      "year": "2021",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1P8oDpDUb3mDtz2bFYwSQeTupiu.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/yhhStAMdc6Q0iwDlOdqgjN2x5L0.jpg",
       "rating": "7.3/10",
       "ratingValue": 7.3,
-      "voteCount": 187,
-      "overview": "Louie De Palma is a cantankerous, acerbic taxi dispatcher in New York City. He tries to maintain order over a collection of varied and strange characters who drive for him. As he bullies and insults them from the safety of his “cage,” they form a special bond among themselves, becoming friends and supporting each other through the inevitable trials and tribulations of life.",
-      "releaseDate": "1978-09-12",
+      "voteCount": 57,
+      "overview": "After his running mate's murder, a controversial televangelist becomes Argentina's presidential candidate. But nothing about him is as holy as he seems.",
+      "releaseDate": "2021-08-13",
       "awards": [
         {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1979",
+          "ceremonyId": "premios_platino_tv",
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "award": "Mejor Miniserie o Teleserie Cinematográfica",
+          "year": "2022",
           "position": 1
         }
       ],
       "genreIds": [
-        35,
+        80,
         18
       ]
     },
@@ -33571,36 +34450,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 130364,
-      "tmdbId": 130364,
-      "mediaType": "tv",
-      "title": "The Kingdom",
-      "originalTitle": "El Reino",
-      "year": "2021",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/1P8oDpDUb3mDtz2bFYwSQeTupiu.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/yhhStAMdc6Q0iwDlOdqgjN2x5L0.jpg",
-      "rating": "7.3/10",
-      "ratingValue": 7.3,
-      "voteCount": 57,
-      "overview": "After his running mate's murder, a controversial televangelist becomes Argentina's presidential candidate. But nothing about him is as holy as he seems.",
-      "releaseDate": "2021-08-13",
-      "awards": [
-        {
-          "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series",
-          "award": "Mejor Miniserie o Teleserie Cinematográfica",
-          "year": "2022",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
       "id": 41652,
       "tmdbId": 41652,
       "mediaType": "tv",
@@ -33656,6 +34505,36 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         35
+      ]
+    },
+    {
+      "id": 2251,
+      "tmdbId": 2251,
+      "mediaType": "tv",
+      "title": "Taxi",
+      "originalTitle": "Taxi",
+      "year": "1978",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/pua3A2XSaO6bP6WhVDBRbcyRTAS.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/8Y8vn9feCVUoJRXpWK6xno5VrUz.jpg",
+      "rating": "7.3/10",
+      "ratingValue": 7.3,
+      "voteCount": 187,
+      "overview": "Louie De Palma is a cantankerous, acerbic taxi dispatcher in New York City. He tries to maintain order over a collection of varied and strange characters who drive for him. As he bullies and insults them from the safety of his “cage,” they form a special bond among themselves, becoming friends and supporting each other through the inevitable trials and tribulations of life.",
+      "releaseDate": "1978-09-12",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1979",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18
       ]
     },
     {
@@ -33720,35 +34599,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 198090,
-      "tmdbId": 198090,
-      "mediaType": "tv",
-      "title": "Class Act",
-      "originalTitle": "Tapie",
-      "year": "2023",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/mOYqoV3mxrm1dr4FZ5liCtVQecM.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/xNqxSY1YjWUSmxXm0Re8q2Ei6qe.jpg",
-      "rating": "7.3/10",
-      "ratingValue": 7.26,
-      "voteCount": 67,
-      "overview": "A relentlessly ambitious working-class man becomes one of France's most controversial public figures in this fictionalized biopic about Bernard Tapie.",
-      "releaseDate": "2023-09-13",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_international",
-          "ceremonyName": "BAFTA Television Awards – Best International Programme",
-          "award": "BAFTA TV Award for Best International Programme",
-          "year": "2024",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
       "id": 217606,
       "tmdbId": 217606,
       "mediaType": "tv",
@@ -33769,6 +34619,35 @@ export const tvAwardsData = {
           "ceremonyId": "series_mania",
           "ceremonyName": "Series Mania Festival – Grand Prize",
           "award": "International Competition Grand Prize",
+          "year": "2024",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 198090,
+      "tmdbId": 198090,
+      "mediaType": "tv",
+      "title": "Class Act",
+      "originalTitle": "Tapie",
+      "year": "2023",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/mOYqoV3mxrm1dr4FZ5liCtVQecM.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/xNqxSY1YjWUSmxXm0Re8q2Ei6qe.jpg",
+      "rating": "7.3/10",
+      "ratingValue": 7.26,
+      "voteCount": 67,
+      "overview": "A relentlessly ambitious working-class man becomes one of France's most controversial public figures in this fictionalized biopic about Bernard Tapie.",
+      "releaseDate": "2023-09-13",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_international",
+          "ceremonyName": "BAFTA Television Awards – Best International Programme",
+          "award": "BAFTA TV Award for Best International Programme",
           "year": "2024",
           "position": 1
         }
@@ -33925,62 +34804,154 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 13291,
-      "tmdbId": 13291,
+      "id": 224916,
+      "tmdbId": 224916,
       "mediaType": "tv",
-      "title": "Elizabeth I",
-      "originalTitle": "Elizabeth I",
-      "year": "2005",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/dPCD0MdbMdOkbKjtLdqemM57ZH.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5VtM3VKZCyFuvG7rIdgJjgVUlGa.jpg",
+      "title": "Power Play",
+      "originalTitle": "Makta",
+      "year": "2023",
+      "originalLanguage": "no",
+      "originalLanguageCode": "no",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/rF7LDl4uH6Nz1F6CXa9jmRh5QYs.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/gZEhVCCEArYCxyXPQkwmHMvr5EJ.jpg",
       "rating": "7.2/10",
       "ratingValue": 7.2,
-      "voteCount": 87,
-      "overview": "The reign of Elizabeth I of England and her relationships with the Earl of Leicester and the Earl of Essex.",
-      "releaseDate": "2005-09-29",
+      "voteCount": 6,
+      "overview": "The incredible story of Gro Harlem Brundtland, who in the late 70s works as a young doctor, fighting for self-determined abortion, when she almost by accident, stumbles into politics.  As the government implodes around her, Gro learns to play her own games of power, climbing the ranks until she is the last woman standing in the ruins of Labour’s celebrated social democracy, ending up as Norway’s first female Prime Minister in 1981.",
+      "releaseDate": "2023-10-29",
       "awards": [
         {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "2006",
+          "ceremonyId": "canneseries",
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "award": "Best Series (Meilleure Série)",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
-        18
+        18,
+        35
       ]
     },
     {
-      "id": 11924,
-      "tmdbId": 11924,
+      "id": 205242,
+      "tmdbId": 205242,
       "mediaType": "tv",
-      "title": "Unit One",
-      "originalTitle": "Rejseholdet",
-      "year": "2000",
-      "originalLanguage": "da",
-      "originalLanguageCode": "da",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/j64GVooTT5q2JC09Eql9aM9sQLg.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/lqmzyrCqLYhxGJ9nGyKGTCXmszb.jpg",
+      "title": "Mystery Road: Origin",
+      "originalTitle": "Mystery Road: Origin",
+      "year": "2022",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/f3Xk7HRbGysWM66BTahIZN663RT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/posGWkmJ4slQi7avXhijRI9UtWt.jpg",
       "rating": "7.2/10",
       "ratingValue": 7.2,
-      "voteCount": 39,
-      "overview": "Rejseholdet is a Danish television crime series starring Charlotte Fich, Mads Mikkelsen and Lars Brygmann. Produced by Danmarks Radio, the program aired 32 episodes spanning four seasons from 2000 to 2004. Each episode revolved around an elite mobile police task force called \"Unit One\" that travels around Denmark helping local police solve crimes. Cases portrayed in the show were loosely based upon actual incidents of sensational crimes such as murders, kidnappings, cross-border sex traffic and child pornography. Rejseholdet won the 2002 International Emmy Award for best drama series.",
-      "releaseDate": "2000-10-01",
+      "voteCount": 20,
+      "overview": "Jay Swan, a young officer, takes up his first posting in an outback mining town. A tragic death, an epic love, and the brutal reality of life as a police officer straddling two worlds will change his life forever.",
+      "releaseDate": "2022-07-03",
       "awards": [
         {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2002",
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
         18,
         80
+      ]
+    },
+    {
+      "id": 79720,
+      "tmdbId": 79720,
+      "mediaType": "tv",
+      "title": "When Heroes Fly",
+      "originalTitle": "בשבילה גיבורים עפים",
+      "year": "2018",
+      "originalLanguage": "he",
+      "originalLanguageCode": "he",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/h7RzylOEVrOmdHEGlkJhesoUG4Y.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/o6HQr7NZozuTQ3yKMmdq2gYIium.jpg",
+      "rating": "7.2/10",
+      "ratingValue": 7.2,
+      "voteCount": 40,
+      "overview": "Eleven years after falling out, four friends, war veterans of a Special Forces unit, reunite for one final mission: to find Yaeli, a former lover of one of them and sister of another. Their journey will take them deep into the Colombian jungle but, as to succeed, first they must confront the trauma that tore them apart.",
+      "releaseDate": "2018-05-13",
+      "awards": [
+        {
+          "ceremonyId": "canneseries",
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "award": "Best Series (Meilleure Série)",
+          "year": "2018",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10759,
+        10768
+      ]
+    },
+    {
+      "id": 63953,
+      "tmdbId": 63953,
+      "mediaType": "tv",
+      "title": "Li'l Quinquin",
+      "originalTitle": "P'tit Quinquin",
+      "year": "2014",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vt4seWy3jl4KbI0Um490jUSsMs2.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/bK1fOiOpTtlLiMuAwlHd4EXNLsj.jpg",
+      "rating": "7.2/10",
+      "ratingValue": 7.2,
+      "voteCount": 86,
+      "overview": "A murder mystery that opens with the discovery of human body parts stuffed inside a cow on the outskirts of a small channel town in northern France.",
+      "releaseDate": "2014-09-18",
+      "awards": [
+        {
+          "ceremonyId": "acs_france",
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "award": "Meilleure Série (Best French Series)",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        18,
+        80
+      ]
+    },
+    {
+      "id": 46746,
+      "tmdbId": 46746,
+      "mediaType": "tv",
+      "title": "In the Flesh",
+      "originalTitle": "In the Flesh",
+      "year": "2013",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/e4tZDFurNMf1nWzBamhz1hOEsFZ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/A7Yo5HeN61VyofMAzfR06URyUE0.jpg",
+      "rating": "7.2/10",
+      "ratingValue": 7.2,
+      "voteCount": 183,
+      "overview": "Thousands of dead people have risen from their graves and nearly destroyed Britain. A cure has been found - but can the treated zombies be rehabilitated back into living society?",
+      "releaseDate": "2013-03-17",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2014",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -34043,27 +35014,27 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 46746,
-      "tmdbId": 46746,
+      "id": 13291,
+      "tmdbId": 13291,
       "mediaType": "tv",
-      "title": "In the Flesh",
-      "originalTitle": "In the Flesh",
-      "year": "2013",
+      "title": "Elizabeth I",
+      "originalTitle": "Elizabeth I",
+      "year": "2005",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/e4tZDFurNMf1nWzBamhz1hOEsFZ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/A7Yo5HeN61VyofMAzfR06URyUE0.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dPCD0MdbMdOkbKjtLdqemM57ZH.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5VtM3VKZCyFuvG7rIdgJjgVUlGa.jpg",
       "rating": "7.2/10",
       "ratingValue": 7.2,
-      "voteCount": 183,
-      "overview": "Thousands of dead people have risen from their graves and nearly destroyed Britain. A cure has been found - but can the treated zombies be rehabilitated back into living society?",
-      "releaseDate": "2013-03-17",
+      "voteCount": 87,
+      "overview": "The reign of Elizabeth I of England and her relationships with the Earl of Leicester and the Earl of Essex.",
+      "releaseDate": "2005-09-29",
       "awards": [
         {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2014",
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "2006",
           "position": 1
         }
       ],
@@ -34072,123 +35043,31 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 205242,
-      "tmdbId": 205242,
+      "id": 11924,
+      "tmdbId": 11924,
       "mediaType": "tv",
-      "title": "Mystery Road: Origin",
-      "originalTitle": "Mystery Road: Origin",
-      "year": "2022",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/f3Xk7HRbGysWM66BTahIZN663RT.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/posGWkmJ4slQi7avXhijRI9UtWt.jpg",
+      "title": "Unit One",
+      "originalTitle": "Rejseholdet",
+      "year": "2000",
+      "originalLanguage": "da",
+      "originalLanguageCode": "da",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/j64GVooTT5q2JC09Eql9aM9sQLg.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/lqmzyrCqLYhxGJ9nGyKGTCXmszb.jpg",
       "rating": "7.2/10",
       "ratingValue": 7.2,
-      "voteCount": 20,
-      "overview": "Jay Swan, a young officer, takes up his first posting in an outback mining town. A tragic death, an epic love, and the brutal reality of life as a police officer straddling two worlds will change his life forever.",
-      "releaseDate": "2022-07-03",
+      "voteCount": 39,
+      "overview": "Rejseholdet is a Danish television crime series starring Charlotte Fich, Mads Mikkelsen and Lars Brygmann. Produced by Danmarks Radio, the program aired 32 episodes spanning four seasons from 2000 to 2004. Each episode revolved around an elite mobile police task force called \"Unit One\" that travels around Denmark helping local police solve crimes. Cases portrayed in the show were loosely based upon actual incidents of sensational crimes such as murders, kidnappings, cross-border sex traffic and child pornography. Rejseholdet won the 2002 International Emmy Award for best drama series.",
+      "releaseDate": "2000-10-01",
       "awards": [
         {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2023",
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2002",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
-        80
-      ]
-    },
-    {
-      "id": 224916,
-      "tmdbId": 224916,
-      "mediaType": "tv",
-      "title": "Power Play",
-      "originalTitle": "Makta",
-      "year": "2023",
-      "originalLanguage": "no",
-      "originalLanguageCode": "no",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/rF7LDl4uH6Nz1F6CXa9jmRh5QYs.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/gZEhVCCEArYCxyXPQkwmHMvr5EJ.jpg",
-      "rating": "7.2/10",
-      "ratingValue": 7.2,
-      "voteCount": 6,
-      "overview": "The incredible story of Gro Harlem Brundtland, who in the late 70s works as a young doctor, fighting for self-determined abortion, when she almost by accident, stumbles into politics.  As the government implodes around her, Gro learns to play her own games of power, climbing the ranks until she is the last woman standing in the ruins of Labour’s celebrated social democracy, ending up as Norway’s first female Prime Minister in 1981.",
-      "releaseDate": "2023-10-29",
-      "awards": [
-        {
-          "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)",
-          "award": "Best Series (Meilleure Série)",
-          "year": "2023",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35
-      ]
-    },
-    {
-      "id": 79720,
-      "tmdbId": 79720,
-      "mediaType": "tv",
-      "title": "When Heroes Fly",
-      "originalTitle": "בשבילה גיבורים עפים",
-      "year": "2018",
-      "originalLanguage": "he",
-      "originalLanguageCode": "he",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/h7RzylOEVrOmdHEGlkJhesoUG4Y.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/o6HQr7NZozuTQ3yKMmdq2gYIium.jpg",
-      "rating": "7.2/10",
-      "ratingValue": 7.2,
-      "voteCount": 40,
-      "overview": "Eleven years after falling out, four friends, war veterans of a Special Forces unit, reunite for one final mission: to find Yaeli, a former lover of one of them and sister of another. Their journey will take them deep into the Colombian jungle but, as to succeed, first they must confront the trauma that tore them apart.",
-      "releaseDate": "2018-05-13",
-      "awards": [
-        {
-          "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)",
-          "award": "Best Series (Meilleure Série)",
-          "year": "2018",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10759,
-        10768
-      ]
-    },
-    {
-      "id": 63953,
-      "tmdbId": 63953,
-      "mediaType": "tv",
-      "title": "Li'l Quinquin",
-      "originalTitle": "P'tit Quinquin",
-      "year": "2014",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/vt4seWy3jl4KbI0Um490jUSsMs2.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/bK1fOiOpTtlLiMuAwlHd4EXNLsj.jpg",
-      "rating": "7.2/10",
-      "ratingValue": 7.2,
-      "voteCount": 86,
-      "overview": "A murder mystery that opens with the discovery of human body parts stuffed inside a cow on the outskirts of a small channel town in northern France.",
-      "releaseDate": "2014-09-18",
-      "awards": [
-        {
-          "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
-          "award": "Meilleure Série (Best French Series)",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
         18,
         80
       ]
@@ -34313,270 +35192,37 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 194,
-      "tmdbId": 194,
+      "id": 258962,
+      "tmdbId": 258962,
       "mediaType": "tv",
-      "title": "NYPD Blue",
-      "originalTitle": "NYPD Blue",
-      "year": "1993",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/hrdusQVSArJPRGnB5bHzd2ISP4V.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/uGGmIOPc2QLNF4t3Ro46wRcYr3t.jpg",
+      "title": "Pubertat",
+      "originalTitle": "Pubertat",
+      "year": "2025",
+      "originalLanguage": "ca",
+      "originalLanguageCode": "ca",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3G1FWFOcFs9G7AwCTg9P3fFP0Gi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/xZRd8neOT6kAef6OgO1ZLMP7ifp.jpg",
       "rating": "7.1/10",
       "ratingValue": 7.1,
-      "voteCount": 184,
-      "overview": "Police drama set in New York City, exploring the internal and external struggles of the fictional 15th precinct of Manhattan. Each episode typically intertwined several plots involving an ensemble cast.",
-      "releaseDate": "1993-09-21",
-      "awards": [
-        {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1995",
-          "position": 1
-        }
-      ],
+      "voteCount": 19,
+      "overview": "The harmony of a community is shattered by an allegation of sexual assault on social media that points to three teenagers as the main suspects.",
+      "releaseDate": "2025-09-24",
+      "awardYear": "2025",
+      "award": "Ondas Award for Best Spanish Drama & Comedy",
+      "position": 1,
+      "ceremonyId": "premios_ondas_tv",
+      "ceremonyName": "Premios Ondas – Mejor Serie Española",
       "genreIds": [
         18
-      ]
-    },
-    {
-      "id": 5021,
-      "tmdbId": 5021,
-      "mediaType": "tv",
-      "title": "The Waltons",
-      "originalTitle": "The Waltons",
-      "year": "1972",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/51HX9eNn5ZPjRIngDvnk4KzFb1a.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ePMIf2Ba8oeyz9z9GpoyWFfbNaZ.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 108,
-      "overview": "The Waltons live their life in a rural Virginia community during the Great Depression and World War II.",
-      "releaseDate": "1972-09-14",
+      ],
       "awards": [
         {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1973",
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2025",
           "position": 1
         }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 60563,
-      "tmdbId": 60563,
-      "mediaType": "tv",
-      "title": "Mammon",
-      "originalTitle": "Mammon",
-      "year": "2014",
-      "originalLanguage": "no",
-      "originalLanguageCode": "no",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/jj3VF9QvBu58zkLQVYastB1Oyor.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/nNq6hHnMA2Wt83qB1PkmKD0qETZ.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 22,
-      "overview": "Peter Verås is an uncompromising journalist in the most respected newspaper in Norway. He makes his life’s biggest mistake when he gets hold of evidence of a financial fraud from an anonymous source. It turns out the evidence points to his own brother. As he still pursues and the story breaks, the brother commits suicide. Peter tries to track down the anonymous source, only to discover that the source was the brother himself. A search for the truth has commenced that involves media, high – ranked politicians as well as the financial elite. The closer he gets to the truth, the more dangerous it becomes for him and his brother’s family.",
-      "releaseDate": "2014-01-01",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2017",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18,
-        9648
-      ]
-    },
-    {
-      "id": 37363,
-      "tmdbId": 37363,
-      "mediaType": "tv",
-      "title": "Braquo",
-      "originalTitle": "Braquo",
-      "year": "2009",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/thnPdAYdizRKrhfQFNNxrmjZvTp.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/lJVtcLeH2PHKwC3V4V31F00ooQw.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 69,
-      "overview": "A group of police officers in Paris use violence and intimidation to solve crimes.",
-      "releaseDate": "2009-10-12",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10759,
-        18
-      ]
-    },
-    {
-      "id": 380,
-      "tmdbId": 380,
-      "mediaType": "tv",
-      "title": "Little Britain",
-      "originalTitle": "Little Britain",
-      "year": "2003",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/d8ss1109kLq2Z4K1eO9575CCKBe.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5GMxq17cOxKrzQypbHAVQWZ0eMD.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 266,
-      "overview": "A zany comedy show with Matt Lucas and David Walliams, featuring characters from all over Little Britain.",
-      "releaseDate": "2003-09-16",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series",
-          "award": "International Emmy for Best Comedy Series",
-          "year": "2006",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 47801,
-      "tmdbId": 47801,
-      "mediaType": "tv",
-      "title": "Last Tango in Halifax",
-      "originalTitle": "Last Tango in Halifax",
-      "year": "2012",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/kpIubS7v8ClGhlW3pciGnvzMQYP.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/YKgdWUNXopY7ik2h4neFKtM2Hp.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 58,
-      "overview": "Celia and Alan are both widowed and in their seventies. When their respective grandsons put their details on Facebook, they rediscover a passionate relationship that started over sixty years ago.",
-      "releaseDate": "2012-11-20",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "2013",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        35
-      ]
-    },
-    {
-      "id": 61496,
-      "tmdbId": 61496,
-      "mediaType": "tv",
-      "title": "The Code",
-      "originalTitle": "The Code",
-      "year": "2014",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/d960SZCKOXrHQLFRlaGhlPUFEOR.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/cI4P2GaNJ9Hh40wiWKY91v34vOY.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 72,
-      "overview": "The Code is a drama series which tells tells the story of two brothers who discover some information that those at the highest levels of political power are determined to keep secret.",
-      "releaseDate": "2014-09-21",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2014",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
-      "id": 92999,
-      "tmdbId": 92999,
-      "mediaType": "tv",
-      "title": "Bauhaus: A New Era",
-      "originalTitle": "Die Neue Zeit",
-      "year": "2019",
-      "originalLanguage": "de",
-      "originalLanguageCode": "de",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/50Z6XkPSzM6bpeUeLrqLWCR6QpF.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/vqNqfgr2lUHDZJsRu3UcxS4q7Z.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 14,
-      "overview": "1919. World War I has just ended. Dörte Helm, a young art student in Weimar, follows Walter Gropius’ call and joins the newly-founded Bauhaus school. A love story grows between Gropius and Dörte, adding fuel to the fire of the ensuing scandal threatening the very existence of the Bauhaus; the school of art that would go on to shape the 20th century like no other…",
-      "releaseDate": "2019-09-05",
-      "awards": [
-        {
-          "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)",
-          "award": "Best Series (Meilleure Série)",
-          "year": "2019",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 123925,
-      "tmdbId": 123925,
-      "mediaType": "tv",
-      "title": "Anna",
-      "originalTitle": "Anna",
-      "year": "2021",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/957Zi8wV3Em9NDEiRLlkkF27dX6.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/67fcIGb48dlUTFlERayDgMuRtuG.jpg",
-      "rating": "7.1/10",
-      "ratingValue": 7.1,
-      "voteCount": 73,
-      "overview": "A 13-year-old Sicilian girl must contend with a viral contagion that has killed off all adults on the island as she sets out in search of her kidnapped brother.",
-      "releaseDate": "2021-04-23",
-      "awards": [
-        {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2021",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        9648
       ]
     },
     {
@@ -34642,6 +35288,36 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 123925,
+      "tmdbId": 123925,
+      "mediaType": "tv",
+      "title": "Anna",
+      "originalTitle": "Anna",
+      "year": "2021",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/957Zi8wV3Em9NDEiRLlkkF27dX6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/67fcIGb48dlUTFlERayDgMuRtuG.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 73,
+      "overview": "A 13-year-old Sicilian girl must contend with a viral contagion that has killed off all adults on the island as she sets out in search of her kidnapped brother.",
+      "releaseDate": "2021-04-23",
+      "awards": [
+        {
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2021",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        9648
+      ]
+    },
+    {
       "id": 135730,
       "tmdbId": 135730,
       "mediaType": "tv",
@@ -34672,6 +35348,35 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 92999,
+      "tmdbId": 92999,
+      "mediaType": "tv",
+      "title": "Bauhaus: A New Era",
+      "originalTitle": "Die Neue Zeit",
+      "year": "2019",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/50Z6XkPSzM6bpeUeLrqLWCR6QpF.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/vqNqfgr2lUHDZJsRu3UcxS4q7Z.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 14,
+      "overview": "1919. World War I has just ended. Dörte Helm, a young art student in Weimar, follows Walter Gropius’ call and joins the newly-founded Bauhaus school. A love story grows between Gropius and Dörte, adding fuel to the fire of the ensuing scandal threatening the very existence of the Bauhaus; the school of art that would go on to shape the 20th century like no other…",
+      "releaseDate": "2019-09-05",
+      "awards": [
+        {
+          "ceremonyId": "canneseries",
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "award": "Best Series (Meilleure Série)",
+          "year": "2019",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
       "id": 73638,
       "tmdbId": 73638,
       "mediaType": "tv",
@@ -34693,6 +35398,214 @@ export const tvAwardsData = {
           "ceremonyName": "Golden Bell Awards – Best Television Series",
           "award": "Best Television Series (戲劇節目獎)",
           "year": "2018",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 60563,
+      "tmdbId": 60563,
+      "mediaType": "tv",
+      "title": "Mammon",
+      "originalTitle": "Mammon",
+      "year": "2014",
+      "originalLanguage": "no",
+      "originalLanguageCode": "no",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jj3VF9QvBu58zkLQVYastB1Oyor.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/nNq6hHnMA2Wt83qB1PkmKD0qETZ.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 22,
+      "overview": "Peter Verås is an uncompromising journalist in the most respected newspaper in Norway. He makes his life’s biggest mistake when he gets hold of evidence of a financial fraud from an anonymous source. It turns out the evidence points to his own brother. As he still pursues and the story breaks, the brother commits suicide. Peter tries to track down the anonymous source, only to discover that the source was the brother himself. A search for the truth has commenced that involves media, high – ranked politicians as well as the financial elite. The closer he gets to the truth, the more dangerous it becomes for him and his brother’s family.",
+      "releaseDate": "2014-01-01",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2017",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
+      ]
+    },
+    {
+      "id": 61496,
+      "tmdbId": 61496,
+      "mediaType": "tv",
+      "title": "The Code",
+      "originalTitle": "The Code",
+      "year": "2014",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/d960SZCKOXrHQLFRlaGhlPUFEOR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/cI4P2GaNJ9Hh40wiWKY91v34vOY.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 72,
+      "overview": "The Code is a drama series which tells tells the story of two brothers who discover some information that those at the highest levels of political power are determined to keep secret.",
+      "releaseDate": "2014-09-21",
+      "awards": [
+        {
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2014",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
+      "id": 47801,
+      "tmdbId": 47801,
+      "mediaType": "tv",
+      "title": "Last Tango in Halifax",
+      "originalTitle": "Last Tango in Halifax",
+      "year": "2012",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kpIubS7v8ClGhlW3pciGnvzMQYP.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/YKgdWUNXopY7ik2h4neFKtM2Hp.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 58,
+      "overview": "Celia and Alan are both widowed and in their seventies. When their respective grandsons put their details on Facebook, they rediscover a passionate relationship that started over sixty years ago.",
+      "releaseDate": "2012-11-20",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "2013",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        35
+      ]
+    },
+    {
+      "id": 37363,
+      "tmdbId": 37363,
+      "mediaType": "tv",
+      "title": "Braquo",
+      "originalTitle": "Braquo",
+      "year": "2009",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/thnPdAYdizRKrhfQFNNxrmjZvTp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/lJVtcLeH2PHKwC3V4V31F00ooQw.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 69,
+      "overview": "A group of police officers in Paris use violence and intimidation to solve crimes.",
+      "releaseDate": "2009-10-12",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        10759,
+        18
+      ]
+    },
+    {
+      "id": 380,
+      "tmdbId": 380,
+      "mediaType": "tv",
+      "title": "Little Britain",
+      "originalTitle": "Little Britain",
+      "year": "2003",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/d8ss1109kLq2Z4K1eO9575CCKBe.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5GMxq17cOxKrzQypbHAVQWZ0eMD.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 266,
+      "overview": "A zany comedy show with Matt Lucas and David Walliams, featuring characters from all over Little Britain.",
+      "releaseDate": "2003-09-16",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_comedy",
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "award": "International Emmy for Best Comedy Series",
+          "year": "2006",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 194,
+      "tmdbId": 194,
+      "mediaType": "tv",
+      "title": "NYPD Blue",
+      "originalTitle": "NYPD Blue",
+      "year": "1993",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hrdusQVSArJPRGnB5bHzd2ISP4V.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/uGGmIOPc2QLNF4t3Ro46wRcYr3t.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 184,
+      "overview": "Police drama set in New York City, exploring the internal and external struggles of the fictional 15th precinct of Manhattan. Each episode typically intertwined several plots involving an ensemble cast.",
+      "releaseDate": "1993-09-21",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1995",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 5021,
+      "tmdbId": 5021,
+      "mediaType": "tv",
+      "title": "The Waltons",
+      "originalTitle": "The Waltons",
+      "year": "1972",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/51HX9eNn5ZPjRIngDvnk4KzFb1a.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ePMIf2Ba8oeyz9z9GpoyWFfbNaZ.jpg",
+      "rating": "7.1/10",
+      "ratingValue": 7.1,
+      "voteCount": 108,
+      "overview": "The Waltons live their life in a rural Virginia community during the Great Depression and World War II.",
+      "releaseDate": "1972-09-14",
+      "awards": [
+        {
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1973",
           "position": 1
         }
       ],
@@ -34730,93 +35643,121 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 732,
-      "tmdbId": 732,
+      "id": 158811,
+      "tmdbId": 158811,
       "mediaType": "tv",
-      "title": "L.A. Law",
-      "originalTitle": "L.A. Law",
-      "year": "1986",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/hs1TBk6KlPBlnb7ybpqgK6IzcCx.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hoe6Kfn2UZ7EEyT7rLF6zO2HSk9.jpg",
+      "title": "Bargain",
+      "originalTitle": "몸값",
+      "year": "2022",
+      "originalLanguage": "ko",
+      "originalLanguageCode": "ko",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/h7wv3OC1GbBDchfmRW2FR9YL2My.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ieHg9WQKBGiNQGFLWmvaSfzHu8r.jpg",
       "rating": "7.0/10",
       "ratingValue": 7.0,
-      "voteCount": 82,
-      "overview": "The high-powered law firm of McKenzie, Brackman, Chaney and Kuzak handles both criminal and civil cases, usually for high fees. However, office politics and romance often distract the legal staffers from matters in the courtroom.",
-      "releaseDate": "1986-09-15",
+      "voteCount": 87,
+      "overview": "A group of strangers gather at a remote motel with ulterior motives – seeking to bargain. After an unexpected earthquake traps them inside the building. With no one to trust, they must find a way to survive.",
+      "releaseDate": "2022-10-28",
       "awards": [
         {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1990",
+          "ceremonyId": "canneseries",
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "award": "Best Series (Meilleure Série)",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
         18,
-        10768
+        80
       ]
     },
     {
-      "id": 4223,
-      "tmdbId": 4223,
+      "id": 119060,
+      "tmdbId": 119060,
       "mediaType": "tv",
-      "title": "Cagney & Lacey",
-      "originalTitle": "Cagney & Lacey",
-      "year": "1982",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/bAdrchPABFuHK44G3dKXXRIIRiH.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/rWnH3S85i5E3KniNQpa0TFny7KX.jpg",
+      "title": "Oussekine",
+      "originalTitle": "Oussekine",
+      "year": "2022",
+      "originalLanguage": "fr",
+      "originalLanguageCode": "fr",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5sE8o3CqYcYybSWG5AbWBIUIK8v.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/pUTegtA5Vo0BUxDB8sYoqEG283C.jpg",
       "rating": "7.0/10",
       "ratingValue": 7.0,
-      "voteCount": 75,
-      "overview": "Mary Beth Lacey and Chris Cagney are teamed up as NYPD police detectives. Their opposing personalities (one is tough and the other sensitive) mesh to make this one of the great crime-fighting duos of all time.",
-      "releaseDate": "1982-03-25",
+      "voteCount": 20,
+      "overview": "An examination of the terrible true events of December 5, 1986, that led to the death of a young student, Malik Oussekine.  Centred on his family’s fight for justice, the series explores the enormous impact this high-profile case had on French society.",
+      "releaseDate": "2022-05-11",
       "awards": [
         {
-          "ceremonyId": "emmy_drama",
-          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
-          "award": "Outstanding Drama Series",
-          "year": "1985",
+          "ceremonyId": "acs_france",
+          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
+          "award": "Meilleure Série (Best French Series)",
+          "year": "2022",
           "position": 1
         }
       ],
       "genreIds": [
-        80,
         18
       ]
     },
     {
-      "id": 1759,
-      "tmdbId": 1759,
+      "id": 158053,
+      "tmdbId": 158053,
       "mediaType": "tv",
-      "title": "The Cosby Show",
-      "originalTitle": "The Cosby Show",
-      "year": "1984",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/dc6sR5FWN4uX8fZENq2UTsrSg3x.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/wWXFRPABf2D0eFjYNXNM0JhmTZF.jpg",
+      "title": "Prisma",
+      "originalTitle": "Prisma",
+      "year": "2022",
+      "originalLanguage": "it",
+      "originalLanguageCode": "it",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dsHR29EQnCZcMRTc8bzDkwY9mRh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/6WTkgbEibXUSLChEP6VFcLTfcEX.jpg",
       "rating": "7.0/10",
       "ratingValue": 7.0,
-      "voteCount": 521,
-      "overview": "The Cosby Show is an American television situation comedy starring Bill Cosby, which aired for eight seasons on NBC from September 20, 1984 until April 30, 1992. The show focuses on the Huxtable family, an upper middle-class African-American family living in Brooklyn, New York.",
-      "releaseDate": "1984-09-20",
+      "voteCount": 80,
+      "overview": "An exploration of the relationships and identities of Marco and Andrea, 2 twins who look identical but approach life in a very different way. The twins begin a journey of discovery and transition from what they should be to what they want to be, which will also involve their group of friends, all united by the search for their place in the world.",
+      "releaseDate": "2022-09-21",
       "awards": [
         {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1985",
+          "ceremonyId": "nastri_dargento_serie",
+          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
+          "award": "Miglior Serie TV (Best Italian Series)",
+          "year": "2023",
           "position": 1
         }
       ],
       "genreIds": [
-        35,
-        10751
+        18
+      ]
+    },
+    {
+      "id": 73700,
+      "tmdbId": 73700,
+      "mediaType": "tv",
+      "title": "A Rooster for Esculapio",
+      "originalTitle": "Un gallo para Esculapio",
+      "year": "2017",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/oNqJgMG0YYUgdlkbUKU6YMIifKG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/3GQFcJln8KbCSojNgTOC2CeroPU.jpg",
+      "rating": "7.0/10",
+      "ratingValue": 7.0,
+      "voteCount": 29,
+      "overview": "A young working-class man comes from Misiones (an Argentinian province) to Buenos Aires, with a fighting rooster, looking for his brother, and gets involved with low life characters, who introduce him to a world of crime.",
+      "releaseDate": "2017-08-15",
+      "awards": [
+        {
+          "ceremonyId": "premios_platino_tv",
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "award": "Mejor Miniserie o Teleserie Cinematográfica",
+          "year": "2018",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        9648
       ]
     },
     {
@@ -34882,120 +35823,92 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 158811,
-      "tmdbId": 158811,
+      "id": 732,
+      "tmdbId": 732,
       "mediaType": "tv",
-      "title": "Bargain",
-      "originalTitle": "몸값",
-      "year": "2022",
-      "originalLanguage": "ko",
-      "originalLanguageCode": "ko",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/h7wv3OC1GbBDchfmRW2FR9YL2My.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ieHg9WQKBGiNQGFLWmvaSfzHu8r.jpg",
+      "title": "L.A. Law",
+      "originalTitle": "L.A. Law",
+      "year": "1986",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hs1TBk6KlPBlnb7ybpqgK6IzcCx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hoe6Kfn2UZ7EEyT7rLF6zO2HSk9.jpg",
       "rating": "7.0/10",
       "ratingValue": 7.0,
-      "voteCount": 87,
-      "overview": "A group of strangers gather at a remote motel with ulterior motives – seeking to bargain. After an unexpected earthquake traps them inside the building. With no one to trust, they must find a way to survive.",
-      "releaseDate": "2022-10-28",
+      "voteCount": 82,
+      "overview": "The high-powered law firm of McKenzie, Brackman, Chaney and Kuzak handles both criminal and civil cases, usually for high fees. However, office politics and romance often distract the legal staffers from matters in the courtroom.",
+      "releaseDate": "1986-09-15",
       "awards": [
         {
-          "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)",
-          "award": "Best Series (Meilleure Série)",
-          "year": "2023",
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1990",
           "position": 1
         }
       ],
       "genreIds": [
         18,
-        80
+        10768
       ]
     },
     {
-      "id": 119060,
-      "tmdbId": 119060,
+      "id": 1759,
+      "tmdbId": 1759,
       "mediaType": "tv",
-      "title": "Oussekine",
-      "originalTitle": "Oussekine",
-      "year": "2022",
-      "originalLanguage": "fr",
-      "originalLanguageCode": "fr",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5sE8o3CqYcYybSWG5AbWBIUIK8v.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/pUTegtA5Vo0BUxDB8sYoqEG283C.jpg",
+      "title": "The Cosby Show",
+      "originalTitle": "The Cosby Show",
+      "year": "1984",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dc6sR5FWN4uX8fZENq2UTsrSg3x.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/wWXFRPABf2D0eFjYNXNM0JhmTZF.jpg",
       "rating": "7.0/10",
       "ratingValue": 7.0,
-      "voteCount": 20,
-      "overview": "An examination of the terrible true events of December 5, 1986, that led to the death of a young student, Malik Oussekine.  Centred on his family’s fight for justice, the series explores the enormous impact this high-profile case had on French society.",
-      "releaseDate": "2022-05-11",
+      "voteCount": 521,
+      "overview": "The Cosby Show is an American television situation comedy starring Bill Cosby, which aired for eight seasons on NBC from September 20, 1984 until April 30, 1992. The show focuses on the Huxtable family, an upper middle-class African-American family living in Brooklyn, New York.",
+      "releaseDate": "1984-09-20",
       "awards": [
         {
-          "ceremonyId": "acs_france",
-          "ceremonyName": "Association des Critiques de Séries (ACS) Awards",
-          "award": "Meilleure Série (Best French Series)",
-          "year": "2022",
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1985",
           "position": 1
         }
       ],
       "genreIds": [
-        18
+        35,
+        10751
       ]
     },
     {
-      "id": 73700,
-      "tmdbId": 73700,
+      "id": 4223,
+      "tmdbId": 4223,
       "mediaType": "tv",
-      "title": "A Rooster for Esculapio",
-      "originalTitle": "Un gallo para Esculapio",
-      "year": "2017",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/oNqJgMG0YYUgdlkbUKU6YMIifKG.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/3GQFcJln8KbCSojNgTOC2CeroPU.jpg",
+      "title": "Cagney & Lacey",
+      "originalTitle": "Cagney & Lacey",
+      "year": "1982",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bAdrchPABFuHK44G3dKXXRIIRiH.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/rWnH3S85i5E3KniNQpa0TFny7KX.jpg",
       "rating": "7.0/10",
       "ratingValue": 7.0,
-      "voteCount": 29,
-      "overview": "A young working-class man comes from Misiones (an Argentinian province) to Buenos Aires, with a fighting rooster, looking for his brother, and gets involved with low life characters, who introduce him to a world of crime.",
-      "releaseDate": "2017-08-15",
+      "voteCount": 75,
+      "overview": "Mary Beth Lacey and Chris Cagney are teamed up as NYPD police detectives. Their opposing personalities (one is tough and the other sensitive) mesh to make this one of the great crime-fighting duos of all time.",
+      "releaseDate": "1982-03-25",
       "awards": [
         {
-          "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series",
-          "award": "Mejor Miniserie o Teleserie Cinematográfica",
-          "year": "2018",
+          "ceremonyId": "emmy_drama",
+          "ceremonyName": "Primetime Emmy Awards – Best Drama Series",
+          "award": "Outstanding Drama Series",
+          "year": "1985",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
-        9648
-      ]
-    },
-    {
-      "id": 158053,
-      "tmdbId": 158053,
-      "mediaType": "tv",
-      "title": "Prisma",
-      "originalTitle": "Prisma",
-      "year": "2022",
-      "originalLanguage": "it",
-      "originalLanguageCode": "it",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/dsHR29EQnCZcMRTc8bzDkwY9mRh.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/6WTkgbEibXUSLChEP6VFcLTfcEX.jpg",
-      "rating": "7.0/10",
-      "ratingValue": 7.0,
-      "voteCount": 80,
-      "overview": "An exploration of the relationships and identities of Marco and Andrea, 2 twins who look identical but approach life in a very different way. The twins begin a journey of discovery and transition from what they should be to what they want to be, which will also involve their group of friends, all united by the search for their place in the world.",
-      "releaseDate": "2022-09-21",
-      "awards": [
-        {
-          "ceremonyId": "nastri_dargento_serie",
-          "ceremonyName": "Nastri d'Argento Grandi Serie (Italy)",
-          "award": "Miglior Serie TV (Best Italian Series)",
-          "year": "2023",
-          "position": 1
-        }
-      ],
-      "genreIds": [
+        80,
         18
       ]
     },
@@ -35060,61 +35973,33 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 4454,
-      "tmdbId": 4454,
+      "id": 241272,
+      "tmdbId": 241272,
       "mediaType": "tv",
-      "title": "Will & Grace",
-      "originalTitle": "Will & Grace",
-      "year": "1998",
+      "title": "The Gathering",
+      "originalTitle": "The Gathering",
+      "year": "2024",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/aEaYdyHcpHN3fIXHhXHtXOs8Rtk.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/pIPMPMEZErCxTvQG9HDt4AsnAfn.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yUBZVZnb1NaxofyOKgApMQHMjfy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/1AtOUvFN0ZbGa2FC2ADHo7FjszB.jpg",
       "rating": "6.9/10",
       "ratingValue": 6.9,
-      "voteCount": 603,
-      "overview": "Will Truman and Grace Adler are best friends living in New York, and when Grace's engagement falls apart, she moves in with Will. Together, along with their friends, they go through the trials of dating, sex, relationships and their careers, butting heads at times but ultimately supporting one another while exchanging plenty of witty banter along the way.",
-      "releaseDate": "1998-09-21",
+      "voteCount": 16,
+      "overview": "A violent attack on a teenager at an illegal beach rave sends shockwaves of suspicion through a Merseyside community. As secrets and lies are laid bare, will the truth emerge?",
+      "releaseDate": "2024-05-14",
       "awards": [
         {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "2000",
+          "ceremonyId": "monte_carlo_tv",
+          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
+          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
+          "year": "2024",
           "position": 1
         }
       ],
       "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 90705,
-      "tmdbId": 90705,
-      "mediaType": "tv",
-      "title": "Small Axe",
-      "originalTitle": "Small Axe",
-      "year": "2020",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/qAafv0Ao1y8C2dLux9BBg6nVuc1.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/6gdg8V2vWvYNTMTaSTEFUOr995Z.jpg",
-      "rating": "6.9/10",
-      "ratingValue": 6.9,
-      "voteCount": 96,
-      "overview": "An anthology series of five stories looking at the lives of a group of friends and their families in London’s West Indian community from the late 1960s to the early 80s.",
-      "releaseDate": "2020-11-15",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2021",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
+        18,
+        80
       ]
     },
     {
@@ -35148,27 +36033,27 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 83859,
-      "tmdbId": 83859,
+      "id": 90705,
+      "tmdbId": 90705,
       "mediaType": "tv",
-      "title": "State of Happiness",
-      "originalTitle": "Lykkeland",
-      "year": "2018",
-      "originalLanguage": "no",
-      "originalLanguageCode": "no",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/87L3UF1Y0gAMufigq6J9NyKz2xg.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/oUmFPTct8cffUVRo0cE4Ke1Fomo.jpg",
+      "title": "Small Axe",
+      "originalTitle": "Small Axe",
+      "year": "2020",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qAafv0Ao1y8C2dLux9BBg6nVuc1.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/6gdg8V2vWvYNTMTaSTEFUOr995Z.jpg",
       "rating": "6.9/10",
       "ratingValue": 6.9,
-      "voteCount": 28,
-      "overview": "The night before Christmas 1969, the gas flare at the Ocean Viking is lit. Phillips has found the largest sub sea oil basin in history. And everything is about to change.",
-      "releaseDate": "2018-10-28",
+      "voteCount": 96,
+      "overview": "An anthology series of five stories looking at the lives of a group of friends and their families in London’s West Indian community from the late 1960s to the early 80s.",
+      "releaseDate": "2020-11-15",
       "awards": [
         {
-          "ceremonyId": "canneseries",
-          "ceremonyName": "Canneseries (Cannes International Series Festival)",
-          "award": "Best Series (Meilleure Série)",
-          "year": "2018",
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2021",
           "position": 1
         }
       ],
@@ -35207,57 +36092,27 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 241272,
-      "tmdbId": 241272,
+      "id": 83859,
+      "tmdbId": 83859,
       "mediaType": "tv",
-      "title": "The Gathering",
-      "originalTitle": "The Gathering",
-      "year": "2024",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/yUBZVZnb1NaxofyOKgApMQHMjfy.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/1AtOUvFN0ZbGa2FC2ADHo7FjszB.jpg",
+      "title": "State of Happiness",
+      "originalTitle": "Lykkeland",
+      "year": "2018",
+      "originalLanguage": "no",
+      "originalLanguageCode": "no",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/87L3UF1Y0gAMufigq6J9NyKz2xg.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/oUmFPTct8cffUVRo0cE4Ke1Fomo.jpg",
       "rating": "6.9/10",
       "ratingValue": 6.9,
-      "voteCount": 16,
-      "overview": "A violent attack on a teenager at an illegal beach rave sends shockwaves of suspicion through a Merseyside community. As secrets and lies are laid bare, will the truth emerge?",
-      "releaseDate": "2024-05-14",
+      "voteCount": 28,
+      "overview": "The night before Christmas 1969, the gas flare at the Ocean Viking is lit. Phillips has found the largest sub sea oil basin in history. And everything is about to change.",
+      "releaseDate": "2018-10-28",
       "awards": [
         {
-          "ceremonyId": "monte_carlo_tv",
-          "ceremonyName": "Monte-Carlo Television Festival – Golden Nymph",
-          "award": "Golden Nymph (Nymphe d'Or) for Best TV Series",
-          "year": "2024",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        80
-      ]
-    },
-    {
-      "id": 4392,
-      "tmdbId": 4392,
-      "mediaType": "tv",
-      "title": "Big Love",
-      "originalTitle": "Big Love",
-      "year": "2006",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/38aaxDXz4qim9M85VTzpUecKlq9.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/tmkOxFigy2CS0ZCUTAC6nDidflT.jpg",
-      "rating": "6.9/10",
-      "ratingValue": 6.9,
-      "voteCount": 155,
-      "overview": "The story of Bill Henrickson and his life in suburban Salt Lake City, balancing the needs of his three wives -- Barb, Nicki and Margene-- their seven kids, three new houses and the opening of his newest hardware store. When disturbing news arrives about Bill's father, he is forced to reconnect with his polygamist parents who live on a fundamentalist compound in rural Utah.",
-      "releaseDate": "2006-03-12",
-      "awards": [
-        {
-          "ceremonyId": "banff_rockie",
-          "ceremonyName": "Banff World Media Festival – Rockie Awards",
-          "award": "Rockie Award Grand Jury Prize & Best Series",
-          "year": "2010",
+          "ceremonyId": "canneseries",
+          "ceremonyName": "Canneseries (Cannes International Series Festival)",
+          "award": "Best Series (Meilleure Série)",
+          "year": "2018",
           "position": 1
         }
       ],
@@ -35296,6 +36151,64 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 4392,
+      "tmdbId": 4392,
+      "mediaType": "tv",
+      "title": "Big Love",
+      "originalTitle": "Big Love",
+      "year": "2006",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/38aaxDXz4qim9M85VTzpUecKlq9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/tmkOxFigy2CS0ZCUTAC6nDidflT.jpg",
+      "rating": "6.9/10",
+      "ratingValue": 6.9,
+      "voteCount": 155,
+      "overview": "The story of Bill Henrickson and his life in suburban Salt Lake City, balancing the needs of his three wives -- Barb, Nicki and Margene-- their seven kids, three new houses and the opening of his newest hardware store. When disturbing news arrives about Bill's father, he is forced to reconnect with his polygamist parents who live on a fundamentalist compound in rural Utah.",
+      "releaseDate": "2006-03-12",
+      "awards": [
+        {
+          "ceremonyId": "banff_rockie",
+          "ceremonyName": "Banff World Media Festival – Rockie Awards",
+          "award": "Rockie Award Grand Jury Prize & Best Series",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 4454,
+      "tmdbId": 4454,
+      "mediaType": "tv",
+      "title": "Will & Grace",
+      "originalTitle": "Will & Grace",
+      "year": "1998",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/aEaYdyHcpHN3fIXHhXHtXOs8Rtk.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/pIPMPMEZErCxTvQG9HDt4AsnAfn.jpg",
+      "rating": "6.9/10",
+      "ratingValue": 6.9,
+      "voteCount": 603,
+      "overview": "Will Truman and Grace Adler are best friends living in New York, and when Grace's engagement falls apart, she moves in with Will. Together, along with their friends, they go through the trials of dating, sex, relationships and their careers, butting heads at times but ultimately supporting one another while exchanging plenty of witty banter along the way.",
+      "releaseDate": "1998-09-21",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "2000",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 2140,
       "tmdbId": 2140,
       "mediaType": "tv",
@@ -35322,6 +36235,130 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         35
+      ]
+    },
+    {
+      "id": 229876,
+      "tmdbId": 229876,
+      "mediaType": "tv",
+      "title": "The Sixth Commandment",
+      "originalTitle": "The Sixth Commandment",
+      "year": "2023",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lwZCPn0oXrceUhzfguz9jlIROJY.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/a2V547ZPfMqwK8eTcvT5QMuPxcd.jpg",
+      "rating": "6.8/10",
+      "ratingValue": 6.8,
+      "voteCount": 54,
+      "overview": "A series that dramatises the shocking story of the true-life murder of former Stowe schoolmaster and deeply closeted evangelical Christian, 69-year-old Peter Farquhar, by his 28-year-old student and young churchwarden Ben Field in October 2015.",
+      "releaseDate": "2023-07-17",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2024",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
+      "id": 95121,
+      "tmdbId": 95121,
+      "mediaType": "tv",
+      "title": "Nobody's Looking",
+      "originalTitle": "Ninguém Tá Olhando",
+      "year": "2019",
+      "originalLanguage": "pt",
+      "originalLanguageCode": "pt",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xEOTiRPhStF2mgciX5Jbdz3lXEL.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/786R9nYlk2QUVlbSkisJn3RcwWX.jpg",
+      "rating": "6.8/10",
+      "ratingValue": 6.8,
+      "voteCount": 39,
+      "overview": "A new guardian \"angelus\" uncovers a secret behind the Angelus System's bureaucracy that leads him to break its official rules about protecting humans.",
+      "releaseDate": "2019-11-22",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_comedy",
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "award": "International Emmy for Best Comedy Series",
+          "year": "2020",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 78085,
+      "tmdbId": 78085,
+      "mediaType": "tv",
+      "title": "NSU German History X",
+      "originalTitle": "Mitten in Deutschland: NSU",
+      "year": "2016",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/mLaiQuRrwOXfxOJQ3RsXuxWPE5k.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/myqSDnpWuSoT8YTlZapzipSgc5x.jpg",
+      "rating": "6.8/10",
+      "ratingValue": 6.8,
+      "voteCount": 14,
+      "overview": "After German reunification, the neo-Nazi National Socialist Underground begins a killing spree while cops fight an uphill battle to catch them.",
+      "releaseDate": "2016-03-30",
+      "awardYear": "2017",
+      "award": "Grimme-Preis for Best Fiction",
+      "position": 1,
+      "ceremonyId": "grimme_preis",
+      "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+      "genreIds": [
+        18,
+        80
+      ],
+      "awards": [
+        {
+          "ceremonyId": "grimme_preis",
+          "ceremonyName": "Grimme-Preis – Wettbewerb Fiktion",
+          "award": "Grimme-Preis for Best Fiction",
+          "year": "2017",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 63201,
+      "tmdbId": 63201,
+      "mediaType": "tv",
+      "title": "Glitch",
+      "originalTitle": "Glitch",
+      "year": "2015",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zws9U9tTg2OY8U4RLiZWIik3XCD.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/xZu1ZxcUgrf725cCHCLH2AY98yM.jpg",
+      "rating": "6.8/10",
+      "ratingValue": 6.8,
+      "voteCount": 421,
+      "overview": "A police officer and a doctor face an emotionally charged mystery when seven local residents inexplicably return from the dead in peak physical form.",
+      "releaseDate": "2015-07-09",
+      "awards": [
+        {
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2015",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10765
       ]
     },
     {
@@ -35383,95 +36420,6 @@ export const tvAwardsData = {
       "genreIds": [
         80,
         18
-      ]
-    },
-    {
-      "id": 95121,
-      "tmdbId": 95121,
-      "mediaType": "tv",
-      "title": "Nobody's Looking",
-      "originalTitle": "Ninguém Tá Olhando",
-      "year": "2019",
-      "originalLanguage": "pt",
-      "originalLanguageCode": "pt",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/xEOTiRPhStF2mgciX5Jbdz3lXEL.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/786R9nYlk2QUVlbSkisJn3RcwWX.jpg",
-      "rating": "6.8/10",
-      "ratingValue": 6.8,
-      "voteCount": 39,
-      "overview": "A new guardian \"angelus\" uncovers a secret behind the Angelus System's bureaucracy that leads him to break its official rules about protecting humans.",
-      "releaseDate": "2019-11-22",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series",
-          "award": "International Emmy for Best Comedy Series",
-          "year": "2020",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 229876,
-      "tmdbId": 229876,
-      "mediaType": "tv",
-      "title": "The Sixth Commandment",
-      "originalTitle": "The Sixth Commandment",
-      "year": "2023",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lwZCPn0oXrceUhzfguz9jlIROJY.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/a2V547ZPfMqwK8eTcvT5QMuPxcd.jpg",
-      "rating": "6.8/10",
-      "ratingValue": 6.8,
-      "voteCount": 54,
-      "overview": "A series that dramatises the shocking story of the true-life murder of former Stowe schoolmaster and deeply closeted evangelical Christian, 69-year-old Peter Farquhar, by his 28-year-old student and young churchwarden Ben Field in October 2015.",
-      "releaseDate": "2023-07-17",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2024",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
-      "id": 63201,
-      "tmdbId": 63201,
-      "mediaType": "tv",
-      "title": "Glitch",
-      "originalTitle": "Glitch",
-      "year": "2015",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zws9U9tTg2OY8U4RLiZWIik3XCD.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/xZu1ZxcUgrf725cCHCLH2AY98yM.jpg",
-      "rating": "6.8/10",
-      "ratingValue": 6.8,
-      "voteCount": 421,
-      "overview": "A police officer and a doctor face an emotionally charged mystery when seven local residents inexplicably return from the dead in peak physical form.",
-      "releaseDate": "2015-07-09",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2015",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10765
       ]
     },
     {
@@ -35563,6 +36511,66 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 81900,
+      "tmdbId": 81900,
+      "mediaType": "tv",
+      "title": "Close Your Eyes Before It's Dark",
+      "originalTitle": "植劇場：天黑請閉眼",
+      "year": "2016",
+      "originalLanguage": "zh",
+      "originalLanguageCode": "zh",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zjn7ZwU6RV3n6uInRUjWGjOgnca.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/aOYdOh2wxstg3qkLQ4FSyH7mpAB.jpg",
+      "rating": "6.7/10",
+      "ratingValue": 6.7,
+      "voteCount": 12,
+      "overview": "While vacationing at a mountain cabin, a group of longtime friends uncovers an old scandal that could have deadly consequences.",
+      "releaseDate": "2016-12-30",
+      "awards": [
+        {
+          "ceremonyId": "golden_bell_tv",
+          "ceremonyName": "Golden Bell Awards – Best Television Series",
+          "award": "Best Television Series (戲劇節目獎)",
+          "year": "2017",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18,
+        9648
+      ]
+    },
+    {
+      "id": 41255,
+      "tmdbId": 41255,
+      "mediaType": "tv",
+      "title": "Doctor's Diary",
+      "originalTitle": "Doctor's Diary",
+      "year": "2008",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/p6qHOqpFwZy7MEKPQzyWqCxTYqJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/lFoFkW9u94RhZf2sFak9mgKSJC.jpg",
+      "rating": "6.7/10",
+      "ratingValue": 6.7,
+      "voteCount": 25,
+      "overview": "Doctor’s Diary is a German-Austrian medical drama, that aired for three seasons from 2008 to 2011 on RTL in a coproduction with ORF. The focus of the series is the young doctor Margarete \"Gretchen“ Haase, who wants to make a career in a hospital. It was directed by Bora Dağtekin and shown from the June 23, 2008 to February 14 2011 on German television, RTL Television.\n\nIn Canada, it was shown starting August 31, 2010 on Séries+ television. In France, from June 8, 2011 on TF1 television and starting March 31, 2013 on HD1 television.",
+      "releaseDate": "2008-06-23",
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2011",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
       "id": 47494,
       "tmdbId": 47494,
       "mediaType": "tv",
@@ -35613,184 +36621,6 @@ export const tvAwardsData = {
           "ceremonyName": "Royal Television Society (RTS) Programme Awards",
           "award": "RTS Award for Best Drama Series",
           "year": "2006",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 41255,
-      "tmdbId": 41255,
-      "mediaType": "tv",
-      "title": "Doctor's Diary",
-      "originalTitle": "Doctor's Diary",
-      "year": "2008",
-      "originalLanguage": "de",
-      "originalLanguageCode": "de",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/p6qHOqpFwZy7MEKPQzyWqCxTYqJ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/lFoFkW9u94RhZf2sFak9mgKSJC.jpg",
-      "rating": "6.7/10",
-      "ratingValue": 6.7,
-      "voteCount": 25,
-      "overview": "Doctor’s Diary is a German-Austrian medical drama, that aired for three seasons from 2008 to 2011 on RTL in a coproduction with ORF. The focus of the series is the young doctor Margarete \"Gretchen“ Haase, who wants to make a career in a hospital. It was directed by Bora Dağtekin and shown from the June 23, 2008 to February 14 2011 on German television, RTL Television.\n\nIn Canada, it was shown starting August 31, 2010 on Séries+ television. In France, from June 8, 2011 on TF1 television and starting March 31, 2013 on HD1 television.",
-      "releaseDate": "2008-06-23",
-      "awards": [
-        {
-          "ceremonyId": "deutscher_fernsehpreis",
-          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
-          "award": "Beste Drama-Serie (Best Drama Series)",
-          "year": "2011",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 81900,
-      "tmdbId": 81900,
-      "mediaType": "tv",
-      "title": "Close Your Eyes Before It's Dark",
-      "originalTitle": "植劇場：天黑請閉眼",
-      "year": "2016",
-      "originalLanguage": "zh",
-      "originalLanguageCode": "zh",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zjn7ZwU6RV3n6uInRUjWGjOgnca.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/aOYdOh2wxstg3qkLQ4FSyH7mpAB.jpg",
-      "rating": "6.7/10",
-      "ratingValue": 6.7,
-      "voteCount": 12,
-      "overview": "While vacationing at a mountain cabin, a group of longtime friends uncovers an old scandal that could have deadly consequences.",
-      "releaseDate": "2016-12-30",
-      "awards": [
-        {
-          "ceremonyId": "golden_bell_tv",
-          "ceremonyName": "Golden Bell Awards – Best Television Series",
-          "award": "Best Television Series (戲劇節目獎)",
-          "year": "2017",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18,
-        9648
-      ]
-    },
-    {
-      "id": 78,
-      "tmdbId": 78,
-      "mediaType": "tv",
-      "title": "Dateline",
-      "originalTitle": "Dateline",
-      "year": "1992",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/xj9zonhdomfBpEhZQmAON5u3CiB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/4m8QH2C6hBQQ08EgwaOtOv7ATFh.jpg",
-      "rating": "6.6/10",
-      "ratingValue": 6.6,
-      "voteCount": 53,
-      "overview": "Dateline NBC, or simply Dateline, is a weekly American television newsmagazine series. It was previously the network's flagship newsmagazine, but now focuses mainly on true crime stories with only occasional editions that focus on other topics.",
-      "releaseDate": "1992-03-31",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2006",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        99
-      ]
-    },
-    {
-      "id": 35,
-      "tmdbId": 35,
-      "mediaType": "tv",
-      "title": "Cracker",
-      "originalTitle": "Cracker",
-      "year": "1993",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/SjgpJrNXSmus9dXWO1ZCSase0k.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/puKcLOO8aLWGRa2odGa8OgXbDTS.jpg",
-      "rating": "6.6/10",
-      "ratingValue": 6.6,
-      "voteCount": 121,
-      "overview": "The wise-cracking Edward 'Fitz' Fitzgerald is a brilliant but flawed criminal psychologist with a remarkable insight into the criminal mind.",
-      "releaseDate": "1993-09-27",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_drama",
-          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
-          "award": "BAFTA TV Award for Best Drama Series",
-          "year": "1996",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
-        18
-      ]
-    },
-    {
-      "id": 40015,
-      "tmdbId": 40015,
-      "mediaType": "tv",
-      "title": "The Slap",
-      "originalTitle": "The Slap",
-      "year": "2011",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/hbTnd1IoNqk5xx9OUz7wNylsHWR.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/A1nmHZxLdkTX7Unpfh5VqL1NFiL.jpg",
-      "rating": "6.6/10",
-      "ratingValue": 6.6,
-      "voteCount": 41,
-      "overview": "At an Australian backyard BBQ, amongst alcohol, friendship and a children's cricket game, a man slaps a child who is not his son. The party comes to a sudden halt. The child's parents are so affronted they vow to take the man to court. The police become involved and friends and family are forced to take sides.",
-      "releaseDate": "2011-10-06",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 13796,
-      "tmdbId": 13796,
-      "mediaType": "tv",
-      "title": "Underbelly",
-      "originalTitle": "Underbelly",
-      "year": "2008",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/x6BQ3YYR4Xe4LsOkhazqxKprQ3O.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hoBZ9iuA8ejjIHN9RIvHI5mPWd0.jpg",
-      "rating": "6.6/10",
-      "ratingValue": 6.6,
-      "voteCount": 49,
-      "overview": "Underbelly is an Australian television true crime-drama series, each series is a stand alone story based on real-life events.",
-      "releaseDate": "2008-02-13",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2008",
           "position": 1
         }
       ],
@@ -35859,86 +36689,27 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 3219,
-      "tmdbId": 3219,
+      "id": 40015,
+      "tmdbId": 40015,
       "mediaType": "tv",
-      "title": "Murphy Brown",
-      "originalTitle": "Murphy Brown",
-      "year": "1988",
+      "title": "The Slap",
+      "originalTitle": "The Slap",
+      "year": "2011",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/o3y2BwrzJQPojl0ZaqNq8O9VDFq.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/9RObwcfeRVQHm8ekcXBdPW28lJu.jpg",
-      "rating": "6.5/10",
-      "ratingValue": 6.5,
-      "voteCount": 95,
-      "overview": "Murphy Brown is a recovering alcoholic who returns to the fictional newsmagazine FYI for the first time following a stay at the Betty Ford Clinic residential treatment center. Over 40 and single, she is sharp tongued and hard as nails. In her profession, she is considered one of the boys, having shattered many glass ceilings encountered during her career. Dominating the FYI news magazine, she is portrayed as one of America's hardest-hitting (though not the warmest or more sympathetic) media personalities.",
-      "releaseDate": "1988-11-14",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hbTnd1IoNqk5xx9OUz7wNylsHWR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/A1nmHZxLdkTX7Unpfh5VqL1NFiL.jpg",
+      "rating": "6.6/10",
+      "ratingValue": 6.6,
+      "voteCount": 41,
+      "overview": "At an Australian backyard BBQ, amongst alcohol, friendship and a children's cricket game, a man slaps a child who is not his son. The party comes to a sudden halt. The child's parents are so affronted they vow to take the man to court. The police become involved and friends and family are forced to take sides.",
+      "releaseDate": "2011-10-06",
       "awards": [
         {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1992",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 7626,
-      "tmdbId": 7626,
-      "mediaType": "tv",
-      "title": "The Monkees",
-      "originalTitle": "The Monkees",
-      "year": "1966",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/kNhWFmfVGkNfF3o3kdKUKgvdnaN.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/8LkGGqYuoqq64jpZmpEtOoapTys.jpg",
-      "rating": "6.5/10",
-      "ratingValue": 6.5,
-      "voteCount": 57,
-      "overview": "Micky, Mike, Peter, and Davy are four young men in mid-1960s LA, members of a struggling country-folk-rock band looking for their big break amid madcap encounters with a variety of people straight out of TV and movie central casting, with full knowledge that their existence is part of a weekly television series.",
-      "releaseDate": "1966-09-12",
-      "awards": [
-        {
-          "ceremonyId": "emmy_comedy",
-          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
-          "award": "Outstanding Comedy Series",
-          "year": "1967",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        10751
-      ]
-    },
-    {
-      "id": 3591,
-      "tmdbId": 3591,
-      "mediaType": "tv",
-      "title": "The Jewel in the Crown",
-      "originalTitle": "The Jewel in the Crown",
-      "year": "1984",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/88NRL7zQhc587n3yDEl0SW6vwE1.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/qNcjBQyQBHKH5OY2fBvDF1fgJMO.jpg",
-      "rating": "6.5/10",
-      "ratingValue": 6.5,
-      "voteCount": 25,
-      "overview": "In India, during the final years of British rule in World War II, an unjust arrest for rape sets off questions of identity and personal responsibility being explored against a background of war and personal intrigue.",
-      "releaseDate": "1984-01-09",
-      "awards": [
-        {
-          "ceremonyId": "emmy_limited",
-          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
-          "award": "Outstanding Limited or Anthology Series",
-          "year": "1985",
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2012",
           "position": 1
         }
       ],
@@ -35947,32 +36718,121 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 63032,
-      "tmdbId": 63032,
+      "id": 13796,
+      "tmdbId": 13796,
       "mediaType": "tv",
-      "title": "Hoff the Record",
-      "originalTitle": "Hoff the Record",
-      "year": "2015",
+      "title": "Underbelly",
+      "originalTitle": "Underbelly",
+      "year": "2008",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/NTSBmbDMyB7BiBjPNIEByPdoCb.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/rrKnvF3blJVM5TySHmatWUywWQS.jpg",
-      "rating": "6.5/10",
-      "ratingValue": 6.5,
-      "voteCount": 11,
-      "overview": "Shot like a documentary, the semi-improvised comedy Hoff The Record follows TV legend David Hasselhoff - playing a highly fictionalized version of himself - as he arrives in the UK in an attempt to reignite his flagging career. It's been thirty years since he rose to worldwide fame in Baywatch and Knight Rider and things have since gone a little stale for The Hoff. Will a move across the Atlantic change his luck?",
-      "releaseDate": "2015-06-18",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/x6BQ3YYR4Xe4LsOkhazqxKprQ3O.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hoBZ9iuA8ejjIHN9RIvHI5mPWd0.jpg",
+      "rating": "6.6/10",
+      "ratingValue": 6.6,
+      "voteCount": 49,
+      "overview": "Underbelly is an Australian television true crime-drama series, each series is a stand alone story based on real-life events.",
+      "releaseDate": "2008-02-13",
       "awards": [
         {
-          "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series",
-          "award": "International Emmy for Best Comedy Series",
-          "year": "2016",
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2008",
           "position": 1
         }
       ],
       "genreIds": [
-        35
+        18
+      ]
+    },
+    {
+      "id": 35,
+      "tmdbId": 35,
+      "mediaType": "tv",
+      "title": "Cracker",
+      "originalTitle": "Cracker",
+      "year": "1993",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/SjgpJrNXSmus9dXWO1ZCSase0k.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/puKcLOO8aLWGRa2odGa8OgXbDTS.jpg",
+      "rating": "6.6/10",
+      "ratingValue": 6.6,
+      "voteCount": 121,
+      "overview": "The wise-cracking Edward 'Fitz' Fitzgerald is a brilliant but flawed criminal psychologist with a remarkable insight into the criminal mind.",
+      "releaseDate": "1993-09-27",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_drama",
+          "ceremonyName": "BAFTA Television Awards – Best Drama Series",
+          "award": "BAFTA TV Award for Best Drama Series",
+          "year": "1996",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
+      "id": 78,
+      "tmdbId": 78,
+      "mediaType": "tv",
+      "title": "Dateline",
+      "originalTitle": "Dateline",
+      "year": "1992",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xj9zonhdomfBpEhZQmAON5u3CiB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/4m8QH2C6hBQQ08EgwaOtOv7ATFh.jpg",
+      "rating": "6.6/10",
+      "ratingValue": 6.6,
+      "voteCount": 53,
+      "overview": "Dateline NBC, or simply Dateline, is a weekly American television newsmagazine series. It was previously the network's flagship newsmagazine, but now focuses mainly on true crime stories with only occasional editions that focus on other topics.",
+      "releaseDate": "1992-03-31",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2006",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        99
+      ]
+    },
+    {
+      "id": 206637,
+      "tmdbId": 206637,
+      "mediaType": "tv",
+      "title": "News of a Kidnapping",
+      "originalTitle": "Noticia de un Secuestro",
+      "year": "2022",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gNlnZcrAKVkL2j7U1CN4EuqpLB9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/yEXou7IT4Qp05g7IH9cUY2URXZp.jpg",
+      "rating": "6.5/10",
+      "ratingValue": 6.5,
+      "voteCount": 27,
+      "overview": "The early 90s, Colombia. The government tries to combat drug trafficking with extradition laws. Maruja Pachón and Beatriz Villamizar - the wife and sister of congressman Alberto Villamizar - are kidnapped by the Extraditables. The police begin a search for clues that could help them close in on the kidnappers, and Alberto joins the operation to rescue his family.",
+      "releaseDate": "2022-08-12",
+      "awards": [
+        {
+          "ceremonyId": "premios_platino_tv",
+          "ceremonyName": "Premios Platino – Best Ibero-American Series",
+          "award": "Mejor Miniserie o Teleserie Cinematográfica",
+          "year": "2023",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
       ]
     },
     {
@@ -36006,32 +36866,120 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 206637,
-      "tmdbId": 206637,
+      "id": 63032,
+      "tmdbId": 63032,
       "mediaType": "tv",
-      "title": "News of a Kidnapping",
-      "originalTitle": "Noticia de un Secuestro",
-      "year": "2022",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/gNlnZcrAKVkL2j7U1CN4EuqpLB9.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/yEXou7IT4Qp05g7IH9cUY2URXZp.jpg",
+      "title": "Hoff the Record",
+      "originalTitle": "Hoff the Record",
+      "year": "2015",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/NTSBmbDMyB7BiBjPNIEByPdoCb.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/rrKnvF3blJVM5TySHmatWUywWQS.jpg",
       "rating": "6.5/10",
       "ratingValue": 6.5,
-      "voteCount": 27,
-      "overview": "The early 90s, Colombia. The government tries to combat drug trafficking with extradition laws. Maruja Pachón and Beatriz Villamizar - the wife and sister of congressman Alberto Villamizar - are kidnapped by the Extraditables. The police begin a search for clues that could help them close in on the kidnappers, and Alberto joins the operation to rescue his family.",
-      "releaseDate": "2022-08-12",
+      "voteCount": 11,
+      "overview": "Shot like a documentary, the semi-improvised comedy Hoff The Record follows TV legend David Hasselhoff - playing a highly fictionalized version of himself - as he arrives in the UK in an attempt to reignite his flagging career. It's been thirty years since he rose to worldwide fame in Baywatch and Knight Rider and things have since gone a little stale for The Hoff. Will a move across the Atlantic change his luck?",
+      "releaseDate": "2015-06-18",
       "awards": [
         {
-          "ceremonyId": "premios_platino_tv",
-          "ceremonyName": "Premios Platino – Best Ibero-American Series",
-          "award": "Mejor Miniserie o Teleserie Cinematográfica",
-          "year": "2023",
+          "ceremonyId": "intl_emmy_comedy",
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "award": "International Emmy for Best Comedy Series",
+          "year": "2016",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 3219,
+      "tmdbId": 3219,
+      "mediaType": "tv",
+      "title": "Murphy Brown",
+      "originalTitle": "Murphy Brown",
+      "year": "1988",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/o3y2BwrzJQPojl0ZaqNq8O9VDFq.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/9RObwcfeRVQHm8ekcXBdPW28lJu.jpg",
+      "rating": "6.5/10",
+      "ratingValue": 6.5,
+      "voteCount": 95,
+      "overview": "Murphy Brown is a recovering alcoholic who returns to the fictional newsmagazine FYI for the first time following a stay at the Betty Ford Clinic residential treatment center. Over 40 and single, she is sharp tongued and hard as nails. In her profession, she is considered one of the boys, having shattered many glass ceilings encountered during her career. Dominating the FYI news magazine, she is portrayed as one of America's hardest-hitting (though not the warmest or more sympathetic) media personalities.",
+      "releaseDate": "1988-11-14",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1992",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 3591,
+      "tmdbId": 3591,
+      "mediaType": "tv",
+      "title": "The Jewel in the Crown",
+      "originalTitle": "The Jewel in the Crown",
+      "year": "1984",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/88NRL7zQhc587n3yDEl0SW6vwE1.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/qNcjBQyQBHKH5OY2fBvDF1fgJMO.jpg",
+      "rating": "6.5/10",
+      "ratingValue": 6.5,
+      "voteCount": 25,
+      "overview": "In India, during the final years of British rule in World War II, an unjust arrest for rape sets off questions of identity and personal responsibility being explored against a background of war and personal intrigue.",
+      "releaseDate": "1984-01-09",
+      "awards": [
+        {
+          "ceremonyId": "emmy_limited",
+          "ceremonyName": "Primetime Emmy Awards – Limited & Anthology Series",
+          "award": "Outstanding Limited or Anthology Series",
+          "year": "1985",
           "position": 1
         }
       ],
       "genreIds": [
         18
+      ]
+    },
+    {
+      "id": 7626,
+      "tmdbId": 7626,
+      "mediaType": "tv",
+      "title": "The Monkees",
+      "originalTitle": "The Monkees",
+      "year": "1966",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kNhWFmfVGkNfF3o3kdKUKgvdnaN.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/8LkGGqYuoqq64jpZmpEtOoapTys.jpg",
+      "rating": "6.5/10",
+      "ratingValue": 6.5,
+      "voteCount": 57,
+      "overview": "Micky, Mike, Peter, and Davy are four young men in mid-1960s LA, members of a struggling country-folk-rock band looking for their big break amid madcap encounters with a variety of people straight out of TV and movie central casting, with full knowledge that their existence is part of a weekly television series.",
+      "releaseDate": "1966-09-12",
+      "awards": [
+        {
+          "ceremonyId": "emmy_comedy",
+          "ceremonyName": "Primetime Emmy Awards – Best Comedy Series",
+          "award": "Outstanding Comedy Series",
+          "year": "1967",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35,
+        10751
       ]
     },
     {
@@ -36095,35 +37043,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 34603,
-      "tmdbId": 34603,
-      "mediaType": "tv",
-      "title": "Any Human Heart",
-      "originalTitle": "Any Human Heart",
-      "year": "2010",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/fHvkvAEaB33dRdQTt3VYRrv1scR.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/8eC0N7qxT3Uhxzeg0gZ5i9BALX.jpg",
-      "rating": "6.4/10",
-      "ratingValue": 6.4,
-      "voteCount": 10,
-      "overview": "Logan Mountstuart, writer and adventurer, narrates his life, from the Paris of the twenties to the eighties in London, passing through the New York of the fifties.",
-      "releaseDate": "2010-11-21",
-      "awards": [
-        {
-          "ceremonyId": "bafta_tv_miniseries",
-          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
-          "award": "BAFTA TV Award for Best Mini-Series",
-          "year": "2011",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
-      ]
-    },
-    {
       "id": 74685,
       "tmdbId": 74685,
       "mediaType": "tv",
@@ -36153,6 +37072,64 @@ export const tvAwardsData = {
         80,
         18,
         9648
+      ]
+    },
+    {
+      "id": 34603,
+      "tmdbId": 34603,
+      "mediaType": "tv",
+      "title": "Any Human Heart",
+      "originalTitle": "Any Human Heart",
+      "year": "2010",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fHvkvAEaB33dRdQTt3VYRrv1scR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/8eC0N7qxT3Uhxzeg0gZ5i9BALX.jpg",
+      "rating": "6.4/10",
+      "ratingValue": 6.4,
+      "voteCount": 10,
+      "overview": "Logan Mountstuart, writer and adventurer, narrates his life, from the Paris of the twenties to the eighties in London, passing through the New York of the fifties.",
+      "releaseDate": "2010-11-21",
+      "awards": [
+        {
+          "ceremonyId": "bafta_tv_miniseries",
+          "ceremonyName": "BAFTA Television Awards – Best Mini-Series",
+          "award": "BAFTA TV Award for Best Mini-Series",
+          "year": "2011",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
+      "id": 1685,
+      "tmdbId": 1685,
+      "mediaType": "tv",
+      "title": "Project Runway",
+      "originalTitle": "Project Runway",
+      "year": "2004",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/586pDee4pRZpGP6sL1l0hDA9Srw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/p3KI6l6jhsJFO6DgJ3dwCo6pGt5.jpg",
+      "rating": "6.3/10",
+      "ratingValue": 6.3,
+      "voteCount": 115,
+      "overview": "Aspiring fashion designers compete for a chance to break into the industry. Each week, a designer is eliminated from the competition after exhibiting their work in front of a judges' panel.",
+      "releaseDate": "2004-12-01",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2007",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        10764
       ]
     },
     {
@@ -36210,94 +37187,6 @@ export const tvAwardsData = {
         }
       ],
       "genreIds": [
-        18
-      ]
-    },
-    {
-      "id": 1685,
-      "tmdbId": 1685,
-      "mediaType": "tv",
-      "title": "Project Runway",
-      "originalTitle": "Project Runway",
-      "year": "2004",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/586pDee4pRZpGP6sL1l0hDA9Srw.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/p3KI6l6jhsJFO6DgJ3dwCo6pGt5.jpg",
-      "rating": "6.3/10",
-      "ratingValue": 6.3,
-      "voteCount": 115,
-      "overview": "Aspiring fashion designers compete for a chance to break into the industry. Each week, a designer is eliminated from the competition after exhibiting their work in front of a judges' panel.",
-      "releaseDate": "2004-12-01",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2007",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        10764
-      ]
-    },
-    {
-      "id": 39491,
-      "tmdbId": 39491,
-      "mediaType": "tv",
-      "title": "The Invisible Woman",
-      "originalTitle": "A Mulher Invisível",
-      "year": "2011",
-      "originalLanguage": "pt",
-      "originalLanguageCode": "pt",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/o638tJOtdIeYX4lBxUjkH54I0Mx.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/7vgs5OweEXC2oZD2YgzctRLcFHf.jpg",
-      "rating": "6.2/10",
-      "ratingValue": 6.2,
-      "voteCount": 8,
-      "overview": "Pedro sees his life crumble as he is abandoned by his wife, Marina. His emotional crisis is secretly witnessed by Victoria, a neighbor who has always been in love with him. Shy, she hears everything that goes on in the apartment next door through the kitchen wall, but has no courage to declare her love for Pedro.\n\n",
-      "releaseDate": "2011-05-31",
-      "awards": [
-        {
-          "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series",
-          "award": "International Emmy for Best Comedy Series",
-          "year": "2012",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35
-      ]
-    },
-    {
-      "id": 3810,
-      "tmdbId": 3810,
-      "mediaType": "tv",
-      "title": "Da Vinci's Inquest",
-      "originalTitle": "Da Vinci's Inquest",
-      "year": "1998",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/yTiI8j1ykKYtn0fYNedE9eju4Fr.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/1sTKcEJkjwCHZ2r2Oti2a7P4UXz.jpg",
-      "rating": "6.2/10",
-      "ratingValue": 6.2,
-      "voteCount": 11,
-      "overview": "Da Vinci's Inquest is a Canadian dramatic television series that aired on CBC Television from 1998 to 2005. While never a ratings blockbuster, seven seasons of thirteen episodes each were filmed for a total of ninety-one episodes.\n\nThe show, set and filmed in Vancouver, stars Nicholas Campbell as Dominic Da Vinci, once an undercover officer for the Royal Canadian Mounted Police, but now a crusading coroner who seeks justice in the cases he investigates.\n\nThe cast also includes Gwynyth Walsh as Da Vinci's ex-wife and chief pathologist Patricia Da Vinci, Donnelly Rhodes as detective Leo Shannon, and Ian Tracey as detective Mick Leary.",
-      "releaseDate": "1998-10-07",
-      "awards": [
-        {
-          "ceremonyId": "canadian_screen_tv",
-          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
-          "award": "Best Dramatic Series (formerly Gemini Award)",
-          "year": "2004",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        80,
         18
       ]
     },
@@ -36362,6 +37251,65 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 39491,
+      "tmdbId": 39491,
+      "mediaType": "tv",
+      "title": "The Invisible Woman",
+      "originalTitle": "A Mulher Invisível",
+      "year": "2011",
+      "originalLanguage": "pt",
+      "originalLanguageCode": "pt",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/o638tJOtdIeYX4lBxUjkH54I0Mx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/7vgs5OweEXC2oZD2YgzctRLcFHf.jpg",
+      "rating": "6.2/10",
+      "ratingValue": 6.2,
+      "voteCount": 8,
+      "overview": "Pedro sees his life crumble as he is abandoned by his wife, Marina. His emotional crisis is secretly witnessed by Victoria, a neighbor who has always been in love with him. Shy, she hears everything that goes on in the apartment next door through the kitchen wall, but has no courage to declare her love for Pedro.\n\n",
+      "releaseDate": "2011-05-31",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_comedy",
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "award": "International Emmy for Best Comedy Series",
+          "year": "2012",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
+      ]
+    },
+    {
+      "id": 3810,
+      "tmdbId": 3810,
+      "mediaType": "tv",
+      "title": "Da Vinci's Inquest",
+      "originalTitle": "Da Vinci's Inquest",
+      "year": "1998",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yTiI8j1ykKYtn0fYNedE9eju4Fr.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/1sTKcEJkjwCHZ2r2Oti2a7P4UXz.jpg",
+      "rating": "6.2/10",
+      "ratingValue": 6.2,
+      "voteCount": 11,
+      "overview": "Da Vinci's Inquest is a Canadian dramatic television series that aired on CBC Television from 1998 to 2005. While never a ratings blockbuster, seven seasons of thirteen episodes each were filmed for a total of ninety-one episodes.\n\nThe show, set and filmed in Vancouver, stars Nicholas Campbell as Dominic Da Vinci, once an undercover officer for the Royal Canadian Mounted Police, but now a crusading coroner who seeks justice in the cases he investigates.\n\nThe cast also includes Gwynyth Walsh as Da Vinci's ex-wife and chief pathologist Patricia Da Vinci, Donnelly Rhodes as detective Leo Shannon, and Ian Tracey as detective Mick Leary.",
+      "releaseDate": "1998-10-07",
+      "awards": [
+        {
+          "ceremonyId": "canadian_screen_tv",
+          "ceremonyName": "Canadian Screen Awards – Best Dramatic Series",
+          "award": "Best Dramatic Series (formerly Gemini Award)",
+          "year": "2004",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        80,
+        18
+      ]
+    },
+    {
       "id": 11904,
       "tmdbId": 11904,
       "mediaType": "tv",
@@ -36422,37 +37370,6 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 10029,
-      "tmdbId": 10029,
-      "mediaType": "tv",
-      "title": "Great Performances",
-      "originalTitle": "Great Performances",
-      "year": "1971",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/1RD6s6KEbX36Cb99pAoWmU8gkwh.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/agKG106qEyccmflyi3zwHywuOtR.jpg",
-      "rating": "6.1/10",
-      "ratingValue": 6.1,
-      "voteCount": 25,
-      "overview": "The best in the performing arts from across America and around the world including a diverse programming portfolio of classical music, opera, popular song, musical theater, dance, drama, and performance documentaries.",
-      "releaseDate": "1971-01-28",
-      "awards": [
-        {
-          "ceremonyId": "peabody_tv",
-          "ceremonyName": "Peabody Awards – Distinguished Television",
-          "award": "George Foster Peabody Award",
-          "year": "2003",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        35,
-        99,
-        18
-      ]
-    },
-    {
       "id": 220594,
       "tmdbId": 220594,
       "mediaType": "tv",
@@ -36479,36 +37396,6 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         18
-      ]
-    },
-    {
-      "id": 61260,
-      "tmdbId": 61260,
-      "mediaType": "tv",
-      "title": "Velvet",
-      "originalTitle": "Velvet",
-      "year": "2014",
-      "originalLanguage": "es",
-      "originalLanguageCode": "es",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/2MvMjjdY1zNIKEjiTsbngzdYYfy.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/g6TX4rm0w71SBMZy31GOwVJvWc5.jpg",
-      "rating": "6.1/10",
-      "ratingValue": 6.1,
-      "voteCount": 61,
-      "overview": "In 1950s Spain, the heir to a fashion house romances a beautiful seamstress who works for the company, despite the objections of his family.",
-      "releaseDate": "2014-01-17",
-      "awards": [
-        {
-          "ceremonyId": "premios_ondas_tv",
-          "ceremonyName": "Premios Ondas – Mejor Serie Española",
-          "award": "Ondas Award for Best Spanish Drama & Comedy",
-          "year": "2014",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18,
-        10766
       ]
     },
     {
@@ -36542,6 +37429,36 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 61260,
+      "tmdbId": 61260,
+      "mediaType": "tv",
+      "title": "Velvet",
+      "originalTitle": "Velvet",
+      "year": "2014",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/2MvMjjdY1zNIKEjiTsbngzdYYfy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/g6TX4rm0w71SBMZy31GOwVJvWc5.jpg",
+      "rating": "6.1/10",
+      "ratingValue": 6.1,
+      "voteCount": 61,
+      "overview": "In 1950s Spain, the heir to a fashion house romances a beautiful seamstress who works for the company, despite the objections of his family.",
+      "releaseDate": "2014-01-17",
+      "awards": [
+        {
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2014",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        10766
+      ]
+    },
+    {
       "id": 43257,
       "tmdbId": 43257,
       "mediaType": "tv",
@@ -36571,32 +37488,34 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 47432,
-      "tmdbId": 47432,
+      "id": 10029,
+      "tmdbId": 10029,
       "mediaType": "tv",
-      "title": "This World",
-      "originalTitle": "This World",
-      "year": "2004",
+      "title": "Great Performances",
+      "originalTitle": "Great Performances",
+      "year": "1971",
       "originalLanguage": "en",
       "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lpkgomUMSGH1CT6xsDMGoIj5YDK.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/pcnP6h9pMHJyuwrR8ZKlwmSQok2.jpg",
-      "rating": "6.0/10",
-      "ratingValue": 6.0,
-      "voteCount": 5,
-      "overview": "The series is mainly focused on social issues and current affairs stories around the world.\n\nInternational current affairs documentaries, replacing \"Correspondent\".",
-      "releaseDate": "2004-01-04",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1RD6s6KEbX36Cb99pAoWmU8gkwh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/agKG106qEyccmflyi3zwHywuOtR.jpg",
+      "rating": "6.1/10",
+      "ratingValue": 6.1,
+      "voteCount": 25,
+      "overview": "The best in the performing arts from across America and around the world including a diverse programming portfolio of classical music, opera, popular song, musical theater, dance, drama, and performance documentaries.",
+      "releaseDate": "1971-01-28",
       "awards": [
         {
           "ceremonyId": "peabody_tv",
           "ceremonyName": "Peabody Awards – Distinguished Television",
           "award": "George Foster Peabody Award",
-          "year": "2005",
+          "year": "2003",
           "position": 1
         }
       ],
       "genreIds": [
-        99
+        35,
+        99,
+        18
       ]
     },
     {
@@ -36630,62 +37549,98 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 50116,
-      "tmdbId": 50116,
+      "id": 65754,
+      "tmdbId": 65754,
       "mediaType": "tv",
-      "title": "What If?",
-      "originalTitle": "Wat als?",
-      "year": "2011",
-      "originalLanguage": "nl",
-      "originalLanguageCode": "nl",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/eD5338nr6ujyX18nvYfu6SVIyfh.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/zQLUtyyoa6nUtUMNI2j6CbIycgy.jpg",
-      "rating": "5.9/10",
-      "ratingValue": 5.9,
-      "voteCount": 11,
-      "overview": "A sketch show with each sketch beginning with the question “what if.” A roller coaster of sketches that immerses you in life as it almost could be.",
-      "releaseDate": "2011-04-04",
+      "title": "23 F: El Día Más Difícil del Rey",
+      "originalTitle": "23 F: El Día Más Difícil del Rey",
+      "year": "2009",
+      "originalLanguage": "es",
+      "originalLanguageCode": "es",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/k5NJSBn6VXK8fBQsboxUoXTwgVF.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/501EXqKaS8yHFjHoI9lNL3I32dt.jpg",
+      "rating": "6.0/10",
+      "ratingValue": 6.0,
+      "voteCount": 1,
+      "overview": "",
+      "releaseDate": "2009-02-10",
+      "awardYear": "2009",
+      "award": "Ondas Award for Best Spanish Drama & Comedy",
+      "position": 1,
+      "ceremonyId": "premios_ondas_tv",
+      "ceremonyName": "Premios Ondas – Mejor Serie Española",
+      "genreIds": [],
       "awards": [
         {
-          "ceremonyId": "intl_emmy_comedy",
-          "ceremonyName": "International Emmy Awards – Best Comedy Series",
-          "award": "International Emmy for Best Comedy Series",
-          "year": "2014",
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "2009",
           "position": 1
         }
-      ],
-      "genreIds": [
-        35
       ]
     },
     {
-      "id": 136787,
-      "tmdbId": 136787,
+      "id": 127163,
+      "tmdbId": 127163,
       "mediaType": "tv",
-      "title": "Blackport",
-      "originalTitle": "Verbúðin",
-      "year": "2021",
-      "originalLanguage": "is",
-      "originalLanguageCode": "is",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/aUWftMIimlzLNagVtdEVSHmvRc4.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5cHqPtqsToho9JrZUaZdtRfzNIr.jpg",
-      "rating": "5.9/10",
-      "ratingValue": 5.9,
-      "voteCount": 12,
-      "overview": "Follows a young married couple who see their livelihoods threatened when the government starts enforcing restrictive fishing quotas after they build a small fishing empire in a village.",
-      "releaseDate": "2021-12-26",
+      "title": "Das perfekte Dinner",
+      "originalTitle": "Das perfekte Dinner",
+      "year": "2005",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1DTwcRiOMmn20hHLxKeiNoI0ux2.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/2CUdryUjbdOrWymDJSlHvlcoPsj.jpg",
+      "rating": "6.0/10",
+      "ratingValue": 6.0,
+      "voteCount": 1,
+      "overview": "",
+      "releaseDate": "2005-11-21",
+      "awardYear": "2007",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        10764
+      ],
       "awards": [
         {
-          "ceremonyId": "series_mania",
-          "ceremonyName": "Series Mania Festival – Grand Prize",
-          "award": "International Competition Grand Prize",
-          "year": "2021",
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2007",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": 47432,
+      "tmdbId": 47432,
+      "mediaType": "tv",
+      "title": "This World",
+      "originalTitle": "This World",
+      "year": "2004",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lpkgomUMSGH1CT6xsDMGoIj5YDK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/pcnP6h9pMHJyuwrR8ZKlwmSQok2.jpg",
+      "rating": "6.0/10",
+      "ratingValue": 6.0,
+      "voteCount": 5,
+      "overview": "The series is mainly focused on social issues and current affairs stories around the world.\n\nInternational current affairs documentaries, replacing \"Correspondent\".",
+      "releaseDate": "2004-01-04",
+      "awards": [
+        {
+          "ceremonyId": "peabody_tv",
+          "ceremonyName": "Peabody Awards – Distinguished Television",
+          "award": "George Foster Peabody Award",
+          "year": "2005",
           "position": 1
         }
       ],
       "genreIds": [
-        18,
-        80
+        99
       ]
     },
     {
@@ -36720,61 +37675,62 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 31243,
-      "tmdbId": 31243,
+      "id": 136787,
+      "tmdbId": 136787,
       "mediaType": "tv",
-      "title": "Ramzor",
-      "originalTitle": "רמזור",
-      "year": "2008",
-      "originalLanguage": "he",
-      "originalLanguageCode": "he",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/iWY7oMkXnX8ogXSXp2yjP6P1eOz.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ytMgwa4V1V8ZRiOsFrRkC6JlM5W.jpg",
-      "rating": "5.8/10",
-      "ratingValue": 5.8,
-      "voteCount": 5,
-      "overview": "3 middle aged men in constant conflict with life about their wives, friends, children and everyday situations.",
-      "releaseDate": "2008-03-24",
+      "title": "Blackport",
+      "originalTitle": "Verbúðin",
+      "year": "2021",
+      "originalLanguage": "is",
+      "originalLanguageCode": "is",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/aUWftMIimlzLNagVtdEVSHmvRc4.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5cHqPtqsToho9JrZUaZdtRfzNIr.jpg",
+      "rating": "5.9/10",
+      "ratingValue": 5.9,
+      "voteCount": 12,
+      "overview": "Follows a young married couple who see their livelihoods threatened when the government starts enforcing restrictive fishing quotas after they build a small fishing empire in a village.",
+      "releaseDate": "2021-12-26",
+      "awards": [
+        {
+          "ceremonyId": "series_mania",
+          "ceremonyName": "Series Mania Festival – Grand Prize",
+          "award": "International Competition Grand Prize",
+          "year": "2021",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": 50116,
+      "tmdbId": 50116,
+      "mediaType": "tv",
+      "title": "What If?",
+      "originalTitle": "Wat als?",
+      "year": "2011",
+      "originalLanguage": "nl",
+      "originalLanguageCode": "nl",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/eD5338nr6ujyX18nvYfu6SVIyfh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/zQLUtyyoa6nUtUMNI2j6CbIycgy.jpg",
+      "rating": "5.9/10",
+      "ratingValue": 5.9,
+      "voteCount": 11,
+      "overview": "A sketch show with each sketch beginning with the question “what if.” A roller coaster of sketches that immerses you in life as it almost could be.",
+      "releaseDate": "2011-04-04",
       "awards": [
         {
           "ceremonyId": "intl_emmy_comedy",
           "ceremonyName": "International Emmy Awards – Best Comedy Series",
           "award": "International Emmy for Best Comedy Series",
-          "year": "2010",
+          "year": "2014",
           "position": 1
         }
       ],
       "genreIds": [
         35
-      ]
-    },
-    {
-      "id": 92388,
-      "tmdbId": 92388,
-      "mediaType": "tv",
-      "title": "Total Control",
-      "originalTitle": "Total Control",
-      "year": "2019",
-      "originalLanguage": "en",
-      "originalLanguageCode": "en",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/sfWVQRIoDrfIcY2cmhpLgSZoLia.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/ycdP2cewXJBazAt1MSXwL82LmvU.jpg",
-      "rating": "5.8/10",
-      "ratingValue": 5.8,
-      "voteCount": 20,
-      "overview": "A local Indigenous politician is recruited to the senate by the Australian Prime Minister after a contentious video goes viral.",
-      "releaseDate": "2019-10-13",
-      "awards": [
-        {
-          "ceremonyId": "aacta_tv_drama",
-          "ceremonyName": "AACTA Awards – Best Television Drama Series",
-          "award": "AACTA Award for Best Television Drama Series",
-          "year": "2019",
-          "position": 1
-        }
-      ],
-      "genreIds": [
-        18
       ]
     },
     {
@@ -36808,32 +37764,61 @@ export const tvAwardsData = {
       ]
     },
     {
-      "id": 54151,
-      "tmdbId": 54151,
+      "id": 92388,
+      "tmdbId": 92388,
       "mediaType": "tv",
-      "title": "Nikolaj and Julie",
-      "originalTitle": "Nikolaj og Julie",
-      "year": "2002",
-      "originalLanguage": "da",
-      "originalLanguageCode": "da",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/re5jx03B9LRTJocakRKY18sEEOJ.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/vLR74Ypo7T9y3Oya5wGnm9MhaRU.jpg",
-      "rating": "5.7/10",
-      "ratingValue": 5.7,
-      "voteCount": 10,
-      "overview": "Copenhagen thirtysomethings Nikolaj and Julie struggle with marriage, baby and work, plus friends of varying maturity.",
-      "releaseDate": "2002-09-29",
+      "title": "Total Control",
+      "originalTitle": "Total Control",
+      "year": "2019",
+      "originalLanguage": "en",
+      "originalLanguageCode": "en",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/sfWVQRIoDrfIcY2cmhpLgSZoLia.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ycdP2cewXJBazAt1MSXwL82LmvU.jpg",
+      "rating": "5.8/10",
+      "ratingValue": 5.8,
+      "voteCount": 20,
+      "overview": "A local Indigenous politician is recruited to the senate by the Australian Prime Minister after a contentious video goes viral.",
+      "releaseDate": "2019-10-13",
       "awards": [
         {
-          "ceremonyId": "intl_emmy_drama",
-          "ceremonyName": "International Emmy Awards – Best Drama Series",
-          "award": "International Emmy for Best Drama Series",
-          "year": "2003",
+          "ceremonyId": "aacta_tv_drama",
+          "ceremonyName": "AACTA Awards – Best Television Drama Series",
+          "award": "AACTA Award for Best Television Drama Series",
+          "year": "2019",
           "position": 1
         }
       ],
       "genreIds": [
         18
+      ]
+    },
+    {
+      "id": 31243,
+      "tmdbId": 31243,
+      "mediaType": "tv",
+      "title": "Ramzor",
+      "originalTitle": "רמזור",
+      "year": "2008",
+      "originalLanguage": "he",
+      "originalLanguageCode": "he",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/iWY7oMkXnX8ogXSXp2yjP6P1eOz.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ytMgwa4V1V8ZRiOsFrRkC6JlM5W.jpg",
+      "rating": "5.8/10",
+      "ratingValue": 5.8,
+      "voteCount": 5,
+      "overview": "3 middle aged men in constant conflict with life about their wives, friends, children and everyday situations.",
+      "releaseDate": "2008-03-24",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_comedy",
+          "ceremonyName": "International Emmy Awards – Best Comedy Series",
+          "award": "International Emmy for Best Comedy Series",
+          "year": "2010",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        35
       ]
     },
     {
@@ -36867,6 +37852,35 @@ export const tvAwardsData = {
       ]
     },
     {
+      "id": 54151,
+      "tmdbId": 54151,
+      "mediaType": "tv",
+      "title": "Nikolaj and Julie",
+      "originalTitle": "Nikolaj og Julie",
+      "year": "2002",
+      "originalLanguage": "da",
+      "originalLanguageCode": "da",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/re5jx03B9LRTJocakRKY18sEEOJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/vLR74Ypo7T9y3Oya5wGnm9MhaRU.jpg",
+      "rating": "5.7/10",
+      "ratingValue": 5.7,
+      "voteCount": 10,
+      "overview": "Copenhagen thirtysomethings Nikolaj and Julie struggle with marriage, baby and work, plus friends of varying maturity.",
+      "releaseDate": "2002-09-29",
+      "awards": [
+        {
+          "ceremonyId": "intl_emmy_drama",
+          "ceremonyName": "International Emmy Awards – Best Drama Series",
+          "award": "International Emmy for Best Drama Series",
+          "year": "2003",
+          "position": 1
+        }
+      ],
+      "genreIds": [
+        18
+      ]
+    },
+    {
       "id": 278,
       "tmdbId": 278,
       "mediaType": "tv",
@@ -36894,6 +37908,41 @@ export const tvAwardsData = {
       "genreIds": [
         10763,
         99
+      ]
+    },
+    {
+      "id": 135387,
+      "tmdbId": 135387,
+      "mediaType": "tv",
+      "title": "Oh Hell!",
+      "originalTitle": "Oh Hell",
+      "year": "2022",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/o0EI6nLIOEnOLsAw9g0mNO6CV2v.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/gBWsHaNXVT4UmQ71QfYxKjF8E5x.jpg",
+      "rating": "5.5/10",
+      "ratingValue": 5.5,
+      "voteCount": 14,
+      "overview": "Follow Helene, who is in her mid-twenties and who is not nicknamed “Hell” for nothing. Her life is anything but relaxed, Helen jumps from one job to the next and privately she keeps stumbling into big and small blunders. Sometimes she wishes she were like her best friend Maike, who travels the world and has already had some success professionally. When she meets the cello teacher Oskar, something like consistency seems to develop for the first time. But can \"Hell\" lead a quiet and happy life - and does she even want it?",
+      "releaseDate": "2022-03-17",
+      "awardYear": "2022",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        18,
+        35
+      ],
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2022",
+          "position": 1
+        }
       ]
     },
     {
@@ -36952,6 +38001,41 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         18
+      ]
+    },
+    {
+      "id": 13945,
+      "tmdbId": 13945,
+      "mediaType": "tv",
+      "title": "Gute Zeiten, schlechte Zeiten",
+      "originalTitle": "Gute Zeiten, schlechte Zeiten",
+      "year": "1992",
+      "originalLanguage": "de",
+      "originalLanguageCode": "de",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qujVFLAlBnPU9mZElV4NZgL8iXT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/ottT2Yt0OfHiHp3PHJTLNVV8JPE.jpg",
+      "rating": "5.4/10",
+      "ratingValue": 5.38,
+      "voteCount": 52,
+      "overview": "Gute Zeiten, schlechte Zeiten is a long-running German television soap opera, first broadcast on RTL in 1992. The programme concerns the lives of a fictional neighborhood in Germany's capital city Berlin. Over the years the soap opera tends to have an overhaul of young people in their late teens and early twenties; targeting a young viewership.",
+      "releaseDate": "1992-05-11",
+      "awardYear": "2003",
+      "award": "Beste Drama-Serie (Best Drama Series)",
+      "position": 1,
+      "ceremonyId": "deutscher_fernsehpreis",
+      "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+      "genreIds": [
+        18,
+        10766
+      ],
+      "awards": [
+        {
+          "ceremonyId": "deutscher_fernsehpreis",
+          "ceremonyName": "Deutscher Fernsehpreis (German Television Awards)",
+          "award": "Beste Drama-Serie (Best Drama Series)",
+          "year": "2003",
+          "position": 1
+        }
       ]
     },
     {
@@ -37129,6 +38213,40 @@ export const tvAwardsData = {
       ],
       "genreIds": [
         35
+      ]
+    },
+    {
+      "id": 325062,
+      "tmdbId": 325062,
+      "mediaType": "tv",
+      "title": "Doctor Caparrós",
+      "originalTitle": "Doctor Caparrós",
+      "year": "1979",
+      "originalLanguage": "ca",
+      "originalLanguageCode": "ca",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/92rnsxLIP0UfImCkXWLPjdAG168.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/5PfcyrzxXSGTsAOle2u9Lx6OmY6.jpg",
+      "rating": "NR",
+      "ratingValue": 0.0,
+      "voteCount": 0,
+      "overview": "",
+      "releaseDate": "1979-10-03",
+      "awardYear": "1980",
+      "award": "Ondas Award for Best Spanish Drama & Comedy",
+      "position": 1,
+      "ceremonyId": "premios_ondas_tv",
+      "ceremonyName": "Premios Ondas – Mejor Serie Española",
+      "genreIds": [
+        35
+      ],
+      "awards": [
+        {
+          "ceremonyId": "premios_ondas_tv",
+          "ceremonyName": "Premios Ondas – Mejor Serie Española",
+          "award": "Ondas Award for Best Spanish Drama & Comedy",
+          "year": "1980",
+          "position": 1
+        }
       ]
     }
   ]

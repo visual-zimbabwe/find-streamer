@@ -74,9 +74,9 @@ const SHEET_SIDE_GUTTER = 0;
 const CONTENT_BOTTOM_GAP = scale(20);
 const H_PAD = scale(20);
 
-const ENTRANCE_MS = 320;
-const EXIT_MS = 300;
-const STACK_MS = 280;
+const ENTRANCE_MS = 240;
+const EXIT_MS = 220;
+const STACK_MS = 220;
 
 const EASE_OUT = Easing.out(Easing.cubic);
 
@@ -282,18 +282,33 @@ export const SheetSearchInput = memo(function SheetSearchInput({
   );
 });
 
-// ─── Context ──────────────────────────────────────────────────────────────────
-const BottomSheetCtx = createContext(undefined);
+// ─── Contexts ─────────────────────────────────────────────────────────────────
+// Split into a stable actions context (never changes identity when sheets open,
+// stack, or update — so callers like HomeScreen / MobileApp do NOT re-render)
+// and a reactive state context (consumed by BottomSheetPortal and any UI that
+// wants to react to sheet count changes).
+const BottomSheetActionsCtx = createContext(undefined);
+const BottomSheetStateCtx = createContext(undefined);
 
 export function useBottomSheet() {
-  const ctx = useContext(BottomSheetCtx);
+  const ctx = useContext(BottomSheetActionsCtx);
   if (!ctx) throw new Error('useBottomSheet must be used inside <BottomSheetProvider>');
+  return ctx;
+}
+
+export function useBottomSheetState() {
+  const ctx = useContext(BottomSheetStateCtx);
+  if (!ctx) throw new Error('useBottomSheetState must be used inside <BottomSheetProvider>');
   return ctx;
 }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 export function BottomSheetProvider({ children }) {
   const [sheets, setSheets] = useState([]);
+  const sheetsRef = useRef(sheets);
+  useEffect(() => {
+    sheetsRef.current = sheets;
+  }, [sheets]);
   const dismissHandlersRef = useRef(new Map());
 
   const registerDismissHandler = useCallback((id, fn) => {
@@ -366,8 +381,9 @@ export function BottomSheetProvider({ children }) {
   }, []);
 
   const dismissTopSheet = useCallback(() => {
-    if (sheets.length === 0) return false;
-    const top = sheets[sheets.length - 1];
+    const current = sheetsRef.current;
+    if (current.length === 0) return false;
+    const top = current[current.length - 1];
     if (!top) return false;
     const animatedDismiss = dismissHandlersRef.current.get(top.id);
     if (typeof animatedDismiss === 'function') {
@@ -377,7 +393,7 @@ export function BottomSheetProvider({ children }) {
       top.options?.onClose?.();
     }
     return true;
-  }, [sheets, dismiss]);
+  }, [dismiss]);
 
   const dismissAll = useCallback(() => {
     Keyboard.dismiss();
@@ -393,10 +409,8 @@ export function BottomSheetProvider({ children }) {
     return () => sub.remove();
   }, [sheets.length, dismissTopSheet]);
 
-  const contextValue = useMemo(
+  const actionsValue = useMemo(
     () => ({
-      sheets,
-      hasOpenSheet: sheets.length > 0,
       show,
       update,
       updateOptions,
@@ -404,14 +418,30 @@ export function BottomSheetProvider({ children }) {
       dismissTopSheet,
       dismissAll,
       registerDismissHandler,
+      get hasOpenSheet() {
+        return sheetsRef.current.length > 0;
+      },
+      get sheets() {
+        return sheetsRef.current;
+      },
     }),
-    [sheets, show, update, updateOptions, dismiss, dismissTopSheet, dismissAll, registerDismissHandler],
+    [show, update, updateOptions, dismiss, dismissTopSheet, dismissAll, registerDismissHandler],
+  );
+
+  const stateValue = useMemo(
+    () => ({
+      sheets,
+      hasOpenSheet: sheets.length > 0,
+    }),
+    [sheets],
   );
 
   return (
-    <BottomSheetCtx.Provider value={contextValue}>
-      {children}
-    </BottomSheetCtx.Provider>
+    <BottomSheetActionsCtx.Provider value={actionsValue}>
+      <BottomSheetStateCtx.Provider value={stateValue}>
+        {children}
+      </BottomSheetStateCtx.Provider>
+    </BottomSheetActionsCtx.Provider>
   );
 }
 
@@ -522,8 +552,7 @@ const Sheet = memo(function Sheet({
   const getTargetY = (depth = index) => -Math.min(depth * STACK_OFFSET, STACK_OFFSET * 3);
 
   useEffect(() => {
-    const delay = index * 60;
-    const timer = setTimeout(() => {
+    const startEntrance = () => {
       if (index === 0 && backdropOpacity) {
         Animated.timing(backdropOpacity, {
           toValue: 1,
@@ -552,26 +581,32 @@ const Sheet = memo(function Sheet({
         // be allowed to stop animations it did not start.
         { stopTogether: false },
       ).start();
-    }, delay);
+    };
+
+    if (index === 0) {
+      startEntrance();
+      return undefined;
+    }
+    const timer = setTimeout(startEntrance, index * 40);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const prevIndex = useRef(index);
+  const prevLayoutRef = useRef({ windowHeight, sheetHeight, effectiveBottomInset });
   useEffect(() => {
-    if (prevIndex.current !== index) {
-      Animated.timing(translateY, {
-        toValue: getTargetY(),
-        duration: STACK_MS,
-        easing: EASE_OUT,
-        useNativeDriver: true,
-      }).start();
-      prevIndex.current = index;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, windowHeight, sheetHeight, effectiveBottomInset]);
+    const prevLayout = prevLayoutRef.current;
+    const indexChanged = prevIndex.current !== index;
+    const layoutChanged =
+      prevLayout.windowHeight !== windowHeight ||
+      prevLayout.sheetHeight !== sheetHeight ||
+      prevLayout.effectiveBottomInset !== effectiveBottomInset;
 
-  useEffect(() => {
+    if (!indexChanged && !layoutChanged) return;
+
+    prevIndex.current = index;
+    prevLayoutRef.current = { windowHeight, sheetHeight, effectiveBottomInset };
+
     Animated.timing(translateY, {
       toValue: getTargetY(),
       duration: STACK_MS,
@@ -579,7 +614,7 @@ const Sheet = memo(function Sheet({
       useNativeDriver: true,
     }).start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [windowHeight, sheetHeight, effectiveBottomInset]);
+  }, [index, windowHeight, sheetHeight, effectiveBottomInset]);
 
   // The close button, the drag gesture and the backdrop can all ask for the same
   // dismissal. Without this latch a second request builds a second `parallel`
@@ -872,7 +907,8 @@ const Sheet = memo(function Sheet({
 
 // ─── Portal (renders all sheets + shared backdrop) ────────────────────────────
 export function BottomSheetPortal() {
-  const { sheets, dismiss, dismissTopSheet, registerDismissHandler } = useBottomSheet();
+  const { sheets } = useBottomSheetState();
+  const { dismiss, dismissTopSheet, registerDismissHandler } = useBottomSheet();
   const backdropOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {

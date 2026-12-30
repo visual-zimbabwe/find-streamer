@@ -9,24 +9,31 @@ import {
   countActiveHomeFilters,
   ensureHomeTvMetaForItems,
   formatHomeGenreSummary,
+  formatHomeRatingSummary,
   formatHomeRuntimeSummary,
   formatHomeSeasonsSummary,
   formatHomeTvStatusSummary,
+  formatHomeYearSummary,
   formatTriStateSummary,
   getAvailableHomeGenres,
   getAvailableHomeLanguages,
   getFreshHomeTvMeta,
+  isRatingFilterActive,
   isRuntimeFilterActive,
   isSeasonsFilterActive,
   isTvStatusFilterActive,
+  isYearFilterActive,
   matchesHomeGenreFilter,
   matchesHomeLanguageFilter,
+  matchesHomeRatingFilter,
   matchesHomeRuntimeFilter,
   matchesHomeSeasonsFilter,
   matchesHomeTvStatusFilter,
+  matchesHomeYearFilter,
   normalizeTvSeriesStatus,
   resolveCredibleRatingScore,
   resolveGenreLabel,
+  resolveHomeMediaFilterAutoScope,
   selectFilteredHeroPool,
   setHomeTvMetaEntry,
   sortFilteredRailItems,
@@ -678,4 +685,109 @@ test('ensureHomeTvMetaForItems caches fetched TV metadata, skips movies/fresh/di
   const fresh103 = getFreshHomeTvMeta(cache, 'tv:103', Date.now());
   assert.deepEqual(fresh103, { numberOfSeasons: 6, seriesStatus: 'Ended' });
   assert.equal(getFreshHomeTvMeta(cache, 'tv:105', Date.now()), null);
+});
+
+test('matchesHomeYearFilter and formatHomeYearSummary handle exact, after, before, and between', () => {
+  const film1994 = { mediaType: 'movie', year: '1994' };
+  const show2018 = { mediaType: 'tv', firstAirDate: '2018-06-03' };
+  const unknownYear = { mediaType: 'movie', year: '' };
+
+  assert.equal(isYearFilterActive('', ''), false);
+  assert.equal(formatHomeYearSummary('', ''), 'Any year');
+  assert.equal(matchesHomeYearFilter(unknownYear, '', ''), true);
+
+  // Exact
+  assert.equal(isYearFilterActive('1994', '1994'), true);
+  assert.equal(formatHomeYearSummary('1994', '1994'), '1994');
+  assert.equal(matchesHomeYearFilter(film1994, '1994', '1994'), true);
+  assert.equal(matchesHomeYearFilter(show2018, '1994', '1994'), false);
+  assert.equal(matchesHomeYearFilter(unknownYear, '1994', '1994'), false);
+
+  // After
+  assert.equal(matchesHomeYearFilter(film1994, '2010', ''), false);
+  assert.equal(matchesHomeYearFilter(show2018, '2010', ''), true);
+
+  // Before
+  assert.equal(matchesHomeYearFilter(film1994, '', '2000'), true);
+  assert.equal(matchesHomeYearFilter(show2018, '', '2000'), false);
+
+  // Between
+  assert.equal(formatHomeYearSummary('1990', '2000'), '1990 – 2000');
+  assert.equal(matchesHomeYearFilter(film1994, '1990', '2000'), true);
+  assert.equal(matchesHomeYearFilter(show2018, '1990', '2000'), false);
+});
+
+test('matchesHomeRatingFilter and formatHomeRatingSummary handle min, max, between, and exact', () => {
+  const greatFilm = { mediaType: 'movie', ratingValue: 8.4, rating: '8.4/10' };
+  const goodShow = { mediaType: 'tv', rating: '7.3/10' };
+  const rawVoteMovie = { mediaType: 'movie', voteAverage: 8.1 };
+  const unrated = { mediaType: 'movie' };
+
+  assert.equal(isRatingFilterActive('', ''), false);
+  assert.equal(isRatingFilterActive('0', '10.0'), false);
+  assert.equal(formatHomeRatingSummary('', ''), 'Any rating');
+  assert.equal(matchesHomeRatingFilter(unrated, '', ''), true);
+
+  // Minimum 7.5+
+  assert.equal(isRatingFilterActive('7.5', '10.0'), true);
+  assert.equal(formatHomeRatingSummary('7.5', '10.0'), '7.5+');
+  assert.equal(matchesHomeRatingFilter(greatFilm, '7.5', '10.0'), true);
+  assert.equal(matchesHomeRatingFilter(rawVoteMovie, '7.5', '10.0'), true);
+  assert.equal(matchesHomeRatingFilter(goodShow, '7.5', '10.0'), false);
+  assert.equal(matchesHomeRatingFilter(unrated, '7.5', '10.0'), false);
+
+  // Between 7.0 and 8.0
+  assert.equal(formatHomeRatingSummary('7.0', '8.0'), '7 – 8');
+  assert.equal(matchesHomeRatingFilter(goodShow, '7.0', '8.0'), true);
+  assert.equal(matchesHomeRatingFilter(greatFilm, '7.0', '8.0'), false);
+
+  // Exact 7.3
+  assert.equal(formatHomeRatingSummary('7.3', '7.3'), '7.3');
+  assert.equal(matchesHomeRatingFilter(goodShow, '7.3', '7.3'), true);
+  assert.equal(matchesHomeRatingFilter(greatFilm, '7.3', '7.3'), false);
+});
+
+test('matchesHomeGenreFilter supports AND/OR combinator alongside excludes', () => {
+  const dramaThriller = { mediaType: 'movie', genreIds: [18, 53] };
+  const dramaOnly = { mediaType: 'movie', genreIds: [18] };
+  const dramaThrillerHorror = { mediaType: 'movie', genreIds: [18, 53, 27] };
+
+  assert.equal(matchesHomeGenreFilter(dramaOnly, [18, 53], [], 'OR'), true);
+  assert.equal(matchesHomeGenreFilter(dramaOnly, [18, 53], [], 'AND'), false);
+  assert.equal(matchesHomeGenreFilter(dramaThriller, [18, 53], [], 'AND'), true);
+  assert.equal(matchesHomeGenreFilter(dramaThrillerHorror, [18, 53], [27], 'AND'), false);
+
+  assert.equal(formatHomeGenreSummary([18, 53], [], 'OR'), 'Drama, Thriller');
+  assert.equal(formatHomeGenreSummary([18, 53], [], 'AND'), 'Drama & Thriller');
+  assert.equal(formatHomeGenreSummary([18, 53, 35], [27], 'AND'), 'Drama +2 (all) · Not Horror');
+});
+
+test('countActiveHomeFilters includes Release Year and Rating facets', () => {
+  assert.equal(
+    countActiveHomeFilters({
+      fromYear: '2010',
+      toYear: '2020',
+      minRating: '7.5',
+      maxRating: '10.0',
+    }),
+    2,
+  );
+  assert.equal(
+    countActiveHomeFilters({
+      fromYear: '',
+      toYear: '',
+      minRating: '0',
+      maxRating: '10.0',
+    }),
+    0,
+  );
+});
+
+test('resolveHomeMediaFilterAutoScope switches All to Movies or Shows on media-specific activation', () => {
+  assert.equal(resolveHomeMediaFilterAutoScope(null, 'runtime', true), 'movie');
+  assert.equal(resolveHomeMediaFilterAutoScope(null, 'tv', true), 'tv');
+  assert.equal(resolveHomeMediaFilterAutoScope(null, 'runtime', false), null);
+  assert.equal(resolveHomeMediaFilterAutoScope(null, 'tv', false), null);
+  assert.equal(resolveHomeMediaFilterAutoScope('movie', 'runtime', true), 'movie');
+  assert.equal(resolveHomeMediaFilterAutoScope('tv', 'tv', true), 'tv');
 });

@@ -1,6 +1,7 @@
 import React, {
   forwardRef,
   memo,
+  startTransition,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -48,10 +49,12 @@ import {
   HomeFiltersHubSheet,
   HomeGenreSheet,
   HomeLanguageSheet,
+  HomeRatingSheet,
   HomeRuntimeSheet,
   HomeSeasonsSheet,
   HomeServiceSheet,
   HomeTvStatusSheet,
+  HomeYearSheet,
 } from './HomeFilterSheets';
 import {
   buildAtmosphereGradientColors,
@@ -59,21 +62,28 @@ import {
   countActiveHomeFilters,
   ensureHomeTvMetaForItems,
   formatHomeGenreSummary,
+  formatHomeRatingSummary,
   formatHomeRuntimeSummary,
   formatHomeSeasonsSummary,
   formatHomeTvStatusSummary,
+  formatHomeYearSummary,
   formatTriStateSummary,
   getAvailableHomeGenres,
   getAvailableHomeLanguages,
   getFreshHomeTvMeta,
+  isRatingFilterActive,
   isRuntimeFilterActive,
   isSeasonsFilterActive,
   isTvStatusFilterActive,
+  isYearFilterActive,
   matchesHomeGenreFilter,
   matchesHomeLanguageFilter,
+  matchesHomeRatingFilter,
   matchesHomeRuntimeFilter,
   matchesHomeSeasonsFilter,
   matchesHomeTvStatusFilter,
+  matchesHomeYearFilter,
+  resolveHomeMediaFilterAutoScope,
   selectFilteredHeroPool,
   sortFilteredRailItems,
 } from '../lib/homeFilters';
@@ -308,6 +318,11 @@ export const HomeScreen = memo(function HomeScreen({
   const [excludeLanguages, setExcludeLanguages] = useState([]); // string[] ISO codes / 'other'
   const [homeGenreIds, setHomeGenreIds] = useState([]); // number[] included genres
   const [excludeGenreIds, setExcludeGenreIds] = useState([]); // number[] excluded genres
+  const [homeGenreLogic, setHomeGenreLogic] = useState('OR'); // 'OR' | 'AND'
+  const [homeFromYear, setHomeFromYear] = useState(''); // string year | '' = any
+  const [homeToYear, setHomeToYear] = useState(''); // string year | '' = any
+  const [homeMinRating, setHomeMinRating] = useState(''); // string rating | '' = any
+  const [homeMaxRating, setHomeMaxRating] = useState(''); // string rating | '' = any
   const [homeMinRuntime, setHomeMinRuntime] = useState(''); // string minutes | '' = any
   const [homeMaxRuntime, setHomeMaxRuntime] = useState(''); // string minutes | '' = any
   const [homeMinSeasons, setHomeMinSeasons] = useState(''); // string seasons | '' = any
@@ -317,15 +332,23 @@ export const HomeScreen = memo(function HomeScreen({
   // Runtime is movies-only; Seasons & Show Status are TV-only (matching Discover).
   const handleMediaFilterChange = useCallback(
     (nextMediaFilter) => {
-      if (nextMediaFilter === 'tv') {
-        setHomeMinRuntime('');
-        setHomeMaxRuntime('');
-      } else {
-        setHomeMinSeasons('');
-        setHomeMaxSeasons('');
-        setHomeTvStatus('');
-      }
-      onMediaFilterChange?.(nextMediaFilter);
+      startTransition(() => {
+        if (nextMediaFilter === 'tv') {
+          setHomeMinRuntime('');
+          setHomeMaxRuntime('');
+        } else if (nextMediaFilter === 'movie') {
+          setHomeMinSeasons('');
+          setHomeMaxSeasons('');
+          setHomeTvStatus('');
+        } else {
+          setHomeMinRuntime('');
+          setHomeMaxRuntime('');
+          setHomeMinSeasons('');
+          setHomeMaxSeasons('');
+          setHomeTvStatus('');
+        }
+        onMediaFilterChange?.(nextMediaFilter);
+      });
     },
     [onMediaFilterChange],
   );
@@ -343,9 +366,9 @@ export const HomeScreen = memo(function HomeScreen({
 
   const effectiveMinRuntime = mediaFilter === 'tv' ? '' : homeMinRuntime;
   const effectiveMaxRuntime = mediaFilter === 'tv' ? '' : homeMaxRuntime;
-  const effectiveMinSeasons = mediaFilter === 'tv' ? homeMinSeasons : '';
-  const effectiveMaxSeasons = mediaFilter === 'tv' ? homeMaxSeasons : '';
-  const effectiveTvStatus = mediaFilter === 'tv' ? homeTvStatus : '';
+  const effectiveMinSeasons = mediaFilter === 'movie' ? '' : homeMinSeasons;
+  const effectiveMaxSeasons = mediaFilter === 'movie' ? '' : homeMaxSeasons;
+  const effectiveTvStatus = mediaFilter === 'movie' ? '' : homeTvStatus;
   const whereActive = isWhereTriStateNarrowing({
     includeCountries,
     excludeCountries,
@@ -353,6 +376,8 @@ export const HomeScreen = memo(function HomeScreen({
     excludeServices,
   });
   const genreActive = homeGenreIds.length > 0 || excludeGenreIds.length > 0;
+  const yearActive = isYearFilterActive(homeFromYear, homeToYear);
+  const ratingActive = isRatingFilterActive(homeMinRating, homeMaxRating);
   const languageActive = includeLanguages.length > 0 || excludeLanguages.length > 0;
   const runtimeActive = isRuntimeFilterActive(effectiveMinRuntime, effectiveMaxRuntime);
   const seasonsActive = isSeasonsFilterActive(effectiveMinSeasons, effectiveMaxSeasons);
@@ -361,6 +386,10 @@ export const HomeScreen = memo(function HomeScreen({
   const activeFilterCount = countActiveHomeFilters({
     genreIds: homeGenreIds,
     excludeGenreIds,
+    fromYear: homeFromYear,
+    toYear: homeToYear,
+    minRating: homeMinRating,
+    maxRating: homeMaxRating,
     minRuntime: effectiveMinRuntime,
     maxRuntime: effectiveMaxRuntime,
     minSeasons: effectiveMinSeasons,
@@ -376,19 +405,26 @@ export const HomeScreen = memo(function HomeScreen({
   const isFiltered = activeFilterCount > 0;
 
   const resetAllHomeFilters = useCallback(() => {
-    setHomeGenreIds([]);
-    setExcludeGenreIds([]);
-    setHomeMinRuntime('');
-    setHomeMaxRuntime('');
-    setHomeMinSeasons('');
-    setHomeMaxSeasons('');
-    setHomeTvStatus('');
-    setIncludeLanguages([]);
-    setExcludeLanguages([]);
-    setIncludeCountries([]);
-    setExcludeCountries([]);
-    setIncludeServices([]);
-    setExcludeServices([]);
+    startTransition(() => {
+      setHomeGenreIds([]);
+      setExcludeGenreIds([]);
+      setHomeGenreLogic('OR');
+      setHomeFromYear('');
+      setHomeToYear('');
+      setHomeMinRating('');
+      setHomeMaxRating('');
+      setHomeMinRuntime('');
+      setHomeMaxRuntime('');
+      setHomeMinSeasons('');
+      setHomeMaxSeasons('');
+      setHomeTvStatus('');
+      setIncludeLanguages([]);
+      setExcludeLanguages([]);
+      setIncludeCountries([]);
+      setExcludeCountries([]);
+      setIncludeServices([]);
+      setExcludeServices([]);
+    });
   }, []);
 
   const [railSortPrefs, setRailSortPrefs] = useState({});
@@ -578,7 +614,13 @@ export const HomeScreen = memo(function HomeScreen({
       if (languageActive && !matchesHomeLanguageFilter(w, includeLanguages, excludeLanguages)) {
         continue;
       }
-      if (genreActive && !matchesHomeGenreFilter(w, homeGenreIds, excludeGenreIds)) {
+      if (genreActive && !matchesHomeGenreFilter(w, homeGenreIds, excludeGenreIds, homeGenreLogic)) {
+        continue;
+      }
+      if (yearActive && !matchesHomeYearFilter(w, homeFromYear, homeToYear)) {
+        continue;
+      }
+      if (ratingActive && !matchesHomeRatingFilter(w, homeMinRating, homeMaxRating)) {
         continue;
       }
       if (runtimeActive && !matchesHomeRuntimeFilter(w, effectiveMinRuntime, effectiveMaxRuntime)) {
@@ -630,6 +672,13 @@ export const HomeScreen = memo(function HomeScreen({
     genreActive,
     homeGenreIds,
     excludeGenreIds,
+    homeGenreLogic,
+    yearActive,
+    homeFromYear,
+    homeToYear,
+    ratingActive,
+    homeMinRating,
+    homeMaxRating,
     runtimeActive,
     effectiveMinRuntime,
     effectiveMaxRuntime,
@@ -659,7 +708,15 @@ export const HomeScreen = memo(function HomeScreen({
           }
           if (genreActive) {
             items = items.filter((item) =>
-              matchesHomeGenreFilter(item, homeGenreIds, excludeGenreIds),
+              matchesHomeGenreFilter(item, homeGenreIds, excludeGenreIds, homeGenreLogic),
+            );
+          }
+          if (yearActive) {
+            items = items.filter((item) => matchesHomeYearFilter(item, homeFromYear, homeToYear));
+          }
+          if (ratingActive) {
+            items = items.filter((item) =>
+              matchesHomeRatingFilter(item, homeMinRating, homeMaxRating),
             );
           }
           if (runtimeActive) {
@@ -695,6 +752,13 @@ export const HomeScreen = memo(function HomeScreen({
       genreActive,
       homeGenreIds,
       excludeGenreIds,
+      homeGenreLogic,
+      yearActive,
+      homeFromYear,
+      homeToYear,
+      ratingActive,
+      homeMinRating,
+      homeMaxRating,
       runtimeActive,
       effectiveMinRuntime,
       effectiveMaxRuntime,
@@ -864,17 +928,24 @@ export const HomeScreen = memo(function HomeScreen({
   const filtersHubSheetIdRef = useRef(null);
 
   const openGenreSheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeGenreSheet
           genres={availableGenres}
           initialIncludeIds={homeGenreIds}
           initialExcludeIds={excludeGenreIds}
+          initialGenreLogic={homeGenreLogic}
           totalCount={totalLibraryTitlesCount}
           onChange={(nextInc, nextExc) => {
-            setHomeGenreIds(nextInc);
-            setExcludeGenreIds(nextExc);
+            startTransition(() => {
+              setHomeGenreIds(nextInc);
+              setExcludeGenreIds(nextExc);
+            });
+          }}
+          onGenreLogicChange={(nextLogic) => {
+            startTransition(() => {
+              setHomeGenreLogic(nextLogic);
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -884,7 +955,7 @@ export const HomeScreen = memo(function HomeScreen({
         centerTitle: true,
         showCloseButton: false,
         size: 'large',
-        scrollable: true,
+        scrollable: false,
       },
     );
   }, [
@@ -893,19 +964,84 @@ export const HomeScreen = memo(function HomeScreen({
     availableGenres,
     homeGenreIds,
     excludeGenreIds,
+    homeGenreLogic,
     totalLibraryTitlesCount,
   ]);
 
+  const openYearSheet = useCallback(() => {
+    showBottomSheet(
+      (sheetId) => (
+        <HomeYearSheet
+          initialFromYear={homeFromYear}
+          initialToYear={homeToYear}
+          onChange={(nextFrom, nextTo) => {
+            startTransition(() => {
+              setHomeFromYear(nextFrom || '');
+              setHomeToYear(nextTo || '');
+            });
+          }}
+          onDone={() => dismissBottomSheet(sheetId)}
+        />
+      ),
+      {
+        title: 'Release year',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'medium',
+        scrollable: true,
+      },
+    );
+  }, [showBottomSheet, dismissBottomSheet, homeFromYear, homeToYear]);
+
+  const openRatingSheet = useCallback(() => {
+    showBottomSheet(
+      (sheetId) => (
+        <HomeRatingSheet
+          initialMinRating={homeMinRating}
+          initialMaxRating={homeMaxRating}
+          onChange={(nextMin, nextMax) => {
+            startTransition(() => {
+              setHomeMinRating(nextMin || '');
+              setHomeMaxRating(nextMax || '');
+            });
+          }}
+          onDone={() => dismissBottomSheet(sheetId)}
+        />
+      ),
+      {
+        title: 'Rating',
+        centerTitle: true,
+        showCloseButton: false,
+        size: 'medium',
+        scrollable: true,
+      },
+    );
+  }, [showBottomSheet, dismissBottomSheet, homeMinRating, homeMaxRating]);
+
   const openRuntimeSheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeRuntimeSheet
           initialMinRuntime={effectiveMinRuntime}
           initialMaxRuntime={effectiveMaxRuntime}
           onChange={(nextMin, nextMax) => {
-            setHomeMinRuntime(nextMin || '');
-            setHomeMaxRuntime(nextMax || '');
+            const minVal = nextMin || '';
+            const maxVal = nextMax || '';
+            const nextScope = resolveHomeMediaFilterAutoScope(
+              mediaFilter,
+              'runtime',
+              isRuntimeFilterActive(minVal, maxVal),
+            );
+            startTransition(() => {
+              setHomeMinRuntime(minVal);
+              setHomeMaxRuntime(maxVal);
+              if (nextScope !== mediaFilter) {
+                setHomeMinSeasons('');
+                setHomeMaxSeasons('');
+                setHomeTvStatus('');
+                onMediaFilterChange?.(nextScope);
+              }
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -918,18 +1054,38 @@ export const HomeScreen = memo(function HomeScreen({
         scrollable: true,
       },
     );
-  }, [showBottomSheet, dismissBottomSheet, effectiveMinRuntime, effectiveMaxRuntime]);
+  }, [
+    showBottomSheet,
+    dismissBottomSheet,
+    effectiveMinRuntime,
+    effectiveMaxRuntime,
+    mediaFilter,
+    onMediaFilterChange,
+  ]);
 
   const openSeasonsSheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeSeasonsSheet
           initialMinSeasons={effectiveMinSeasons}
           initialMaxSeasons={effectiveMaxSeasons}
           onChange={(nextMin, nextMax) => {
-            setHomeMinSeasons(nextMin || '');
-            setHomeMaxSeasons(nextMax || '');
+            const minVal = nextMin || '';
+            const maxVal = nextMax || '';
+            const nextScope = resolveHomeMediaFilterAutoScope(
+              mediaFilter,
+              'tv',
+              isSeasonsFilterActive(minVal, maxVal),
+            );
+            startTransition(() => {
+              setHomeMinSeasons(minVal);
+              setHomeMaxSeasons(maxVal);
+              if (nextScope !== mediaFilter) {
+                setHomeMinRuntime('');
+                setHomeMaxRuntime('');
+                onMediaFilterChange?.(nextScope);
+              }
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -942,16 +1098,35 @@ export const HomeScreen = memo(function HomeScreen({
         scrollable: true,
       },
     );
-  }, [showBottomSheet, dismissBottomSheet, effectiveMinSeasons, effectiveMaxSeasons]);
+  }, [
+    showBottomSheet,
+    dismissBottomSheet,
+    effectiveMinSeasons,
+    effectiveMaxSeasons,
+    mediaFilter,
+    onMediaFilterChange,
+  ]);
 
   const openTvStatusSheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeTvStatusSheet
           initialTvStatus={effectiveTvStatus}
           onChange={(nextStatus) => {
-            setHomeTvStatus(nextStatus || '');
+            const statusVal = nextStatus || '';
+            const nextScope = resolveHomeMediaFilterAutoScope(
+              mediaFilter,
+              'tv',
+              isTvStatusFilterActive(statusVal),
+            );
+            startTransition(() => {
+              setHomeTvStatus(statusVal);
+              if (nextScope !== mediaFilter) {
+                setHomeMinRuntime('');
+                setHomeMaxRuntime('');
+                onMediaFilterChange?.(nextScope);
+              }
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -964,10 +1139,9 @@ export const HomeScreen = memo(function HomeScreen({
         scrollable: true,
       },
     );
-  }, [showBottomSheet, dismissBottomSheet, effectiveTvStatus]);
+  }, [showBottomSheet, dismissBottomSheet, effectiveTvStatus, mediaFilter, onMediaFilterChange]);
 
   const openLanguageSheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeLanguageSheet
@@ -976,8 +1150,10 @@ export const HomeScreen = memo(function HomeScreen({
           initialExcludeCodes={excludeLanguages}
           totalCount={totalLibraryTitlesCount}
           onChange={(nextInc, nextExc) => {
-            setIncludeLanguages(nextInc);
-            setExcludeLanguages(nextExc);
+            startTransition(() => {
+              setIncludeLanguages(nextInc);
+              setExcludeLanguages(nextExc);
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -987,7 +1163,7 @@ export const HomeScreen = memo(function HomeScreen({
         centerTitle: true,
         showCloseButton: false,
         size: 'large',
-        scrollable: true,
+        scrollable: false,
       },
     );
   }, [
@@ -1000,7 +1176,6 @@ export const HomeScreen = memo(function HomeScreen({
   ]);
 
   const openCountrySheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeCountrySheet
@@ -1008,8 +1183,10 @@ export const HomeScreen = memo(function HomeScreen({
           initialExcludeCodes={excludeCountries}
           onRegionsLoaded={handleRegionsLoaded}
           onChange={(nextInc, nextExc) => {
-            setIncludeCountries(nextInc);
-            setExcludeCountries(nextExc);
+            startTransition(() => {
+              setIncludeCountries(nextInc);
+              setExcludeCountries(nextExc);
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -1019,7 +1196,7 @@ export const HomeScreen = memo(function HomeScreen({
         centerTitle: true,
         showCloseButton: false,
         size: 'large',
-        scrollable: true,
+        scrollable: false,
       },
     );
   }, [
@@ -1031,15 +1208,16 @@ export const HomeScreen = memo(function HomeScreen({
   ]);
 
   const openServiceSheet = useCallback(() => {
-    Haptics.selectionAsync();
     showBottomSheet(
       (sheetId) => (
         <HomeServiceSheet
           initialIncludeKeys={includeServices}
           initialExcludeKeys={excludeServices}
           onChange={(nextInc, nextExc) => {
-            setIncludeServices(nextInc);
-            setExcludeServices(nextExc);
+            startTransition(() => {
+              setIncludeServices(nextInc);
+              setExcludeServices(nextExc);
+            });
           }}
           onDone={() => dismissBottomSheet(sheetId)}
         />
@@ -1049,7 +1227,7 @@ export const HomeScreen = memo(function HomeScreen({
         centerTitle: true,
         showCloseButton: false,
         size: 'large',
-        scrollable: true,
+        scrollable: false,
       },
     );
   }, [showBottomSheet, dismissBottomSheet, includeServices, excludeServices]);
@@ -1060,6 +1238,11 @@ export const HomeScreen = memo(function HomeScreen({
         mediaFilter={mediaFilter}
         includeGenreIds={homeGenreIds}
         excludeGenreIds={excludeGenreIds}
+        genreLogic={homeGenreLogic}
+        fromYear={homeFromYear}
+        toYear={homeToYear}
+        minRating={homeMinRating}
+        maxRating={homeMaxRating}
         minRuntime={effectiveMinRuntime}
         maxRuntime={effectiveMaxRuntime}
         minSeasons={effectiveMinSeasons}
@@ -1073,6 +1256,8 @@ export const HomeScreen = memo(function HomeScreen({
         includeServices={includeServices}
         excludeServices={excludeServices}
         onOpenGenre={openGenreSheet}
+        onOpenYear={openYearSheet}
+        onOpenRating={openRatingSheet}
         onOpenRuntime={openRuntimeSheet}
         onOpenSeasons={openSeasonsSheet}
         onOpenTvStatus={openTvStatusSheet}
@@ -1086,6 +1271,11 @@ export const HomeScreen = memo(function HomeScreen({
       mediaFilter,
       homeGenreIds,
       excludeGenreIds,
+      homeGenreLogic,
+      homeFromYear,
+      homeToYear,
+      homeMinRating,
+      homeMaxRating,
       effectiveMinRuntime,
       effectiveMaxRuntime,
       effectiveMinSeasons,
@@ -1099,6 +1289,8 @@ export const HomeScreen = memo(function HomeScreen({
       includeServices,
       excludeServices,
       openGenreSheet,
+      openYearSheet,
+      openRatingSheet,
       openRuntimeSheet,
       openSeasonsSheet,
       openTvStatusSheet,
@@ -1119,12 +1311,11 @@ export const HomeScreen = memo(function HomeScreen({
   }, [updateBottomSheet, renderFiltersHubContent]);
 
   const openFiltersHubSheet = useCallback(() => {
-    Haptics.selectionAsync();
     const id = showBottomSheet(() => renderFiltersHubContent(), {
       title: 'Filters',
       centerTitle: true,
       showCloseButton: false,
-      size: 'medium',
+      size: 'large',
       scrollable: true,
       onClose: () => {
         if (filtersHubSheetIdRef.current === id) {
@@ -1643,7 +1834,13 @@ export const HomeScreen = memo(function HomeScreen({
 
   const filterParts = [];
   if (genreActive) {
-    filterParts.push(formatHomeGenreSummary(homeGenreIds, excludeGenreIds));
+    filterParts.push(formatHomeGenreSummary(homeGenreIds, excludeGenreIds, homeGenreLogic));
+  }
+  if (yearActive) {
+    filterParts.push(formatHomeYearSummary(homeFromYear, homeToYear));
+  }
+  if (ratingActive) {
+    filterParts.push(formatHomeRatingSummary(homeMinRating, homeMaxRating));
   }
   if (runtimeActive) {
     filterParts.push(formatHomeRuntimeSummary(effectiveMinRuntime, effectiveMaxRuntime));
@@ -1739,15 +1936,9 @@ export const HomeScreen = memo(function HomeScreen({
             marginTop: 10,
             paddingHorizontal: 16,
             paddingVertical: 8,
-            borderRadius: 999,
-            borderWidth: 1,
-            borderColor: GOLD_DIM,
           }}
           activeOpacity={0.75}
-          onPress={() => {
-            Haptics.selectionAsync();
-            resetAllHomeFilters();
-          }}
+          onPress={resetAllHomeFilters}
           accessibilityRole="button"
           accessibilityLabel="Reset all home filters"
         >
@@ -1806,7 +1997,7 @@ export const HomeScreen = memo(function HomeScreen({
         ListEmptyComponent={renderWhereEmpty}
         contentContainerStyle={listContentContainerStyle}
         showsVerticalScrollIndicator={false}
-        removeClippedSubviews={Platform.OS === 'android'}
+        removeClippedSubviews={false}
         initialNumToRender={3}
         maxToRenderPerBatch={2}
         updateCellsBatchingPeriod={50}

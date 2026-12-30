@@ -57,6 +57,7 @@ export function useWhereToWatchFilter({
   excludeServices = null,
   collectionIds = null,
   retryNonce = 0,
+  trackProgress = false,
 }) {
   const [availability, setAvailability] = useState(/** @type {Map<string, object> | null} */ (null));
   const [checking, setChecking] = useState(false);
@@ -94,12 +95,15 @@ export function useWhereToWatchFilter({
 
       setChecking(true);
       setFailedCount(0);
-      setProgress({ checked: 0, total: scope.length });
+      if (trackProgress) {
+        setProgress({ checked: 0, total: scope.length });
+      }
       publishSnapshot(); // cached titles match instantly
 
       // Rebuilding the consumer grid/rails costs ~100 ms on a large library, so
-      // the snapshot refreshes at most ~once a second mid-run; the cheap
-      // progress text updates more often.
+      // the snapshot refreshes at most ~once a second mid-run; progress state
+      // updates are opt-in so callers that don't display a progress bar avoid
+      // 120 ms re-render storms during crawls.
       let lastProgressAt = 0;
       let lastRebuildAt = Date.now();
       const result = await ensureAvailabilityForItems(scope, {
@@ -109,7 +113,7 @@ export function useWhereToWatchFilter({
         onProgress: (p) => {
           if (!alive || runId !== runIdRef.current) return;
           const nowTs = Date.now();
-          if (nowTs - lastProgressAt > 120 || p.checked === p.total) {
+          if (trackProgress && (nowTs - lastProgressAt > 120 || p.checked === p.total)) {
             lastProgressAt = nowTs;
             setProgress(p);
           }
@@ -130,7 +134,7 @@ export function useWhereToWatchFilter({
     return () => {
       alive = false;
     };
-  }, [active, items, collectionIds, retryNonce]);
+  }, [active, items, collectionIds, retryNonce, trackProgress]);
 
   const matches = useMemo(() => {
     if (!active) return null;
@@ -195,5 +199,12 @@ export function useWhereToWatchFilter({
     [active, items, collectionIds],
   );
 
-  return { availability, checking, progress, failedCount, matches, scopeCount };
+  return {
+    availability,
+    checking: active ? checking : false,
+    progress,
+    failedCount,
+    matches,
+    scopeCount,
+  };
 }

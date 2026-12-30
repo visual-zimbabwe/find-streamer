@@ -23,6 +23,44 @@ export { GRID_COL_W, GRID_POSTER_H, FOCAL_CARD_W, FOCAL_CARD_H, FOCAL_STEP } fro
 const EMPTY_SAVED_SET = new Set();
 
 /**
+ * Build stable, guaranteed-unique FlatList keys for a rail's items.
+ * Incorporates `awardYear` when present (disambiguating multi-year winners in
+ * the same ceremony such as TV drama laureates) and appends a `#N` suffix only
+ * when exact duplicates still collide.
+ */
+export function buildRailItemKeys(data, customKeyExtractor = null) {
+  if (!Array.isArray(data) || data.length === 0) return [];
+  const seenCounts = new Map();
+  return data.map((item, index) => {
+    const base = customKeyExtractor
+      ? String(customKeyExtractor(item, index))
+      : `${item?.mediaType || 'movie'}-${item?.tmdbId ?? item?.id ?? index}${
+          item?.awardYear != null ? `-${item.awardYear}` : ''
+        }`;
+    const count = seenCounts.get(base) || 0;
+    seenCounts.set(base, count + 1);
+    return count === 0 ? base : `${base}#${count}`;
+  });
+}
+
+/**
+ * Compute exact FlatList getItemLayout metrics for ContentRail.
+ * Every item container occupies `step` (`FOCAL_CARD_W + GRID_GAP`) so index 0
+ * and all subsequent items share identical layout width and offset math.
+ */
+export function computeRailItemLayout(
+  index,
+  step = FOCAL_STEP,
+  startPadding = GRID_PAD,
+) {
+  return {
+    length: step,
+    offset: startPadding + step * index,
+    index,
+  };
+}
+
+/**
  * FocalRailItem
  *
  * Implements Cineplex-grade dynamic focal depth for horizontal rails:
@@ -110,6 +148,10 @@ const FocalRailItem = memo(function FocalRailItem({
     onSelectItem?.(item);
   }, [onSelectItem, item]);
 
+  const itemSlotStyle = useMemo(
+    () => ({ width: step, paddingRight: Math.max(0, step - cardWidth) }),
+    [step, cardWidth],
+  );
   const cardWidthStyle = useMemo(() => ({ width: cardWidth }), [cardWidth]);
   const resolvedPosterStyle = useMemo(
     () => (customPosterStyle ? [{ width: cardWidth, height: cardHeight }, customPosterStyle] : { width: cardWidth, height: cardHeight }),
@@ -117,13 +159,7 @@ const FocalRailItem = memo(function FocalRailItem({
   );
 
   return (
-    <View
-      style={[
-        styles.focalCardWrap,
-        cardWidthStyle,
-        index > 0 && styles.railItemGap,
-      ]}
-    >
+    <View style={[styles.focalCardWrap, itemSlotStyle]}>
       <GridPosterCard
         item={displayItem}
         colors={colors}
@@ -282,21 +318,24 @@ export const ContentRail = memo(function ContentRail({
     ],
   );
 
-  const keyExtractor = useCallback(
-    (item, index) => {
-      if (customKeyExtractor) return customKeyExtractor(item, index);
-      return `${item?.mediaType || 'movie'}-${item?.tmdbId ?? item?.id ?? index}`;
-    },
-    [customKeyExtractor],
+  const itemKeys = useMemo(
+    () => buildRailItemKeys(data, customKeyExtractor),
+    [data, customKeyExtractor],
   );
 
+  const keyExtractor = useCallback(
+    (item, index) => {
+      if (itemKeys[index]) return itemKeys[index];
+      if (customKeyExtractor) return String(customKeyExtractor(item, index));
+      return `${item?.mediaType || 'movie'}-${item?.tmdbId ?? item?.id ?? index}`;
+    },
+    [itemKeys, customKeyExtractor],
+  );
+
+  const startPadding = bleed ? 24 : GRID_PAD;
   const getItemLayout = useCallback(
-    (_data, index) => ({
-      length: FOCAL_STEP,
-      offset: FOCAL_STEP * index,
-      index,
-    }),
-    [],
+    (_data, index) => computeRailItemLayout(index, FOCAL_STEP, startPadding),
+    [startPadding],
   );
 
   const handleScrollToIndexFailed = useCallback(
@@ -432,17 +471,14 @@ export const ContentRail = memo(function ContentRail({
           contentContainerStyle={railListStyle}
           nestedScrollEnabled
           overScrollMode="never"
-          decelerationRate="fast"
-          snapToInterval={FOCAL_STEP}
-          snapToAlignment="start"
-          disableIntervalMomentum={false}
+          decelerationRate="normal"
           onScroll={handleScroll}
           scrollEventThrottle={16}
           removeClippedSubviews={false}
-          initialNumToRender={3}
-          maxToRenderPerBatch={3}
+          initialNumToRender={5}
+          maxToRenderPerBatch={5}
           updateCellsBatchingPeriod={50}
-          windowSize={2}
+          windowSize={5}
         />
       )}
     </View>
@@ -501,14 +537,11 @@ const styles = StyleSheet.create({
   },
   railList: {
     paddingLeft: GRID_PAD,
-    paddingRight: GRID_PAD + scale(18),
+    paddingRight: Math.max(0, GRID_PAD + scale(18) - GRID_GAP),
     paddingVertical: scale(8),
   },
   focalCardWrap: {
     paddingVertical: scale(6),
-  },
-  railItemGap: {
-    marginLeft: GRID_GAP,
   },
   seeAll: {
     fontWeight: '800',
@@ -549,6 +582,6 @@ const styles = StyleSheet.create({
   },
   railListBleed: {
     paddingLeft: 24,
-    paddingRight: 24 + scale(18),
+    paddingRight: Math.max(0, 24 + scale(18) - GRID_GAP),
   },
 });

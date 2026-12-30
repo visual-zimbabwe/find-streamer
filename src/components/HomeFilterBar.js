@@ -4,7 +4,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
 import { scale } from '../utils/responsive';
 import { GOLD_ACCENT } from '../theme/programme';
@@ -34,7 +33,6 @@ const Chip = memo(function Chip({
   const { theme } = useTheme();
   const { typography } = theme;
   const handlePress = useCallback(() => {
-    Haptics.selectionAsync();
     onPress?.();
   }, [onPress]);
   return (
@@ -91,7 +89,7 @@ export const HomeFilterBar = memo(function HomeFilterBar({
 }) {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
-  const { colors } = theme;
+  const { colors, fonts } = theme;
 
   const filtersActive = activeFilterCount > 0;
 
@@ -104,7 +102,6 @@ export const HomeFilterBar = memo(function HomeFilterBar({
   }, [mediaFilter, onMediaFilterChange]);
 
   const handleOpenFilters = useCallback(() => {
-    Haptics.selectionAsync();
     onOpenFilters?.();
   }, [onOpenFilters]);
 
@@ -140,10 +137,10 @@ export const HomeFilterBar = memo(function HomeFilterBar({
           accessibilityRole="button"
           accessibilityLabel="Trova, scroll to top"
         >
-          <Text style={styles.wordmark}>Trova</Text>
+          <Text style={[styles.wordmark, { fontFamily: fonts.wordmark }]}>Trova</Text>
         </TouchableOpacity>
       ) : (
-        <Text style={styles.wordmark} accessibilityRole="header">
+        <Text style={[styles.wordmark, { fontFamily: fonts.wordmark }]} accessibilityRole="header">
           Trova
         </Text>
       )}

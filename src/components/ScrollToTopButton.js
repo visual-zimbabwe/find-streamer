@@ -2,7 +2,7 @@ import React, { memo, useEffect, useRef } from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassIconButton } from './GlassIconButton';
-import { useBottomSheet } from './StackBottomSheet';
+import { useBottomSheetState } from './StackBottomSheet';
 import { useBottomNavVisibility } from '../context/BottomNavVisibilityContext';
 import { scale } from '../utils/responsive';
 import { FADE_MS, GOLD_ACCENT, GOLD_RULE, GRID_PAD } from '../theme/programme';
@@ -25,7 +25,7 @@ export const ScrollToTopButton = memo(function ScrollToTopButton({
 }) {
   const insets = useSafeAreaInsets();
   const { visible: bottomNavVisible } = useBottomNavVisibility();
-  const { sheets } = useBottomSheet();
+  const { sheets } = useBottomSheetState();
 
   const shouldShow = Boolean(visible) && sheets.length === 0;
   const navShown = bottomNavFixed || bottomNavVisible;

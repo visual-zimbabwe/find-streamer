@@ -1,15 +1,16 @@
 // Unified Home Filters sheets:
-// - HomeFiltersHubSheet: 5 uniform drill-down rows (Genre, Runtime, Language, Country, Service)
+// - HomeFiltersHubSheet: uniform borderless drill-down rows
+//   (Genre, Release Year, Rating, Runtime, Seasons, Status, Language, Country, Service)
 // - HomeGenreSheet, HomeLanguageSheet, HomeCountrySheet, HomeServiceSheet:
-//   consistent multi-select tri-state sheets (tap to include, hold to exclude)
-// - HomeRuntimeSheet: wraps Discover's RuntimeFilterControl (ANY / UNDER / OVER / BETWEEN)
+//   virtualized multi-select tri-state sheets (tap to include, hold to exclude)
+// - HomeYearSheet, HomeRatingSheet, HomeRuntimeSheet, HomeSeasonsSheet, HomeTvStatusSheet:
+//   wrap Discover's tactile controls so Home and Discover share one grammar.
 
-import React, { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import * as Haptics from 'expo-haptics';
 import { useTheme } from '../theme/ThemeProvider';
-import { GOLD_ACCENT, GOLD_DIM } from '../theme/programme';
+import { GOLD_ACCENT } from '../theme/programme';
 import {
   FALLBACK_WATCH_REGIONS,
   WHERE_TO_WATCH_SERVICES,
@@ -22,14 +23,20 @@ import {
   applyTriStateSelection,
   countActiveHomeFilters,
   formatHomeGenreSummary,
+  formatHomeRatingSummary,
   formatHomeRuntimeSummary,
   formatHomeSeasonsSummary,
   formatHomeTvStatusSummary,
+  formatHomeYearSummary,
   formatTriStateSummary,
+  isRatingFilterActive,
   isRuntimeFilterActive,
   isSeasonsFilterActive,
   isTvStatusFilterActive,
+  isYearFilterActive,
 } from '../lib/homeFilters';
+import { YearFilterControl } from './YearFilterControl';
+import { RatingFilterControl } from './RatingFilterControl';
 import { RuntimeFilterControl } from './RuntimeFilterControl';
 import { SeasonsFilterControl } from './SeasonsFilterControl';
 import { TvStatusFilterControl } from './TvStatusFilterControl';
@@ -42,7 +49,14 @@ import {
 const EXCLUDE_ACCENT = '#FF8A8A';
 let cachedWatchRegions = null;
 
-const HubRow = memo(function HubRow({ icon, label, value, active, onPress, accessibilityLabel }) {
+const HubRow = memo(function HubRow({
+  label,
+  value,
+  scopeTag = null,
+  active,
+  onPress,
+  accessibilityLabel,
+}) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
 
@@ -50,31 +64,36 @@ const HubRow = memo(function HubRow({ icon, label, value, active, onPress, acces
     <TouchableOpacity
       style={styles.hubRow}
       activeOpacity={0.72}
-      onPress={() => {
-        Haptics.selectionAsync();
-        onPress?.();
-      }}
+      onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel || `${label}: ${value}`}
+      accessibilityLabel={
+        accessibilityLabel || `${label}${scopeTag ? ` (${scopeTag})` : ''}: ${value}`
+      }
     >
       {active ? <SheetSelectionSurface variant="activeHubRow" borderRadius={12} /> : null}
-      <View style={[styles.hubIconWrap, active && styles.hubIconWrapActive]}>
-        <Ionicons
-          name={icon}
-          size={18}
-          color={active ? SHEET_GRADIENTS.activeHubRow.iconColor : colors.onSurfaceVariant}
-        />
-      </View>
       <View style={styles.hubCopy}>
-        <Text
-          style={[
-            styles.hubLabel,
-            { color: colors.onSurface, ...typography.bodyLg, fontWeight: '600' },
-          ]}
-          numberOfLines={1}
-        >
-          {label}
-        </Text>
+        <View style={styles.hubLabelRow}>
+          <Text
+            style={[
+              styles.hubLabel,
+              { color: colors.onSurface, ...typography.bodyLg, fontWeight: '600' },
+            ]}
+            numberOfLines={1}
+          >
+            {label}
+          </Text>
+          {scopeTag ? (
+            <Text
+              style={[
+                styles.hubScopeTag,
+                { color: colors.onSurfaceVariant, ...typography.labelSm },
+              ]}
+              numberOfLines={1}
+            >
+              {scopeTag}
+            </Text>
+          ) : null}
+        </View>
         <Text
           style={[
             styles.hubValue,
@@ -102,6 +121,11 @@ export function HomeFiltersHubSheet({
   mediaFilter = null,
   includeGenreIds = [],
   excludeGenreIds = [],
+  genreLogic = 'OR',
+  fromYear = '',
+  toYear = '',
+  minRating = '',
+  maxRating = '',
   minRuntime = '',
   maxRuntime = '',
   minSeasons = '',
@@ -115,6 +139,8 @@ export function HomeFiltersHubSheet({
   includeServices = [],
   excludeServices = [],
   onOpenGenre,
+  onOpenYear,
+  onOpenRating,
   onOpenRuntime,
   onOpenSeasons,
   onOpenTvStatus,
@@ -126,10 +152,13 @@ export function HomeFiltersHubSheet({
   const { theme } = useTheme();
   const { colors, typography } = theme;
 
+  const isAll = !mediaFilter;
   const genreActive = includeGenreIds.length > 0 || excludeGenreIds.length > 0;
+  const yearActive = isYearFilterActive(fromYear, toYear);
+  const ratingActive = isRatingFilterActive(minRating, maxRating);
   const runtimeActive = mediaFilter !== 'tv' && isRuntimeFilterActive(minRuntime, maxRuntime);
-  const seasonsActive = mediaFilter === 'tv' && isSeasonsFilterActive(minSeasons, maxSeasons);
-  const tvStatusActive = mediaFilter === 'tv' && isTvStatusFilterActive(tvStatus);
+  const seasonsActive = mediaFilter !== 'movie' && isSeasonsFilterActive(minSeasons, maxSeasons);
+  const tvStatusActive = mediaFilter !== 'movie' && isTvStatusFilterActive(tvStatus);
   const languageActive = includeLanguages.length > 0 || excludeLanguages.length > 0;
   const countryActive = includeCountries.length > 0 || excludeCountries.length > 0;
   const serviceActive = includeServices.length > 0 || excludeServices.length > 0;
@@ -137,11 +166,15 @@ export function HomeFiltersHubSheet({
   const activeCount = countActiveHomeFilters({
     genreIds: includeGenreIds,
     excludeGenreIds,
+    fromYear,
+    toYear,
+    minRating,
+    maxRating,
     minRuntime: mediaFilter === 'tv' ? '' : minRuntime,
     maxRuntime: mediaFilter === 'tv' ? '' : maxRuntime,
-    minSeasons: mediaFilter === 'tv' ? minSeasons : '',
-    maxSeasons: mediaFilter === 'tv' ? maxSeasons : '',
-    tvStatus: mediaFilter === 'tv' ? tvStatus : '',
+    minSeasons: mediaFilter === 'movie' ? '' : minSeasons,
+    maxSeasons: mediaFilter === 'movie' ? '' : maxSeasons,
+    tvStatus: mediaFilter === 'movie' ? '' : tvStatus,
     includeLanguages,
     excludeLanguages,
     includeCountries,
@@ -173,42 +206,56 @@ export function HomeFiltersHubSheet({
   return (
     <View style={styles.sheetContent}>
       <HubRow
-        icon="pricetags-outline"
         label="Genre"
-        value={formatHomeGenreSummary(includeGenreIds, excludeGenreIds)}
+        value={formatHomeGenreSummary(includeGenreIds, excludeGenreIds, genreLogic)}
         active={genreActive}
         onPress={onOpenGenre}
       />
 
+      <HubRow
+        label="Release Year"
+        value={formatHomeYearSummary(fromYear, toYear)}
+        active={yearActive}
+        onPress={onOpenYear}
+      />
+
+      <HubRow
+        label="Rating"
+        value={formatHomeRatingSummary(minRating, maxRating)}
+        active={ratingActive}
+        onPress={onOpenRating}
+      />
+
       {mediaFilter !== 'tv' ? (
         <HubRow
-          icon="time-outline"
           label="Runtime"
+          scopeTag={isAll ? 'Movies only' : null}
           value={formatHomeRuntimeSummary(minRuntime, maxRuntime)}
           active={runtimeActive}
           onPress={onOpenRuntime}
         />
-      ) : (
+      ) : null}
+
+      {mediaFilter !== 'movie' ? (
         <>
           <HubRow
-            icon="layers-outline"
             label="Seasons"
+            scopeTag={isAll ? 'Shows only' : null}
             value={formatHomeSeasonsSummary(minSeasons, maxSeasons)}
             active={seasonsActive}
             onPress={onOpenSeasons}
           />
           <HubRow
-            icon="radio-outline"
             label="Status"
+            scopeTag={isAll ? 'Shows only' : null}
             value={formatHomeTvStatusSummary(tvStatus)}
             active={tvStatusActive}
             onPress={onOpenTvStatus}
           />
         </>
-      )}
+      ) : null}
 
       <HubRow
-        icon="language-outline"
         label="Language"
         value={languageSummary}
         active={languageActive}
@@ -216,7 +263,6 @@ export function HomeFiltersHubSheet({
       />
 
       <HubRow
-        icon="globe-outline"
         label="Country"
         value={countrySummary}
         active={countryActive}
@@ -224,7 +270,6 @@ export function HomeFiltersHubSheet({
       />
 
       <HubRow
-        icon="tv-outline"
         label="Service"
         value={serviceSummary}
         active={serviceActive}
@@ -233,16 +278,12 @@ export function HomeFiltersHubSheet({
 
       {activeCount > 0 ? (
         <TouchableOpacity
-          style={[styles.resetButton, { borderColor: GOLD_DIM }]}
+          style={styles.resetButton}
           activeOpacity={0.75}
-          onPress={() => {
-            Haptics.selectionAsync();
-            onResetAll?.();
-          }}
+          onPress={onResetAll}
           accessibilityRole="button"
           accessibilityLabel="Reset all home filters"
         >
-          <Ionicons name="refresh-outline" size={16} color={GOLD_ACCENT} />
           <Text style={[styles.resetText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
             Reset all filters
           </Text>
@@ -357,6 +398,7 @@ function TriStateOptionList({
   searchPlaceholder = '',
   emptySearchText = 'No matches.',
   footnote = '',
+  topControl = null,
   onChange,
   onDone,
 }) {
@@ -366,6 +408,10 @@ function TriStateOptionList({
     include: Array.isArray(initialInclude) ? [...initialInclude] : [],
     exclude: Array.isArray(initialExclude) ? [...initialExclude] : [],
   }));
+  const selectionRef = useRef(selection);
+  useEffect(() => {
+    selectionRef.current = selection;
+  }, [selection]);
   const { include, exclude } = selection;
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
@@ -385,31 +431,118 @@ function TriStateOptionList({
 
   const handleGesture = useCallback(
     (value, gesture) => {
-      if (gesture === 'hold') {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-      } else {
-        Haptics.selectionAsync();
-      }
-      setSelection((prev) => {
-        const next = applyTriStateSelection(prev.include, prev.exclude, value, gesture);
-        onChange?.(next.include, next.exclude);
-        return { include: next.include, exclude: next.exclude };
-      });
+      const prev = selectionRef.current;
+      const next = applyTriStateSelection(prev.include, prev.exclude, value, gesture);
+      const updated = { include: next.include, exclude: next.exclude };
+      selectionRef.current = updated;
+      setSelection(updated);
+      onChange?.(updated.include, updated.exclude);
     },
     [onChange],
   );
 
   const handleReset = useCallback(() => {
-    Haptics.selectionAsync();
-    setSelection({ include: [], exclude: [] });
+    const cleared = { include: [], exclude: [] };
+    selectionRef.current = cleared;
+    setSelection(cleared);
     onChange?.([], []);
   }, [onChange]);
 
   const totalActive = include.length + exclude.length;
   const isAll = totalActive === 0;
+  const trimmedQuery = query.trim();
+
+  const renderOption = useCallback(
+    ({ item: opt }) => {
+      const state = includeSet.has(opt.value)
+        ? GENRE_STATE.INCLUDE
+        : excludeSet.has(opt.value)
+          ? GENRE_STATE.EXCLUDE
+          : GENRE_STATE.NEUTRAL;
+      return (
+        <TriStateOptionRow
+          value={opt.value}
+          label={opt.label}
+          sublabel={opt.sublabel}
+          state={state}
+          colors={colors}
+          typography={typography}
+          onGesture={handleGesture}
+        />
+      );
+    },
+    [includeSet, excludeSet, colors, typography, handleGesture],
+  );
+
+  const optionKeyExtractor = useCallback((opt) => String(opt.value), []);
+
+  const listHeader = useMemo(() => {
+    if (trimmedQuery) return null;
+    return (
+      <TouchableOpacity
+        style={styles.optionRow}
+        activeOpacity={0.72}
+        onPress={handleReset}
+        accessibilityRole="button"
+        accessibilityState={{ selected: isAll }}
+        accessibilityLabel={allLabel}
+      >
+        {isAll ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+        <View style={styles.optionCopy}>
+          <Text
+            style={[
+              styles.optionLabel,
+              {
+                color: isAll ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                ...typography.bodyLg,
+                fontWeight: isAll ? '700' : '500',
+              },
+            ]}
+          >
+            {allLabel}
+          </Text>
+          {!!allSublabel && (
+            <Text
+              style={[
+                styles.optionSublabel,
+                {
+                  color: isAll ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
+                  ...typography.labelSm,
+                },
+              ]}
+            >
+              {allSublabel}
+            </Text>
+          )}
+        </View>
+        {isAll ? (
+          <Ionicons name="checkmark" size={20} color={SHEET_GRADIENTS.selectedRow.iconColor} />
+        ) : null}
+      </TouchableOpacity>
+    );
+  }, [trimmedQuery, handleReset, isAll, allLabel, allSublabel, colors, typography]);
+
+  const listFooter = useMemo(
+    () =>
+      footnote ? (
+        <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+          {footnote}
+        </Text>
+      ) : null,
+    [footnote, colors.onSurfaceVariant, typography.labelSm],
+  );
+
+  const listEmpty = useMemo(
+    () => (
+      <Text style={[styles.emptyText, { color: colors.onSurfaceVariant, ...typography.bodyMd }]}>
+        {emptySearchText}
+      </Text>
+    ),
+    [emptySearchText, colors.onSurfaceVariant, typography.bodyMd],
+  );
 
   return (
-    <View style={styles.sheetContent}>
+    <View style={styles.virtualSheetWrap}>
       <TriStateLegend colors={colors} typography={typography} />
 
       {Boolean(searchPlaceholder) && options.length > 6 && (
@@ -423,87 +556,31 @@ function TriStateOptionList({
         />
       )}
 
-      {!query.trim() && (
-        <TouchableOpacity
-          style={styles.optionRow}
-          activeOpacity={0.72}
-          onPress={handleReset}
-          accessibilityRole="button"
-          accessibilityState={{ selected: isAll }}
-          accessibilityLabel={allLabel}
-        >
-          {isAll ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
-          <View style={styles.optionCopy}>
-            <Text
-              style={[
-                styles.optionLabel,
-                {
-                  color: isAll ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
-                  ...typography.bodyLg,
-                  fontWeight: isAll ? '700' : '500',
-                },
-              ]}
-            >
-              {allLabel}
-            </Text>
-            {!!allSublabel && (
-              <Text
-                style={[
-                  styles.optionSublabel,
-                  {
-                    color: isAll ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
-                    ...typography.labelSm,
-                  },
-                ]}
-              >
-                {allSublabel}
-              </Text>
-            )}
-          </View>
-          {isAll ? <Ionicons name="checkmark" size={20} color={SHEET_GRADIENTS.selectedRow.iconColor} /> : null}
-        </TouchableOpacity>
-      )}
+      {typeof topControl === 'function' ? topControl({ include, exclude }) : topControl}
 
-      {visibleOptions.map((opt) => {
-        const state = includeSet.has(opt.value)
-          ? GENRE_STATE.INCLUDE
-          : excludeSet.has(opt.value)
-            ? GENRE_STATE.EXCLUDE
-            : GENRE_STATE.NEUTRAL;
-        return (
-          <TriStateOptionRow
-            key={String(opt.value)}
-            value={opt.value}
-            label={opt.label}
-            sublabel={opt.sublabel}
-            state={state}
-            colors={colors}
-            typography={typography}
-            onGesture={handleGesture}
-          />
-        );
-      })}
-
-      {visibleOptions.length === 0 && (
-        <Text style={[styles.emptyText, { color: colors.onSurfaceVariant, ...typography.bodyMd }]}>
-          {emptySearchText}
-        </Text>
-      )}
-
-      {!!footnote && (
-        <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-          {footnote}
-        </Text>
-      )}
+      <FlatList
+        data={visibleOptions}
+        renderItem={renderOption}
+        keyExtractor={optionKeyExtractor}
+        ListHeaderComponent={listHeader}
+        ListFooterComponent={listFooter}
+        ListEmptyComponent={listEmpty}
+        style={styles.optionList}
+        contentContainerStyle={styles.optionListContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        initialNumToRender={16}
+        maxToRenderPerBatch={16}
+        updateCellsBatchingPeriod={40}
+        windowSize={7}
+      />
 
       {onDone ? (
         <TouchableOpacity
           style={styles.doneButton}
           activeOpacity={0.82}
-          onPress={() => {
-            Haptics.selectionAsync();
-            onDone();
-          }}
+          onPress={onDone}
           accessibilityRole="button"
           accessibilityLabel="Done"
         >
@@ -526,10 +603,24 @@ export function HomeGenreSheet({
   genres = [],
   initialIncludeIds = [],
   initialExcludeIds = [],
+  initialGenreLogic = 'OR',
   totalCount = 0,
   onChange,
+  onGenreLogicChange,
   onDone,
 }) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [genreLogic, setGenreLogic] = useState(initialGenreLogic === 'AND' ? 'AND' : 'OR');
+
+  const handleSelectLogic = useCallback(
+    (mode) => {
+      setGenreLogic(mode);
+      onGenreLogicChange?.(mode);
+    },
+    [onGenreLogicChange],
+  );
+
   const options = useMemo(
     () =>
       (genres || []).map((g) => ({
@@ -538,6 +629,45 @@ export function HomeGenreSheet({
         sublabel: g.count === 1 ? '1 title' : `${g.count} titles`,
       })),
     [genres],
+  );
+
+  const renderLogicToggle = useCallback(
+    ({ include }) => {
+      if (!include || include.length < 2) return null;
+      return (
+        <View style={styles.logicRow}>
+          <Text style={[styles.logicLabel, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+            Match
+          </Text>
+          {['OR', 'AND'].map((mode) => {
+            const selected = genreLogic === mode;
+            return (
+              <TouchableOpacity
+                key={mode}
+                style={styles.logicBtn}
+                activeOpacity={0.72}
+                onPress={() => handleSelectLogic(mode)}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                accessibilityLabel={`Match ${mode === 'AND' ? 'all' : 'any'} selected genres`}
+              >
+                <Text
+                  style={[
+                    styles.logicBtnText,
+                    typography.labelSm,
+                    { color: selected ? GOLD_ACCENT : colors.onSurfaceVariant },
+                    selected && styles.logicBtnTextActive,
+                  ]}
+                >
+                  {mode === 'AND' ? 'All (AND)' : 'Any (OR)'}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      );
+    },
+    [genreLogic, handleSelectLogic, colors.onSurfaceVariant, typography.labelSm],
   );
 
   return (
@@ -553,6 +683,7 @@ export function HomeGenreSheet({
       }
       searchPlaceholder="Search genres"
       emptySearchText="No genres match that search."
+      topControl={renderLogicToggle}
       onChange={onChange}
       onDone={onDone}
     />
@@ -690,6 +821,110 @@ export function HomeServiceSheet({
   );
 }
 
+export function HomeYearSheet({
+  initialFromYear = '',
+  initialToYear = '',
+  onChange,
+  onDone,
+}) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [fromYear, setFromYear] = useState(initialFromYear || '');
+  const [toYear, setToYear] = useState(initialToYear || '');
+
+  const handleChange = (nextFrom, nextTo) => {
+    setFromYear(nextFrom || '');
+    setToYear(nextTo || '');
+    onChange?.(nextFrom || '', nextTo || '');
+  };
+
+  return (
+    <View style={styles.sheetContent}>
+      <YearFilterControl
+        fromYear={fromYear}
+        toYear={toYear}
+        onChange={handleChange}
+        colors={colors}
+        typography={typography}
+      />
+      <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+        Filter movies and TV shows on Home by release year.
+      </Text>
+      {onDone ? (
+        <TouchableOpacity
+          style={styles.doneButton}
+          activeOpacity={0.82}
+          onPress={onDone}
+          accessibilityRole="button"
+          accessibilityLabel="Done setting release year"
+        >
+          <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
+          <Text
+            style={[
+              styles.doneText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelMd },
+            ]}
+          >
+            Done
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
+export function HomeRatingSheet({
+  initialMinRating = '',
+  initialMaxRating = '',
+  onChange,
+  onDone,
+}) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [minRating, setMinRating] = useState(initialMinRating || '');
+  const [maxRating, setMaxRating] = useState(initialMaxRating || '');
+
+  const handleChange = (nextMin, nextMax) => {
+    setMinRating(nextMin || '');
+    setMaxRating(nextMax || '');
+    onChange?.(nextMin || '', nextMax || '');
+  };
+
+  return (
+    <View style={styles.sheetContent}>
+      <RatingFilterControl
+        minRating={minRating}
+        maxRating={maxRating}
+        onChange={handleChange}
+        colors={colors}
+        typography={typography}
+      />
+      <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+        Filter movies and TV shows on Home by rating.
+      </Text>
+      {onDone ? (
+        <TouchableOpacity
+          style={styles.doneButton}
+          activeOpacity={0.82}
+          onPress={onDone}
+          accessibilityRole="button"
+          accessibilityLabel="Done setting rating"
+        >
+          <SheetSelectionSurface variant="selectedPill" borderRadius={12} />
+          <Text
+            style={[
+              styles.doneText,
+              { color: SHEET_GRADIENTS.selectedPill.textColor, ...typography.labelMd },
+            ]}
+          >
+            Done
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
 export function HomeRuntimeSheet({
   initialMinRuntime = '',
   initialMaxRuntime = '',
@@ -717,16 +952,13 @@ export function HomeRuntimeSheet({
         typography={typography}
       />
       <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-        Applies to movies on Home. TV shows are hidden while a runtime filter is active.
+        Applies to movies on Home. Setting a runtime automatically focuses Home on Movies.
       </Text>
       {onDone ? (
         <TouchableOpacity
           style={styles.doneButton}
           activeOpacity={0.82}
-          onPress={() => {
-            Haptics.selectionAsync();
-            onDone();
-          }}
+          onPress={onDone}
           accessibilityRole="button"
           accessibilityLabel="Done setting runtime"
         >
@@ -772,16 +1004,13 @@ export function HomeSeasonsSheet({
         typography={typography}
       />
       <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-        Filter TV shows on Home by number of seasons.
+        Applies to TV shows on Home. Setting seasons automatically focuses Home on Shows.
       </Text>
       {onDone ? (
         <TouchableOpacity
           style={styles.doneButton}
           activeOpacity={0.82}
-          onPress={() => {
-            Haptics.selectionAsync();
-            onDone();
-          }}
+          onPress={onDone}
           accessibilityRole="button"
           accessibilityLabel="Done setting seasons"
         >
@@ -824,16 +1053,13 @@ export function HomeTvStatusSheet({
         typography={typography}
       />
       <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-        Filter TV shows on Home by returning or ended status.
+        Applies to TV shows on Home. Setting show status automatically focuses Home on Shows.
       </Text>
       {onDone ? (
         <TouchableOpacity
           style={styles.doneButton}
           activeOpacity={0.82}
-          onPress={() => {
-            Haptics.selectionAsync();
-            onDone();
-          }}
+          onPress={onDone}
           accessibilityRole="button"
           accessibilityLabel="Done setting show status"
         >
@@ -857,6 +1083,19 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     gap: 4,
   },
+  virtualSheetWrap: {
+    flex: 1,
+    minHeight: 0,
+    paddingBottom: 8,
+  },
+  optionList: {
+    flex: 1,
+    minHeight: 0,
+  },
+  optionListContent: {
+    paddingBottom: 12,
+    gap: 4,
+  },
   legendRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -875,6 +1114,28 @@ const styles = StyleSheet.create({
   legendDot: {
     opacity: 0.5,
   },
+  logicRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingHorizontal: 12,
+    paddingBottom: 10,
+  },
+  logicLabel: {
+    letterSpacing: 0.3,
+    textTransform: 'uppercase',
+  },
+  logicBtn: {
+    paddingVertical: 4,
+    paddingHorizontal: 2,
+  },
+  logicBtnText: {
+    fontWeight: '600',
+    letterSpacing: 0.3,
+  },
+  logicBtnTextActive: {
+    fontWeight: '800',
+  },
   hubRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -882,40 +1143,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 13,
     borderRadius: 12,
-    minHeight: 58,
+    minHeight: 56,
     overflow: 'hidden',
-  },
-  hubIconWrap: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-  },
-  hubIconWrapActive: {
-    backgroundColor: 'rgba(212, 168, 83, 0.22)',
   },
   hubCopy: {
     flex: 1,
     gap: 2,
   },
+  hubLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 8,
+  },
   hubLabel: {
     letterSpacing: 0.1,
+  },
+  hubScopeTag: {
+    letterSpacing: 0.2,
+    opacity: 0.72,
   },
   hubValue: {
     letterSpacing: 0.2,
   },
   resetButton: {
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
     marginTop: 12,
     paddingVertical: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    backgroundColor: 'rgba(212, 168, 83, 0.08)',
   },
   resetText: {
     fontWeight: '700',
