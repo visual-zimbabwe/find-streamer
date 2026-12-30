@@ -514,7 +514,7 @@ export const CinematicCardDeck = memo(function CinematicCardDeck({
       <View style={styles.stackStage} {...panResponder.panHandlers}>
         {items.map((item, index) => (
           <DeckCard
-            key={item.id || item.imdbId || String(index)}
+            key={`${item.mediaType || 'm'}-${item.tmdbId ?? item.id ?? item.imdbId ?? index}`}
             item={item}
             index={index}
             rel={getClampedRel(index, activeIndex, total)}

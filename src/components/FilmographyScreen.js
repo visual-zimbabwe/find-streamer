@@ -20,14 +20,18 @@ import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
 import { ProgrammeHairline } from './ProgrammeHairline';
 import { GlassIconButton } from './GlassIconButton';
 import { ContentRail } from './ContentRail';
-import { partitionFilmographyCredits, sortFilmographyCredits } from '../lib/actorFilmographyModel';
+import {
+  DEFAULT_FILMOGRAPHY_SORT,
+  partitionFilmographyCredits,
+  sortFilmographyCredits,
+} from '../lib/actorFilmographyModel';
 import { franchiseCountLabel, franchiseTileMeta, releaseStateFor } from '../lib/franchise';
 import { scale } from '../utils/responsive';
 
 const FILMOGRAPHY_SORT_OPTIONS = [
-  { key: 'newest', label: 'Newest' },
-  { key: 'rating', label: 'Top Rated' },
   { key: 'popular', label: 'Popular' },
+  { key: 'rating', label: 'Top Rated' },
+  { key: 'newest', label: 'Newest' },
 ];
 
 export function FilmographyScreen({
@@ -64,7 +68,7 @@ export function FilmographyScreen({
 
   const isCompany = role === 'company';
   const isCollection = role === 'collection';
-  const [sortMode, setSortMode] = useState('newest');
+  const [sortMode, setSortMode] = useState(DEFAULT_FILMOGRAPHY_SORT);
 
   // Release order is the spine of a collection, and it has to survive the rails:
   // the badge states a film's place in the WHOLE set, not its cell position.
@@ -112,6 +116,13 @@ export function FilmographyScreen({
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <LinearGradient colors={atmosphereColors} style={styles.atmosphereTop} pointerEvents="none" />
+
+      <LinearGradient
+        colors={[colors.background, colors.background, 'transparent']}
+        locations={[0, 0.72, 1]}
+        style={[styles.topSafeAreaScrim, { height: (insets.top || 0) + scale(20) }]}
+        pointerEvents="none"
+      />
 
       {onBack ? (
         <View
@@ -350,6 +361,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: 0,
+  },
+  topSafeAreaScrim: {
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    zIndex: 40,
   },
   scroll: {
     flex: 1,

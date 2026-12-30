@@ -92,6 +92,7 @@ import {
 } from '../lib/basedOn';
 import { BasedOnSheetContent, SourceCoverImage } from './BasedOnSheet';
 import { scale, verticalScale, screenHeight, screenWidth, scaleFont } from '../utils/responsive';
+import { hugLabel } from '../utils/labelText';
 import { useBottomSheet } from './StackBottomSheet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SkeletonBlock, DetailSkeleton } from './SkeletonLoaders';
@@ -502,30 +503,31 @@ export const ResultView = React.memo(function ResultView({
   // Arriving here with the nav hidden (scroll down on Home, tap a poster) used to
   // strand it off-screen, because nothing on this screen ever reported an offset.
   useEffect(() => {
-    if (isFocused) setBottomNavVisible(true);
+    if (isFocused) {
+      setBottomNavVisible(true);
+    } else {
+      setTrailerVisible(false);
+    }
   }, [isFocused, setBottomNavVisible]);
 
-  // The bar's backdrop and its label ride SEPARATE curves. Animating one opacity
-  // on the wrapper made the "solid" bar translucent for the whole ~100dp of its
-  // fade, so the tail of the hero title art and the first section read straight
-  // through it while the collapsed title sat on top of them — two titles at once.
-  // The backdrop now finishes before the label starts, so the label only ever
-  // appears against an opaque bar (and inheriting the wrapper's alpha is moot by
-  // then, since it is 1). Both ranges derive from HERO_HEIGHT: it is
-  // `verticalScale(480)`, so hardcoded offsets only line up on one screen height.
+  // The bar's backdrop and its label ride SEPARATE curves. Triggering the opaque
+  // backdrop early (0.35–0.58 of HERO_HEIGHT) ensures the floating back/share/bookmark
+  // icons never sit transparently over title logos or Play Now / Watch Trailer buttons
+  // mid-scroll, while the collapsed title label still waits until the backdrop is 100%
+  // opaque (0.62–0.78 of HERO_HEIGHT).
   const stickyBackdropOpacity = scrollY.interpolate({
-    inputRange: [HERO_HEIGHT - 100, HERO_HEIGHT - 55],
+    inputRange: [HERO_HEIGHT * 0.35, HERO_HEIGHT * 0.58],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   });
   const stickyLabelOpacity = scrollY.interpolate({
-    inputRange: [HERO_HEIGHT - 45, HERO_HEIGHT],
+    inputRange: [HERO_HEIGHT * 0.62, HERO_HEIGHT * 0.78],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   });
   const stickyTranslateY = scrollY.interpolate({
-    inputRange: [HERO_HEIGHT - 100, HERO_HEIGHT - 55],
-    outputRange: [-16, 0],
+    inputRange: [HERO_HEIGHT * 0.35, HERO_HEIGHT * 0.58],
+    outputRange: [-12, 0],
     extrapolate: 'clamp',
   });
   const meshShift = useRef(new Animated.Value(0)).current;
@@ -1712,15 +1714,17 @@ export const ResultView = React.memo(function ResultView({
         </View>
       ) : null}
 
-      <TrailerModal
-        visible={trailerVisible}
-        trailerUrl={result?.trailer}
-        candidates={result?.trailerCandidates}
-        trailerType={result?.trailerType}
-        posterUrl={result?.heroBackdropUrl || result?.backdropUrl || result?.posterUrl}
-        title={result?.title}
-        onClose={() => setTrailerVisible(false)}
-      />
+      {trailerVisible ? (
+        <TrailerModal
+          visible={trailerVisible}
+          trailerUrl={result?.trailer}
+          candidates={result?.trailerCandidates}
+          trailerType={result?.trailerType}
+          posterUrl={result?.heroBackdropUrl || result?.backdropUrl || result?.posterUrl}
+          title={result?.title}
+          onClose={() => setTrailerVisible(false)}
+        />
+      ) : null}
 
       {/* ── Collapsing sticky title bar ─────────────────────── */}
       {/* Hidden from the accessibility tree outright. `pointerEvents` only gates
@@ -1896,7 +1900,10 @@ export const ResultView = React.memo(function ResultView({
                 .join(', ')}
             >
               {result.year ? (
-                <Text style={[styles.metaItemText, typography.labelSm]}>
+                <Text
+                  style={[styles.metaItemText, styles.metaItemNoWrap, typography.labelSm]}
+                  numberOfLines={1}
+                >
                   {result.year}
                 </Text>
               ) : null}
@@ -1912,12 +1919,18 @@ export const ResultView = React.memo(function ResultView({
                 />
               ) : null}
               {(isTv ? (seasonCount > 0 ? pluralize(seasonCount, 'season') : null) : runtimeLabel) ? (
-                <Text style={[styles.metaItemText, typography.labelSm]}>
+                <Text
+                  style={[styles.metaItemText, styles.metaItemNoWrap, typography.labelSm]}
+                  numberOfLines={1}
+                >
                   {isTv ? pluralize(seasonCount, 'season') : runtimeLabel}
                 </Text>
               ) : null}
               {hasGenres ? (
-                <Text style={[styles.metaItemText, typography.labelSm]} numberOfLines={1}>
+                <Text
+                  style={[styles.metaItemText, styles.metaItemGenres, typography.labelSm]}
+                  numberOfLines={1}
+                >
                   {result.genres}
                 </Text>
               ) : null}
@@ -2180,13 +2193,14 @@ export const ResultView = React.memo(function ResultView({
                     activeOpacity={0.7}
                   >
                     <Text
+                      numberOfLines={1}
                       style={[
                         styles.tabText,
                         { color: isActive ? '#ffffff' : colors.onSurfaceVariant },
                         isActive && styles.tabTextActive,
                       ]}
                     >
-                      {tab.label}
+                      {hugLabel(tab.label)}
                     </Text>
                     {isActive ? (
                       <LinearGradient
@@ -2200,11 +2214,20 @@ export const ResultView = React.memo(function ResultView({
                         end={{ x: 1, y: 0 }}
                         style={styles.tabUnderline}
                       />
-                    ) : null}
+                    ) : (
+                      <View style={styles.tabUnderlinePlaceholder} />
+                    )}
                   </TouchableOpacity>
                 );
               })}
             </ScrollView>
+            <LinearGradient
+              colors={['transparent', colors.background]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.tabBarRightFade}
+              pointerEvents="none"
+            />
           </View>
 
           {/* Tab 1: Where to Watch */}
@@ -3020,6 +3043,7 @@ const styles = StyleSheet.create({
     right: 0,
     height: 64,
     zIndex: 20,
+    elevation: Platform.OS === 'android' ? 20 : 0,
     borderBottomWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
   },
@@ -3113,6 +3137,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 0.2,
   },
+  metaItemNoWrap: {
+    flexShrink: 0,
+  },
+  metaItemGenres: {
+    flexShrink: 1,
+  },
   certBadge: {
     paddingHorizontal: 6,
     paddingVertical: 1,
@@ -3165,21 +3195,31 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 24,
     marginHorizontal: -24,
-    paddingHorizontal: 24,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(255, 255, 255, 0.08)',
+    overflow: 'hidden',
+    position: 'relative',
   },
   tabBarScroll: {
     flexDirection: 'row',
-    gap: 24,
-    paddingRight: 24,
+    gap: 20,
+    paddingLeft: 24,
+    paddingRight: 40,
     paddingBottom: 0,
   },
+  tabBarRightFade: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    width: 28,
+  },
   tabItem: {
-    paddingVertical: 10,
+    paddingTop: 10,
+    paddingBottom: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
+    flexShrink: 0,
   },
   tabItemActive: {},
   tabText: {
@@ -3187,18 +3227,22 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.6,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   tabTextActive: {
     color: '#ffffff',
     fontWeight: '800',
   },
   tabUnderline: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 3,
+    width: '100%',
+    height: 2.5,
     borderRadius: 1.5,
+    marginTop: 6,
+  },
+  tabUnderlinePlaceholder: {
+    width: '100%',
+    height: 2.5,
+    marginTop: 6,
   },
   tabContentPane: {
     minHeight: 200,

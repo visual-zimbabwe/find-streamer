@@ -11,6 +11,30 @@ export const ROLE_DIRECTING = 'directing';
 export const ROLE_WRITING = 'writing';
 export const ROLE_MUSIC = 'music';
 
+export const DEFAULT_FILMOGRAPHY_SORT = 'popular';
+export const TOP_RATED_MIN_VOTES = 50;
+const BAYESIAN_PRIOR_MEAN = 6.5;
+
+/**
+ * Computes a Bayesian weighted rating so 1-vote shorts cannot outrank widely
+ * voted major films when sorting a person's filmography by Top Rated.
+ *
+ * @param {object} item
+ * @param {number} [minVotes]
+ * @param {number} [priorMean]
+ * @returns {number}
+ */
+export function computeFilmographyBayesianRating(
+  item,
+  minVotes = TOP_RATED_MIN_VOTES,
+  priorMean = BAYESIAN_PRIOR_MEAN,
+) {
+  const rating = Number(item?.ratingValue ?? item?.vote_average) || 0;
+  const votes = Number(item?.voteCount ?? item?.vote_count) || 0;
+  if (rating <= 0 || votes <= 0) return 0;
+  return (votes / (votes + minVotes)) * rating + (minVotes / (votes + minVotes)) * priorMean;
+}
+
 export const ROLE_CONFIG = {
   [ROLE_ACTING]: {
     id: ROLE_ACTING,
@@ -292,13 +316,23 @@ export function sortFilmographyCredits(credits, sortBy = 'rating') {
     });
     return copy;
   }
-  // Default: 'rating'
+  // Default: 'rating' (Top Rated — prioritize titles meeting the vote-count floor
+  // and rank by Bayesian weighted rating so 1-vote shorts don't outrank major films)
   copy.sort((a, b) => {
-    const rA = Number(a.ratingValue) || 0;
-    const rB = Number(b.ratingValue) || 0;
-    if (rB !== rA) return rB - rA;
     const vA = Number(a.voteCount) || 0;
     const vB = Number(b.voteCount) || 0;
+    const rA = Number(a.ratingValue) || 0;
+    const rB = Number(b.ratingValue) || 0;
+
+    const qualA = rA > 0 && vA >= TOP_RATED_MIN_VOTES ? 1 : 0;
+    const qualB = rB > 0 && vB >= TOP_RATED_MIN_VOTES ? 1 : 0;
+    if (qualB !== qualA) return qualB - qualA;
+
+    const wA = computeFilmographyBayesianRating(a);
+    const wB = computeFilmographyBayesianRating(b);
+    if (Math.abs(wB - wA) > 1e-9) return wB - wA;
+
+    if (rB !== rA) return rB - rA;
     if (vB !== vA) return vB - vA;
     return (Number(b.rawYear || b.year) || 0) - (Number(a.rawYear || a.year) || 0);
   });

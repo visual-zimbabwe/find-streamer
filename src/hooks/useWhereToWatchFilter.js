@@ -24,6 +24,7 @@ import {
   loadAvailabilityCache,
   matchingServiceKeys,
   persistAvailabilityCache,
+  prioritizeAvailabilityItems,
   titleMatchesWhereToWatch,
   titleMatchesWhereToWatchTriState,
   whereToWatchScopeItems,
@@ -58,6 +59,7 @@ export function useWhereToWatchFilter({
   excludeServices = null,
   subscribedServices = null,
   collectionIds = null,
+  priorityKeys = null,
   retryNonce = 0,
   trackProgress = false,
 }) {
@@ -70,6 +72,10 @@ export function useWhereToWatchFilter({
   // `availability`, an immutable snapshot the effect republishes.
   const cacheRef = useRef(/** @type {any} */ (null));
   const runIdRef = useRef(0);
+  const priorityKeysRef = useRef(priorityKeys);
+  useEffect(() => {
+    priorityKeysRef.current = priorityKeys;
+  }, [priorityKeys]);
 
   useEffect(() => {
     if (!active) return undefined;
@@ -83,7 +89,8 @@ export function useWhereToWatchFilter({
         if (!alive || runId !== runIdRef.current) return;
       }
       const cache = cacheRef.current;
-      const scope = whereToWatchScopeItems(items || [], collectionIds);
+      const baseScope = whereToWatchScopeItems(items || [], collectionIds);
+      const scope = prioritizeAvailabilityItems(baseScope, priorityKeysRef.current);
 
       const publishSnapshot = () => {
         const snapshot = new Map();

@@ -89,6 +89,7 @@ import { RuntimeFilterControl } from './RuntimeFilterControl';
 import { SeasonsFilterControl } from './SeasonsFilterControl';
 import { TvStatusFilterControl } from './TvStatusFilterControl';
 import { shouldPrefetchNextPage } from '../lib/discoverPagination';
+import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD, GRID_GAP, FADE_MS, GRID_COL_W } from '../theme/programme';
 import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
@@ -441,7 +442,12 @@ function SearchablePickerModal({
                 borderRadius: radii.xl,
                 // The safe-area inset only matters when the keyboard is down; when
                 // it's up the reserved keyboardHeight already clears the nav bar.
-                paddingBottom: keyboardHeight > 0 ? 16 : insets.bottom + 16,
+                // On Android Modal windows, insets.bottom can report 0 under 3-button nav,
+                // so enforce a minimum 48dp floor on Android.
+                paddingBottom:
+                  keyboardHeight > 0
+                    ? 16
+                    : Math.max(insets.bottom || 0, Platform.OS === 'android' ? 48 : 0) + 16,
               },
             ]}
           >
@@ -562,6 +568,7 @@ function SearchablePickerModal({
                 data={rows}
                 keyExtractor={keyExtractor}
                 style={{ maxHeight: keyboardHeight > 0 ? 260 : 380 }}
+                contentContainerStyle={{ paddingBottom: 16 }}
                 keyboardShouldPersistTaps="handled"
                 renderItem={renderRow}
                 initialNumToRender={20}
@@ -1673,11 +1680,15 @@ export function DiscoverScreen({
               </Text>
               {advancedCriteriaActive ? (
                 <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, marginTop: 2 }]}>
-                  Year, runtime, or sort customized
+                  {vm.filters.mediaType === 'tv'
+                    ? 'Year or sort customized'
+                    : 'Year, runtime, or sort customized'}
                 </Text>
               ) : (
                 <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginTop: 2 }]}>
-                  Release year, runtime, sort order
+                  {vm.filters.mediaType === 'tv'
+                    ? 'Release year, sort order'
+                    : 'Release year, runtime, sort order'}
                 </Text>
               )}
             </View>
@@ -1823,6 +1834,14 @@ export function DiscoverScreen({
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         {...bottomNavScroll}
+      />
+
+      {/* Top safe-area scrim so scrolled content never collides with Android status bar icons */}
+      <LinearGradient
+        colors={[c.background, c.background, 'transparent']}
+        locations={[0, 0.65, 1]}
+        style={[styles.topSafeScrim, { height: insets.top + scale(16) }]}
+        pointerEvents="none"
       />
 
       {/* ── Language Picker Modal (kept as Modal for keyboard support) ── */}
@@ -2291,12 +2310,13 @@ const InlinePickerButton = React.memo(function InlinePickerButton({
 
 const SortByControl = React.memo(function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typography, radii }) {
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      style={[styles.hScroll, { marginBottom: 8 }]}
-    >
-      <View style={styles.hChipRow}>
+    <View style={styles.hScrollWrap}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={[styles.hScroll, { marginBottom: 8 }]}
+        contentContainerStyle={styles.hChipRow}
+      >
         {sortOptions.map((opt) => {
           const active = displayedSortBy === opt.value;
           return (
@@ -2319,12 +2339,13 @@ const SortByControl = React.memo(function SortByControl({ sortOptions, displayed
                   style={[styles.chip, { borderRadius: radii.md }]}
                 >
                   <Text
+                    numberOfLines={1}
                     style={[
                       styles.chipTextUpper,
                       { color: ACTIVE_GOLD_INK, ...typography.labelSm },
                     ]}
                   >
-                    {opt.label}
+                    {hugLabel(opt.label)}
                   </Text>
                 </LinearGradient>
               ) : (
@@ -2340,20 +2361,28 @@ const SortByControl = React.memo(function SortByControl({ sortOptions, displayed
                   ]}
                 >
                   <Text
+                    numberOfLines={1}
                     style={[
                       styles.chipTextUpper,
                       { color: c.onSurfaceVariant, ...typography.labelSm },
                     ]}
                   >
-                    {opt.label}
+                    {hugLabel(opt.label)}
                   </Text>
                 </View>
               )}
             </TouchableOpacity>
           );
         })}
-      </View>
-    </ScrollView>
+      </ScrollView>
+      <LinearGradient
+        colors={['transparent', c.background]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.hScrollRightFade}
+        pointerEvents="none"
+      />
+    </View>
   );
 });
 
@@ -3065,7 +3094,7 @@ const DiscoverCard = React.memo(function DiscoverCard({
         radii={radii}
         pressable={false}
         showCaption={false}
-        posterSize="w780"
+        posterSize="w500"
         saved={isSaved}
         onToggleWatchlist={onToggleWatchlist ? handleToggle : undefined}
       />
@@ -3391,9 +3420,34 @@ const styles = StyleSheet.create({
     paddingEnd: 2,
     textTransform: 'uppercase',
     fontSize: scale(10),
+    includeFontPadding: false,
+  },
+  hScrollWrap: {
+    position: 'relative',
+    marginHorizontal: -GRID_PAD,
   },
   hScroll: { marginBottom: 4 },
-  hChipRow: { flexDirection: 'row', gap: 8, paddingVertical: 4, paddingRight: GRID_PAD },
+  hChipRow: {
+    flexDirection: 'row',
+    gap: 8,
+    paddingVertical: 4,
+    paddingLeft: GRID_PAD,
+    paddingRight: GRID_PAD + scale(24),
+  },
+  hScrollRightFade: {
+    position: 'absolute',
+    top: 0,
+    bottom: 8,
+    right: 0,
+    width: scale(24),
+  },
+  topSafeScrim: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 10,
+  },
 
   moreFiltersBtn: {
     flexDirection: 'row',

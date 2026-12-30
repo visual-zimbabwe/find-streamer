@@ -10,6 +10,7 @@ import {
   Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import Constants from 'expo-constants';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Path, Stop } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -60,6 +61,18 @@ import { scale, verticalScale } from '../utils/responsive';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
 import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
 import { ProgrammeHairline } from './ProgrammeHairline';
+
+export function formatAppVersionLabel({
+  nativeAppVersion,
+  nativeBuildVersion,
+  configVersion,
+  configBuildVersion,
+} = {}) {
+  const version = String(nativeAppVersion || configVersion || '1.0.0').trim();
+  const rawBuild = nativeBuildVersion ?? configBuildVersion;
+  const build = rawBuild != null && String(rawBuild).trim() !== '' ? String(rawBuild).trim() : null;
+  return build ? `Trova v${version} (Build ${build})` : `Trova v${version}`;
+}
 
 function GlassPanel({ children, glassSurface, radii, style }) {
   return (
@@ -718,6 +731,17 @@ export function SettingsView({
   }, []);
 
   const glassSurface = colors.glass;
+  const appVersionLabel = useMemo(
+    () =>
+      formatAppVersionLabel({
+        nativeAppVersion: Constants.nativeAppVersion,
+        nativeBuildVersion: Constants.nativeBuildVersion,
+        configVersion: Constants.expoConfig?.version,
+        configBuildVersion:
+          Constants.expoConfig?.android?.versionCode ?? Constants.expoConfig?.ios?.buildNumber,
+      }),
+    [],
+  );
   const atmosphereColors = useMemo(
     () => [colors.surfaceContainerHigh, colors.background],
     [colors],
@@ -1163,10 +1187,18 @@ export function SettingsView({
           accessibilityLabel="System Diagnostics"
         >
           <Text style={[styles.version, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-            Trova v2.4.1 (Build 882)
+            {appVersionLabel}
           </Text>
         </TouchableOpacity>
       </ScrollView>
+
+      {/* Top safe-area scrim so scrolled content never collides with Android status bar icons */}
+      <LinearGradient
+        colors={[colors.background, colors.background, 'transparent']}
+        locations={[0, 0.65, 1]}
+        style={[styles.topSafeScrim, { height: insets.top + scale(16) }]}
+        pointerEvents="none"
+      />
     </View>
   );
 }
@@ -1174,6 +1206,13 @@ export function SettingsView({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+  },
+  topSafeScrim: {
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    zIndex: 10,
   },
   atmosphereTop: {
     height: verticalScale(220),

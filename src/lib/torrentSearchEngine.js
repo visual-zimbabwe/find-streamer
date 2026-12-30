@@ -117,6 +117,174 @@ export function formatSize(bytesVal) {
   }
 }
 
+export const MAX_SEASON_PACK_BYTES = 75 * 1024 * 1024 * 1024; // 75 GiB storage cap
+
+const MOVIE_RELEASE_STOP_TOKENS = new Set([
+  '2160p', '1080p', '1080i', '720p', '576p', '480p', '360p',
+  '4k', 'uhd', 'fhd', 'hd', 'sd', '3d', 'sbs', 'hsbs', 'ou',
+  'bluray', 'blu', 'ray', 'bdrip', 'brrip', 'bdr', 'webrip', 'web', 'webdl', 'dl',
+  'hdtv', 'pdtv', 'dvdrip', 'dvd', 'dvdscr', 'hdrip', 'hdcam', 'cam', 'ts', 'hdts', 'telesync', 'screener', 'scr', 'r5', 'remux',
+  'x264', 'x265', 'h264', 'h265', 'hevc', 'avc', 'av1', 'xvid', 'divx', 'mpeg2', 'vc1',
+  '10bit', '8bit', 'hdr', 'hdr10', 'hdr10plus', 'dv', 'dovi', 'dolby', 'vision', 'hlg', 'sdr',
+  'aac', 'aac2', 'aac5', 'ac3', 'eac3', 'dd', 'dd5', 'ddp', 'ddp5', 'dts', 'dtshd', 'truehd', 'atmos', 'flac', 'mp3', 'opus', 'lpcm', 'pcm',
+  'multi', 'dual', 'audio', 'eng', 'english', 'fre', 'french', 'truefrench', 'vff', 'vfq', 'vostfr',
+  'ger', 'german', 'spa', 'spanish', 'latino', 'castellano', 'ita', 'italian', 'rus', 'russian',
+  'jpn', 'japanese', 'kor', 'korean', 'chi', 'chinese', 'hin', 'hindi', 'tam', 'tamil', 'tel', 'telugu', 'por', 'portuguese', 'dub', 'dubbed',
+  'sub', 'subs', 'subbed', 'esub', 'esubs', 'multisub', 'multisubs', 'hc', 'hardsub',
+  'yify', 'yts', 'rarbg', 'etrg', 'ettv', 'eztv', 'tgx', 'galaxyrg', 'qxr', 'tigole', 'psa', 'pahe', 'sparks', 'geckos', 'fgt', 'ntb', 'flux', 'cmrg', 'amzn', 'nf', 'dsnp', 'hmax', 'atvp', 'hulu', 'pcok',
+  'proper', 'repack', 'rerip', 'internal', 'limited', 'readnfo', 'ntsc', 'pal', 'ws', 'fs', 'mkv', 'mp4', 'avi',
+  'extended', 'unrated', 'director', 'directors', 'cut', 'theatrical', 'imax', 'remastered', 'restored',
+  'edition', 'anniversary', 'special', 'ultimate', 'collectors', 'collector', 'uncut', 'redux', 'final',
+  'criterion', 'open', 'matte', 'dc', 'se', 'ce', 'ee', 'version', 'deluxe', 'complete',
+]);
+
+/**
+ * Checks whether a byte size exceeds the single-season pack storage cap (75 GiB).
+ * @param {number | string | null | undefined} sizeBytes
+ * @param {number} [maxBytes]
+ * @returns {boolean}
+ */
+export function isOversizedSeasonPack(sizeBytes, maxBytes = MAX_SEASON_PACK_BYTES) {
+  const bytes = Number(sizeBytes);
+  return Number.isFinite(bytes) && bytes > maxBytes;
+}
+
+/**
+ * Detects multi-season / complete-series packs (e.g. "S01-S05", "Seasons 1-5",
+ * "Complete Series", "S01 S02") or packs targeting a different season than `targetSeason`.
+ * @param {string} name
+ * @param {number | string | null} [targetSeason]
+ * @returns {boolean}
+ */
+export function isMultiSeasonOrCompleteSeriesPack(name, targetSeason = null) {
+  if (!name) return false;
+  const norm = String(name).toLowerCase();
+
+  if (/\b(complete\s+series|complete\s+collection|full\s+series|all\s+seasons)\b/i.test(norm)) {
+    return true;
+  }
+
+  const wordRange = norm.match(
+    /\bseasons?\s*0?(\d{1,2})\s*(?:-|–|to|&|\+|,)\s*(?:season\s*)?0?(\d{1,2})\b/i,
+  );
+  if (wordRange && Number(wordRange[1]) !== Number(wordRange[2])) {
+    return true;
+  }
+
+  const codeRange = norm.match(/\bs0?(\d{1,2})\s*(?:-|–|to|&|\+)\s*s?0?(\d{1,2})\b/i);
+  if (codeRange && Number(codeRange[1]) !== Number(codeRange[2])) {
+    return true;
+  }
+
+  const seasons = new Set();
+  const seasonRegex = /\b(?:s0?(\d{1,2})(?!\s*e\d)|season\s*0?(\d{1,2})(?!\s*episode))\b/gi;
+  let m;
+  while ((m = seasonRegex.exec(norm)) !== null) {
+    const num = Number(m[1] ?? m[2]);
+    if (Number.isFinite(num) && num > 0) {
+      seasons.add(num);
+    }
+  }
+
+  if (seasons.size >= 2) {
+    return true;
+  }
+  if (targetSeason != null && seasons.size === 1 && !seasons.has(Number(targetSeason))) {
+    return true;
+  }
+
+  return false;
+}
+
+function segmentHasSequelSubtitleMismatch(segment, queryWordSet, sigStems) {
+  const tokens = sanitizeQuery(segment).toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return false;
+
+  let boundaryIdx = tokens.length;
+  let matchedSigCount = 0;
+
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    const inQuery =
+      queryWordSet.has(tok) ||
+      sigStems.some((stem) => (stem.length <= 3 ? tok === stem : tok === stem || tok.startsWith(stem)));
+
+    if (inQuery) {
+      if (!STOP_WORDS.has(tok)) matchedSigCount += 1;
+      continue;
+    }
+
+    const isYear = /^(?:19\d\d|20\d\d)$/.test(tok);
+    const nextIsYear = i + 1 < tokens.length && /^(?:19\d\d|20\d\d)$/.test(tokens[i + 1]);
+    if (isYear && !nextIsYear) {
+      boundaryIdx = i;
+      break;
+    }
+    if (
+      MOVIE_RELEASE_STOP_TOKENS.has(tok) ||
+      /^\d+(?:th|st|nd|rd)$/.test(tok) ||
+      /^(?:51|71|20|6ch|2ch)$/.test(tok)
+    ) {
+      boundaryIdx = i;
+      break;
+    }
+  }
+
+  if (matchedSigCount === 0) return false;
+
+  const titlePrefix = tokens.slice(0, boundaryIdx);
+  for (const tok of titlePrefix) {
+    if (STOP_WORDS.has(tok) || queryWordSet.has(tok)) continue;
+    const matchesStem = sigStems.some((stem) =>
+      stem.length <= 3 ? tok === stem : tok === stem || tok.startsWith(stem),
+    );
+    if (!matchesStem) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Returns true when a movie release title contains extra non-technical subtitle
+ * or sequel words not present in the queried title (e.g. "The Matrix Reloaded"
+ * when searching for "The Matrix").
+ * @param {string} releaseName
+ * @param {string} query
+ * @returns {boolean}
+ */
+export function hasSequelSubtitleMismatch(releaseName, query) {
+  if (!releaseName || !query) return false;
+  const normQuery = sanitizeQuery(query).toLowerCase();
+  const queryWords = normQuery.split(/\s+/).filter(Boolean);
+  if (!queryWords.length) return false;
+
+  const queryWordSet = new Set(queryWords);
+  const sigQueryWords = queryWords.filter((w) => !STOP_WORDS.has(w));
+  const testWords = sigQueryWords.length ? sigQueryWords : queryWords;
+  const sigStems = testWords.map((w) => (w.endsWith('s') && w.length > 3 ? w.slice(0, -1) : w));
+
+  const stripped = String(releaseName).replace(/^(?:\s*\[[^\]]+\]\s*)+/, '');
+  // Support dual-language titles separated by " / " (e.g. "Original / English (2019)")
+  if (stripped.includes('/')) {
+    const segments = stripped.split('/').map((s) => s.trim()).filter(Boolean);
+    const matchingSegments = segments.filter((seg) => {
+      const segWords = sanitizeQuery(seg).toLowerCase().split(/\s+/).filter(Boolean);
+      return sigStems.every((stem) =>
+        segWords.some((rw) => (stem.length <= 3 ? rw === stem : rw === stem || rw.startsWith(stem))),
+      );
+    });
+    if (matchingSegments.length > 0) {
+      return matchingSegments.every((seg) =>
+        segmentHasSequelSubtitleMismatch(seg, queryWordSet, sigStems),
+      );
+    }
+  }
+
+  return segmentHasSequelSubtitleMismatch(stripped, queryWordSet, sigStems);
+}
+
 /**
  * Checks if a release name represents a complete season pack or batch.
  * @param {string} name
@@ -208,21 +376,21 @@ export function parseReleaseAttributes(name, rawTitle = '') {
     audioBadge = { text: '🌐 Multi-Audio', isDub: false, lang: 'multi' };
   } else if (/(\u{1F1F7}\u{1F1FA}|🇷🇺|\brussian\b|\brus\b|rutor|rutracker|[\u0400-\u04FF])/u.test(combined)) {
     audioBadge = { text: '🇷🇺 Russian Dub', isDub: true, lang: 'rus' };
-  } else if (/(\u{1F1EB}\u{1F1F7}|🇫🇷|\bfrench\b|\btruefrench\b|\bvff?\b|\bvfq\b|torrent9)/i.test(combined)) {
+  } else if (/(\u{1F1EB}\u{1F1F7}|🇫🇷|\bfrench\b|\btruefrench\b|\bvff?\b|\bvfq\b|torrent9)/iu.test(combined)) {
     audioBadge = { text: '🇫🇷 French Audio', isDub: false, lang: 'fra' };
-  } else if (/(\u{1F1EE}\u{1F1F9}|🇮🇹|\bitalian\b|\bita\b|ilcorsaronero)/i.test(combined)) {
+  } else if (/(\u{1F1EE}\u{1F1F9}|🇮🇹|\bitalian\b|\bita\b|ilcorsaronero)/iu.test(combined)) {
     audioBadge = { text: '🇮🇹 Italian Audio', isDub: true, lang: 'ita' };
-  } else if (/(\u{1F1EA}\u{1F1F8}|🇪🇸|\bspanish\b|\bcastellano\b|\blatino\b|\besp\b|mejortorrent|cinecalidad)/i.test(combined)) {
+  } else if (/(\u{1F1EA}\u{1F1F8}|🇪🇸|\bspanish\b|\bcastellano\b|\blatino\b|\besp\b|mejortorrent|cinecalidad)/iu.test(combined)) {
     audioBadge = { text: '🇪🇸 Spanish Audio', isDub: true, lang: 'spa' };
-  } else if (/(\u{1F1E9}\u{1F1EA}|🇩🇪|\bgerman\b|\bdeutsch\b)/i.test(combined)) {
+  } else if (/(\u{1F1E9}\u{1F1EA}|🇩🇪|\bgerman\b|\bdeutsch\b)/iu.test(combined)) {
     audioBadge = { text: '🇩🇪 German Audio', isDub: true, lang: 'deu' };
-  } else if (/(\u{1F1E7}\u{1F1F7}|🇧🇷|\u{1F1F5}\u{1F1F9}|🇵🇹|\bportuguese\b|\bpt-br\b|bludv|micoleaodublado)/i.test(combined)) {
+  } else if (/(\u{1F1E7}\u{1F1F7}|🇧🇷|\u{1F1F5}\u{1F1F9}|🇵🇹|\bportuguese\b|\bpt-br\b|bludv|micoleaodublado)/iu.test(combined)) {
     audioBadge = { text: '🇧🇷 Portuguese Audio', isDub: true, lang: 'por' };
-  } else if (/(\u{1F1EF}\u{1F1F5}|🇯🇵|\bjapanese\b|\bjpn\b|nyaasi|anidex)/i.test(combined)) {
+  } else if (/(\u{1F1EF}\u{1F1F5}|🇯🇵|\bjapanese\b|\bjpn\b|nyaasi|anidex)/iu.test(combined)) {
     audioBadge = { text: '🇯🇵 Japanese Audio', isDub: false, lang: 'jpn' };
-  } else if (/(\u{1F1F0}\u{1F1F7}|🇰🇷|\bkorean\b|\bkor\b)/i.test(combined)) {
+  } else if (/(\u{1F1F0}\u{1F1F7}|🇰🇷|\bkorean\b|\bkor\b)/iu.test(combined)) {
     audioBadge = { text: '🇰🇷 Korean Audio', isDub: false, lang: 'kor' };
-  } else if (/(\u{1F1EC}\u{1F1E7}|🇬🇧|\u{1F1FA}\u{1F1F8}|🇺🇸|\benglish\b|\beng\b)/i.test(combined)) {
+  } else if (/(\u{1F1EC}\u{1F1E7}|🇬🇧|\u{1F1FA}\u{1F1F8}|🇺🇸|\benglish\b|\beng\b)/iu.test(combined)) {
     audioBadge = { text: '🇬🇧 English Audio', isDub: false, lang: 'eng' };
   }
 
@@ -321,19 +489,23 @@ export function calculateMatchScore(releaseName, query, options = {}) {
     if (/\b(s\d{1,2}e\d{1,2}|season\s*\d+|complete\s*series)\b/i.test(normRelease)) {
       return 0; // Exclude TV shows
     }
+    if (hasSequelSubtitleMismatch(releaseName, query)) {
+      return 0; // Reject sequel / subtitle mismatches (e.g. "The Matrix Reloaded" for "The Matrix")
+    }
 
     if (options.year) {
       const targetYear = Number(options.year);
-      const yearMatch = normRelease.match(/\b(19\d\d|20\d\d)\b/);
-      if (yearMatch) {
-        const relYear = Number(yearMatch[1]);
-        const diff = Math.abs(relYear - targetYear);
-        if (diff > 1) {
+      const yearMatches = normRelease.match(/\b(19\d\d|20\d\d)\b/g);
+      if (yearMatches && yearMatches.length > 0) {
+        const minDiff = Math.min(
+          ...yearMatches.map((y) => Math.abs(Number(y) - targetYear)),
+        );
+        if (minDiff > 1) {
           return 0; // Exclude different movies
         }
-        if (diff === 0) {
+        if (minDiff === 0) {
           score += 60;
-        } else if (diff === 1) {
+        } else if (minDiff === 1) {
           score += 30;
         }
       }
@@ -348,7 +520,12 @@ export function calculateMatchScore(releaseName, query, options = {}) {
       score += 40;
     }
 
-    // Season Pack bonus
+    // Season Pack bonus & single-season validation
+    if (options.season != null && options.episode == null) {
+      if (isMultiSeasonOrCompleteSeriesPack(releaseName, Number(options.season))) {
+        return 0; // Reject multi-season / complete-series packs for single-season searches
+      }
+    }
     if (isSeasonPack(releaseName)) {
       score += 30;
     }
@@ -1512,6 +1689,9 @@ export async function searchSeasonPackTorrents({
     const isPack = isSeasonPack(item.name) || (item.source === 'eztv' && item.episode === 0);
     if (!isPack) continue;
 
+    if (isMultiSeasonOrCompleteSeriesPack(item.name, seasonNumber)) continue;
+    if (isOversizedSeasonPack(item.size)) continue;
+
     const scoreTitle = calculateMatchScore(item.name, cleanTitle, { season: seasonNumber });
     const scoreOrig = cleanOriginal
       ? calculateMatchScore(item.name, cleanOriginal, { season: seasonNumber })
@@ -1625,7 +1805,12 @@ export async function searchMovieTorrents({
       : 0;
     let score = Math.max(scoreTitle, scoreOrig);
 
-    if (score <= 0 && isTorrentioMatch && cleanImdb) {
+    const sequelMismatchTitle = hasSequelSubtitleMismatch(item.name, cleanTitle || title);
+    const sequelMismatchOrig = cleanOriginal
+      ? hasSequelSubtitleMismatch(item.name, cleanOriginal)
+      : true;
+
+    if (score <= 0 && isTorrentioMatch && cleanImdb && !(sequelMismatchTitle && sequelMismatchOrig)) {
       score = 80;
     }
 

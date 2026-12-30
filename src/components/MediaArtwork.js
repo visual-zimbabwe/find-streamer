@@ -37,6 +37,18 @@ export function prefetchMediaArtwork(uris, cachePolicy = 'disk') {
   return Image.prefetch(pending, cachePolicy).catch(() => false);
 }
 
+/**
+ * Release decoded bitmaps from expo-image's in-memory cache and reset session
+ * prefetch tracking to cap native heap / graphics memory footprint.
+ */
+export function clearArtworkMemoryCache() {
+  _prefetchedUris.clear();
+  if (typeof Image.clearMemoryCache === 'function') {
+    return Image.clearMemoryCache().catch(() => false);
+  }
+  return Promise.resolve(false);
+}
+
 export const MediaArtwork = memo(function MediaArtwork({
   uri,
   style,

@@ -457,6 +457,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 18,
     paddingLeft: 16,
+    paddingBottom: 22,
     justifyContent: 'center',
   },
   typePill: {
@@ -569,7 +570,9 @@ const styles = StyleSheet.create({
   },
   tagLine: {
     fontSize: 9,
+    lineHeight: 13,
     fontWeight: '600',
+    includeFontPadding: false,
   },
   qrWrap: {
     alignItems: 'center',
@@ -583,8 +586,10 @@ const styles = StyleSheet.create({
   },
   qrLabel: {
     fontSize: 7,
+    lineHeight: 11,
     fontWeight: '900',
     letterSpacing: 0.8,
+    includeFontPadding: false,
   },
 
   // ── Story (9:16) ─────────────────────────────────────────────────────────

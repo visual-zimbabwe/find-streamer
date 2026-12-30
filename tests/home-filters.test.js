@@ -829,3 +829,87 @@ test('SettingsView exposes Default Streaming Region selector and collapsible Dia
   assert.match(settingsSrc, /Test alerts & toasts/);
   assert.match(settingsSrc, /API Rate Limits/);
 });
+
+test('no component uses invalid Android accessibilityRole="region" (Exact Release Year / Home filter crash regression)', () => {
+  const srcRoot = path.resolve(process.cwd(), 'src');
+  const offenders = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (/\.(js|jsx|ts|tsx)$/.test(entry.name)) {
+        const content = fs.readFileSync(full, 'utf8');
+        if (/accessibilityRole\s*=\s*["']region["']/.test(content)) {
+          offenders.push(path.relative(process.cwd(), full));
+        }
+      }
+    }
+  };
+  walk(srcRoot);
+  assert.deepEqual(offenders, []);
+});
+
+test('matchesHomeYearFilter uses release year rather than award ceremony year on Honors titles', () => {
+  const film2025Won2026 = {
+    mediaType: 'movie',
+    title: 'Festival Winner',
+    year: '2025',
+    releaseDate: '2025-10-14',
+    awardYear: 2026,
+  };
+  const awardYearOnly = {
+    mediaType: 'movie',
+    title: 'Legacy Entry',
+    awardYear: 2024,
+  };
+
+  assert.equal(matchesHomeYearFilter(film2025Won2026, '2025', '2025'), true);
+  assert.equal(matchesHomeYearFilter(film2025Won2026, '2026', '2026'), false);
+  assert.equal(matchesHomeYearFilter(awardYearOnly, '2024', '2024'), true);
+});
+
+test('filter controls & sheets guard Android RNGH Modal, Rating MAX, Seasons BETWEEN, NaN parsing, and PanResponder refs', () => {
+  const franchiseSheetSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/FranchiseFilterSheet.js'),
+    'utf8',
+  );
+  assert.match(franchiseSheetSrc, /GestureHandlerRootView/);
+
+  const ratingSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/RatingFilterControl.js'),
+    'utf8',
+  );
+  assert.match(ratingSrc, /highNum < 10 \? highNum : 8\.5/);
+
+  const seasonsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/SeasonsFilterControl.js'),
+    'utf8',
+  );
+  assert.match(seasonsSrc, /prev === 'BETWEEN' \? prev : getSeasonsSubMode/);
+
+  const yearSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/YearFilterControl.js'),
+    'utf8',
+  );
+  assert.match(yearSrc, /Number\.isFinite\(parsed\)/);
+
+  const runtimeSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/RuntimeFilterControl.js'),
+    'utf8',
+  );
+  assert.match(runtimeSrc, /Number\.isFinite\(parsed\)/);
+
+  const sheetSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/StackBottomSheet.js'),
+    'utf8',
+  );
+  assert.match(sheetSrc, /indexRef\.current/);
+  assert.match(sheetSrc, /dismissWithAnimationRef\.current/);
+
+  const deckSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/CinematicCardDeck.js'),
+    'utf8',
+  );
+  assert.match(deckSrc, /item\.mediaType \|\| 'm'/);
+});

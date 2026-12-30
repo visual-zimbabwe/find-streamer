@@ -23,8 +23,11 @@ import { SearchPosterGrid } from './SearchPosterGrid';
 import {
   SEARCH_PANEL_MAX_ROWS,
   isSearchableQuery,
+  normalizeSearchText,
   partitionSearchResults,
 } from '../lib/searchRanker';
+import { NOW_PLAYING_REGION, formatNowPlayingRailTitle } from '../lib/searchRails';
+import { loadWhereToWatchPrefs, subscribeWhereToWatchPrefs } from '../lib/whereToWatch';
 
 function usePickedForYouRail(watchlist, mediaType) {
   const [state, setState] = useState({
@@ -149,30 +152,53 @@ export const SearchPanel = memo(function SearchPanel({
   // flash a false "No matches" row.
   const querySearchable = isSearchableQuery(value);
   const isSubmittedQuery = Boolean(submittedQuery) && trimmedValue === submittedQuery;
+  const isSymbolOnlyQuery =
+    trimmedValue.length > 0 && normalizeSearchText(trimmedValue).length === 0;
   const showLiveError = querySearchable && !typeLoading && Boolean(liveSearchError);
-  // The third state the panel never had. It used to render only while loading
-  // or while it had rows, so a query TMDb has no answer for — 20 of 25 realistic
-  // typos return literally zero results — made the whole block disappear and the
-  // screen looked exactly as if nothing had been typed.
+  // Show a clear empty state when a non-empty search query yields 0 matches
+  // (including symbol-only queries like "@#%$" that have no searchable tokens).
   const showNoMatches =
-    querySearchable && !typeLoading && !showLiveError && visibleTypeResults.length === 0;
-  // Once a query has been submitted, its answer is the results section below —
-  // the panel would otherwise announce "no matches" for a query whose matches
-  // are on screen, because submitting clears the suggestions but keeps the text.
-  // Editing the text makes this false again and the panel comes straight back.
+    !isSubmittedQuery &&
+    !typeLoading &&
+    !showLiveError &&
+    ((querySearchable && visibleTypeResults.length === 0) || isSymbolOnlyQuery);
   const showPanel =
     !isSubmittedQuery &&
-    querySearchable &&
-    (typeLoading || showLiveError || visibleTypeResults.length > 0 || showNoMatches);
+    ((querySearchable && (typeLoading || showLiveError || visibleTypeResults.length > 0)) ||
+      showNoMatches);
+  const showIdleRails = !hideHistory && !showNoMatches;
   // Each rail carries its own status. Collapsing a failure into an empty array
   // used to make "offline", "rate-limited" and "still loading" render as the
   // same thing — nothing — so the only conclusion available to the user was
   // that the section didn't exist.
   const [traktTrending, setTraktTrending] = useState({ status: 'loading', items: [], source: null });
   const [nowPlaying, setNowPlaying] = useState({ status: 'loading', items: [], source: null });
+  const [userRegion, setUserRegion] = useState({ code: NOW_PLAYING_REGION, label: '' });
   const railRunRef = useRef(0);
   const pickedMovies = usePickedForYouRail(watchlist, 'movie');
   const pickedTv = usePickedForYouRail(watchlist, 'tv');
+
+  useEffect(() => {
+    let active = true;
+    loadWhereToWatchPrefs().then((prefs) => {
+      if (!active || !prefs?.countryCode) return;
+      setUserRegion({
+        code: prefs.countryCode,
+        label: prefs.countryLabel || '',
+      });
+    });
+    const unsubscribe = subscribeWhereToWatchPrefs((prefs) => {
+      if (!active || !prefs?.countryCode) return;
+      setUserRegion({
+        code: prefs.countryCode,
+        label: prefs.countryLabel || '',
+      });
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
   // Fetchers resolve either a bare array (Now Playing) or `{ items, source }`
   // (Trending, which cascades Trakt → TMDb). Normalise both so the state always
@@ -198,18 +224,23 @@ export const SearchPanel = memo(function SearchPanel({
     [loadRail],
   );
   const loadNowPlaying = useCallback(
-    () => loadRail(fetchHomeNowPlayingRail, setNowPlaying),
-    [loadRail],
+    () => loadRail(() => fetchHomeNowPlayingRail(undefined, userRegion.code), setNowPlaying),
+    [loadRail, userRegion.code],
   );
 
   useEffect(() => {
     loadTrending();
-    loadNowPlaying();
     return () => {
       // Invalidates every in-flight rail load for this mount.
       railRunRef.current += 1;
     };
-  }, [loadTrending, loadNowPlaying]);
+  }, [loadTrending]);
+
+  useEffect(() => {
+    loadNowPlaying();
+  }, [loadNowPlaying]);
+
+  const nowPlayingTitle = formatNowPlayingRailTitle(userRegion.code, userRegion.label);
 
   // Trakt was unreachable and the rail is showing TMDb popularity instead — the
   // header and the rank/watcher chrome both key off this.
@@ -282,16 +313,22 @@ export const SearchPanel = memo(function SearchPanel({
               ) : null}
             </View>
           ) : showNoMatches ? (
-            <View style={styles.noMatchRow}>
-              <Ionicons name="search-outline" size={16} color={colors.onSurfaceVariant} />
+            <View style={styles.noMatchEmpty}>
+              <Ionicons name="search-outline" size={24} color={GOLD_ACCENT} />
+              <Text
+                style={[styles.noMatchTitle, { color: colors.onSurface, ...typography.titleSm }]}
+                numberOfLines={2}
+              >
+                {`No results found for '${trimmedValue}'`}
+              </Text>
               <Text
                 style={[
-                  styles.noMatchText,
+                  styles.noMatchSubtitle,
                   { color: colors.onSurfaceVariant, ...typography.bodyMd },
                 ]}
                 numberOfLines={2}
               >
-                No matches for “{trimmedValue}”. Try a shorter title or another search.
+                Try checking the spelling or searching a shorter title.
               </Text>
             </View>
           ) : (
@@ -342,7 +379,7 @@ export const SearchPanel = memo(function SearchPanel({
         are the same record. This keeps the useful half: the title itself, as
         artwork, one tap from where the user left off — and now removable.
       */}
-      {!hideHistory && hasRecentViewed && (
+      {showIdleRails && hasRecentViewed && (
         <ContentRail
           title="Recent"
           data={recentViewed}
@@ -369,7 +406,7 @@ export const SearchPanel = memo(function SearchPanel({
         />
       )}
 
-      {!hideHistory && pickedMovies.hasSeeds && (
+      {showIdleRails && pickedMovies.hasSeeds && (
         <ContentRail
           title="Movies picked for you"
           data={pickedMovies.items}
@@ -419,7 +456,7 @@ export const SearchPanel = memo(function SearchPanel({
         />
       )}
 
-      {!hideHistory && pickedTv.hasSeeds && (
+      {showIdleRails && pickedTv.hasSeeds && (
         <ContentRail
           title="TV shows picked for you"
           data={pickedTv.items}
@@ -476,7 +513,7 @@ export const SearchPanel = memo(function SearchPanel({
         TMDb popularity: the header drops the Trakt claim, and the rank/watcher
         chrome comes off with it, because neither describes the fallback data.
       */}
-      {!hideHistory && (
+      {showIdleRails && (
         <ContentRail
           title={trendingFromFallback ? 'Trending now' : 'Trending on Trakt'}
           data={traktTrending.items}
@@ -508,9 +545,9 @@ export const SearchPanel = memo(function SearchPanel({
         header made a claim about the user's local cinema that the payload never
         supported. There is no finer granularity than the country available.
       */}
-      {!hideHistory && (
+      {showIdleRails && (
         <ContentRail
-          title="Now playing in US theaters"
+          title={nowPlayingTitle}
           data={nowPlaying.items}
           status={nowPlaying.status}
           onRetry={loadNowPlaying}
@@ -523,7 +560,12 @@ export const SearchPanel = memo(function SearchPanel({
           savedKeys={savedWatchlistKeys}
           onSeeAll={
             onSeeAllRail
-              ? () => onSeeAllRail({ railId: 'now-playing', title: 'Now playing in US theaters' })
+              ? () =>
+                  onSeeAllRail({
+                    railId: 'now-playing',
+                    title: nowPlayingTitle,
+                    region: userRegion.code,
+                  })
               : null
           }
         />
@@ -568,14 +610,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: scale(16),
     textTransform: 'uppercase',
   },
-  noMatchRow: {
+  noMatchEmpty: {
     alignItems: 'center',
-    flexDirection: 'row',
-    gap: scale(10),
-    minHeight: 48,
-    paddingBottom: scale(12),
-    paddingHorizontal: scale(16),
-    paddingTop: scale(4),
+    gap: scale(6),
+    paddingBottom: scale(20),
+    paddingHorizontal: scale(20),
+    paddingTop: scale(12),
+  },
+  noMatchTitle: {
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  noMatchSubtitle: {
+    fontWeight: '500',
+    textAlign: 'center',
   },
   noMatchText: {
     flex: 1,

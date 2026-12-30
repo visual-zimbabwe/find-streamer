@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MediaArtwork } from './MediaArtwork';
 import { ProgrammeBadge } from './ProgrammeBadge';
+import { tmdbProfileUrl } from '../lib/tmdbImages';
 import { GOLD_ACCENT } from '../theme/programme';
 import { theme as defaultTheme } from '../theme/tokens';
 import { scale } from '../utils/responsive';
@@ -65,7 +66,7 @@ export function PersonCard({
         >
           {person.profileUrl ? (
             <MediaArtwork
-              uri={person.profileUrl}
+              uri={tmdbProfileUrl(person.profileUrl, 'avatar')}
               style={styles.avatar}
               accessibilityLabel={`${person.name} profile photo`}
               title={person.name}

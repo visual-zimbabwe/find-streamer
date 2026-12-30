@@ -169,6 +169,7 @@ const FocalRailItem = memo(function FocalRailItem({
         showCaption={showCaption}
         showTitle={showTitle}
         showRating={false}
+        posterSize="w342"
         rankBadge={rankBadge}
         footnoteBadge={showRank ? formatWatchers(item.watchers) : null}
         onRemove={onRemoveItem}

@@ -12,6 +12,7 @@ import {
 } from '../lib/discoverRanges';
 import { RulerScrubber } from './RulerScrubber';
 import { GOLD_ACCENT } from '../theme/programme';
+import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
 
 const TOUCH_HIT_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
@@ -49,25 +50,32 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
       Haptics.selectionAsync();
       setExplicitMode(modeId === 'ANY' ? null : modeId);
 
+      const parseSafeInt = (val) => {
+        const parsed = parseInt(val, 10);
+        return Number.isFinite(parsed) ? parsed : null;
+      };
+      const minParsed = parseSafeInt(minRuntime);
+      const maxParsed = parseSafeInt(maxRuntime);
+
       switch (modeId) {
         case 'ANY':
           onChange('', '');
           break;
         case 'UNDER': {
-          const target = maxRuntime ? parseInt(maxRuntime, 10) : 105;
+          const target = maxParsed ?? 105;
           onChange('', String(target));
           setActiveBound('high');
           break;
         }
         case 'OVER': {
-          const target = minRuntime ? parseInt(minRuntime, 10) : 90;
+          const target = minParsed ?? 90;
           onChange(String(target), '');
           setActiveBound('low');
           break;
         }
         case 'BETWEEN': {
-          const start = minRuntime ? parseInt(minRuntime, 10) : 90;
-          const end = maxRuntime ? parseInt(maxRuntime, 10) : 120;
+          const start = minParsed ?? 90;
+          const end = maxParsed ?? 120;
           if (start <= end) {
             onChange(String(start), String(end));
           } else {
@@ -133,6 +141,7 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
               accessibilityState={{ selected }}
             >
               <Text
+                numberOfLines={1}
                 style={[
                   styles.modeBtnText,
                   typography?.labelSm,
@@ -141,7 +150,7 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
                     : [styles.modeBtnTextInactive, { color: onSurfaceVar }],
                 ]}
               >
-                {m.label}
+                {hugLabel(m.label)}
               </Text>
               {selected && <View style={styles.activeDot} />}
             </TouchableOpacity>
@@ -164,6 +173,7 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
             accessibilityLabel={`Set minimum runtime, currently ${lowNum} minutes`}
           >
             <Text
+              numberOfLines={1}
               style={[
                 styles.boundLabel,
                 typography?.labelSm,
@@ -172,7 +182,7 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
                   : [styles.boundInactive, { color: onSurfaceVar }],
               ]}
             >
-              MIN {lowNum} min
+              {hugLabel(`MIN ${lowNum} min`)}
             </Text>
             {activeBound === 'low' && <View style={styles.activeDot} />}
           </TouchableOpacity>
@@ -191,6 +201,7 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
             accessibilityLabel={`Set maximum runtime, currently ${highNum} minutes`}
           >
             <Text
+              numberOfLines={1}
               style={[
                 styles.boundLabel,
                 typography?.labelSm,
@@ -199,7 +210,7 @@ export const RuntimeFilterControl = memo(function RuntimeFilterControl({ minRunt
                   : [styles.boundInactive, { color: onSurfaceVar }],
               ]}
             >
-              MAX {highNum} min
+              {hugLabel(`MAX ${highNum} min`)}
             </Text>
             {activeBound === 'high' && <View style={styles.activeDot} />}
           </TouchableOpacity>
@@ -249,8 +260,9 @@ const styles = StyleSheet.create({
   },
   modeBtn: {
     minHeight: scale(36),
+    minWidth: scale(40),
     paddingVertical: scale(6),
-    paddingHorizontal: scale(4),
+    paddingHorizontal: scale(8),
     backgroundColor: 'transparent',
     borderWidth: 0,
     alignItems: 'center',
@@ -260,6 +272,7 @@ const styles = StyleSheet.create({
     fontSize: scale(11),
     letterSpacing: 1.1,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   modeBtnTextInactive: {
     fontWeight: '600',
@@ -293,6 +306,7 @@ const styles = StyleSheet.create({
     fontSize: scale(10),
     letterSpacing: 0.9,
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   boundInactive: {
     fontWeight: '600',
