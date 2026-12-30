@@ -12,6 +12,10 @@ import { useTheme } from '../theme/ThemeProvider';
 import { fetchWatchProviderRegions } from '../lib/tmdb';
 import {
   FALLBACK_WATCH_REGIONS,
+  getActiveServiceKeys,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
 } from '../lib/whereToWatch';
 import { codesForCountryPreset } from '../lib/countryPresets';
 import {
@@ -204,11 +208,41 @@ export function DiscoverStreamingSheet({
   selectedRegionCode = null,
   selectedRegionLabel = null,
   defaultCountry = null,
+  subscribedServices: controlledSubscribedServices,
   onSelect,
   onChangeDefaultCountry,
 }) {
   const { theme } = useTheme();
   const { colors, typography } = theme;
+  const [localSubscribedServices, setLocalSubscribedServices] = useState(null);
+  const subscribedServices =
+    controlledSubscribedServices !== undefined
+      ? controlledSubscribedServices
+      : localSubscribedServices;
+
+  useEffect(() => {
+    if (controlledSubscribedServices !== undefined) return undefined;
+    let alive = true;
+    loadWhereToWatchPrefs()
+      .then((prefs) => {
+        if (alive) setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+      })
+      .catch(() => {});
+    const unsubscribe = subscribeWhereToWatchPrefs((prefs) => {
+      if (alive) setLocalSubscribedServices(prefs?.subscribedServices ?? null);
+    });
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
+  }, [controlledSubscribedServices]);
+
+  const visibleServices = useMemo(() => {
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    return DISCOVER_SERVICES.filter((service) => activeSet.has(service.key));
+  }, [subscribedServices]);
+
+  const isFilteredBySubs = !isAllServicesSelected(subscribedServices);
 
   // Step 1 = Service selection, Step 2 = Country selection
   const [step, setStep] = useState(1);
@@ -497,7 +531,11 @@ export function DiscoverStreamingSheet({
       {/* Clear / All Services */}
       <ServiceRow
         label="All Services"
-        subtext="Browse full catalog without streaming provider filter"
+        subtext={
+          isFilteredBySubs
+            ? 'Browse full catalog without streaming provider filter'
+            : 'Browse full catalog without streaming provider filter'
+        }
         isSelected={!selectedServiceKey}
         onPress={() => handleSelectService(null)}
         colors={colors}
@@ -505,9 +543,8 @@ export function DiscoverStreamingSheet({
         accessibilityLabel="Show all streaming services"
       />
 
-      {/* 17 Services — all services remain selectable so switching between
-          region-locked services (e.g. CBC Gem -> BBC iPlayer) works in one tap. */}
-      {DISCOVER_SERVICES.map((service) => {
+      {/* Active streaming services (all 17 by default, or user's subscribed subset). */}
+      {visibleServices.map((service) => {
         const isSelected = service.key === selectedServiceKey;
         const subtext = service.lockedLabel ? `Available in ${service.lockedLabel} only` : null;
 
@@ -526,7 +563,9 @@ export function DiscoverStreamingSheet({
       })}
 
       <Text style={[styles.footnote, { color: colors.onSurfaceVariant, ...typography.labelSm }]}>
-        Only includes titles streaming on subscription or free tiers. Rent and buy options are excluded.
+        {isFilteredBySubs
+          ? 'Showing your selected streaming services · Manage in Settings.\nOnly includes titles streaming on subscription or free tiers. Rent and buy options are excluded.'
+          : 'Only includes titles streaming on subscription or free tiers. Rent and buy options are excluded.'}
       </Text>
     </View>
   );

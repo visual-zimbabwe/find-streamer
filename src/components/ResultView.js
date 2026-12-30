@@ -63,7 +63,12 @@ import {
   flagForCountryCode,
   serviceLabelsForRow,
 } from '../lib/providerAvailability';
-import { loadWhereToWatchPrefs } from '../lib/whereToWatch';
+import {
+  filterAvailabilityByServices,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
+} from '../lib/whereToWatch';
 import { openSpotifyAlbum } from '../lib/spotify';
 import {
   buildSoundtrackRows,
@@ -615,6 +620,7 @@ export const ResultView = React.memo(function ResultView({
   const [railsRetryToken, setRailsRetryToken] = useState(0);
   const [activeTab, setActiveTab] = useState('watch');
   const [homeCountry, setHomeCountry] = useState(null);
+  const [subscribedServices, setSubscribedServices] = useState(null);
   const [tvProgress, setTvProgress] = useState(null);
 
   useEffect(() => {
@@ -635,15 +641,21 @@ export const ResultView = React.memo(function ResultView({
   }, [result?.mediaType, result?.tmdbId, isFocused]);
 
   useEffect(() => {
-    if (!isFocused) return undefined;
     let cancelled = false;
-    loadWhereToWatchPrefs().then((prefs) => {
-      if (!cancelled && prefs?.countryCode) {
+    const applyPrefs = (prefs) => {
+      if (cancelled || !prefs) return;
+      if (prefs.countryCode) {
         setHomeCountry({ code: prefs.countryCode, label: prefs.countryLabel });
       }
-    });
+      setSubscribedServices(prefs.subscribedServices ?? null);
+    };
+    if (isFocused) {
+      loadWhereToWatchPrefs().then(applyPrefs);
+    }
+    const unsubscribe = subscribeWhereToWatchPrefs(applyPrefs);
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, [isFocused]);
 
@@ -1632,12 +1644,29 @@ export const ResultView = React.memo(function ResultView({
   // overlay visible so the hero never loses its headline or hierarchy.
   const heroBackdrop = result.heroBackdropUrl || result.backdropUrl;
   const heroArtUri = heroBackdrop || tmdbPosterUrl(result.posterUrl, 'hero');
+  const filteredWatchRows = hasAvailabilityData
+    ? filterAvailabilityByServices(result.rows, subscribedServices)
+    : [];
+  const filteredProviderSummary = Array.isArray(result.providerSummary)
+    ? filterAvailabilityByServices(result.providerSummary, subscribedServices)
+    : [];
   const homeWatchRow =
     hasAvailabilityData && homeCountry
-      ? result.rows.find((row) => row.code === homeCountry.code) || null
+      ? filteredWatchRows.find((row) => row.code === homeCountry.code) || null
       : null;
   const homeWatchServices = serviceLabelsForRow(homeWatchRow);
   const homeWatchFlag = homeCountry ? flagForCountryCode(homeCountry.code) : '';
+  const hasUnsubscribedOnly =
+    hasAvailabilityData &&
+    !isAllServicesSelected(subscribedServices) &&
+    result.rows.length > 0 &&
+    filteredWatchRows.length === 0;
+  const homeHasUnsubscribedOnly =
+    hasAvailabilityData &&
+    !isAllServicesSelected(subscribedServices) &&
+    Boolean(homeCountry) &&
+    !homeWatchRow &&
+    Boolean(result.rows.find((row) => row.code === homeCountry.code));
   const homeWatchVerdictLabel = homeCountry
     ? homeWatchServices.length > 0
       ? `Streaming in ${homeCountry.label} · ${
@@ -1645,7 +1674,9 @@ export const ResultView = React.memo(function ResultView({
             ? homeWatchServices.join(', ')
             : `${homeWatchServices.slice(0, 2).join(', ')} +${homeWatchServices.length - 2}`
         }`
-      : `Not streaming in ${homeCountry.label}`
+      : homeHasUnsubscribedOnly || hasUnsubscribedOnly
+        ? `Not on your selected services in ${homeCountry.label}`
+        : `Not streaming in ${homeCountry.label}`
     : null;
   const meshA = {
     backgroundColor: meshColors[0],
@@ -2276,8 +2307,10 @@ export const ResultView = React.memo(function ResultView({
               {hasAvailabilityData ? (
                 <WhereToWatchSection
                   key={`where-to-watch-${result.tmdbId}`}
-                  rows={result.rows}
-                  providerSummary={result.providerSummary}
+                  rows={filteredWatchRows}
+                  providerSummary={filteredProviderSummary}
+                  totalUnfilteredRowCount={result.rows.length}
+                  subscribedServices={subscribedServices}
                   confidence={result.providerAvailabilityConfidence}
                   isTv={isTv}
                   tmdbId={result.tmdbId}

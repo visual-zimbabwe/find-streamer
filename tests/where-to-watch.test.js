@@ -2,19 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AVAILABILITY_TTL_MS,
+  WHERE_TO_WATCH_SERVICES,
   buildWatchProviderUrl,
   compactAvailabilityServices,
   createEmptyAvailabilityCache,
   ensureAvailabilityForItems,
+  filterAvailabilityByServices,
+  formatSubscribedServicesSummary,
+  getActiveServiceKeys,
   getFreshAvailability,
+  isAllServicesSelected,
+  isWhereFilterNarrowing,
   loadAvailabilityCache,
   loadWhereToWatchPrefs,
   matchingServiceKeys,
+  normalizeSubscribedServices,
   persistAvailabilityCache,
   pruneAvailabilityCache,
-  isWhereFilterNarrowing,
   saveWhereToWatchPrefs,
   setCachedAvailability,
+  subscribeWhereToWatchPrefs,
   titleMatchesWhereToWatch,
   whereToWatchScopeItems,
 } from '../src/lib/whereToWatch.js';
@@ -226,7 +233,12 @@ test('where-to-watch prefs round-trip and fall back to Canada', async () => {
   const storage = createMemoryStorage();
 
   const defaults = await loadWhereToWatchPrefs(storage);
-  assert.deepEqual(defaults, { countryCode: 'CA', countryLabel: 'Canada', serviceKey: null });
+  assert.deepEqual(defaults, {
+    countryCode: 'CA',
+    countryLabel: 'Canada',
+    serviceKey: null,
+    subscribedServices: null,
+  });
 
   await saveWhereToWatchPrefs(
     { countryCode: 'GB', countryLabel: 'United Kingdom', serviceKey: 'netflix' },
@@ -237,6 +249,7 @@ test('where-to-watch prefs round-trip and fall back to Canada', async () => {
     countryCode: 'GB',
     countryLabel: 'United Kingdom',
     serviceKey: 'netflix',
+    subscribedServices: null,
   });
 });
 
@@ -248,7 +261,129 @@ test('prefs with an unknown service key fall back to any service', async () => {
     ],
   ]);
   const prefs = await loadWhereToWatchPrefs(storage);
-  assert.deepEqual(prefs, { countryCode: 'US', countryLabel: 'United States', serviceKey: null });
+  assert.deepEqual(prefs, {
+    countryCode: 'US',
+    countryLabel: 'United States',
+    serviceKey: null,
+    subscribedServices: null,
+  });
+});
+
+// ─── Subscribed services ─────────────────────────────────────────────────────
+
+test('subscribedServices persistence, partial updates, and pub/sub notifications', async () => {
+  const storage = createMemoryStorage();
+  const received = [];
+  const unsubscribe = subscribeWhereToWatchPrefs((prefs) => received.push(prefs));
+
+  try {
+    await saveWhereToWatchPrefs(
+      {
+        countryCode: 'CA',
+        countryLabel: 'Canada',
+        serviceKey: null,
+        subscribedServices: ['bbc_iplayer', 'netflix', 'invalid_service', 'netflix'],
+      },
+      storage,
+    );
+
+    const loaded = await loadWhereToWatchPrefs(storage);
+    // Deduplicated, validated, and ordered canonically by SERVICE_LABELS
+    assert.deepEqual(loaded.subscribedServices, ['netflix', 'bbc_iplayer']);
+    assert.equal(received.length, 1);
+    assert.deepEqual(received[0].subscribedServices, ['netflix', 'bbc_iplayer']);
+
+    // Changing only country preserves existing subscribedServices
+    await saveWhereToWatchPrefs(
+      { countryCode: 'GB', countryLabel: 'United Kingdom', serviceKey: null },
+      storage,
+    );
+    const afterCountryChange = await loadWhereToWatchPrefs(storage);
+    assert.equal(afterCountryChange.countryCode, 'GB');
+    assert.deepEqual(afterCountryChange.subscribedServices, ['netflix', 'bbc_iplayer']);
+    assert.equal(received.length, 2);
+
+    // Switching back to All Available Services (null) clears custom subset
+    await saveWhereToWatchPrefs({ subscribedServices: null }, storage);
+    const afterResetAll = await loadWhereToWatchPrefs(storage);
+    assert.equal(afterResetAll.countryCode, 'GB');
+    assert.equal(afterResetAll.subscribedServices, null);
+    assert.equal(received.length, 3);
+  } finally {
+    unsubscribe();
+  }
+
+  // Unsubscribed listener no longer fires
+  await saveWhereToWatchPrefs({ subscribedServices: ['cbc_gem'] }, storage);
+  assert.equal(received.length, 3);
+});
+
+test('getActiveServiceKeys and isAllServicesSelected handle All mode and custom subsets', () => {
+  const allKeys = WHERE_TO_WATCH_SERVICES.map((s) => s.key);
+  assert.equal(allKeys.length, 17);
+
+  assert.equal(isAllServicesSelected(null), true);
+  assert.equal(isAllServicesSelected(undefined), true);
+  assert.equal(isAllServicesSelected('all'), true);
+  assert.equal(isAllServicesSelected([]), true);
+  assert.equal(isAllServicesSelected(allKeys), true);
+  assert.deepEqual(getActiveServiceKeys(null), allKeys);
+  assert.deepEqual(getActiveServiceKeys('all'), allKeys);
+
+  assert.equal(isAllServicesSelected(['netflix', 'cbc_gem']), false);
+  assert.deepEqual(getActiveServiceKeys(['cbc_gem', 'netflix', 'unknown']), ['netflix', 'cbc_gem']);
+  assert.equal(normalizeSubscribedServices(allKeys), null);
+});
+
+test('filterAvailabilityByServices filters maps, detail rows, and provider summaries across countries', () => {
+  const availabilityMap = {
+    netflix: ['CA', 'US'],
+    max: ['US'],
+    bbc_iplayer: ['GB'],
+  };
+
+  // All Services mode returns unchanged
+  assert.deepEqual(filterAvailabilityByServices(availabilityMap, null), availabilityMap);
+
+  // Subscribed subset keeps only subscribed services across any country
+  assert.deepEqual(filterAvailabilityByServices(availabilityMap, ['netflix', 'bbc_iplayer']), {
+    netflix: ['CA', 'US'],
+    bbc_iplayer: ['GB'],
+  });
+  assert.deepEqual(filterAvailabilityByServices(availabilityMap, ['cbc_gem']), {});
+
+  // Detail country rows: drops unsubscribed providers and countries with no subscribed providers
+  const detailRows = [
+    { code: 'CA', country: 'Canada', providers: { netflix: true, max: false } },
+    { code: 'US', country: 'United States', providers: { max: true, hulu: true } },
+    { code: 'GB', country: 'United Kingdom', providers: { bbc_iplayer: true, netflix: true } },
+  ];
+  assert.deepEqual(filterAvailabilityByServices(detailRows, ['netflix']), [
+    { code: 'CA', country: 'Canada', providers: { netflix: true } },
+    { code: 'GB', country: 'United Kingdom', providers: { netflix: true } },
+  ]);
+  assert.deepEqual(filterAvailabilityByServices(detailRows, ['cbc_gem']), []);
+
+  // Provider summary list
+  const summary = [
+    { key: 'netflix', label: 'Netflix', count: 2 },
+    { key: 'max', label: 'Max', count: 1 },
+    { key: 'bbc_iplayer', label: 'BBC iPlayer', count: 1 },
+  ];
+  assert.deepEqual(filterAvailabilityByServices(summary, ['netflix', 'bbc_iplayer']), [
+    { key: 'netflix', label: 'Netflix', count: 2 },
+    { key: 'bbc_iplayer', label: 'BBC iPlayer', count: 1 },
+  ]);
+});
+
+test('formatSubscribedServicesSummary formats All and custom subsets concisely', () => {
+  assert.equal(formatSubscribedServicesSummary(null), 'All Services (17)');
+  assert.equal(formatSubscribedServicesSummary(['netflix']), 'Netflix');
+  assert.equal(formatSubscribedServicesSummary(['netflix', 'cbc_gem']), 'Netflix, CBC Gem');
+  assert.equal(
+    formatSubscribedServicesSummary(['netflix', 'cbc_gem', 'bbc_iplayer']),
+    'Netflix, CBC Gem +1',
+  );
 });
 
 // ─── Watch provider deep links ───────────────────────────────────────────────

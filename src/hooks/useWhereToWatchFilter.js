@@ -18,6 +18,7 @@ import { fetchTitleProviderCountries } from '../lib/tmdb';
 import { watchlistEntryKey } from '../lib/watchlistModel';
 import {
   ensureAvailabilityForItems,
+  filterAvailabilityByServices,
   getFreshAvailability,
   isWhereTriStateNarrowing,
   loadAvailabilityCache,
@@ -55,6 +56,7 @@ export function useWhereToWatchFilter({
   excludeCountries = null,
   includeServices = null,
   excludeServices = null,
+  subscribedServices = null,
   collectionIds = null,
   retryNonce = 0,
   trackProgress = false,
@@ -156,7 +158,8 @@ export function useWhereToWatchFilter({
       const services = new Map();
       if (availability) {
         availability.forEach((svc, entryKey) => {
-          if (titleMatchesWhereToWatchTriState(svc, triFilter)) {
+          const scopedSvc = filterAvailabilityByServices(svc, subscribedServices);
+          if (titleMatchesWhereToWatchTriState(scopedSvc, triFilter)) {
             keys.add(entryKey);
           }
         });
@@ -172,12 +175,13 @@ export function useWhereToWatchFilter({
     const services = new Map();
     if (availability) {
       availability.forEach((svc, entryKey) => {
-        if (titleMatchesWhereToWatch(svc, filter)) {
+        const scopedSvc = filterAvailabilityByServices(svc, subscribedServices);
+        if (titleMatchesWhereToWatch(scopedSvc, filter)) {
           keys.add(entryKey);
           // Which services matched — only meaningful with a concrete country and
           // no service filter (the "any service in Canada" poster badge).
           if (countryCode && !serviceKey) {
-            services.set(entryKey, matchingServiceKeys(svc, countryCode));
+            services.set(entryKey, matchingServiceKeys(scopedSvc, countryCode));
           }
         }
       });
@@ -191,6 +195,7 @@ export function useWhereToWatchFilter({
     excludeCountries,
     includeServices,
     excludeServices,
+    subscribedServices,
     availability,
   ]);
 

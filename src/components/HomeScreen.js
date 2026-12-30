@@ -38,8 +38,12 @@ import { ScrollToTopButton } from './ScrollToTopButton';
 import { useWhereToWatchFilter } from '../hooks/useWhereToWatchFilter';
 import {
   FALLBACK_WATCH_REGIONS,
+  getActiveServiceKeys,
   getServiceLabel,
+  isAllServicesSelected,
   isWhereTriStateNarrowing,
+  loadWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
 } from '../lib/whereToWatch';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fetchTitleFilterMeta } from '../lib/tmdb';
@@ -835,6 +839,34 @@ export const HomeScreen = memo(function HomeScreen({
   );
   const [includeServices, setIncludeServices] = useState([]); // string[] service keys
   const [excludeServices, setExcludeServices] = useState([]); // string[] service keys
+  const [subscribedServices, setSubscribedServices] = useState(null); // null = all, string[] = subset
+
+  useEffect(() => {
+    let alive = true;
+    const applyPrefs = (prefs) => {
+      if (!alive || !prefs) return;
+      setSubscribedServices(prefs.subscribedServices ?? null);
+    };
+    loadWhereToWatchPrefs().then(applyPrefs).catch(() => {});
+    const unsubscribe = subscribeWhereToWatchPrefs(applyPrefs);
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAllServicesSelected(subscribedServices)) return;
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    setIncludeServices((prev) => {
+      const next = prev.filter((key) => activeSet.has(key));
+      return next.length === prev.length ? prev : next;
+    });
+    setExcludeServices((prev) => {
+      const next = prev.filter((key) => activeSet.has(key));
+      return next.length === prev.length ? prev : next;
+    });
+  }, [subscribedServices]);
   const [includeLanguages, setIncludeLanguages] = useState([]); // string[] ISO codes / 'other'
   const [excludeLanguages, setExcludeLanguages] = useState([]); // string[] ISO codes / 'other'
   const [homeGenreIds, setHomeGenreIds] = useState([]); // number[] included genres
@@ -1004,6 +1036,7 @@ export const HomeScreen = memo(function HomeScreen({
       excludeCountries,
       includeServices,
       excludeServices,
+      subscribedServices,
       collectionIds: null,
     });
 
@@ -1728,6 +1761,7 @@ export const HomeScreen = memo(function HomeScreen({
         <HomeServiceSheet
           initialIncludeKeys={includeServices}
           initialExcludeKeys={excludeServices}
+          subscribedServices={subscribedServices}
           onChange={(nextInc, nextExc) => {
             startTransition(() => {
               setIncludeServices(nextInc);
@@ -1745,7 +1779,7 @@ export const HomeScreen = memo(function HomeScreen({
         scrollable: false,
       },
     );
-  }, [showBottomSheet, dismissBottomSheet, includeServices, excludeServices]);
+  }, [showBottomSheet, dismissBottomSheet, includeServices, excludeServices, subscribedServices]);
 
   const renderFiltersHubContent = useCallback(
     () => (

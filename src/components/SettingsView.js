@@ -42,8 +42,12 @@ import {
 import {
   DEFAULT_WHERE_TO_WATCH_COUNTRY,
   FALLBACK_WATCH_REGIONS,
+  WHERE_TO_WATCH_SERVICES,
+  formatSubscribedServicesSummary,
   loadWhereToWatchPrefs,
+  normalizeSubscribedServices,
   saveWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
 } from '../lib/whereToWatch';
 import { fetchWatchProviderRegions, searchLiveCandidates } from '../lib/tmdb';
 import {
@@ -240,6 +244,166 @@ function DefaultRegionPickerSheet({ selectedCode, onSelect }) {
             No matching countries.
           </Text>
         }
+      />
+    </View>
+  );
+}
+
+function SubscribedServicesPickerSheet({ initialSubscribedServices, onChange }) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [selected, setSelected] = useState(() =>
+    normalizeSubscribedServices(initialSubscribedServices),
+  );
+
+  const isAll = selected === null;
+  const selectedSet = useMemo(() => new Set(selected || []), [selected]);
+
+  const handleSelectAll = useCallback(() => {
+    setSelected(null);
+    onChange(null);
+  }, [onChange]);
+
+  const handleToggleService = useCallback(
+    (serviceKey) => {
+      setSelected((current) => {
+        let next;
+        if (current === null) {
+          next = [serviceKey];
+        } else if (current.includes(serviceKey)) {
+          const remaining = current.filter((k) => k !== serviceKey);
+          next = normalizeSubscribedServices(remaining);
+        } else {
+          next = normalizeSubscribedServices([...current, serviceKey]);
+        }
+        onChange(next);
+        return next;
+      });
+    },
+    [onChange],
+  );
+
+  const renderItem = useCallback(
+    ({ item }) => {
+      const checked = !isAll && selectedSet.has(item.key);
+      return (
+        <TouchableOpacity
+          style={styles.regionRow}
+          activeOpacity={0.74}
+          onPress={() => handleToggleService(item.key)}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked }}
+          accessibilityLabel={item.label}
+        >
+          {checked ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+          <Text
+            style={[
+              styles.regionLabel,
+              {
+                color: checked ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                ...typography.bodyLg,
+                fontWeight: checked ? '700' : '500',
+              },
+            ]}
+            numberOfLines={1}
+          >
+            {item.label}
+          </Text>
+          {checked ? (
+            <Ionicons
+              name="checkmark"
+              size={18}
+              color={SHEET_GRADIENTS.selectedRow.iconColor}
+            />
+          ) : null}
+        </TouchableOpacity>
+      );
+    },
+    [
+      isAll,
+      selectedSet,
+      handleToggleService,
+      colors.onSurface,
+      typography.bodyLg,
+    ],
+  );
+
+  const keyExtractor = useCallback((item) => item.key, []);
+
+  const listHeader = useMemo(
+    () => (
+      <TouchableOpacity
+        style={[styles.regionRow, styles.allServicesRow]}
+        activeOpacity={0.74}
+        onPress={handleSelectAll}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: isAll }}
+        accessibilityLabel="All Available Services"
+      >
+        {isAll ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+        <View style={styles.serviceAllCopy}>
+          <Text
+            style={[
+              styles.regionLabel,
+              {
+                color: isAll ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                ...typography.bodyLg,
+                fontWeight: isAll ? '700' : '600',
+              },
+            ]}
+            numberOfLines={1}
+          >
+            All Available Services
+          </Text>
+          <Text
+            style={[
+              styles.serviceAllSub,
+              {
+                color: isAll ? 'rgba(248, 222, 149, 0.82)' : colors.onSurfaceVariant,
+                ...typography.labelSm,
+              },
+            ]}
+          >
+            {`Show availability across all ${WHERE_TO_WATCH_SERVICES.length} streaming services`}
+          </Text>
+        </View>
+        {isAll ? (
+          <Ionicons
+            name="checkmark"
+            size={18}
+            color={SHEET_GRADIENTS.selectedRow.iconColor}
+          />
+        ) : null}
+      </TouchableOpacity>
+    ),
+    [isAll, handleSelectAll, colors.onSurface, colors.onSurfaceVariant, typography.bodyLg, typography.labelSm],
+  );
+
+  const listFooter = useMemo(
+    () => (
+      <Text
+        style={[
+          styles.regionEmpty,
+          { color: colors.onSurfaceVariant, ...typography.labelSm, paddingVertical: scale(12) },
+        ]}
+      >
+        Only selected services appear across Home, Discover, and Title Detail.
+      </Text>
+    ),
+    [colors.onSurfaceVariant, typography.labelSm],
+  );
+
+  return (
+    <View style={styles.regionSheetWrap}>
+      <FlatList
+        data={WHERE_TO_WATCH_SERVICES}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        ListHeaderComponent={listHeader}
+        ListFooterComponent={listFooter}
+        showsVerticalScrollIndicator={false}
+        style={styles.regionList}
+        contentContainerStyle={styles.regionListContent}
       />
     </View>
   );
@@ -454,6 +618,7 @@ export function SettingsView({
     countryCode: DEFAULT_WHERE_TO_WATCH_COUNTRY.code,
     countryLabel: DEFAULT_WHERE_TO_WATCH_COUNTRY.label,
     serviceKey: null,
+    subscribedServices: null,
   });
   const bottomNavScroll = useBottomNavScroll();
 
@@ -464,8 +629,14 @@ export function SettingsView({
         setWherePrefs(prefs);
       }
     });
+    const unsubscribe = subscribeWhereToWatchPrefs((prefs) => {
+      if (alive && prefs?.countryCode) {
+        setWherePrefs(prefs);
+      }
+    });
     return () => {
       alive = false;
+      unsubscribe();
     };
   }, []);
 
@@ -479,6 +650,7 @@ export function SettingsView({
               countryCode: region.code,
               countryLabel: region.label,
               serviceKey: wherePrefs.serviceKey || null,
+              subscribedServices: wherePrefs.subscribedServices ?? null,
             };
             setWherePrefs(nextPrefs);
             void saveWhereToWatchPrefs(nextPrefs);
@@ -495,6 +667,34 @@ export function SettingsView({
       },
     );
   }, [bottomSheet, wherePrefs]);
+
+  const handleOpenServicesPicker = useCallback(() => {
+    bottomSheet.show(
+      () => (
+        <SubscribedServicesPickerSheet
+          initialSubscribedServices={wherePrefs.subscribedServices}
+          onChange={(nextSubscribed) => {
+            setWherePrefs((prev) => {
+              const nextPrefs = {
+                countryCode: prev.countryCode,
+                countryLabel: prev.countryLabel,
+                serviceKey: prev.serviceKey || null,
+                subscribedServices: nextSubscribed,
+              };
+              void saveWhereToWatchPrefs(nextPrefs);
+              return nextPrefs;
+            });
+          }}
+        />
+      ),
+      {
+        title: 'My Streaming Services',
+        centerTitle: true,
+        size: 'large',
+        scrollable: false,
+      },
+    );
+  }, [bottomSheet, wherePrefs.subscribedServices]);
 
   const toggleDiagnostics = useCallback(() => {
     setDiagnosticsExpanded((prev) => !prev);
@@ -810,6 +1010,15 @@ export function SettingsView({
             colors={colors}
             typography={typography}
           />
+          <PanelDivider />
+          <ActionRow
+            icon="tv-outline"
+            label="My Streaming Services"
+            value={formatSubscribedServicesSummary(wherePrefs.subscribedServices)}
+            onPress={handleOpenServicesPicker}
+            colors={colors}
+            typography={typography}
+          />
         </GlassPanel>
 
         <ProgrammeHairline />
@@ -1084,6 +1293,17 @@ const styles = StyleSheet.create({
   regionEmpty: {
     paddingVertical: scale(24),
     textAlign: 'center',
+  },
+  allServicesRow: {
+    marginBottom: scale(6),
+    minHeight: 56,
+  },
+  serviceAllCopy: {
+    flex: 1,
+    marginRight: scale(10),
+  },
+  serviceAllSub: {
+    marginTop: 2,
   },
   quotaBlock: {
     paddingHorizontal: scale(16),

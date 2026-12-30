@@ -96,7 +96,14 @@ import { ProgrammeHairline } from './ProgrammeHairline';
 import { GridPosterCard } from './GridPosterCard';
 import { useBottomSheet } from './StackBottomSheet';
 import { DiscoverStreamingSheet } from './DiscoverStreamingSheet';
-import { getServiceLabel, loadWhereToWatchPrefs, saveWhereToWatchPrefs } from '../lib/whereToWatch';
+import {
+  getActiveServiceKeys,
+  getServiceLabel,
+  isAllServicesSelected,
+  loadWhereToWatchPrefs,
+  saveWhereToWatchPrefs,
+  subscribeWhereToWatchPrefs,
+} from '../lib/whereToWatch';
 
 // ─── Sort Options (media-type-aware) ──────────────────────────────────────────
 const SORT_OPTIONS_MOVIE = [
@@ -911,21 +918,41 @@ export function DiscoverScreen({
   }, [activeCountryScopedTags, excludeSmartTags, selectedOriginCountries, vm.countries]);
 
   const [defaultCountry, setDefaultCountry] = useState(null);
+  const [subscribedServices, setSubscribedServices] = useState(null);
 
-  // Load remembered country preference
+  // Load remembered country & subscribed services preferences and react live
   useEffect(() => {
     let alive = true;
+    const applyPrefs = (prefs) => {
+      if (!alive || !prefs) return;
+      if (prefs.countryCode) {
+        setDefaultCountry({ code: prefs.countryCode, label: prefs.countryLabel });
+      }
+      setSubscribedServices(prefs.subscribedServices ?? null);
+    };
     loadWhereToWatchPrefs()
-      .then((prefs) => {
-        if (alive && prefs?.countryCode) {
-          setDefaultCountry({ code: prefs.countryCode, label: prefs.countryLabel });
-        }
-      })
+      .then(applyPrefs)
       .catch(() => {});
+    const unsubscribe = subscribeWhereToWatchPrefs(applyPrefs);
     return () => {
       alive = false;
+      unsubscribe();
     };
   }, []);
+
+  // Clear active streaming service filter if the user unsubscribed from it in Settings
+  useEffect(() => {
+    const activeServiceKey = vm.filters.watchServiceKey;
+    if (!activeServiceKey || isAllServicesSelected(subscribedServices)) return;
+    const activeSet = new Set(getActiveServiceKeys(subscribedServices));
+    if (!activeSet.has(activeServiceKey)) {
+      vm.updateFilters({
+        watchServiceKey: null,
+        watchRegion: null,
+        watchRegionLabel: null,
+      });
+    }
+  }, [subscribedServices, vm.filters.watchServiceKey, vm.updateFilters]);
 
   const streamingActive = Boolean(vm.filters.watchServiceKey);
   const streamingLabel = useMemo(() => {
@@ -953,6 +980,7 @@ export function DiscoverScreen({
           selectedRegionCode={vm.filters.watchRegion || defaultCountry?.code}
           selectedRegionLabel={vm.filters.watchRegionLabel || defaultCountry?.label}
           defaultCountry={defaultCountry}
+          subscribedServices={subscribedServices}
           onChangeDefaultCountry={handleChangeDefaultCountry}
           onSelect={({ serviceKey, regionCode, regionLabel }) => {
             vm.updateFilters({
@@ -987,6 +1015,7 @@ export function DiscoverScreen({
     vm.filters.watchRegionLabel,
     vm.updateFilters,
     defaultCountry,
+    subscribedServices,
     handleChangeDefaultCountry,
   ]);
 
