@@ -1,0 +1,61 @@
+name: Sync Global Cinema & TV Honors
+
+on:
+  schedule:
+    # Run every Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-awards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Global Cinema & TV Honors from Wikidata + TMDb
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python3 scripts/sync-awards-catalog.py
+
+      - name: Ensure Home filter metadata (genreIds & runtime) is enriched and in sync
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python3 scripts/enrich-home-filter-metadata.py
+
+      - name: Run catalog and full test suite
+        run: npm test
+
+      - name: Create Pull Request if catalog updated
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(awards): sync Global Cinema & TV Honors catalog'
+          title: 'chore(awards): automated Global Cinema & TV Honors sync'
+          body: |
+            Automated weekly sync of Global Cinema Honors (`src/data/awards_catalog.{json,js}`) and Global Television Honors (`src/data/tv_awards_catalog.{json,js}`) via `scripts/sync-awards-catalog.py` and `scripts/enrich-home-filter-metadata.py`.
+          branch: chore/sync-awards-catalog
+          delete-branch: true
+          add-paths: |
+            src/data/awards_catalog.json
+            src/data/awards_catalog.js
+            src/data/tv_awards_catalog.json
+            src/data/tv_awards_catalog.js

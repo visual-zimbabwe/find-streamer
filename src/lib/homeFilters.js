@@ -2,11 +2,17 @@
 // Zero React Native dependencies so it is fast and directly unit-testable.
 
 import {
+  RATING_MAX,
+  RATING_MIN,
+  formatRatingRange,
   formatRuntimeRange,
   formatSeasonsRange,
   formatTvStatus,
+  formatYearRange,
   getTvStatusMode,
   matchesSeasonsRange,
+  ratingHighFromFilters,
+  ratingLowFromFilters,
 } from './discoverRanges.js';
 import { GENRE_STATE, reduceTriState } from './genreTriState.js';
 import { resolveRatingValue } from './ratings.js';
@@ -69,6 +75,37 @@ export function isSeasonsFilterActive(minSeasons, maxSeasons) {
 
 export function isTvStatusFilterActive(tvStatus) {
   return getTvStatusMode(tvStatus) !== 'ANY';
+}
+
+export function isYearFilterActive(fromYear, toYear) {
+  const from = parseInt(fromYear, 10);
+  const to = parseInt(toYear, 10);
+  return (Number.isFinite(from) && from >= 1800) || (Number.isFinite(to) && to >= 1800);
+}
+
+export function isRatingFilterActive(minRating, maxRating) {
+  const low = ratingLowFromFilters(minRating);
+  const high = ratingHighFromFilters(maxRating);
+  return low > RATING_MIN || high < RATING_MAX;
+}
+
+/**
+ * Auto-scope Home's mediaFilter when a media-specific filter is activated from
+ * the unfiltered "All" (`null`) state:
+ * - Activating Runtime while on `All` scopes Home to `'movie'`.
+ * - Activating Seasons or Show Status while on `All` scopes Home to `'tv'`.
+ * Already-scoped views or deactivating a filter leave `currentMediaFilter` unchanged.
+ *
+ * @param {'movie'|'tv'|null} currentMediaFilter
+ * @param {'runtime'|'tv'} filterKind
+ * @param {boolean} isNowActive
+ * @returns {'movie'|'tv'|null}
+ */
+export function resolveHomeMediaFilterAutoScope(currentMediaFilter, filterKind, isNowActive) {
+  if (!isNowActive || currentMediaFilter) return currentMediaFilter;
+  if (filterKind === 'runtime') return 'movie';
+  if (filterKind === 'tv') return 'tv';
+  return currentMediaFilter;
 }
 
 const WATCHLIST_ITEM_STATUSES = new Set(['saved', 'watching', 'watched', 'dropped']);
@@ -321,14 +358,22 @@ export function applyTriStateSelection(includeList = [], excludeList = [], value
 
 /**
  * Multi-select tri-state match for genres.
- * When includes are set, item must have at least one included genre.
+ * When includes are set:
+ * - `genreLogic === 'AND'` requires the item to match ALL included genres.
+ * - `genreLogic === 'OR'` (default) requires the item to match at least one included genre.
  * When excludes are set, item must have none of the excluded genres.
  * @param {object} item
  * @param {number[]} includeGenreIds
  * @param {number[]} [excludeGenreIds]
+ * @param {'OR'|'AND'} [genreLogic='OR']
  * @returns {boolean}
  */
-export function matchesHomeGenreFilter(item, includeGenreIds = [], excludeGenreIds = []) {
+export function matchesHomeGenreFilter(
+  item,
+  includeGenreIds = [],
+  excludeGenreIds = [],
+  genreLogic = 'OR',
+) {
   const incIds = Array.isArray(includeGenreIds)
     ? includeGenreIds.map((id) => Number(id)).filter((id) => Number.isFinite(id))
     : [];
@@ -343,11 +388,64 @@ export function matchesHomeGenreFilter(item, includeGenreIds = [], excludeGenreI
 
   if (hasIncludes) {
     if (itemGenres.length === 0) return false;
-    if (!itemGenres.some((id) => incIds.includes(id))) return false;
+    if (genreLogic === 'AND' && incIds.length > 1) {
+      if (!incIds.every((id) => itemGenres.includes(id))) return false;
+    } else if (!itemGenres.some((id) => incIds.includes(id))) {
+      return false;
+    }
   }
   if (hasExcludes) {
     if (itemGenres.some((id) => excIds.includes(id))) return false;
   }
+  return true;
+}
+
+/**
+ * Release year filter for both movies and TV shows. When inactive, matches
+ * everything. When active, items without a valid year are excluded and items
+ * must fall within [fromYear, toYear] (inclusive).
+ * @param {object} item
+ * @param {string|number} [fromYear='']
+ * @param {string|number} [toYear='']
+ * @returns {boolean}
+ */
+export function matchesHomeYearFilter(item, fromYear = '', toYear = '') {
+  if (!isYearFilterActive(fromYear, toYear)) return true;
+  if (!item) return false;
+  const year = resolveYearValue(item);
+  if (!Number.isFinite(year) || year <= 0) return false;
+
+  const from = parseInt(fromYear, 10);
+  const to = parseInt(toYear, 10);
+  if (Number.isFinite(from) && from >= 1800 && year < from) return false;
+  if (Number.isFinite(to) && to >= 1800 && year > to) return false;
+  return true;
+}
+
+/**
+ * Rating filter (0.0–10.0) for both movies and TV shows. When inactive, matches
+ * everything. When active, unrated items are excluded and ratings must fall
+ * within [minRating, maxRating] (inclusive).
+ * @param {object} item
+ * @param {string|number} [minRating='']
+ * @param {string|number} [maxRating='']
+ * @returns {boolean}
+ */
+export function matchesHomeRatingFilter(item, minRating = '', maxRating = '') {
+  if (!isRatingFilterActive(minRating, maxRating)) return true;
+  if (!item) return false;
+  let rating = resolveRatingValue(item);
+  if (!Number.isFinite(rating) || rating <= 0) {
+    const rawVote = item.voteAverage ?? item.vote_average;
+    const voteNum = typeof rawVote === 'number' ? rawVote : Number(rawVote);
+    if (Number.isFinite(voteNum) && voteNum > 0) rating = voteNum;
+  }
+  if (!Number.isFinite(rating) || rating <= 0) return false;
+
+  const low = ratingLowFromFilters(minRating);
+  const high = ratingHighFromFilters(maxRating);
+  if (low > RATING_MIN && rating + 1e-6 < low) return false;
+  if (high < RATING_MAX && rating - 1e-6 > high) return false;
   return true;
 }
 
@@ -455,6 +553,10 @@ export function matchesHomeTvStatusFilter(item, tvStatus = '', tvMetaMap = null)
 export function countActiveHomeFilters({
   genreIds = [],
   excludeGenreIds = [],
+  fromYear = '',
+  toYear = '',
+  minRating = '',
+  maxRating = '',
   minRuntime = '',
   maxRuntime = '',
   minSeasons = '',
@@ -477,6 +579,8 @@ export function countActiveHomeFilters({
   ) {
     count += 1;
   }
+  if (isYearFilterActive(fromYear, toYear)) count += 1;
+  if (isRatingFilterActive(minRating, maxRating)) count += 1;
   if (isRuntimeFilterActive(minRuntime, maxRuntime)) count += 1;
   if (isSeasonsFilterActive(minSeasons, maxSeasons)) count += 1;
   if (isTvStatusFilterActive(tvStatus)) count += 1;
@@ -522,14 +626,33 @@ export function formatTriStateSummary(includeLabels = [], excludeLabels = [], em
   return parts.length > 0 ? parts.join(' · ') : emptyLabel;
 }
 
-export function formatHomeGenreSummary(genreIds = [], excludeGenreIds = []) {
+export function formatHomeGenreSummary(genreIds = [], excludeGenreIds = [], genreLogic = 'OR') {
   const inc = (genreIds || []).map(resolveGenreLabel).filter(Boolean);
   const exc = (excludeGenreIds || []).map(resolveGenreLabel).filter(Boolean);
   if (inc.length === 0 && exc.length === 0) {
     if (genreIds.length > 0) return `${genreIds.length} selected`;
     return 'All genres';
   }
+  if (genreLogic === 'AND' && inc.length > 1) {
+    const incLabel =
+      inc.length === 2 ? `${inc[0]} & ${inc[1]}` : `${inc[0]} +${inc.length - 1} (all)`;
+    const parts = [incLabel];
+    if (exc.length > 0) {
+      parts.push(`Not ${formatLabelList(exc)}`);
+    }
+    return parts.join(' · ');
+  }
   return formatTriStateSummary(inc, exc, 'All genres');
+}
+
+export function formatHomeYearSummary(fromYear = '', toYear = '') {
+  if (!isYearFilterActive(fromYear, toYear)) return 'Any year';
+  return formatYearRange(fromYear, toYear) || 'Any year';
+}
+
+export function formatHomeRatingSummary(minRating = '', maxRating = '') {
+  if (!isRatingFilterActive(minRating, maxRating)) return 'Any rating';
+  return formatRatingRange(minRating, maxRating) || 'Any rating';
 }
 
 export function formatHomeRuntimeSummary(minRuntime = '', maxRuntime = '') {

@@ -7,7 +7,7 @@ import { AppHeader } from '../components/AppHeader';
 import { BottomNav } from '../components/BottomNav';
 import { StatePanel } from '../components/StatePanel';
 import { ErrorBanner } from '../components/ErrorBanner';
-import { BottomSheetPortal, useBottomSheet } from '../components/StackBottomSheet';
+import { BottomSheetPortal, useBottomSheetState } from '../components/StackBottomSheet';
 import { TrovaAlertPortal } from '../components/TrovaAlert';
 import { TrovaToastPortal } from '../components/TrovaToast';
 import { HeroTransitionProvider } from '../components/HeroTransition';
@@ -68,7 +68,7 @@ const ShellBottomNav = React.memo(function ShellBottomNav({
 }) {
   const { handleTabPress } = useNav();
   const { requestSearchFocus } = useSearch();
-  const { sheets } = useBottomSheet();
+  const { sheets } = useBottomSheetState();
 
   // Re-tapping the active tab while on its root feed smoothly scrolls back to
   // the top. On Search, if the user is scrolled down we scroll to top first;

@@ -17,11 +17,13 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "d90e408fc05fa0c35ebbbc220515d376")
+TMDB_API_KEY = os.environ.get("TMDB_API_KEY") or "d90e408fc05fa0c35ebbbc220515d376"
 CACHE_PATH = os.path.join(ROOT, "scripts", ".tmdb_filter_meta_cache.json")
 
 AWARDS_JS = os.path.join(ROOT, "src", "data", "awards_catalog.js")
+AWARDS_JSON = os.path.join(ROOT, "src", "data", "awards_catalog.json")
 TV_AWARDS_JS = os.path.join(ROOT, "src", "data", "tv_awards_catalog.js")
+TV_AWARDS_JSON = os.path.join(ROOT, "src", "data", "tv_awards_catalog.json")
 DEFAULT_MOVIES_JS = os.path.join(ROOT, "src", "lib", "defaultMovieWatchlist.js")
 DEFAULT_TV_JS = os.path.join(ROOT, "src", "lib", "defaultWatchlist.js")
 
@@ -206,9 +208,13 @@ def main():
     t_count = enrich_awards_data(tv_awards_data, cache, "tv")
     write_js_export(AWARDS_JS, awards_data, awards_head, awards_tail)
     write_js_export(TV_AWARDS_JS, tv_awards_data, tv_head, tv_tail)
+    with open(AWARDS_JSON, "w", encoding="utf-8") as f:
+        json.dump(awards_data, f, indent=2, ensure_ascii=False)
+    with open(TV_AWARDS_JSON, "w", encoding="utf-8") as f:
+        json.dump(tv_awards_data, f, indent=2, ensure_ascii=False)
     enrich_default_js(DEFAULT_MOVIES_JS, cache, "movie")
     enrich_default_js(DEFAULT_TV_JS, cache, "tv")
-    print(f"Enriched awards_catalog.js ({m_count} entries), tv_awards_catalog.js ({t_count} entries), and default watchlists.", flush=True)
+    print(f"Enriched awards_catalog.{{js,json}} ({m_count} entries), tv_awards_catalog.{{js,json}} ({t_count} entries), and default watchlists.", flush=True)
 
 
 if __name__ == "__main__":
