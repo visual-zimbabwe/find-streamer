@@ -138,15 +138,38 @@ export function normalizeWatchlistItem(item) {
   if (!item || item.tmdbId == null || !item.mediaType || !item.title) return null;
   if (item.mediaType !== 'movie' && item.mediaType !== 'tv') return null;
 
-  const watchlistCategoryId = VALID_CATEGORY_IDS.has(item.watchlistCategoryId)
-    ? item.watchlistCategoryId
-    : DEFAULT_WATCHLIST_CATEGORY_ID;
+  const hasExplicitCollectionIds = Array.isArray(item.collectionIds);
+  const collectionIds = dedupeCollectionIds(item.collectionIds);
+  const firstBuiltInCollectionId =
+    collectionIds.find((id) => VALID_CATEGORY_IDS.has(id)) || null;
+
+  let watchlistCategoryId;
+  if (hasExplicitCollectionIds) {
+    if (
+      VALID_CATEGORY_IDS.has(item.watchlistCategoryId) &&
+      (collectionIds.includes(item.watchlistCategoryId) ||
+        item.watchlistCategoryId === 'watched' ||
+        IMDB_TOP_100_COLLECTION_IDS.has(item.watchlistCategoryId))
+    ) {
+      watchlistCategoryId = item.watchlistCategoryId;
+    } else if (firstBuiltInCollectionId) {
+      watchlistCategoryId = firstBuiltInCollectionId;
+    } else {
+      watchlistCategoryId = null;
+    }
+  } else {
+    watchlistCategoryId = VALID_CATEGORY_IDS.has(item.watchlistCategoryId)
+      ? item.watchlistCategoryId
+      : DEFAULT_WATCHLIST_CATEGORY_ID;
+  }
+
   const status = VALID_STATUS_IDS.has(item.status)
     ? item.status
     : statusFromLegacyCategory(watchlistCategoryId);
-  const collectionIds = dedupeCollectionIds(item.collectionIds);
-  if (!Array.isArray(item.collectionIds)) {
+
+  if (!hasExplicitCollectionIds) {
     if (
+      watchlistCategoryId &&
       watchlistCategoryId !== 'watched' &&
       BUILT_IN_COLLECTION_IDS.has(watchlistCategoryId) &&
       !IMDB_TOP_100_COLLECTION_IDS.has(watchlistCategoryId) &&
@@ -181,8 +204,9 @@ export function normalizeWatchlistItem(item) {
     mediaType: item.mediaType,
     title: String(item.title).trim(),
     watchlistCategoryId,
-    watchlistCategoryLabel:
-      item.watchlistCategoryLabel || getWatchlistCategory(watchlistCategoryId).label,
+    watchlistCategoryLabel: watchlistCategoryId
+      ? item.watchlistCategoryLabel || getWatchlistCategory(watchlistCategoryId).label
+      : '',
     status,
     collectionIds,
     ...(normalizedLanguageCode !== undefined
@@ -265,8 +289,17 @@ export function isInUserLibrary(item) {
  */
 export function itemInCollection(item, collectionId) {
   if (!item) return false;
-  if (item.watchlistCategoryId === collectionId) return true;
-  return Array.isArray(item.collectionIds) && item.collectionIds.includes(collectionId);
+  if (Array.isArray(item.collectionIds)) {
+    if (item.collectionIds.includes(collectionId)) return true;
+    if (
+      collectionId === 'watched' &&
+      (item.status === 'watched' || item.watchlistCategoryId === 'watched')
+    ) {
+      return true;
+    }
+    return false;
+  }
+  return item.watchlistCategoryId === collectionId;
 }
 
 /**
@@ -335,7 +368,7 @@ export function getAvailableWatchlistLanguages(watchlist, collections = []) {
     const inActiveCollection =
       (Array.isArray(item.collectionIds) &&
         item.collectionIds.some((id) => activeCollectionIds.has(id))) ||
-      activeCollectionIds.has(item.watchlistCategoryId);
+      (!Array.isArray(item.collectionIds) && activeCollectionIds.has(item.watchlistCategoryId));
 
     if (!inActiveCollection) continue;
     seenKeys.add(key);

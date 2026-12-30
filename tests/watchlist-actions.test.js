@@ -195,15 +195,24 @@ test('removeItem returns the same reference when nothing matches (no-op)', () =>
   assert.equal(removeItem(watchlist, null), watchlist);
 });
 
-test('markItemWatched flips status to watched', () => {
-  const watchlist = [makeItem({ tmdbId: 1, status: 'saved' })];
+test('markItemWatched flips status to watched and syncs watched into collectionIds', () => {
+  const watchlist = [makeItem({ tmdbId: 1, status: 'saved', collectionIds: ['favs'] })];
   const next = markItemWatched(watchlist, 'movie:1');
   assert.notEqual(next, watchlist);
   assert.equal(next[0].status, 'watched');
+  assert.deepEqual(next[0].collectionIds, ['favs', 'watched']);
 });
 
-test('markItemWatched is a no-op when already watched (same reference)', () => {
-  const watchlist = [makeItem({ tmdbId: 1, status: 'watched' })];
+test('markItemWatched repairs an out-of-sync watched item missing watched in collectionIds', () => {
+  const watchlist = [makeItem({ tmdbId: 1, status: 'watched', collectionIds: [] })];
+  const next = markItemWatched(watchlist, 'movie:1');
+  assert.notEqual(next, watchlist);
+  assert.equal(next[0].status, 'watched');
+  assert.deepEqual(next[0].collectionIds, ['watched']);
+});
+
+test('markItemWatched is a no-op when already watched and synced (same reference)', () => {
+  const watchlist = [makeItem({ tmdbId: 1, status: 'watched', collectionIds: ['watched'] })];
   assert.equal(markItemWatched(watchlist, 'movie:1'), watchlist);
   assert.equal(markItemWatched(watchlist, null), watchlist);
 });
