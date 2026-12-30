@@ -31,6 +31,7 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
   );
   const [typeResults, setTypeResults] = useState([]);
   const [typeLoading, setTypeLoading] = useState(false);
+  const [liveSearchError, setLiveSearchError] = useState(null);
   const typeResultsRef = useRef([]);
   const typeResultsQueryRef = useRef('');
   const typeDebounceRef = useRef(null);
@@ -53,6 +54,7 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
     typeResultsQueryRef.current = '';
     setTypeResults([]);
     setTypeLoading(false);
+    setLiveSearchError(null);
   }, []);
 
   const clearSearchResults = useCallback(() => {
@@ -66,6 +68,40 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
     clearSearchResults();
     clearTypeResults();
   }, [clearSearchResults, clearTypeResults]);
+
+  const executeLiveSearch = useCallback(
+    async (trimmedText, requestId) => {
+      try {
+        const candidates = await searchLiveCandidates(trimmedText);
+        if (requestId === typeRequestRef.current) {
+          typeResultsRef.current = candidates;
+          typeResultsQueryRef.current = normalizeSearchText(trimmedText);
+          setTypeResults(candidates);
+          setLiveSearchError(null);
+          setOfflineBanner(null);
+        }
+      } catch (err) {
+        if (requestId === typeRequestRef.current) {
+          const classified = classifyAppError(err);
+          typeResultsRef.current = [];
+          typeResultsQueryRef.current = '';
+          setTypeResults([]);
+          setLiveSearchError(classified);
+          if (classified.severity === 'offline') {
+            setOfflineBanner({
+              message: "You're offline. Some features may be unavailable.",
+              title: 'Offline',
+            });
+          }
+        }
+      } finally {
+        if (requestId === typeRequestRef.current) {
+          setTypeLoading(false);
+        }
+      }
+    },
+    [setOfflineBanner],
+  );
 
   // Debounced search-as-you-type: fires 180 ms after the user stops typing
   const handleQueryChange = useCallback(
@@ -86,35 +122,33 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
         typeResultsQueryRef.current = '';
         setTypeResults([]);
         setTypeLoading(false);
+        setLiveSearchError(null);
         return;
       }
       const requestId = typeRequestRef.current + 1;
       typeRequestRef.current = requestId;
       const trimmedText = text.trim();
       setTypeLoading(true);
-      typeDebounceRef.current = setTimeout(async () => {
-        try {
-          const candidates = await searchLiveCandidates(trimmedText);
-          if (requestId === typeRequestRef.current) {
-            typeResultsRef.current = candidates;
-            typeResultsQueryRef.current = normalizeSearchText(trimmedText);
-            setTypeResults(candidates);
-            setOfflineBanner(null);
-          }
-        } catch {
-          if (requestId === typeRequestRef.current) {
-            typeResultsRef.current = [];
-            typeResultsQueryRef.current = '';
-            setTypeResults([]);
-          }
-        } finally {
-          if (requestId === typeRequestRef.current) {
-            setTypeLoading(false);
-          }
-        }
+      setLiveSearchError(null);
+      typeDebounceRef.current = setTimeout(() => {
+        executeLiveSearch(trimmedText, requestId);
       }, 180);
     },
-    [setOfflineBanner],
+    [executeLiveSearch],
+  );
+
+  const retryLiveSearch = useCallback(
+    (retryQuery = query) => {
+      if (!isSearchableQuery(retryQuery)) return;
+      if (typeDebounceRef.current) clearTimeout(typeDebounceRef.current);
+      const requestId = typeRequestRef.current + 1;
+      typeRequestRef.current = requestId;
+      const trimmedText = retryQuery.trim();
+      setTypeLoading(true);
+      setLiveSearchError(null);
+      executeLiveSearch(trimmedText, requestId);
+    },
+    [query, executeLiveSearch],
   );
 
   // Selecting a live suggestion goes straight to the detail view
@@ -241,12 +275,14 @@ export function useSearchController({ openResolvedDetail, handlePersonPress, set
     submittedQuery: searchSession.submittedQuery,
     typeResults,
     typeLoading,
+    liveSearchError,
     searchFocusSignal,
     requestSearchFocus,
     clearTypeResults,
     clearSearchResults,
     clearSearch,
     handleQueryChange,
+    retryLiveSearch,
     handleTypeSelect,
     handleSearch,
     handleSelectMatch,

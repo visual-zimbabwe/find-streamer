@@ -9,7 +9,7 @@ import {
   SEARCH_PANEL_POSTER_H,
 } from '../theme/programme';
 import { scale } from '../utils/responsive';
-import { collidingTitleNames, yearBadgeFor } from '../lib/searchRanker';
+import { collidingTitleNames, normalizeSearchText, yearBadgeFor } from '../lib/searchRanker';
 
 /**
  * The three-column, caption-free poster grid the live "Matches" panel draws.
@@ -32,29 +32,33 @@ export const SearchPosterGrid = React.memo(function SearchPosterGrid({
 }) {
   if (!items?.length) return null;
 
+  const titleCollisions = collidingTitleNames(items);
   // A trailing partial row has to stay left-aligned rather than spreading.
   const fillers =
     (SEARCH_PANEL_COLUMNS - (items.length % SEARCH_PANEL_COLUMNS)) % SEARCH_PANEL_COLUMNS;
 
   return (
     <View style={styles.grid}>
-      {items.map((item) => (
-        <GridPosterCard
-          key={`${item.resultType || item.mediaType}-${item.tmdbId}`}
-          item={item}
-          colors={colors}
-          typography={typography}
-          radii={radii}
-          showCaption={true}
-          showTitle={true}
-          showMediaType={false}
-          yearBadge={null}
-          posterSize="w342"
-          style={styles.cell}
-          posterStyle={styles.cellPoster}
-          onPress={() => onSelect && onSelect(item)}
-        />
-      ))}
+      {items.map((item) => {
+        const isColliding = titleCollisions.has(normalizeSearchText(item?.title));
+        return (
+          <GridPosterCard
+            key={`${item.resultType || item.mediaType}-${item.tmdbId}`}
+            item={item}
+            colors={colors}
+            typography={typography}
+            radii={radii}
+            showCaption={true}
+            showTitle={true}
+            showMediaType={isColliding}
+            yearBadge={yearBadgeFor(item, titleCollisions)}
+            posterSize="w342"
+            style={styles.cell}
+            posterStyle={styles.cellPoster}
+            onPress={() => onSelect && onSelect(item)}
+          />
+        );
+      })}
       {Array.from({ length: fillers }, (_, i) => (
         <View key={`filler-${i}`} style={styles.cell} />
       ))}
