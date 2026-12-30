@@ -50,6 +50,8 @@ function SearchMainScreen() {
     submittedQuery,
     typeResults,
     typeLoading,
+    liveSearchError,
+    retryLiveSearch,
     handleTypeSelect,
     handleSelectMatch,
     clearSearch,
@@ -158,6 +160,8 @@ function SearchMainScreen() {
           hideHistory={searchPhase !== 'idle'}
           typeResults={typeResults}
           typeLoading={typeLoading}
+          liveSearchError={liveSearchError}
+          onRetryLiveSearch={retryLiveSearch}
           onTypeSelect={onTypeSelect}
           submittedQuery={submittedQuery}
           onToggleWatchlist={handleToggleWatchlist}

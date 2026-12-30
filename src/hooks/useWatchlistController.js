@@ -338,6 +338,7 @@ export function useWatchlistController({ showToast }) {
           <WatchlistCollectionsSheet
             item={currentItem}
             collections={currentCollections}
+            watchlist={watchlistRef.current}
             committed={committed}
             recentCollectionIds={recentDestinationsRef.current}
             onCreateCollection={async (name) => {
