@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  Pressable,
   View,
   ScrollView,
+  FlatList,
   ActivityIndicator,
   Platform,
 } from 'react-native';
@@ -33,6 +33,19 @@ import {
   getRateQuotaSnapshot,
   subscribeRateQuota,
 } from '../lib/apiRateQuota';
+import {
+  DEFAULT_WHERE_TO_WATCH_COUNTRY,
+  FALLBACK_WATCH_REGIONS,
+  loadWhereToWatchPrefs,
+  saveWhereToWatchPrefs,
+} from '../lib/whereToWatch';
+import { fetchWatchProviderRegions } from '../lib/tmdb';
+import {
+  SHEET_GRADIENTS,
+  SheetSearchInput,
+  SheetSelectionSurface,
+  useBottomSheet,
+} from './StackBottomSheet';
 import { scale, verticalScale } from '../utils/responsive';
 import { GOLD_ACCENT, GOLD_DIM, GRID_PAD } from '../theme/programme';
 import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
@@ -60,7 +73,7 @@ function PanelDivider() {
   return <ProgrammeHairline style={styles.panelDivider} />;
 }
 
-function ActionRow({ icon, label, onPress, disabled, busy, colors, typography }) {
+function ActionRow({ icon, label, value = null, onPress, disabled, busy, colors, typography }) {
   return (
     <TouchableOpacity
       style={styles.actionRow}
@@ -68,7 +81,7 @@ function ActionRow({ icon, label, onPress, disabled, busy, colors, typography })
       disabled={disabled}
       activeOpacity={0.78}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={value ? `${label}: ${value}` : label}
       accessibilityState={{ disabled: Boolean(disabled) }}
     >
       <View style={styles.actionLeft}>
@@ -77,16 +90,152 @@ function ActionRow({ icon, label, onPress, disabled, busy, colors, typography })
           {label}
         </Text>
       </View>
-      {busy ? (
-        <ActivityIndicator
-          size="small"
-          color={GOLD_ACCENT}
-          accessibilityLabel={`${label} in progress`}
-        />
-      ) : (
-        <Ionicons name="chevron-forward" size={15} color={GOLD_ACCENT} style={{ opacity: 0.72 }} />
-      )}
+      <View style={styles.actionRight}>
+        {value ? (
+          <Text
+            style={[
+              styles.actionValue,
+              { color: colors.onSurfaceVariant, ...typography.labelSm },
+            ]}
+            numberOfLines={1}
+          >
+            {value}
+          </Text>
+        ) : null}
+        {busy ? (
+          <ActivityIndicator
+            size="small"
+            color={GOLD_ACCENT}
+            accessibilityLabel={`${label} in progress`}
+          />
+        ) : (
+          <Ionicons name="chevron-forward" size={15} color={GOLD_ACCENT} style={{ opacity: 0.72 }} />
+        )}
+      </View>
     </TouchableOpacity>
+  );
+}
+
+let cachedSettingsRegions = null;
+
+function DefaultRegionPickerSheet({ selectedCode, onSelect }) {
+  const { theme } = useTheme();
+  const { colors, typography } = theme;
+  const [regions, setRegions] = useState(
+    () => cachedSettingsRegions || FALLBACK_WATCH_REGIONS,
+  );
+  const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
+
+  useEffect(() => {
+    if (cachedSettingsRegions) return undefined;
+    let alive = true;
+    fetchWatchProviderRegions()
+      .then((list) => {
+        if (!alive || !Array.isArray(list) || list.length === 0) return;
+        cachedSettingsRegions = list;
+        setRegions(list);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    if (!q) return regions;
+    return regions.filter(
+      (r) =>
+        r.label.toLowerCase().includes(q) ||
+        r.code.toLowerCase().includes(q),
+    );
+  }, [regions, deferredQuery]);
+
+  const renderItem = useCallback(
+    ({ item }) => {
+      const selected = item.code === selectedCode;
+      return (
+        <TouchableOpacity
+          style={styles.regionRow}
+          activeOpacity={0.74}
+          onPress={() => onSelect(item)}
+          accessibilityRole="button"
+          accessibilityState={{ selected }}
+          accessibilityLabel={`${item.label} (${item.code})`}
+        >
+          {selected ? <SheetSelectionSurface variant="selectedRow" borderRadius={12} /> : null}
+          <Text
+            style={[
+              styles.regionLabel,
+              {
+                color: selected ? SHEET_GRADIENTS.selectedRow.textColor : colors.onSurface,
+                ...typography.bodyLg,
+                fontWeight: selected ? '700' : '500',
+              },
+            ]}
+            numberOfLines={1}
+          >
+            {item.label}
+          </Text>
+          <View style={styles.regionRight}>
+            <Text
+              style={[
+                styles.regionCode,
+                {
+                  color: selected
+                    ? SHEET_GRADIENTS.selectedRow.textColor
+                    : colors.onSurfaceVariant,
+                  ...typography.labelSm,
+                },
+              ]}
+            >
+              {item.code}
+            </Text>
+            {selected ? (
+              <Ionicons
+                name="checkmark"
+                size={18}
+                color={SHEET_GRADIENTS.selectedRow.iconColor}
+              />
+            ) : null}
+          </View>
+        </TouchableOpacity>
+      );
+    },
+    [selectedCode, onSelect, colors.onSurface, colors.onSurfaceVariant, typography.bodyLg, typography.labelSm],
+  );
+
+  const keyExtractor = useCallback((item) => item.code, []);
+
+  return (
+    <View style={styles.regionSheetWrap}>
+      <SheetSearchInput
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Search countries…"
+        accessibilityLabel="Search streaming regions"
+      />
+      <FlatList
+        data={filtered}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        style={styles.regionList}
+        contentContainerStyle={styles.regionListContent}
+        ListEmptyComponent={
+          <Text
+            style={[
+              styles.regionEmpty,
+              { color: colors.onSurfaceVariant, ...typography.bodyMd },
+            ]}
+          >
+            No matching countries.
+          </Text>
+        }
+      />
+    </View>
   );
 }
 
@@ -184,7 +333,7 @@ function ApiQuotaPanel({ colors, typography, spacing, glassSurface, radii }) {
   ];
 
   return (
-    <GlassPanel glassSurface={glassSurface} radii={radii}>
+    <View>
       {providers.map((provider, index) => (
         <QuotaProviderBlock
           key={provider.key}
@@ -196,7 +345,7 @@ function ApiQuotaPanel({ colors, typography, spacing, glassSurface, radii }) {
           isLast={index === providers.length - 1}
         />
       ))}
-    </GlassPanel>
+    </View>
   );
 }
 
@@ -291,8 +440,58 @@ export function SettingsView({
   const { theme } = useTheme();
   const { colors, spacing, typography, radii } = theme;
   const insets = useSafeAreaInsets();
+  const bottomSheet = useBottomSheet();
   const [backupBusy, setBackupBusy] = useState(false);
+  const [diagnosticsExpanded, setDiagnosticsExpanded] = useState(false);
+  const [wherePrefs, setWherePrefs] = useState({
+    countryCode: DEFAULT_WHERE_TO_WATCH_COUNTRY.code,
+    countryLabel: DEFAULT_WHERE_TO_WATCH_COUNTRY.label,
+    serviceKey: null,
+  });
   const bottomNavScroll = useBottomNavScroll();
+
+  useEffect(() => {
+    let alive = true;
+    loadWhereToWatchPrefs().then((prefs) => {
+      if (alive && prefs?.countryCode) {
+        setWherePrefs(prefs);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const handleOpenRegionPicker = useCallback(() => {
+    bottomSheet.show(
+      (sheetId) => (
+        <DefaultRegionPickerSheet
+          selectedCode={wherePrefs.countryCode}
+          onSelect={(region) => {
+            const nextPrefs = {
+              countryCode: region.code,
+              countryLabel: region.label,
+              serviceKey: wherePrefs.serviceKey || null,
+            };
+            setWherePrefs(nextPrefs);
+            void saveWhereToWatchPrefs(nextPrefs);
+            bottomSheet.dismiss(sheetId);
+            trovaToast.success(`Default region set to ${region.label}`);
+          }}
+        />
+      ),
+      {
+        title: 'Default Streaming Region',
+        centerTitle: true,
+        size: 'large',
+        scrollable: false,
+      },
+    );
+  }, [bottomSheet, wherePrefs]);
+
+  const toggleDiagnostics = useCallback(() => {
+    setDiagnosticsExpanded((prev) => !prev);
+  }, []);
 
   const handleVersionPress = useCallback(() => {
     trovaAlert(
@@ -480,6 +679,26 @@ export function SettingsView({
 
         <ProgrammeSectionHeader
           align="left"
+          eyebrow="Streaming"
+          title="Default Streaming Region"
+          subtitle="Set your home country once to pre-configure streaming availability across Home, Discover, and Detail."
+          titleVariant="titleMd"
+        />
+        <GlassPanel glassSurface={glassSurface} radii={radii} style={styles.blockPanel}>
+          <ActionRow
+            icon="globe-outline"
+            label="Default region"
+            value={`${wherePrefs.countryLabel} (${wherePrefs.countryCode})`}
+            onPress={handleOpenRegionPicker}
+            colors={colors}
+            typography={typography}
+          />
+        </GlassPanel>
+
+        <ProgrammeHairline />
+
+        <ProgrammeSectionHeader
+          align="left"
           eyebrow="Library"
           title="Watchlist Backup"
           subtitle="Export a JSON backup to move your list to another device, or import a file you exported earlier. Merge adds only titles you do not already have (same movie or show)."
@@ -505,32 +724,7 @@ export function SettingsView({
             colors={colors}
             typography={typography}
           />
-          <PanelDivider />
-          <ActionRow
-            icon="notifications-outline"
-            label="Test alerts & toasts"
-            onPress={handleVersionPress}
-            colors={colors}
-            typography={typography}
-          />
         </GlassPanel>
-
-        <ProgrammeHairline />
-
-        <ProgrammeSectionHeader
-          align="left"
-          eyebrow="Connectivity"
-          title="API Rate Limits"
-          subtitle="Live figures come from each provider's response headers when they expose them. If you see a 429 message, wait for the suggested time before refreshing."
-          titleVariant="titleMd"
-        />
-        <ApiQuotaPanel
-          colors={colors}
-          typography={typography}
-          spacing={spacing}
-          glassSurface={glassSurface}
-          radii={radii}
-        />
 
         <ProgrammeHairline />
 
@@ -547,6 +741,82 @@ export function SettingsView({
           glassSurface={glassSurface}
           radii={radii}
         />
+
+        <ProgrammeHairline />
+
+        <GlassPanel glassSurface={glassSurface} radii={radii} style={styles.blockPanel}>
+          <TouchableOpacity
+            style={styles.actionRow}
+            onPress={toggleDiagnostics}
+            activeOpacity={0.78}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: diagnosticsExpanded }}
+            accessibilityLabel="Diagnostics"
+          >
+            <View style={styles.actionLeft}>
+              <Ionicons name="pulse-outline" size={18} color={GOLD_ACCENT} style={styles.actionIcon} />
+              <View style={styles.diagnosticsTitleWrap}>
+                <Text style={[styles.actionLabel, { color: colors.onSurface, ...typography.bodyMd }]}>
+                  Diagnostics
+                </Text>
+                <Text
+                  style={[
+                    styles.diagnosticsSub,
+                    { color: colors.onSurfaceVariant, ...typography.labelSm },
+                  ]}
+                >
+                  Test alerts & API rate limits
+                </Text>
+              </View>
+            </View>
+            <Ionicons
+              name={diagnosticsExpanded ? 'chevron-up' : 'chevron-down'}
+              size={16}
+              color={GOLD_ACCENT}
+              style={{ opacity: 0.78 }}
+            />
+          </TouchableOpacity>
+
+          {diagnosticsExpanded ? (
+            <View>
+              <PanelDivider />
+              <ActionRow
+                icon="notifications-outline"
+                label="Test alerts & toasts"
+                onPress={handleVersionPress}
+                colors={colors}
+                typography={typography}
+              />
+              <PanelDivider />
+              <View style={styles.diagnosticsSectionHeader}>
+                <Text
+                  style={[
+                    styles.diagnosticsSectionTitle,
+                    { color: GOLD_ACCENT, ...typography.labelSm },
+                  ]}
+                >
+                  API Rate Limits
+                </Text>
+                <Text
+                  style={[
+                    styles.diagnosticsSectionSub,
+                    { color: colors.onSurfaceVariant, ...typography.labelSm },
+                  ]}
+                >
+                  Live figures from provider headers. If you hit 429, wait before refreshing.
+                </Text>
+              </View>
+              <PanelDivider />
+              <ApiQuotaPanel
+                colors={colors}
+                typography={typography}
+                spacing={spacing}
+                glassSurface={glassSurface}
+                radii={radii}
+              />
+            </View>
+          ) : null}
+        </GlassPanel>
 
         <TouchableOpacity
           onPress={handleVersionPress}
@@ -619,6 +889,73 @@ const styles = StyleSheet.create({
   },
   actionLabel: {
     fontWeight: '600',
+  },
+  actionRight: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: scale(8),
+  },
+  actionValue: {
+    fontWeight: '600',
+    maxWidth: scale(150),
+  },
+  diagnosticsTitleWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  diagnosticsSub: {
+    opacity: 0.78,
+  },
+  diagnosticsSectionHeader: {
+    paddingHorizontal: scale(16),
+    paddingVertical: scale(12),
+    gap: 4,
+  },
+  diagnosticsSectionTitle: {
+    fontWeight: '800',
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
+  diagnosticsSectionSub: {
+    lineHeight: 16,
+    opacity: 0.85,
+  },
+  regionSheetWrap: {
+    flex: 1,
+    gap: scale(10),
+  },
+  regionList: {
+    flex: 1,
+  },
+  regionListContent: {
+    paddingBottom: scale(24),
+    gap: 2,
+  },
+  regionRow: {
+    alignItems: 'center',
+    borderRadius: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    minHeight: 48,
+    paddingHorizontal: scale(14),
+    paddingVertical: scale(10),
+  },
+  regionLabel: {
+    flex: 1,
+    marginRight: scale(10),
+  },
+  regionRight: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: scale(8),
+  },
+  regionCode: {
+    fontWeight: '700',
+    letterSpacing: 0.6,
+  },
+  regionEmpty: {
+    paddingVertical: scale(24),
+    textAlign: 'center',
   },
   quotaBlock: {
     paddingHorizontal: scale(16),

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import {
   HOME_TV_META_TTL_MS,
@@ -790,4 +792,40 @@ test('resolveHomeMediaFilterAutoScope switches All to Movies or Shows on media-s
   assert.equal(resolveHomeMediaFilterAutoScope(null, 'tv', false), null);
   assert.equal(resolveHomeMediaFilterAutoScope('movie', 'runtime', true), 'movie');
   assert.equal(resolveHomeMediaFilterAutoScope('tv', 'tv', true), 'tv');
+});
+
+test('HomeFilterBar and HomeScreen wire active filter pills, Clear all, checking progress pill, and download confirmations', () => {
+  const filterBarSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/HomeFilterBar.js'),
+    'utf8',
+  );
+  assert.match(filterBarSrc, /activeFilterPills = \[\]/);
+  assert.match(filterBarSrc, /onClearAllFilters/);
+  assert.match(filterBarSrc, /checkingLabel = null/);
+  assert.match(filterBarSrc, /Clear all/);
+  assert.match(filterBarSrc, /styles\.checkingPill/);
+
+  const homeSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/HomeScreen.js'),
+    'utf8',
+  );
+  assert.match(homeSrc, /Checking availability…/);
+  assert.match(homeSrc, /activeFilterPills=\{activeFilterPills\}/);
+  assert.match(homeSrc, /onClearAllFilters=\{resetAllHomeFilters\}/);
+  assert.match(homeSrc, /trovaAlert\(\s*'Delete Season Pack\?'/);
+  assert.match(homeSrc, /trovaAlert\(\s*`\$\{actionTitle\}\?`/);
+});
+
+test('SettingsView exposes Default Streaming Region selector and collapsible Diagnostics section', () => {
+  const settingsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/SettingsView.js'),
+    'utf8',
+  );
+  assert.match(settingsSrc, /loadWhereToWatchPrefs/);
+  assert.match(settingsSrc, /saveWhereToWatchPrefs/);
+  assert.match(settingsSrc, /Default Streaming Region/);
+  assert.match(settingsSrc, /diagnosticsExpanded/);
+  assert.match(settingsSrc, /Diagnostics/);
+  assert.match(settingsSrc, /Test alerts & toasts/);
+  assert.match(settingsSrc, /API Rate Limits/);
 });

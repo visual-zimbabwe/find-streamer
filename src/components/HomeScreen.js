@@ -104,8 +104,10 @@ import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
 import { CinematicCardDeck } from './CinematicCardDeck';
 import { MediaArtwork } from './MediaArtwork';
 import { useDownloads } from '../lib/downloadManager';
+import { trovaAlert } from '../context/AlertContext';
 
 const HEADER_BODY_H = scale(96);
+const FILTER_STRIP_H = scale(38);
 const FILTERED_HERO_MAX = 12;
 const HERO_ATMOSPHERE_HIDE_Y = verticalScale(460);
 const EMPTY_FEED_ROWS = [];
@@ -217,6 +219,7 @@ const AmbientAtmosphere = memo(
 const HomeRailRow = memo(function HomeRailRow({
   category,
   items,
+  sortMode = null,
   isFirstAwardRail,
   colors,
   typography,
@@ -252,6 +255,7 @@ const HomeRailRow = memo(function HomeRailRow({
       titleCase
       style={isFirstAwardRail ? styles.firstAwardRail : undefined}
       onPress={isSortable ? handleSortPress : undefined}
+      sortMode={isSortable ? sortMode || 'rating' : null}
       onSelectItem={category.isDownloadedRail ? onOpenDownloadedItem : onSelectItem}
       getItemRankBadge={
         category.isAwardCeremony
@@ -261,6 +265,523 @@ const HomeRailRow = memo(function HomeRailRow({
             : undefined
       }
     />
+  );
+});
+
+const DownloadedItemSheetContent = memo(function DownloadedItemSheetContent({
+  sheetId,
+  railItem,
+  initialEntries,
+  colors,
+  typography,
+  onDismiss,
+  onSelectItem,
+}) {
+  const {
+    downloads,
+    playDownloaded,
+    pauseDownload,
+    pauseByInfoHash,
+    resumeDownload,
+    resumeByInfoHash,
+    deleteDownload,
+    deleteByInfoHash,
+    formatBytes,
+    formatSpeed,
+  } = useDownloads();
+
+  const initialIds = useMemo(
+    () => new Set((initialEntries || []).map((e) => e.id).filter(Boolean)),
+    [initialEntries],
+  );
+
+  const liveEntries = useMemo(() => {
+    if (!Array.isArray(downloads) || downloads.length === 0) return [];
+    const matched = downloads.filter((d) => initialIds.has(d.id));
+    if (matched.length > 0) {
+      return matched.sort((a, b) => (Number(a.episode) || 0) - (Number(b.episode) || 0));
+    }
+    return [];
+  }, [downloads, initialIds]);
+
+  const entries = liveEntries.length > 0 ? liveEntries : initialEntries || [];
+  const dl = entries[0];
+  if (!dl) return null;
+
+  const isMultiEpisode = entries.length > 1;
+
+  if (isMultiEpisode) {
+    const completedEps = entries.filter((e) => e.state === 'completed');
+    const activeEps = entries.filter(
+      (e) => e.state === 'downloading' || e.state === 'resolving',
+    );
+    const pausedEps = entries.filter((e) => e.state === 'paused' || e.state === 'error');
+    const totalBytes = entries.reduce((sum, e) => sum + (e.totalBytes || 0), 0);
+    const completedBytes = entries.reduce((sum, e) => sum + (e.completedBytes || 0), 0);
+    const speedBps = entries.reduce((sum, e) => sum + (e.speedBps || 0), 0);
+    const pct = totalBytes > 0 ? Math.round((completedBytes / totalBytes) * 100) : 0;
+
+    return (
+      <View style={styles.downloadedSheetWrap}>
+        <View style={styles.downloadedSheetHeader}>
+          <MediaArtwork
+            uri={dl.posterUrl}
+            style={styles.downloadedSheetPoster}
+            accessibilityLabel={`${railItem.title} poster`}
+            title={railItem.title}
+            instant
+          />
+          <View style={styles.downloadedSheetMetaCol}>
+            <Text
+              style={[
+                styles.downloadedSheetTitle,
+                { color: colors.onSurface, ...typography.titleMd },
+              ]}
+              numberOfLines={2}
+            >
+              {`${dl.title} · Season ${dl.season}`}
+            </Text>
+            <Text
+              style={[
+                styles.downloadedSheetSub,
+                { color: colors.onSurfaceVariant, ...typography.labelSm },
+              ]}
+              numberOfLines={1}
+            >
+              {`${entries.length} episodes in pack`}
+            </Text>
+            <Text
+              style={[
+                styles.downloadedSheetSub,
+                { color: GOLD_ACCENT, ...typography.labelSm },
+              ]}
+            >
+              {completedEps.length === entries.length
+                ? `${entries.length} episodes · ${formatBytes(
+                    totalBytes || completedBytes,
+                  )} · Ready offline`
+                : activeEps.length > 0
+                ? `Downloading ${completedEps.length}/${entries.length} episodes (${pct}%) · ${formatBytes(
+                    completedBytes,
+                  )}${totalBytes > 0 ? ` / ${formatBytes(totalBytes)}` : ''}${
+                    speedBps > 0 ? ` · ${formatSpeed(speedBps)}` : ''
+                  }`
+                : `Paused (${completedEps.length}/${entries.length} episodes ready) · ${formatBytes(
+                    completedBytes,
+                  )}`}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.downloadedSheetActions}>
+          {activeEps.length > 0 && dl.infoHash && (
+            <TouchableOpacity
+              style={styles.downloadedActionBtn}
+              onPress={() => {
+                Haptics.selectionAsync();
+                pauseByInfoHash(dl.infoHash);
+              }}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.downloadedSecondaryText,
+                  { color: colors.onSurface, ...typography.labelMd },
+                ]}
+              >
+                Pause All
+              </Text>
+            </TouchableOpacity>
+          )}
+
+          {activeEps.length === 0 && pausedEps.length > 0 && dl.infoHash && (
+            <TouchableOpacity
+              style={styles.downloadedActionBtn}
+              onPress={() => {
+                Haptics.selectionAsync();
+                resumeByInfoHash(dl.infoHash, railItem.title);
+              }}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.downloadedPrimaryText,
+                  { color: GOLD_ACCENT, ...typography.labelMd },
+                ]}
+              >
+                Resume All
+              </Text>
+            </TouchableOpacity>
+          )}
+
+          {dl.infoHash && (
+            <TouchableOpacity
+              style={styles.downloadedActionBtn}
+              onPress={() => {
+                Haptics.selectionAsync();
+                trovaAlert(
+                  'Delete Season Pack?',
+                  `Remove all ${entries.length} downloaded episodes of ${dl.title} Season ${dl.season} from this device?`,
+                  [
+                    { text: 'Cancel', style: 'cancel' },
+                    {
+                      text: 'Delete Season Pack',
+                      style: 'destructive',
+                      onPress: () => {
+                        deleteByInfoHash(dl.infoHash);
+                        onDismiss(sheetId);
+                      },
+                    },
+                  ],
+                );
+              }}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.downloadedSecondaryText,
+                  { color: colors.onSurfaceVariant, ...typography.labelMd },
+                ]}
+              >
+                Delete Season Pack
+              </Text>
+            </TouchableOpacity>
+          )}
+
+          {(dl.tmdbId || dl.imdbId) && (
+            <TouchableOpacity
+              style={styles.downloadedActionBtn}
+              onPress={() => {
+                Haptics.selectionAsync();
+                onDismiss(sheetId);
+                onSelectItem?.({
+                  id: dl.tmdbId || dl.imdbId,
+                  tmdbId: dl.tmdbId || undefined,
+                  imdbId: dl.imdbId || undefined,
+                  title: dl.title,
+                  year: dl.year,
+                  mediaType: dl.mediaType || 'tv',
+                  posterUrl: dl.posterUrl,
+                });
+              }}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.downloadedSecondaryText,
+                  { color: colors.onSurface, ...typography.labelMd },
+                ]}
+              >
+                Open Title Page
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        <View style={styles.downloadedEpisodesList}>
+          {entries.map((epItem) => {
+            const epDone = epItem.state === 'completed';
+            const epActive =
+              epItem.state === 'downloading' || epItem.state === 'resolving';
+            const epPaused = epItem.state === 'paused' || epItem.state === 'error';
+            const epLabel = `Episode ${String(epItem.episode || 1).padStart(2, '0')}${
+              epItem.episodeTitle ? ` · ${epItem.episodeTitle}` : ''
+            }`;
+
+            return (
+              <View key={epItem.id} style={styles.downloadedEpisodeRow}>
+                <Text
+                  style={[
+                    styles.downloadedEpisodeTitle,
+                    { color: colors.onSurface, ...typography.labelMd },
+                  ]}
+                  numberOfLines={1}
+                >
+                  {epLabel}
+                </Text>
+                <Text
+                  style={[
+                    styles.downloadedSheetSub,
+                    {
+                      color: epDone ? GOLD_ACCENT : colors.onSurfaceVariant,
+                      ...typography.labelSm,
+                    },
+                  ]}
+                  numberOfLines={1}
+                >
+                  {epDone
+                    ? `${formatBytes(
+                        epItem.totalBytes || epItem.completedBytes,
+                      )} · Ready offline`
+                    : epActive
+                    ? `Downloading ${Math.round(
+                        (epItem.progress || 0) * 100,
+                      )}% · ${formatBytes(epItem.completedBytes)}${
+                        epItem.totalBytes > 0
+                          ? ` / ${formatBytes(epItem.totalBytes)}`
+                          : ''
+                      }`
+                    : `Paused at ${Math.round((epItem.progress || 0) * 100)}%`}
+                </Text>
+                <View style={styles.downloadedSheetActions}>
+                  {(epDone || epItem.completedBytes > 0) && (
+                    <TouchableOpacity
+                      style={styles.downloadedActionBtn}
+                      onPress={() => {
+                        Haptics.selectionAsync();
+                        onDismiss(sheetId);
+                        playDownloaded(epItem);
+                      }}
+                      activeOpacity={0.7}
+                    >
+                      <Text
+                        style={[
+                          styles.downloadedPrimaryText,
+                          { color: GOLD_ACCENT, ...typography.labelSm },
+                        ]}
+                      >
+                        {epDone ? 'Play Downloaded' : 'Play Now'}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                  {epActive && (
+                    <TouchableOpacity
+                      style={styles.downloadedActionBtn}
+                      onPress={() => {
+                        Haptics.selectionAsync();
+                        pauseDownload(epItem.id);
+                      }}
+                      activeOpacity={0.7}
+                    >
+                      <Text
+                        style={[
+                          styles.downloadedSecondaryText,
+                          { color: colors.onSurface, ...typography.labelSm },
+                        ]}
+                      >
+                        Pause
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                  {epPaused && (
+                    <TouchableOpacity
+                      style={styles.downloadedActionBtn}
+                      onPress={() => {
+                        Haptics.selectionAsync();
+                        resumeDownload(epItem.id, epLabel);
+                      }}
+                      activeOpacity={0.7}
+                    >
+                      <Text
+                        style={[
+                          styles.downloadedPrimaryText,
+                          { color: GOLD_ACCENT, ...typography.labelSm },
+                        ]}
+                      >
+                        Resume
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                  <TouchableOpacity
+                    style={styles.downloadedActionBtn}
+                    onPress={() => {
+                      Haptics.selectionAsync();
+                      trovaAlert(
+                        'Delete Episode?',
+                        `Remove ${epLabel} from offline downloads?`,
+                        [
+                          { text: 'Cancel', style: 'cancel' },
+                          {
+                            text: 'Delete',
+                            style: 'destructive',
+                            onPress: () => {
+                              deleteDownload(epItem.id);
+                              if (entries.length <= 1) {
+                                onDismiss(sheetId);
+                              }
+                            },
+                          },
+                        ],
+                      );
+                    }}
+                    activeOpacity={0.7}
+                  >
+                    <Text
+                      style={[
+                        styles.downloadedSecondaryText,
+                        { color: colors.onSurfaceVariant, ...typography.labelSm },
+                      ]}
+                    >
+                      Delete
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    );
+  }
+
+  const isCompleted = dl.state === 'completed';
+  const isActive = dl.state === 'downloading' || dl.state === 'resolving';
+  const isPaused = dl.state === 'paused' || dl.state === 'error';
+
+  return (
+    <View style={styles.downloadedSheetWrap}>
+      <View style={styles.downloadedSheetHeader}>
+        <MediaArtwork
+          uri={dl.posterUrl}
+          style={styles.downloadedSheetPoster}
+          accessibilityLabel={`${railItem.title} poster`}
+          title={railItem.title}
+          instant
+        />
+        <View style={styles.downloadedSheetMetaCol}>
+          <Text
+            style={[styles.downloadedSheetTitle, { color: colors.onSurface, ...typography.titleMd }]}
+            numberOfLines={2}
+          >
+            {railItem.title}
+          </Text>
+          {dl.episodeTitle ? (
+            <Text
+              style={[styles.downloadedSheetSub, { color: colors.onSurfaceVariant, ...typography.labelSm }]}
+              numberOfLines={1}
+            >
+              {dl.episodeTitle}
+            </Text>
+          ) : null}
+          <Text
+            style={[styles.downloadedSheetSub, { color: colors.onSurfaceVariant, ...typography.labelSm }]}
+            numberOfLines={2}
+          >
+            {dl.releaseName || railItem.title}
+          </Text>
+          <Text
+            style={[styles.downloadedSheetSub, { color: GOLD_ACCENT, ...typography.labelSm }]}
+          >
+            {isCompleted
+              ? `${formatBytes(dl.totalBytes || dl.completedBytes)} · Ready offline`
+              : isActive
+              ? `Downloading ${Math.round((dl.progress || 0) * 100)}% · ${formatBytes(
+                  dl.completedBytes,
+                )}${dl.totalBytes > 0 ? ` / ${formatBytes(dl.totalBytes)}` : ''}${
+                  dl.speedBps > 0 ? ` · ${formatSpeed(dl.speedBps)}` : ''
+                }`
+              : `Paused at ${Math.round((dl.progress || 0) * 100)}% · ${formatBytes(
+                  dl.completedBytes,
+                )}`}
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.downloadedSheetActions}>
+        {(isCompleted || dl.completedBytes > 0) && (
+          <TouchableOpacity
+            style={styles.downloadedActionBtn}
+            onPress={() => {
+              Haptics.selectionAsync();
+              onDismiss(sheetId);
+              playDownloaded(dl);
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.downloadedPrimaryText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
+              {isCompleted ? 'Play Downloaded' : 'Play Now'}
+            </Text>
+          </TouchableOpacity>
+        )}
+
+        {isActive && (
+          <TouchableOpacity
+            style={styles.downloadedActionBtn}
+            onPress={() => {
+              Haptics.selectionAsync();
+              pauseDownload(dl.id);
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.downloadedSecondaryText, { color: colors.onSurface, ...typography.labelMd }]}>
+              Pause
+            </Text>
+          </TouchableOpacity>
+        )}
+
+        {isPaused && (
+          <TouchableOpacity
+            style={styles.downloadedActionBtn}
+            onPress={() => {
+              Haptics.selectionAsync();
+              resumeDownload(dl.id, railItem.title);
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.downloadedPrimaryText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
+              Resume
+            </Text>
+          </TouchableOpacity>
+        )}
+
+        <TouchableOpacity
+          style={styles.downloadedActionBtn}
+          onPress={() => {
+            Haptics.selectionAsync();
+            const actionTitle = isCompleted ? 'Delete Download' : 'Cancel Download';
+            trovaAlert(
+              `${actionTitle}?`,
+              `Remove ${railItem.title} from offline downloads?`,
+              [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                  text: actionTitle,
+                  style: 'destructive',
+                  onPress: () => {
+                    deleteDownload(dl.id);
+                    onDismiss(sheetId);
+                  },
+                },
+              ],
+            );
+          }}
+          activeOpacity={0.7}
+        >
+          <Text
+            style={[
+              styles.downloadedSecondaryText,
+              { color: colors.onSurfaceVariant, ...typography.labelMd },
+            ]}
+          >
+            {isCompleted ? 'Delete Download' : 'Cancel Download'}
+          </Text>
+        </TouchableOpacity>
+
+        {(dl.tmdbId || dl.imdbId) && (
+          <TouchableOpacity
+            style={styles.downloadedActionBtn}
+            onPress={() => {
+              Haptics.selectionAsync();
+              onDismiss(sheetId);
+              onSelectItem?.({
+                id: dl.tmdbId || dl.imdbId,
+                tmdbId: dl.tmdbId || undefined,
+                imdbId: dl.imdbId || undefined,
+                title: dl.title,
+                year: dl.year,
+                mediaType: dl.mediaType || 'movie',
+                posterUrl: dl.posterUrl,
+              });
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.downloadedSecondaryText, { color: colors.onSurface, ...typography.labelMd }]}>
+              Open Title Page
+            </Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    </View>
   );
 });
 
@@ -657,6 +1178,7 @@ export const HomeScreen = memo(function HomeScreen({
           label: collection.name,
           icon: collection.icon,
         },
+        sortMode,
         items: sorted,
       });
     }
@@ -740,6 +1262,7 @@ export const HomeScreen = memo(function HomeScreen({
           const sorted = getCachedSortedItems(ceremonyId, items, sortMode);
           return {
             ...r,
+            sortMode,
             items: sorted,
           };
         })
@@ -787,15 +1310,7 @@ export const HomeScreen = memo(function HomeScreen({
   const {
     downloads,
     usedBytes,
-    playDownloaded,
-    pauseDownload,
-    pauseByInfoHash,
-    resumeDownload,
-    resumeByInfoHash,
-    deleteDownload,
-    deleteByInfoHash,
     formatBytes,
-    formatSpeed,
   } = useDownloads();
 
   const downloadedRow = useMemo(() => {
@@ -1347,425 +1862,17 @@ export const HomeScreen = memo(function HomeScreen({
       const isMultiEpisode = entries.length > 1;
 
       bottomSheet.show(
-        (sheetId) => {
-          if (isMultiEpisode) {
-            const completedEps = entries.filter((e) => e.state === 'completed');
-            const activeEps = entries.filter(
-              (e) => e.state === 'downloading' || e.state === 'resolving',
-            );
-            const pausedEps = entries.filter((e) => e.state === 'paused' || e.state === 'error');
-            const totalBytes = entries.reduce((sum, e) => sum + (e.totalBytes || 0), 0);
-            const completedBytes = entries.reduce((sum, e) => sum + (e.completedBytes || 0), 0);
-            const speedBps = entries.reduce((sum, e) => sum + (e.speedBps || 0), 0);
-            const pct = totalBytes > 0 ? Math.round((completedBytes / totalBytes) * 100) : 0;
-
-            return (
-              <View style={styles.downloadedSheetWrap}>
-                <View style={styles.downloadedSheetHeader}>
-                  <MediaArtwork
-                    uri={dl.posterUrl}
-                    style={styles.downloadedSheetPoster}
-                    accessibilityLabel={`${railItem.title} poster`}
-                    title={railItem.title}
-                    instant
-                  />
-                  <View style={styles.downloadedSheetMetaCol}>
-                    <Text
-                      style={[
-                        styles.downloadedSheetTitle,
-                        { color: colors.onSurface, ...typography.titleMd },
-                      ]}
-                      numberOfLines={2}
-                    >
-                      {`${dl.title} · Season ${dl.season}`}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.downloadedSheetSub,
-                        { color: colors.onSurfaceVariant, ...typography.labelSm },
-                      ]}
-                      numberOfLines={1}
-                    >
-                      {`${entries.length} episodes in pack`}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.downloadedSheetSub,
-                        { color: GOLD_ACCENT, ...typography.labelSm },
-                      ]}
-                    >
-                      {completedEps.length === entries.length
-                        ? `${entries.length} episodes · ${formatBytes(
-                            totalBytes || completedBytes,
-                          )} · Ready offline`
-                        : activeEps.length > 0
-                        ? `Downloading ${completedEps.length}/${entries.length} episodes (${pct}%) · ${formatBytes(
-                            completedBytes,
-                          )}${totalBytes > 0 ? ` / ${formatBytes(totalBytes)}` : ''}${
-                            speedBps > 0 ? ` · ${formatSpeed(speedBps)}` : ''
-                          }`
-                        : `Paused (${completedEps.length}/${entries.length} episodes ready) · ${formatBytes(
-                            completedBytes,
-                          )}`}
-                    </Text>
-                  </View>
-                </View>
-
-                <View style={styles.downloadedSheetActions}>
-                  {activeEps.length > 0 && dl.infoHash && (
-                    <TouchableOpacity
-                      style={styles.downloadedActionBtn}
-                      onPress={() => {
-                        Haptics.selectionAsync();
-                        pauseByInfoHash(dl.infoHash);
-                        bottomSheet.dismiss(sheetId);
-                      }}
-                      activeOpacity={0.7}
-                    >
-                      <Text
-                        style={[
-                          styles.downloadedSecondaryText,
-                          { color: colors.onSurface, ...typography.labelMd },
-                        ]}
-                      >
-                        Pause All
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-
-                  {activeEps.length === 0 && pausedEps.length > 0 && dl.infoHash && (
-                    <TouchableOpacity
-                      style={styles.downloadedActionBtn}
-                      onPress={() => {
-                        Haptics.selectionAsync();
-                        resumeByInfoHash(dl.infoHash, railItem.title);
-                        bottomSheet.dismiss(sheetId);
-                      }}
-                      activeOpacity={0.7}
-                    >
-                      <Text
-                        style={[
-                          styles.downloadedPrimaryText,
-                          { color: GOLD_ACCENT, ...typography.labelMd },
-                        ]}
-                      >
-                        Resume All
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-
-                  {dl.infoHash && (
-                    <TouchableOpacity
-                      style={styles.downloadedActionBtn}
-                      onPress={() => {
-                        Haptics.selectionAsync();
-                        deleteByInfoHash(dl.infoHash);
-                        bottomSheet.dismiss(sheetId);
-                      }}
-                      activeOpacity={0.7}
-                    >
-                      <Text
-                        style={[
-                          styles.downloadedSecondaryText,
-                          { color: colors.onSurfaceVariant, ...typography.labelMd },
-                        ]}
-                      >
-                        Delete Season Pack
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-
-                  {(dl.tmdbId || dl.imdbId) && (
-                    <TouchableOpacity
-                      style={styles.downloadedActionBtn}
-                      onPress={() => {
-                        Haptics.selectionAsync();
-                        bottomSheet.dismiss(sheetId);
-                        onSelectItem?.({
-                          id: dl.tmdbId || dl.imdbId,
-                          tmdbId: dl.tmdbId || undefined,
-                          imdbId: dl.imdbId || undefined,
-                          title: dl.title,
-                          year: dl.year,
-                          mediaType: dl.mediaType || 'tv',
-                          posterUrl: dl.posterUrl,
-                        });
-                      }}
-                      activeOpacity={0.7}
-                    >
-                      <Text
-                        style={[
-                          styles.downloadedSecondaryText,
-                          { color: colors.onSurface, ...typography.labelMd },
-                        ]}
-                      >
-                        Open Title Page
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
-
-                <View style={styles.downloadedEpisodesList}>
-                  {entries.map((epItem) => {
-                    const epDone = epItem.state === 'completed';
-                    const epActive =
-                      epItem.state === 'downloading' || epItem.state === 'resolving';
-                    const epPaused = epItem.state === 'paused' || epItem.state === 'error';
-                    const epLabel = `Episode ${String(epItem.episode || 1).padStart(2, '0')}${
-                      epItem.episodeTitle ? ` · ${epItem.episodeTitle}` : ''
-                    }`;
-
-                    return (
-                      <View key={epItem.id} style={styles.downloadedEpisodeRow}>
-                        <Text
-                          style={[
-                            styles.downloadedEpisodeTitle,
-                            { color: colors.onSurface, ...typography.labelMd },
-                          ]}
-                          numberOfLines={1}
-                        >
-                          {epLabel}
-                        </Text>
-                        <Text
-                          style={[
-                            styles.downloadedSheetSub,
-                            {
-                              color: epDone ? GOLD_ACCENT : colors.onSurfaceVariant,
-                              ...typography.labelSm,
-                            },
-                          ]}
-                          numberOfLines={1}
-                        >
-                          {epDone
-                            ? `${formatBytes(
-                                epItem.totalBytes || epItem.completedBytes,
-                              )} · Ready offline`
-                            : epActive
-                            ? `Downloading ${Math.round(
-                                (epItem.progress || 0) * 100,
-                              )}% · ${formatBytes(epItem.completedBytes)}${
-                                epItem.totalBytes > 0
-                                  ? ` / ${formatBytes(epItem.totalBytes)}`
-                                  : ''
-                              }`
-                            : `Paused at ${Math.round((epItem.progress || 0) * 100)}%`}
-                        </Text>
-                        <View style={styles.downloadedSheetActions}>
-                          {(epDone || epItem.completedBytes > 0) && (
-                            <TouchableOpacity
-                              style={styles.downloadedActionBtn}
-                              onPress={() => {
-                                Haptics.selectionAsync();
-                                bottomSheet.dismiss(sheetId);
-                                playDownloaded(epItem);
-                              }}
-                              activeOpacity={0.7}
-                            >
-                              <Text
-                                style={[
-                                  styles.downloadedPrimaryText,
-                                  { color: GOLD_ACCENT, ...typography.labelSm },
-                                ]}
-                              >
-                                {epDone ? 'Play Downloaded' : 'Play Now'}
-                              </Text>
-                            </TouchableOpacity>
-                          )}
-                          {epPaused && (
-                            <TouchableOpacity
-                              style={styles.downloadedActionBtn}
-                              onPress={() => {
-                                Haptics.selectionAsync();
-                                resumeDownload(epItem.id, epLabel);
-                                bottomSheet.dismiss(sheetId);
-                              }}
-                              activeOpacity={0.7}
-                            >
-                              <Text
-                                style={[
-                                  styles.downloadedPrimaryText,
-                                  { color: GOLD_ACCENT, ...typography.labelSm },
-                                ]}
-                              >
-                                Resume
-                              </Text>
-                            </TouchableOpacity>
-                          )}
-                          <TouchableOpacity
-                            style={styles.downloadedActionBtn}
-                            onPress={() => {
-                              Haptics.selectionAsync();
-                              deleteDownload(epItem.id);
-                              bottomSheet.dismiss(sheetId);
-                            }}
-                            activeOpacity={0.7}
-                          >
-                            <Text
-                              style={[
-                                styles.downloadedSecondaryText,
-                                { color: colors.onSurfaceVariant, ...typography.labelSm },
-                              ]}
-                            >
-                              Delete
-                            </Text>
-                          </TouchableOpacity>
-                        </View>
-                      </View>
-                    );
-                  })}
-                </View>
-              </View>
-            );
-          }
-
-          const isCompleted = dl.state === 'completed';
-          const isActive = dl.state === 'downloading' || dl.state === 'resolving';
-          const isPaused = dl.state === 'paused' || dl.state === 'error';
-
-          return (
-            <View style={styles.downloadedSheetWrap}>
-              <View style={styles.downloadedSheetHeader}>
-                <MediaArtwork
-                  uri={dl.posterUrl}
-                  style={styles.downloadedSheetPoster}
-                  accessibilityLabel={`${railItem.title} poster`}
-                  title={railItem.title}
-                  instant
-                />
-                <View style={styles.downloadedSheetMetaCol}>
-                  <Text
-                    style={[styles.downloadedSheetTitle, { color: colors.onSurface, ...typography.titleMd }]}
-                    numberOfLines={2}
-                  >
-                    {railItem.title}
-                  </Text>
-                  {dl.episodeTitle ? (
-                    <Text
-                      style={[styles.downloadedSheetSub, { color: colors.onSurfaceVariant, ...typography.labelSm }]}
-                      numberOfLines={1}
-                    >
-                      {dl.episodeTitle}
-                    </Text>
-                  ) : null}
-                  <Text
-                    style={[styles.downloadedSheetSub, { color: colors.onSurfaceVariant, ...typography.labelSm }]}
-                    numberOfLines={2}
-                  >
-                    {dl.releaseName || railItem.title}
-                  </Text>
-                  <Text
-                    style={[styles.downloadedSheetSub, { color: GOLD_ACCENT, ...typography.labelSm }]}
-                  >
-                    {isCompleted
-                      ? `${formatBytes(dl.totalBytes || dl.completedBytes)} · Ready offline`
-                      : isActive
-                      ? `Downloading ${Math.round((dl.progress || 0) * 100)}% · ${formatBytes(
-                          dl.completedBytes,
-                        )}${dl.totalBytes > 0 ? ` / ${formatBytes(dl.totalBytes)}` : ''}${
-                          dl.speedBps > 0 ? ` · ${formatSpeed(dl.speedBps)}` : ''
-                        }`
-                      : `Paused at ${Math.round((dl.progress || 0) * 100)}% · ${formatBytes(
-                          dl.completedBytes,
-                        )}`}
-                  </Text>
-                </View>
-              </View>
-
-              <View style={styles.downloadedSheetActions}>
-                {(isCompleted || dl.completedBytes > 0) && (
-                  <TouchableOpacity
-                    style={styles.downloadedActionBtn}
-                    onPress={() => {
-                      Haptics.selectionAsync();
-                      bottomSheet.dismiss(sheetId);
-                      playDownloaded(dl);
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={[styles.downloadedPrimaryText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
-                      {isCompleted ? 'Play Downloaded' : 'Play Now'}
-                    </Text>
-                  </TouchableOpacity>
-                )}
-
-                {isActive && (
-                  <TouchableOpacity
-                    style={styles.downloadedActionBtn}
-                    onPress={() => {
-                      Haptics.selectionAsync();
-                      pauseDownload(dl.id);
-                      bottomSheet.dismiss(sheetId);
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={[styles.downloadedSecondaryText, { color: colors.onSurface, ...typography.labelMd }]}>
-                      Pause
-                    </Text>
-                  </TouchableOpacity>
-                )}
-
-                {isPaused && (
-                  <TouchableOpacity
-                    style={styles.downloadedActionBtn}
-                    onPress={() => {
-                      Haptics.selectionAsync();
-                      resumeDownload(dl.id, railItem.title);
-                      bottomSheet.dismiss(sheetId);
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={[styles.downloadedPrimaryText, { color: GOLD_ACCENT, ...typography.labelMd }]}>
-                      Resume
-                    </Text>
-                  </TouchableOpacity>
-                )}
-
-                <TouchableOpacity
-                  style={styles.downloadedActionBtn}
-                  onPress={() => {
-                    Haptics.selectionAsync();
-                    deleteDownload(dl.id);
-                    bottomSheet.dismiss(sheetId);
-                  }}
-                  activeOpacity={0.7}
-                >
-                  <Text
-                    style={[
-                      styles.downloadedSecondaryText,
-                      { color: colors.onSurfaceVariant, ...typography.labelMd },
-                    ]}
-                  >
-                    {isCompleted ? 'Delete Download' : 'Cancel Download'}
-                  </Text>
-                </TouchableOpacity>
-
-                {(dl.tmdbId || dl.imdbId) && (
-                  <TouchableOpacity
-                    style={styles.downloadedActionBtn}
-                    onPress={() => {
-                      Haptics.selectionAsync();
-                      bottomSheet.dismiss(sheetId);
-                      onSelectItem?.({
-                        id: dl.tmdbId || dl.imdbId,
-                        tmdbId: dl.tmdbId || undefined,
-                        imdbId: dl.imdbId || undefined,
-                        title: dl.title,
-                        year: dl.year,
-                        mediaType: dl.mediaType || 'movie',
-                        posterUrl: dl.posterUrl,
-                      });
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={[styles.downloadedSecondaryText, { color: colors.onSurface, ...typography.labelMd }]}>
-                      Open Title Page
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </View>
-          );
-        },
+        (sheetId) => (
+          <DownloadedItemSheetContent
+            sheetId={sheetId}
+            railItem={railItem}
+            initialEntries={entries}
+            colors={colors}
+            typography={typography}
+            onDismiss={bottomSheet.dismiss}
+            onSelectItem={onSelectItem}
+          />
+        ),
         {
           title: 'Downloaded on Device',
           centerTitle: true,
@@ -1775,21 +1882,7 @@ export const HomeScreen = memo(function HomeScreen({
         },
       );
     },
-    [
-      bottomSheet,
-      colors,
-      typography,
-      formatBytes,
-      formatSpeed,
-      playDownloaded,
-      pauseDownload,
-      pauseByInfoHash,
-      resumeDownload,
-      resumeByInfoHash,
-      deleteDownload,
-      deleteByInfoHash,
-      onSelectItem,
-    ],
+    [bottomSheet, colors, typography, onSelectItem],
   );
 
   const renderRail = useCallback(
@@ -1810,6 +1903,7 @@ export const HomeScreen = memo(function HomeScreen({
         <HomeRailRow
           category={item.category}
           items={item.items}
+          sortMode={item.sortMode}
           isFirstAwardRail={Boolean(item.isFirstAwardRail)}
           colors={colors}
           typography={typography}
@@ -1832,55 +1926,173 @@ export const HomeScreen = memo(function HomeScreen({
 
   const railKeyExtractor = useCallback((item) => item.category?.id || item.id, []);
 
-  const filterParts = [];
-  if (genreActive) {
-    filterParts.push(formatHomeGenreSummary(homeGenreIds, excludeGenreIds, homeGenreLogic));
-  }
-  if (yearActive) {
-    filterParts.push(formatHomeYearSummary(homeFromYear, homeToYear));
-  }
-  if (ratingActive) {
-    filterParts.push(formatHomeRatingSummary(homeMinRating, homeMaxRating));
-  }
-  if (runtimeActive) {
-    filterParts.push(formatHomeRuntimeSummary(effectiveMinRuntime, effectiveMaxRuntime));
-  }
-  if (seasonsActive) {
-    filterParts.push(formatHomeSeasonsSummary(effectiveMinSeasons, effectiveMaxSeasons));
-  }
-  if (tvStatusActive) {
-    filterParts.push(formatHomeTvStatusSummary(effectiveTvStatus));
-  }
-  if (languageActive) {
-    const resolveLangName = (code) =>
-      code === 'other' ? 'Other' : resolveLanguageLabel(code) || code;
-    filterParts.push(
-      formatTriStateSummary(
+  const activeFilterPills = useMemo(() => {
+    const pills = [];
+    if (genreActive) {
+      pills.push({
+        key: 'genre',
+        label: formatHomeGenreSummary(homeGenreIds, excludeGenreIds, homeGenreLogic),
+        onRemove: () => {
+          startTransition(() => {
+            setHomeGenreIds([]);
+            setExcludeGenreIds([]);
+            setHomeGenreLogic('OR');
+          });
+        },
+      });
+    }
+    if (yearActive) {
+      pills.push({
+        key: 'year',
+        label: formatHomeYearSummary(homeFromYear, homeToYear),
+        onRemove: () => {
+          startTransition(() => {
+            setHomeFromYear('');
+            setHomeToYear('');
+          });
+        },
+      });
+    }
+    if (ratingActive) {
+      pills.push({
+        key: 'rating',
+        label: `★ ${formatHomeRatingSummary(homeMinRating, homeMaxRating)}`,
+        onRemove: () => {
+          startTransition(() => {
+            setHomeMinRating('');
+            setHomeMaxRating('');
+          });
+        },
+      });
+    }
+    if (runtimeActive) {
+      pills.push({
+        key: 'runtime',
+        label: formatHomeRuntimeSummary(effectiveMinRuntime, effectiveMaxRuntime),
+        onRemove: () => {
+          startTransition(() => {
+            setHomeMinRuntime('');
+            setHomeMaxRuntime('');
+          });
+        },
+      });
+    }
+    if (seasonsActive) {
+      pills.push({
+        key: 'seasons',
+        label: formatHomeSeasonsSummary(effectiveMinSeasons, effectiveMaxSeasons),
+        onRemove: () => {
+          startTransition(() => {
+            setHomeMinSeasons('');
+            setHomeMaxSeasons('');
+          });
+        },
+      });
+    }
+    if (tvStatusActive) {
+      pills.push({
+        key: 'tvStatus',
+        label: formatHomeTvStatusSummary(effectiveTvStatus),
+        onRemove: () => {
+          startTransition(() => {
+            setHomeTvStatus('');
+          });
+        },
+      });
+    }
+    if (languageActive) {
+      const resolveLangName = (code) =>
+        code === 'other' ? 'Other' : resolveLanguageLabel(code) || code;
+      const summary = formatTriStateSummary(
         includeLanguages.map(resolveLangName),
         excludeLanguages.map(resolveLangName),
         '',
-      ),
-    );
-  }
-  if (includeCountries.length > 0 || excludeCountries.length > 0) {
-    filterParts.push(
-      formatTriStateSummary(
+      );
+      if (summary) {
+        pills.push({
+          key: 'language',
+          label: summary,
+          onRemove: () => {
+            startTransition(() => {
+              setIncludeLanguages([]);
+              setExcludeLanguages([]);
+            });
+          },
+        });
+      }
+    }
+    if (includeCountries.length > 0 || excludeCountries.length > 0) {
+      const summary = formatTriStateSummary(
         includeCountries.map((c) => countryLabelByCode[c] || c),
         excludeCountries.map((c) => countryLabelByCode[c] || c),
         '',
-      ),
-    );
-  }
-  if (includeServices.length > 0 || excludeServices.length > 0) {
-    filterParts.push(
-      formatTriStateSummary(
+      );
+      if (summary) {
+        pills.push({
+          key: 'country',
+          label: summary,
+          onRemove: () => {
+            startTransition(() => {
+              setIncludeCountries([]);
+              setExcludeCountries([]);
+            });
+          },
+        });
+      }
+    }
+    if (includeServices.length > 0 || excludeServices.length > 0) {
+      const summary = formatTriStateSummary(
         includeServices.map(getServiceLabel),
         excludeServices.map(getServiceLabel),
         '',
-      ),
-    );
-  }
-  const filterContext = filterParts.filter(Boolean).join(' · ');
+      );
+      if (summary) {
+        pills.push({
+          key: 'service',
+          label: summary,
+          onRemove: () => {
+            startTransition(() => {
+              setIncludeServices([]);
+              setExcludeServices([]);
+            });
+          },
+        });
+      }
+    }
+    return pills;
+  }, [
+    genreActive,
+    homeGenreIds,
+    excludeGenreIds,
+    homeGenreLogic,
+    yearActive,
+    homeFromYear,
+    homeToYear,
+    ratingActive,
+    homeMinRating,
+    homeMaxRating,
+    runtimeActive,
+    effectiveMinRuntime,
+    effectiveMaxRuntime,
+    seasonsActive,
+    effectiveMinSeasons,
+    effectiveMaxSeasons,
+    tvStatusActive,
+    effectiveTvStatus,
+    languageActive,
+    includeLanguages,
+    excludeLanguages,
+    includeCountries,
+    excludeCountries,
+    countryLabelByCode,
+    includeServices,
+    excludeServices,
+  ]);
+
+  const checkingLabel = whereChecking || tvMetaChecking ? 'Checking availability…' : null;
+  const showActiveFilterStrip =
+    (activeFilterCount > 0 && activeFilterPills.length > 0) || Boolean(checkingLabel);
+  const filterContext = activeFilterPills.map((p) => p.label).filter(Boolean).join(' · ');
 
   // While a filter is crawling, show skeleton only if no cached matches exist yet.
   // As soon as matches are available, the feed renders immediately and updates smoothly.
@@ -1967,8 +2179,14 @@ export const HomeScreen = memo(function HomeScreen({
   ]);
 
   const listContentContainerStyle = useMemo(
-    () => [styles.scrollInner, { paddingTop: headerOffset, paddingBottom: insets.bottom + 112 }],
-    [headerOffset, insets.bottom],
+    () => [
+      styles.scrollInner,
+      {
+        paddingTop: headerOffset + (showActiveFilterStrip ? FILTER_STRIP_H : 0),
+        paddingBottom: insets.bottom + 112,
+      },
+    ],
+    [headerOffset, showActiveFilterStrip, insets.bottom],
   );
 
   const feedData = isInitialFilterCrawl ? EMPTY_FEED_ROWS : feedRows;
@@ -1983,6 +2201,9 @@ export const HomeScreen = memo(function HomeScreen({
         onMediaFilterChange={handleMediaFilterChange}
         onOpenCollections={onOpenCollections}
         activeFilterCount={activeFilterCount}
+        activeFilterPills={activeFilterPills}
+        onClearAllFilters={resetAllHomeFilters}
+        checkingLabel={checkingLabel}
         onOpenFilters={openFiltersHubSheet}
         onWordmarkPress={scrollToTop}
       />
