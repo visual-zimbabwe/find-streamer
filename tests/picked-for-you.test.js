@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   PICKED_FOR_YOU_CACHE_TTL_MS,
   PICKED_FOR_YOU_MOVIES_RAIL_ID,
@@ -14,6 +16,13 @@ import {
   rankCollaborativeRecommendations,
   sampleDiverseSeeds,
 } from '../src/lib/pickedForYou.js';
+import {
+  PICKED_FOR_YOU_DISMISSED_KEY,
+  dismissPickedForYouKey,
+  loadDismissedPickedKeys,
+  loadPickedForYouPool,
+} from '../src/lib/pickedForYouService.js';
+import { savePickedForYouCache } from '../src/lib/storage.js';
 
 function makeLibraryItem(overrides = {}) {
   return {
@@ -309,4 +318,137 @@ test('mediaType scoping separates movie and tv seeds, recommendations, and rail 
   assert.equal(isPickedForYouRailId(PICKED_FOR_YOU_MOVIES_RAIL_ID), true);
   assert.equal(isPickedForYouRailId(PICKED_FOR_YOU_TV_RAIL_ID), true);
   assert.equal(isPickedForYouRailId('trakt-trending'), false);
+});
+
+test('rankCollaborativeRecommendations preserves top 1-2 seed titles as becauseOf', () => {
+  const seedPrisoners = makeLibraryItem({
+    tmdbId: 146233,
+    title: 'Prisoners',
+    collectionIds: ['highly_recommend'],
+  });
+  const seedZodiac = makeLibraryItem({
+    tmdbId: 1949,
+    title: 'Zodiac',
+    collectionIds: ['highly_recommend'],
+  });
+  const seedSeven = makeLibraryItem({
+    tmdbId: 807,
+    title: 'Se7en',
+    collectionIds: ['highly_recommend'],
+  });
+
+  const filler = makeTmdbRec({ id: 700, title: 'Filler' });
+  const multiSeedHit = makeTmdbRec({ id: 910, title: 'Nightcrawler', vote_average: 7.9 });
+  const singleSeedHit = makeTmdbRec({ id: 911, title: 'Enemy', vote_average: 7.2 });
+
+  const ranked = rankCollaborativeRecommendations([
+    // Se7en recommends Nightcrawler at position 2
+    { seed: seedSeven, results: [filler, filler, multiSeedHit] },
+    // Prisoners recommends Nightcrawler at position 0 (strongest) and Enemy at position 1
+    { seed: seedPrisoners, results: [multiSeedHit, singleSeedHit] },
+    // Zodiac recommends Nightcrawler at position 1 (second strongest)
+    { seed: seedZodiac, results: [filler, multiSeedHit] },
+  ]);
+
+  const nightcrawler = ranked.find((item) => item.tmdbId === 910);
+  const enemy = ranked.find((item) => item.tmdbId === 911);
+
+  assert.ok(nightcrawler);
+  assert.deepEqual(nightcrawler.becauseOf, ['Prisoners', 'Zodiac']);
+
+  assert.ok(enemy);
+  assert.deepEqual(enemy.becauseOf, ['Prisoners']);
+});
+
+test('filterPickedForYouItems excludes dismissed keys alongside watchlist exclusions', () => {
+  const items = [
+    { mediaType: 'movie', tmdbId: 901, title: 'Keep Me' },
+    { mediaType: 'movie', tmdbId: 902, title: 'Dismissed Film' },
+    { mediaType: 'tv', tmdbId: 903, title: 'Dismissed Show' },
+  ];
+
+  const fromSet = filterPickedForYouItems(items, [], new Set(['movie:902']));
+  assert.deepEqual(
+    fromSet.map((i) => `${i.mediaType}:${i.tmdbId}`),
+    ['movie:901', 'tv:903'],
+  );
+
+  const fromArray = filterPickedForYouItems(items, [], ['movie:902', 'tv:903']);
+  assert.deepEqual(
+    fromArray.map((i) => `${i.mediaType}:${i.tmdbId}`),
+    ['movie:901'],
+  );
+});
+
+test('loadDismissedPickedKeys and dismissPickedForYouKey persist and filter loadPickedForYouPool', async () => {
+  const store = new Map();
+  const memoryStorage = {
+    async getItem(key) {
+      return store.has(key) ? store.get(key) : null;
+    },
+    async setItem(key, value) {
+      store.set(key, value);
+    },
+  };
+
+  const initial = await loadDismissedPickedKeys(memoryStorage);
+  assert.equal(initial.size, 0);
+
+  const afterKey = await dismissPickedForYouKey('movie:902', memoryStorage);
+  assert.equal(afterKey.has('movie:902'), true);
+
+  const afterItem = await dismissPickedForYouKey(
+    { mediaType: 'tv', tmdbId: 903 },
+    memoryStorage,
+  );
+  assert.equal(afterItem.has('movie:902'), true);
+  assert.equal(afterItem.has('tv:903'), true);
+
+  const persistedRaw = store.get(PICKED_FOR_YOU_DISMISSED_KEY);
+  assert.ok(persistedRaw);
+  assert.deepEqual(JSON.parse(persistedRaw).sort(), ['movie:902', 'tv:903']);
+
+  // Seed a valid cached pool and confirm dismissed items are filtered out
+  const watchlist = [
+    makeLibraryItem({
+      tmdbId: 146233,
+      title: 'Prisoners',
+      watchlistCategoryId: 'highly_recommend',
+      collectionIds: ['highly_recommend'],
+    }),
+  ];
+  const now = 1750000000000;
+  await savePickedForYouCache(
+    {
+      seedSignature: buildSeedSignature(getHighlyRecommendSeeds(watchlist)),
+      fetchedAt: now - 1000,
+      seedKeys: ['movie:146233'],
+      items: [
+        { mediaType: 'movie', tmdbId: 901, title: 'Keep Me', becauseOf: ['Prisoners'] },
+        { mediaType: 'movie', tmdbId: 902, title: 'Dismissed Film', becauseOf: ['Prisoners'] },
+        { mediaType: 'tv', tmdbId: 903, title: 'Dismissed Show', becauseOf: ['Prisoners'] },
+      ],
+    },
+    'all',
+    memoryStorage,
+  );
+
+  const pool = await loadPickedForYouPool(watchlist, { now, storage: memoryStorage });
+  assert.equal(pool.fromCache, true);
+  assert.deepEqual(
+    pool.items.map((item) => item.tmdbId),
+    [901],
+  );
+  assert.deepEqual(pool.items[0].becauseOf, ['Prisoners']);
+});
+
+test('RailListScreen renders subtle Because you loved caption only when becauseOf is present', () => {
+  const railListSrc = fs.readFileSync(
+    path.resolve(import.meta.dirname, '..', 'src', 'components', 'RailListScreen.js'),
+    'utf8',
+  );
+  assert.match(railListSrc, /Because you loved /);
+  assert.match(railListSrc, /item\?\.becauseOf\?\.length > 0/);
+  assert.match(railListSrc, /showCaption=\{Boolean\(becauseCaption\)\}/);
+  assert.match(railListSrc, /metaText=\{becauseCaption\}/);
 });

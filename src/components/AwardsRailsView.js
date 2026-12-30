@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   Modal,
@@ -425,6 +425,7 @@ export function AwardsRailsView({
   const [searchQuery, setSearchQuery] = useState('');
   const [navigatorVisible, setNavigatorVisible] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const pendingJumpCeremonyIdRef = useRef(null);
 
   const allCeremonyRows = useMemo(() => getAwardCeremonyRows('all'), []);
   const allCeremoniesMeta = useMemo(
@@ -506,11 +507,42 @@ export function AwardsRailsView({
 
       const index = filteredRows.findIndex((r) => r.category.ceremonyId === ceremonyId);
       if (index >= 0) {
+        pendingJumpCeremonyIdRef.current = null;
         listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.1 });
+        return;
+      }
+
+      const existsInAll = allCeremonyRows.some((r) => r.category.ceremonyId === ceremonyId);
+      if (existsInAll) {
+        pendingJumpCeremonyIdRef.current = ceremonyId;
+        setActiveGroup('all');
+        setSearchQuery('');
       }
     },
-    [filteredRows],
+    [filteredRows, allCeremonyRows],
   );
+
+  useEffect(() => {
+    const pendingId = pendingJumpCeremonyIdRef.current;
+    if (!pendingId) return;
+    const index = filteredRows.findIndex((r) => r.category.ceremonyId === pendingId);
+    if (index >= 0) {
+      pendingJumpCeremonyIdRef.current = null;
+      listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.1 });
+    }
+  }, [filteredRows]);
+
+  const handleScrollToIndexFailed = useCallback((info) => {
+    const offset = Math.max(0, info.averageItemLength * info.index);
+    listRef.current?.scrollToOffset({ offset, animated: false });
+    setTimeout(() => {
+      listRef.current?.scrollToIndex({
+        index: info.index,
+        animated: true,
+        viewPosition: 0.1,
+      });
+    }, 80);
+  }, []);
 
   const handleClearSearch = useCallback(() => {
     setSearchQuery('');
@@ -629,12 +661,13 @@ export function AwardsRailsView({
         contentContainerStyle={[
           styles.listContent,
           {
-            paddingTop: insets.top + 96,
+            paddingTop: insets.top + scale(12),
             paddingBottom: insets.bottom + 120,
           },
         ]}
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
+        onScrollToIndexFailed={handleScrollToIndexFailed}
         scrollEventThrottle={16}
         initialNumToRender={3}
         maxToRenderPerBatch={2}
