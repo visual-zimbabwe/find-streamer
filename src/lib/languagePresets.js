@@ -155,6 +155,31 @@ export const LATIN_AMERICA_LANGUAGE_CODES = [
   'pt', // Portuguese
 ];
 
+/**
+ * Languages spoken across North, Central, and South America.
+ */
+export const AMERICAS_LANGUAGE_CODES = [
+  'en', // English
+  'es', // Spanish
+  'pt', // Portuguese
+  'fr', // French
+  'ht', // Haitian Creole
+  'qu', // Quechua
+  'gn', // Guarani
+];
+
+/**
+ * Languages spoken across Oceania (Australia, New Zealand, Pacific Islands).
+ */
+export const OCEANIA_LANGUAGE_CODES = [
+  'en', // English
+  'mi', // Maori
+  'sm', // Samoan
+  'to', // Tongan
+  'fj', // Fijian
+  'ty', // Tahitian
+];
+
 // ─── Region Presets ───────────────────────────────────────────────────────────
 
 export const REGION_PRESETS = [
@@ -247,6 +272,22 @@ export const REGION_PRESETS = [
     codes: ['en', 'fr'],
     smartFilter: false,
   },
+  {
+    id: 'americas',
+    label: 'Americas',
+    emoji: '',
+    description: 'English, Spanish, Portuguese, French, Haitian Creole, Quechua, Guarani',
+    codes: AMERICAS_LANGUAGE_CODES,
+    smartFilter: false,
+  },
+  {
+    id: 'oceania',
+    label: 'Oceania',
+    emoji: '',
+    description: 'English, Maori, Samoan, Tongan, Fijian, Tahitian',
+    codes: OCEANIA_LANGUAGE_CODES,
+    smartFilter: false,
+  },
 ];
 
 // ─── Intent Presets (Airbnb-style "type of place" front door) ─────────────────
@@ -308,6 +349,13 @@ export function intentPresetActive(preset, filters) {
  */
 export const SPECIAL_PRESETS = [
   {
+    id: 'non_english',
+    label: 'Non-English',
+    emoji: '',
+    description: 'Show results from any language except English.',
+    isSpecial: true,
+  },
+  {
     id: 'exclude_english',
     label: 'Exclude English',
     emoji: '',
@@ -323,6 +371,29 @@ export const SPECIAL_PRESETS = [
     isSpecial: true,
   },
 ];
+
+const LANGUAGE_QUICK_PICK_ORDER = [
+  { id: 'non_english', group: 'special' },
+  { id: 'europe', group: 'continent' },
+  { id: 'asia', group: 'continent' },
+  { id: 'africa', group: 'continent' },
+  { id: 'americas', group: 'continent' },
+  { id: 'oceania', group: 'continent' },
+  { id: 'eu', group: 'region' },
+  { id: 'nordic', group: 'region' },
+  { id: 'middle_east', group: 'region' },
+  { id: 'latin_america', group: 'region' },
+];
+
+/**
+ * Ordered quick picks for the Discover Language filter:
+ * Non-English, continent language groups, and curated regional language groups.
+ */
+export const LANGUAGE_QUICK_PICK_PRESETS = LANGUAGE_QUICK_PICK_ORDER.map(({ id, group }) => {
+  const preset =
+    SPECIAL_PRESETS.find((p) => p.id === id) || REGION_PRESETS.find((p) => p.id === id);
+  return preset ? { ...preset, group } : null;
+}).filter(Boolean);
 
 // ─── Language → Country Preset Link Map ──────────────────────────────────────
 
@@ -373,6 +444,8 @@ export const NON_ENGLISH_CODES = Array.from(
     ...MIDDLE_EAST_LANGUAGE_CODES,
     ...AFRICA_LANGUAGE_CODES,
     ...LATIN_AMERICA_LANGUAGE_CODES,
+    ...AMERICAS_LANGUAGE_CODES,
+    ...OCEANIA_LANGUAGE_CODES,
   ]),
 ).filter((code) => code !== 'en');
 
@@ -410,7 +483,11 @@ export function findPreset(presetId) {
 export function resolvePreset(presetId) {
   if (!presetId) return { languageCodes: [], excludeEnglish: false };
 
-  if (presetId === 'exclude_english' || presetId === 'non_english_only') {
+  if (
+    presetId === 'non_english' ||
+    presetId === 'exclude_english' ||
+    presetId === 'non_english_only'
+  ) {
     return { languageCodes: [], excludeEnglish: true };
   }
 

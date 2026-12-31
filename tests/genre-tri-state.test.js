@@ -5,6 +5,9 @@ import {
   genreStateFor,
   smartTagStateFor,
   languageStateFor,
+  languagePresetStateFor,
+  countryStateFor,
+  countryPresetStateFor,
   airingStateFor,
   reduceTriState,
 } from '../src/lib/genreTriState.js';
@@ -49,6 +52,43 @@ test('airingStateFor reads include / exclude / neutral for Airing this week', ()
   assert.equal(airingStateFor({ mediaType: 'tv', excludeAiringThisWeek: true }), EXCLUDE);
   assert.equal(airingStateFor({ mediaType: 'movie', airingThisWeek: true }), NEUTRAL);
   assert.equal(airingStateFor({ mediaType: 'tv' }), NEUTRAL);
+});
+
+test('languagePresetStateFor reads include / exclude / neutral and syncs non_english legacy flags', () => {
+  assert.equal(
+    languagePresetStateFor('europe', { includeLanguagePresets: ['europe'] }),
+    INCLUDE,
+  );
+  assert.equal(
+    languagePresetStateFor('asia', { excludeLanguagePresets: ['asia'] }),
+    EXCLUDE,
+  );
+  assert.equal(languagePresetStateFor('africa', {}), NEUTRAL);
+  assert.equal(languagePresetStateFor('non_english', { excludeEnglish: true }), INCLUDE);
+  assert.equal(
+    languagePresetStateFor('non_english', { includeSmartTags: ['non_english'] }),
+    INCLUDE,
+  );
+  assert.equal(
+    languagePresetStateFor('non_english', { excludeSmartTags: ['non_english'] }),
+    EXCLUDE,
+  );
+});
+
+test('countryStateFor and countryPresetStateFor read include / exclude / neutral', () => {
+  assert.equal(countryStateFor('SN', { originCountries: ['SN'] }), INCLUDE);
+  assert.equal(countryStateFor('FR', { excludeOriginCountries: ['FR'] }), EXCLUDE);
+  assert.equal(countryStateFor('DE', {}), NEUTRAL);
+
+  assert.equal(
+    countryPresetStateFor('africa', { includeCountryPresets: ['africa'] }),
+    INCLUDE,
+  );
+  assert.equal(
+    countryPresetStateFor('europe', { excludeCountryPresets: ['europe'] }),
+    EXCLUDE,
+  );
+  assert.equal(countryPresetStateFor('asia', {}), NEUTRAL);
 });
 
 // ─── Sort translation across Movie/TV tabs ────────────────────────────────────

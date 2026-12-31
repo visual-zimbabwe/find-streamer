@@ -18,6 +18,7 @@ import {
   LATIN_AMERICA_LANGUAGE_CODES,
   NON_ENGLISH_CODES,
   ALL_DISCOVER_LANGUAGE_CODES,
+  codesForPreset,
 } from './languagePresets.js';
 import {
   EU_COUNTRY_CODES,
@@ -42,6 +43,39 @@ export const AFRICA_DISCOVER_MIN_VOTES = 5;
 export const HIDDEN_GEMS_MIN_VOTES = 50;
 export const HIDDEN_GEMS_MAX_VOTES = 500;
 export const HIDDEN_GEMS_MIN_RATING = 7.5;
+
+const AFRICA_COUNTRY_CODE_SET = new Set(codesForCountryPreset('africa'));
+
+/**
+ * Primary international co-production financing hubs (France, Belgium,
+ * Switzerland, Portugal, Qatar, Netherlands). Used as a bounded fallback when
+ * an un-country-filtered secondary discover pool exceeds the full-scan cap so
+ * co-productions listed only in `production_countries` still surface without
+ * scanning thousands of unrelated domestic titles.
+ */
+export const COPROD_HUB_COUNTRY_CODES = ['FR', 'BE', 'CH', 'PT', 'QA', 'NL'];
+
+/**
+ * Return international co-production hub country codes that are neither
+ * already queried in `withOriginCountries` nor excluded by `excludedOriginCountries`.
+ * @param {string[]} [withOriginCountries]
+ * @param {string[]} [excludedOriginCountries]
+ * @returns {string[]}
+ */
+export function resolveCoproductionHubCountries(
+  withOriginCountries = [],
+  excludedOriginCountries = [],
+) {
+  const skip = new Set(
+    [
+      ...(Array.isArray(withOriginCountries) ? withOriginCountries : []),
+      ...(Array.isArray(excludedOriginCountries) ? excludedOriginCountries : []),
+    ]
+      .filter(Boolean)
+      .map((c) => String(c).trim().toUpperCase()),
+  );
+  return COPROD_HUB_COUNTRY_CODES.filter((code) => !skip.has(code));
+}
 
 /**
  * @typedef {Object} SmartFilter
@@ -381,26 +415,47 @@ export function smartFilterExcludeKeywordIds(excludeKeys = []) {
 export function resolveEffectiveLanguageFilter({
   languageCodes = [],
   excludeLanguageCodes = [],
+  includeLanguagePresets = [],
+  excludeLanguagePresets = [],
   includeSmartTags = [],
   excludeSmartTags = [],
   excludeEnglish = false,
 } = {}) {
   const incTags = Array.isArray(includeSmartTags) ? includeSmartTags : [];
   const excTags = Array.isArray(excludeSmartTags) ? excludeSmartTags : [];
+  const incLangPresets = (Array.isArray(includeLanguagePresets) ? includeLanguagePresets : []).filter(
+    Boolean,
+  );
+  const excLangPresets = (Array.isArray(excludeLanguagePresets) ? excludeLanguagePresets : []).filter(
+    Boolean,
+  );
   const incLangs = (Array.isArray(languageCodes) ? languageCodes : []).filter(Boolean);
   const excLangs = (Array.isArray(excludeLanguageCodes) ? excludeLanguageCodes : []).filter(
     Boolean,
   );
 
-  const wantsNonEnglish = Boolean(excludeEnglish) || incTags.includes('non_english');
-  const excludesNonEnglish = excTags.includes('non_english');
+  const wantsNonEnglish =
+    Boolean(excludeEnglish) ||
+    incTags.includes('non_english') ||
+    incLangPresets.includes('non_english');
+  const excludesNonEnglish =
+    excTags.includes('non_english') || excLangPresets.includes('non_english');
 
   // 1. Collect explicit positive language codes.
-  // When the user selects explicit language(s) (e.g. English) alongside a
-  // country-scoped regional quick pick (e.g. European Union, Nordic, Asian),
-  // intersect the explicit language(s) with the region's origin countries rather
-  // than unioning all regional languages into `with_original_language`.
+  // Language continent/region presets (`includeLanguagePresets`) expand directly
+  // into language codes (independent of Country filters).
+  // For legacy `includeSmartTags`: when the user selects explicit language(s)
+  // alongside a country-scoped regional quick pick, intersect the explicit
+  // language(s) with the region's origin countries rather than unioning all
+  // regional languages.
   const explicitIncludeSet = new Set(incLangs);
+  for (const presetId of incLangPresets) {
+    if (presetId === 'non_english') continue;
+    for (const code of codesForPreset(presetId)) {
+      explicitIncludeSet.add(code);
+    }
+  }
+
   const hasExplicitLanguages = incLangs.length > 0;
   for (const key of incTags) {
     const filter = BY_KEY.get(key);
@@ -422,6 +477,16 @@ export function resolveEffectiveLanguageFilter({
   }
   if (excludesNonEnglish) {
     for (const code of NON_ENGLISH_CODES) {
+      excludedSet.add(code);
+    }
+  }
+
+  for (const presetId of excLangPresets) {
+    if (presetId === 'non_english') continue;
+    for (const code of codesForPreset(presetId)) {
+      // If the user explicitly picked a single language in `languageCodes`
+      // while excluding a broad continent/region preset, keep the explicit pick.
+      if (incLangs.includes(code) && !excLangs.includes(code)) continue;
       excludedSet.add(code);
     }
   }
@@ -499,23 +564,41 @@ export function resolveEffectiveLanguageFilter({
 export function resolveEffectiveOriginCountries({
   originCountries = [],
   excludeOriginCountries = [],
+  includeCountryPresets = [],
+  excludeCountryPresets = [],
   includeSmartTags = [],
   excludeSmartTags = [],
   languageCodes = [],
   mediaType = 'movie',
   activeCountryPreset = null,
 } = {}) {
-  const manualCountries = (Array.isArray(originCountries) ? originCountries : []).filter(Boolean);
+  const manualCountries = (Array.isArray(originCountries) ? originCountries : [])
+    .filter(Boolean)
+    .map((c) => String(c).toUpperCase());
   const manualExcluded = new Set(
-    (Array.isArray(excludeOriginCountries) ? excludeOriginCountries : []).filter(Boolean),
+    (Array.isArray(excludeOriginCountries) ? excludeOriginCountries : [])
+      .filter(Boolean)
+      .map((c) => String(c).toUpperCase()),
+  );
+  const incCountryPresets = (Array.isArray(includeCountryPresets) ? includeCountryPresets : []).filter(
+    Boolean,
+  );
+  const excCountryPresets = (Array.isArray(excludeCountryPresets) ? excludeCountryPresets : []).filter(
+    Boolean,
   );
   const incTags = Array.isArray(includeSmartTags) ? includeSmartTags : [];
   const excTags = Array.isArray(excludeSmartTags) ? excludeSmartTags : [];
 
+  for (const presetId of excCountryPresets) {
+    for (const code of codesForCountryPreset(presetId)) {
+      manualExcluded.add(String(code).toUpperCase());
+    }
+  }
+
   for (const key of excTags) {
     const filter = BY_KEY.get(key);
     if (filter?.originCountries) {
-      for (const code of filter.originCountries) manualExcluded.add(code);
+      for (const code of filter.originCountries) manualExcluded.add(String(code).toUpperCase());
     }
   }
 
@@ -540,21 +623,36 @@ export function resolveEffectiveOriginCountries({
 
   const countrySet = new Set(manualCountries);
 
-  if (manualCountries.length === 0 && mediaType === 'tv' && activeCountryPreset) {
-    for (const c of codesForCountryPreset(activeCountryPreset)) {
-      countrySet.add(c);
+  // Continent/region country presets apply to BOTH movies and TV.
+  for (const presetId of incCountryPresets) {
+    for (const c of codesForCountryPreset(presetId)) {
+      countrySet.add(String(c).toUpperCase());
     }
   }
 
   if (
     manualCountries.length === 0 &&
+    incCountryPresets.length === 0 &&
+    mediaType === 'tv' &&
+    activeCountryPreset
+  ) {
+    for (const c of codesForCountryPreset(activeCountryPreset)) {
+      countrySet.add(String(c).toUpperCase());
+    }
+  }
+
+  if (
+    manualCountries.length === 0 &&
+    incCountryPresets.length === 0 &&
     (hasCountryScopedFilter || (hasExplicitLanguages && hasAnyRegionCountryScope))
   ) {
     for (const f of regionFilters) {
       if (Array.isArray(f.originCountries) && f.originCountries.length > 0) {
-        for (const c of f.originCountries) countrySet.add(c);
+        for (const c of f.originCountries) countrySet.add(String(c).toUpperCase());
       } else if (f.countryPresetId) {
-        for (const c of codesForCountryPreset(f.countryPresetId)) countrySet.add(c);
+        for (const c of codesForCountryPreset(f.countryPresetId)) {
+          countrySet.add(String(c).toUpperCase());
+        }
       }
     }
   }
@@ -564,6 +662,212 @@ export function resolveEffectiveOriginCountries({
     withOriginCountries,
     excludedOriginCountries: [...manualExcluded],
   };
+}
+
+/**
+ * Extract all uppercase ISO 3166-1 alpha-2 country codes associated with a TMDB
+ * item across `origin_country`, `production_countries`, `originCountries`, and
+ * optional detail-fetched countries.
+ * @param {any} rawItem
+ * @param {string[]} [detailCountries]
+ * @returns {string[]}
+ */
+export function extractItemCountryCodes(rawItem = {}, detailCountries = []) {
+  const codes = new Set();
+  const addCode = (value) => {
+    if (typeof value !== 'string') return;
+    const norm = value.trim().toUpperCase();
+    if (norm) codes.add(norm);
+  };
+
+  if (Array.isArray(rawItem?.origin_country)) {
+    rawItem.origin_country.forEach(addCode);
+  }
+  if (Array.isArray(rawItem?.originCountries)) {
+    rawItem.originCountries.forEach(addCode);
+  }
+  if (Array.isArray(rawItem?.production_countries)) {
+    for (const entry of rawItem.production_countries) {
+      if (typeof entry === 'string') addCode(entry);
+      else if (entry && typeof entry.iso_3166_1 === 'string') addCode(entry.iso_3166_1);
+    }
+  }
+  if (Array.isArray(detailCountries)) {
+    detailCountries.forEach(addCode);
+  }
+
+  return [...codes];
+}
+
+/**
+ * True when ANY of the title's origin or production countries is in
+ * `includedOriginCountries`. Used for co-production augmentation when TMDB's
+ * `/discover` `with_origin_country` omits countries listed only in
+ * `production_countries` (e.g. Dao: origin_country=['FR'], production_countries=['FR','GW','SN']).
+ * @param {any} rawItem
+ * @param {string[]} [includedOriginCountries]
+ * @param {string[]} [detailCountries]
+ * @returns {boolean}
+ */
+export function hasIncludedOriginCountry(
+  rawItem = {},
+  includedOriginCountries = [],
+  detailCountries = [],
+) {
+  if (!Array.isArray(includedOriginCountries) || includedOriginCountries.length === 0) {
+    return false;
+  }
+  const itemCountries = extractItemCountryCodes(rawItem, detailCountries);
+  if (itemCountries.length === 0) return false;
+  const includedSet = new Set(
+    includedOriginCountries.filter(Boolean).map((c) => String(c).trim().toUpperCase()),
+  );
+  return itemCountries.some((c) => includedSet.has(c));
+}
+
+/**
+ * Guardrail deciding whether to run a bounded secondary `/discover` pass
+ * without `with_origin_country` to capture co-productions whose target country
+ * appears only in `production_countries`.
+ *
+ * Only runs when an include Country filter is active AND at least one
+ * narrowing predicate (language, start year, genres, keywords, or streaming
+ * providers) constrains the candidate pool.
+ * @param {Record<string, any>} params
+ * @returns {boolean}
+ */
+export function shouldAugmentCountryCoproductions(params = {}) {
+  if (!params || !params.with_origin_country) return false;
+  return Boolean(
+    params.with_original_language ||
+      params['primary_release_date.gte'] ||
+      params['first_air_date.gte'] ||
+      params.with_genres ||
+      params.with_keywords ||
+      params.with_watch_providers,
+  );
+}
+
+/**
+ * When `with_original_language` contains a small multi-language selection
+ * (e.g. `fr|en`, 2..maxSplitLanguages), return the individual language codes
+ * so co-production augmentation can scan each language independently when the
+ * combined pool exceeds the full-scan threshold. Returns `null` for single
+ * languages or very broad presets (e.g. Non-English / full continent).
+ * @param {string} [withOriginalLanguage]
+ * @param {number} [maxSplitLanguages]
+ * @returns {string[] | null}
+ */
+export function splitCoproductionLanguageBuckets(withOriginalLanguage = '', maxSplitLanguages = 6) {
+  if (typeof withOriginalLanguage !== 'string' || !withOriginalLanguage.includes('|')) {
+    return null;
+  }
+  const codes = Array.from(
+    new Set(
+      withOriginalLanguage
+        .split('|')
+        .map((c) => c.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  );
+  if (codes.length < 2 || codes.length > maxSplitLanguages) return null;
+  return codes;
+}
+
+/**
+ * Sort mapped Discover items consistently with the active TMDB `sort_by` param.
+ * Pure — returns a new sorted array without mutating the input.
+ * @param {any[]} items
+ * @param {string} [sortBy]
+ * @returns {any[]}
+ */
+export function sortDiscoverResults(items = [], sortBy = 'popularity.desc') {
+  if (!Array.isArray(items) || items.length <= 1) return Array.isArray(items) ? [...items] : [];
+  const list = [...items];
+  const dateKey = (it) => String(it?.releaseDate || (it?.year && it.year !== 'N/A' ? `${it.year}-01-01` : '') || '');
+  const ratingVal = (it) => (typeof it?.ratingValue === 'number' ? it.ratingValue : 0);
+  const popVal = (it) => (typeof it?.popularity === 'number' ? it.popularity : 0);
+  const idVal = (it) => Number(it?.tmdbId) || 0;
+
+  list.sort((a, b) => {
+    switch (sortBy) {
+      case 'vote_average.desc':
+        return ratingVal(b) - ratingVal(a) || popVal(b) - popVal(a) || idVal(a) - idVal(b);
+      case 'vote_average.asc':
+        return ratingVal(a) - ratingVal(b) || popVal(b) - popVal(a) || idVal(a) - idVal(b);
+      case 'primary_release_date.desc':
+      case 'first_air_date.desc':
+        return dateKey(b).localeCompare(dateKey(a)) || ratingVal(b) - ratingVal(a);
+      case 'primary_release_date.asc':
+      case 'first_air_date.asc':
+        return dateKey(a).localeCompare(dateKey(b)) || ratingVal(b) - ratingVal(a);
+      case 'popularity.asc':
+        return popVal(a) - popVal(b) || ratingVal(b) - ratingVal(a);
+      default:
+        return popVal(b) - popVal(a) || ratingVal(b) - ratingVal(a) || idVal(a) - idVal(b);
+    }
+  });
+  return list;
+}
+
+/**
+ * Merge primary `/discover` results with detail-verified co-production matches,
+ * deduplicating by `${mediaType}:${tmdbId}` (primary wins on collision) and
+ * sorting consistently with `sortBy`.
+ * @param {{ primaryItems?: any[], augmentedItems?: any[], sortBy?: string }} args
+ * @returns {{ results: any[], addedCount: number }}
+ */
+export function mergeAndDedupeCoproductionResults({
+  primaryItems = [],
+  augmentedItems = [],
+  sortBy = 'popularity.desc',
+} = {}) {
+  const primary = Array.isArray(primaryItems) ? primaryItems : [];
+  const augmented = Array.isArray(augmentedItems) ? augmentedItems : [];
+  if (augmented.length === 0) {
+    return { results: primary, addedCount: 0 };
+  }
+  const seen = new Set(primary.map((item) => `${item?.mediaType}:${item?.tmdbId}`));
+  const extras = [];
+  for (const item of augmented) {
+    if (!item) continue;
+    const key = `${item.mediaType}:${item.tmdbId}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    extras.push(item);
+  }
+  if (extras.length === 0) {
+    return { results: primary, addedCount: 0 };
+  }
+  return {
+    results: sortDiscoverResults([...primary, ...extras], sortBy),
+    addedCount: extras.length,
+  };
+}
+
+/**
+ * True when ANY of the title's origin or production countries is in
+ * `excludedOriginCountries`. This ensures co-productions (e.g. Senegal +
+ * Guinea-Bissau + France) are excluded whenever France / Europe is excluded.
+ * @param {any} rawItem
+ * @param {string[]} [excludedOriginCountries]
+ * @param {string[]} [detailCountries]
+ * @returns {boolean}
+ */
+export function hasExcludedOriginCountry(
+  rawItem = {},
+  excludedOriginCountries = [],
+  detailCountries = [],
+) {
+  if (!Array.isArray(excludedOriginCountries) || excludedOriginCountries.length === 0) {
+    return false;
+  }
+  const itemCountries = extractItemCountryCodes(rawItem, detailCountries);
+  if (itemCountries.length === 0) return false;
+  const excludedSet = new Set(
+    excludedOriginCountries.filter(Boolean).map((c) => String(c).trim().toUpperCase()),
+  );
+  return itemCountries.some((c) => excludedSet.has(c));
 }
 
 /**
@@ -588,7 +892,6 @@ export function isAnimeItem(rawItem = {}) {
  */
 export function isExcludedBySmartFilters(rawItem = {}, excludeKeys = [], extra = {}) {
   const lang = (rawItem.original_language || '').toLowerCase();
-  const itemCountries = Array.isArray(rawItem.origin_country) ? rawItem.origin_country : [];
 
   if (
     Array.isArray(extra.excludedLanguageCodes) &&
@@ -600,10 +903,7 @@ export function isExcludedBySmartFilters(rawItem = {}, excludeKeys = [], extra =
   }
 
   if (
-    Array.isArray(extra.excludedOriginCountries) &&
-    extra.excludedOriginCountries.length > 0 &&
-    itemCountries.length > 0 &&
-    itemCountries.every((c) => extra.excludedOriginCountries.includes(c))
+    hasExcludedOriginCountry(rawItem, extra.excludedOriginCountries, extra.detailCountries)
   ) {
     return true;
   }
@@ -651,8 +951,12 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
     maxRating = null,
     languageCodes = [],
     excludeLanguageCodes = [],
+    includeLanguagePresets = [],
+    excludeLanguagePresets = [],
     originCountries = [],
     excludeOriginCountries = [],
+    includeCountryPresets = [],
+    excludeCountryPresets = [],
     fromYear = null,
     toYear = null,
     minRuntime = null,
@@ -671,6 +975,25 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
 
   const incTags = Array.isArray(includeSmartTags) ? includeSmartTags : [];
   const excTags = Array.isArray(excludeSmartTags) ? excludeSmartTags : [];
+  const incLangPresets = Array.isArray(includeLanguagePresets) ? includeLanguagePresets : [];
+  const excLangPresets = Array.isArray(excludeLanguagePresets) ? excludeLanguagePresets : [];
+  const incCountryPresets = Array.isArray(includeCountryPresets) ? includeCountryPresets : [];
+  const excCountryPresets = Array.isArray(excludeCountryPresets) ? excludeCountryPresets : [];
+
+  // ── Origin country resolution (native with_origin_country) ──────────────────
+  const { withOriginCountries, excludedOriginCountries } = resolveEffectiveOriginCountries({
+    originCountries,
+    excludeOriginCountries,
+    includeCountryPresets: incCountryPresets,
+    excludeCountryPresets: excCountryPresets,
+    includeSmartTags: incTags,
+    excludeSmartTags: excTags,
+    languageCodes,
+    mediaType,
+    activeCountryPreset,
+  });
+
+  const hasAfricanCountryScope = withOriginCountries.some((c) => AFRICA_COUNTRY_CODE_SET.has(c));
 
   // Vote floor depends ONLY on filter criteria (or explicit minVoteCount), never on sortBy.
   let voteCountFloor = DEFAULT_DISCOVER_MIN_VOTES;
@@ -683,7 +1006,12 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
   } else if (incTags.includes('hidden_gems')) {
     voteCountFloor = HIDDEN_GEMS_MIN_VOTES;
     voteCountCeiling = HIDDEN_GEMS_MAX_VOTES;
-  } else if (incTags.includes('africa')) {
+  } else if (
+    incTags.includes('africa') ||
+    incCountryPresets.includes('africa') ||
+    incLangPresets.includes('africa') ||
+    hasAfricanCountryScope
+  ) {
     voteCountFloor = AFRICA_DISCOVER_MIN_VOTES;
   }
 
@@ -744,6 +1072,8 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
   const { withOriginalLanguage, excludedLanguageCodes } = resolveEffectiveLanguageFilter({
     languageCodes,
     excludeLanguageCodes,
+    includeLanguagePresets: incLangPresets,
+    excludeLanguagePresets: excLangPresets,
     includeSmartTags: incTags,
     excludeSmartTags: excTags,
     excludeEnglish,
@@ -752,17 +1082,6 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
   if (withOriginalLanguage.length > 0) {
     params.with_original_language = withOriginalLanguage.join('|');
   }
-
-  // ── Origin country resolution (native with_origin_country) ──────────────────
-  const { withOriginCountries, excludedOriginCountries } = resolveEffectiveOriginCountries({
-    originCountries,
-    excludeOriginCountries,
-    includeSmartTags: incTags,
-    excludeSmartTags: excTags,
-    languageCodes,
-    mediaType,
-    activeCountryPreset,
-  });
 
   if (withOriginCountries.length > 0) {
     params.with_origin_country = withOriginCountries.join('|');
@@ -838,6 +1157,7 @@ export function buildDiscoverQueryParams(filters = {}, now = new Date()) {
 
   return {
     params,
+    withOriginCountries,
     excludedLanguageCodes,
     excludedOriginCountries,
     excludeKeys,

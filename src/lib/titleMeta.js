@@ -61,10 +61,17 @@ function cleanList(values) {
 /**
  * Rows for the Details section. Returns [] when there's nothing to say, which
  * is the caller's signal to render no section at all rather than an empty one.
+ *
+ * Accepts optional `extra` (e.g. `{ productionCountries: result.productionCountries }`)
+ * to append a separate third row for TMDB production countries without merging
+ * them into the Wikidata origin-country row.
  */
-export function buildTitleDetailRows(wikiData) {
+export function buildTitleDetailRows(wikiData, extra = {}) {
   const languages = cleanList(wikiData?.languages);
   const countries = cleanList(wikiData?.countries);
+  const productionCountries = cleanList(
+    extra?.productionCountries ?? wikiData?.productionCountries,
+  );
 
   const rows = [];
   if (languages.length) {
@@ -79,6 +86,13 @@ export function buildTitleDetailRows(wikiData) {
       key: 'country',
       label: countries.length === 1 ? 'Country' : 'Countries',
       value: countries.join(', '),
+    });
+  }
+  if (productionCountries.length) {
+    rows.push({
+      key: 'productionCountry',
+      label: productionCountries.length === 1 ? 'Production Country' : 'Production Countries',
+      value: productionCountries.join(', '),
     });
   }
   return rows;

@@ -75,8 +75,12 @@ const DEFAULT_FILTERS = {
   maxRating: '10.0',
   languageCodes: [],
   excludeLanguageCodes: [],
+  includeLanguagePresets: [],
+  excludeLanguagePresets: [],
   originCountries: [],
   excludeOriginCountries: [],
+  includeCountryPresets: [],
+  excludeCountryPresets: [],
   fromYear: '',
   toYear: '',
   minRuntime: '',
@@ -330,17 +334,21 @@ export function useDiscoverViewModel() {
         ? prev.languageCodes.filter((c) => c !== code)
         : [...prev.languageCodes, code];
       const nextExcluded = (prev.excludeLanguageCodes || []).filter((c) => c !== code);
-      const nextIncludeSmartTags =
-        code === 'en' && !alreadyIncluded
-          ? prev.includeSmartTags.filter((t) => t !== 'non_english')
-          : prev.includeSmartTags;
+      const clearNonEnglish = code === 'en' && !alreadyIncluded;
+      const nextIncludeSmartTags = clearNonEnglish
+        ? prev.includeSmartTags.filter((t) => t !== 'non_english')
+        : prev.includeSmartTags;
+      const nextIncludeLanguagePresets = clearNonEnglish
+        ? (prev.includeLanguagePresets || []).filter((p) => p !== 'non_english')
+        : prev.includeLanguagePresets || [];
       return {
         ...prev,
         activePreset: null,
         languageCodes: nextIncluded,
         excludeLanguageCodes: nextExcluded,
-        excludeEnglish: code === 'en' && !alreadyIncluded ? false : prev.excludeEnglish,
+        excludeEnglish: clearNonEnglish ? false : prev.excludeEnglish,
         includeSmartTags: nextIncludeSmartTags,
+        includeLanguagePresets: nextIncludeLanguagePresets,
       };
     });
     setValidationError(null);
@@ -362,6 +370,14 @@ export function useDiscoverViewModel() {
         code === 'en' && alreadyExcluded
           ? prev.includeSmartTags.filter((t) => t !== 'non_english')
           : prev.includeSmartTags;
+      const nextExcludeLanguagePresets =
+        code === 'en' && !alreadyExcluded
+          ? (prev.excludeLanguagePresets || []).filter((p) => p !== 'non_english')
+          : prev.excludeLanguagePresets || [];
+      const nextIncludeLanguagePresets =
+        code === 'en' && alreadyExcluded
+          ? (prev.includeLanguagePresets || []).filter((p) => p !== 'non_english')
+          : prev.includeLanguagePresets || [];
       return {
         ...prev,
         activePreset: null,
@@ -370,6 +386,135 @@ export function useDiscoverViewModel() {
         excludeEnglish: code === 'en' && alreadyExcluded ? false : prev.excludeEnglish,
         excludeSmartTags: nextExcludeSmartTags,
         includeSmartTags: nextIncludeSmartTags,
+        excludeLanguagePresets: nextExcludeLanguagePresets,
+        includeLanguagePresets: nextIncludeLanguagePresets,
+      };
+    });
+    setValidationError(null);
+  }, []);
+
+  // ── Include / Exclude Language Preset Toggles (Tri-state) ──────────────────
+  const toggleIncludeLanguagePreset = useCallback((presetId) => {
+    setFilters((prev) => {
+      const currentInc = prev.includeLanguagePresets || [];
+      const alreadyIncluded =
+        currentInc.includes(presetId) ||
+        (presetId === 'non_english' &&
+          (prev.excludeEnglish || (prev.includeSmartTags || []).includes('non_english')));
+      const nextIncluded = alreadyIncluded
+        ? currentInc.filter((p) => p !== presetId)
+        : [...currentInc, presetId];
+      const nextExcluded = (prev.excludeLanguagePresets || []).filter((p) => p !== presetId);
+      const isNonEnglish = presetId === 'non_english';
+      return {
+        ...prev,
+        activePreset: null,
+        includeLanguagePresets: nextIncluded,
+        excludeLanguagePresets: nextExcluded,
+        excludeEnglish: isNonEnglish && alreadyIncluded ? false : prev.excludeEnglish,
+        languageCodes:
+          isNonEnglish && !alreadyIncluded
+            ? prev.languageCodes.filter((c) => c !== 'en')
+            : prev.languageCodes,
+        includeSmartTags: isNonEnglish
+          ? prev.includeSmartTags.filter((t) => t !== 'non_english')
+          : prev.includeSmartTags,
+        excludeSmartTags: isNonEnglish
+          ? prev.excludeSmartTags.filter((t) => t !== 'non_english')
+          : prev.excludeSmartTags,
+      };
+    });
+    setValidationError(null);
+  }, []);
+
+  const toggleExcludeLanguagePreset = useCallback((presetId) => {
+    setFilters((prev) => {
+      const currentExc = prev.excludeLanguagePresets || [];
+      const alreadyExcluded =
+        currentExc.includes(presetId) ||
+        (presetId === 'non_english' && (prev.excludeSmartTags || []).includes('non_english'));
+      const nextExcluded = alreadyExcluded
+        ? currentExc.filter((p) => p !== presetId)
+        : [...currentExc, presetId];
+      const nextIncluded = (prev.includeLanguagePresets || []).filter((p) => p !== presetId);
+      const isNonEnglish = presetId === 'non_english';
+      const clearEnExclusion = isNonEnglish && !alreadyExcluded;
+      return {
+        ...prev,
+        activePreset: null,
+        includeLanguagePresets: nextIncluded,
+        excludeLanguagePresets: nextExcluded,
+        excludeEnglish: clearEnExclusion ? false : prev.excludeEnglish,
+        excludeLanguageCodes: clearEnExclusion
+          ? (prev.excludeLanguageCodes || []).filter((c) => c !== 'en')
+          : prev.excludeLanguageCodes || [],
+        includeSmartTags: isNonEnglish
+          ? prev.includeSmartTags.filter((t) => t !== 'non_english')
+          : prev.includeSmartTags,
+        excludeSmartTags: isNonEnglish
+          ? prev.excludeSmartTags.filter((t) => t !== 'non_english')
+          : prev.excludeSmartTags,
+      };
+    });
+    setValidationError(null);
+  }, []);
+
+  // ── Include / Exclude Country & Country Preset Toggles (Tri-state) ─────────
+  const toggleIncludeCountry = useCallback((code) => {
+    setFilters((prev) => {
+      const currentInc = prev.originCountries || [];
+      const alreadyIncluded = currentInc.includes(code);
+      return {
+        ...prev,
+        originCountries: alreadyIncluded
+          ? currentInc.filter((c) => c !== code)
+          : [...currentInc, code],
+        excludeOriginCountries: (prev.excludeOriginCountries || []).filter((c) => c !== code),
+      };
+    });
+    setValidationError(null);
+  }, []);
+
+  const toggleExcludeCountry = useCallback((code) => {
+    setFilters((prev) => {
+      const currentExc = prev.excludeOriginCountries || [];
+      const alreadyExcluded = currentExc.includes(code);
+      return {
+        ...prev,
+        excludeOriginCountries: alreadyExcluded
+          ? currentExc.filter((c) => c !== code)
+          : [...currentExc, code],
+        originCountries: (prev.originCountries || []).filter((c) => c !== code),
+      };
+    });
+    setValidationError(null);
+  }, []);
+
+  const toggleIncludeCountryPreset = useCallback((presetId) => {
+    setFilters((prev) => {
+      const currentInc = prev.includeCountryPresets || [];
+      const alreadyIncluded = currentInc.includes(presetId);
+      return {
+        ...prev,
+        includeCountryPresets: alreadyIncluded
+          ? currentInc.filter((p) => p !== presetId)
+          : [...currentInc, presetId],
+        excludeCountryPresets: (prev.excludeCountryPresets || []).filter((p) => p !== presetId),
+      };
+    });
+    setValidationError(null);
+  }, []);
+
+  const toggleExcludeCountryPreset = useCallback((presetId) => {
+    setFilters((prev) => {
+      const currentExc = prev.excludeCountryPresets || [];
+      const alreadyExcluded = currentExc.includes(presetId);
+      return {
+        ...prev,
+        excludeCountryPresets: alreadyExcluded
+          ? currentExc.filter((p) => p !== presetId)
+          : [...currentExc, presetId],
+        includeCountryPresets: (prev.includeCountryPresets || []).filter((p) => p !== presetId),
       };
     });
     setValidationError(null);
@@ -522,14 +667,16 @@ export function useDiscoverViewModel() {
   }, []);
 
   /**
-   * Clear all language selection (preset + individual codes + region smart tags).
+   * Clear all language selection (presets + individual codes + legacy region smart tags).
    */
-  const clearPreset = useCallback(() => {
+  const clearLanguageFilters = useCallback(() => {
     setFilters((prev) => ({
       ...prev,
       activePreset: null,
       languageCodes: [],
       excludeLanguageCodes: [],
+      includeLanguagePresets: [],
+      excludeLanguagePresets: [],
       excludeEnglish: false,
       includeSmartTags: prev.includeSmartTags.filter((t) => !REGION_SMART_TAG_KEYS.has(t)),
       excludeSmartTags: prev.excludeSmartTags.filter((t) => !REGION_SMART_TAG_KEYS.has(t)),
@@ -538,16 +685,31 @@ export function useDiscoverViewModel() {
     setValidationError(null);
   }, []);
 
+  const clearPreset = clearLanguageFilters;
+
   /**
-   * Clear all Quick Picks (languages, regions, vibes/formats, and airing schedule).
+   * Clear all country selection (presets + individual countries + legacy country-scoped tags).
+   */
+  const clearCountryFilters = useCallback(() => {
+    setFilters((prev) => ({
+      ...prev,
+      originCountries: [],
+      excludeOriginCountries: [],
+      includeCountryPresets: [],
+      excludeCountryPresets: [],
+      activeCountryPreset: null,
+    }));
+    setPendingCountryLink(null);
+    setValidationError(null);
+  }, []);
+
+  /**
+   * Clear all main Quick Picks (vibes/formats and airing schedule).
+   * Does not wipe independent Language or Country filter selections.
    */
   const clearQuickPicks = useCallback(() => {
     setFilters((prev) => ({
       ...prev,
-      activePreset: null,
-      languageCodes: [],
-      excludeLanguageCodes: [],
-      excludeEnglish: false,
       includeSmartTags: [],
       excludeSmartTags: [],
       airingThisWeek: false,
@@ -617,8 +779,12 @@ export function useDiscoverViewModel() {
       includeSmartTags: [],
       languageCodes: [],
       excludeLanguageCodes: [],
+      includeLanguagePresets: [],
+      excludeLanguagePresets: [],
       originCountries: [],
       excludeOriginCountries: [],
+      includeCountryPresets: [],
+      excludeCountryPresets: [],
       minSeasons: '',
       maxSeasons: '',
       tvStatus: '',
@@ -1111,6 +1277,14 @@ export function useDiscoverViewModel() {
     setAiringState,
     toggleIncludeLanguage,
     toggleExcludeLanguage,
+    toggleIncludeLanguagePreset,
+    toggleExcludeLanguagePreset,
+    clearLanguageFilters,
+    toggleIncludeCountry,
+    toggleExcludeCountry,
+    toggleIncludeCountryPreset,
+    toggleExcludeCountryPreset,
+    clearCountryFilters,
     toggleGenre,
     toggleExcludeGenre,
     toggleSmartTag,

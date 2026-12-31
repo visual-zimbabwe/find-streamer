@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react'
 import {
   Animated,
   Modal,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -24,12 +25,19 @@ import { ScrollToTopButton } from './ScrollToTopButton';
 import { EmptyState } from './EmptyState';
 import {
   ResultsSkeleton,
-  GenreChipSkeleton,
   LoadMoreSkeleton,
   PickerListSkeleton,
   SkeletonBlock,
 } from './SkeletonLoaders';
 import { resolveLanguageLabel } from '../lib/languages';
+import {
+  LANGUAGE_QUICK_PICK_PRESETS,
+  findPreset,
+} from '../lib/languagePresets';
+import {
+  COUNTRY_QUICK_PICK_PRESETS,
+  findCountryPreset,
+} from '../lib/countryPresets';
 import {
   REGION_QUICK_PICK_FILTERS,
   VIBE_QUICK_PICK_FILTERS,
@@ -52,36 +60,18 @@ import {
   GENRE_STATE,
   genreStateFor,
   smartTagStateFor,
-  languageStateFor,
+  languagePresetStateFor,
+  countryPresetStateFor,
   airingStateFor,
   reduceTriState,
 } from '../lib/genreTriState';
 import {
-  RATING_MIN,
-  RATING_MAX,
-  RATING_STEP,
-  YEAR_MIN,
-  yearMax,
-  RUNTIME_MIN,
-  RUNTIME_MAX,
-  RUNTIME_STEP,
-  ratingLowFromFilters,
-  ratingHighFromFilters,
-  ratingFiltersFromRange,
-  yearLowFromFilters,
-  yearHighFromFilters,
-  yearFiltersFromRange,
-  runtimeLowFromFilters,
-  runtimeHighFromFilters,
-  runtimeFiltersFromRange,
   formatRatingRange,
   formatYearRange,
   formatRuntimeRange,
   formatSeasonsRange,
   formatSeasonsCountLabel,
   formatTvStatus,
-  RATING_DISTRIBUTION,
-  YEAR_DISTRIBUTION,
 } from '../lib/discoverRanges';
 import { RatingFilterControl } from './RatingFilterControl';
 import { YearFilterControl } from './YearFilterControl';
@@ -91,12 +81,20 @@ import { TvStatusFilterControl } from './TvStatusFilterControl';
 import { shouldPrefetchNextPage } from '../lib/discoverPagination';
 import { hugLabel } from '../utils/labelText';
 import { scale } from '../utils/responsive';
-import { GOLD_ACCENT, GOLD_DIM, GRID_PAD, GRID_GAP, FADE_MS, GRID_COL_W } from '../theme/programme';
+import { GOLD_ACCENT, GRID_PAD, GRID_GAP, FADE_MS, GRID_COL_W } from '../theme/programme';
 import { ProgrammeSectionHeader } from './ProgrammeSectionHeader';
 import { ProgrammeHairline } from './ProgrammeHairline';
 import { GridPosterCard } from './GridPosterCard';
 import { useBottomSheet } from './StackBottomSheet';
 import { DiscoverStreamingSheet } from './DiscoverStreamingSheet';
+import {
+  ACTIVE_GOLD_GRADIENT,
+  ACTIVE_GOLD_INK,
+  DiscoverChip,
+  EXCLUDED_CHIP_BG,
+  EXCLUDED_CHIP_TEXT,
+} from './DiscoverChip';
+import { DiscoverGenreSection } from './DiscoverGenreSection';
 import {
   getActiveServiceKeys,
   getServiceLabel,
@@ -124,31 +122,32 @@ const SORT_OPTIONS_TV = [
 
 const AIR_DATE_SORT_OPTION = { value: 'air_date.asc', label: 'Air Date' };
 
-// Default Quick Pick languages when the user's Highly Recommend list is empty,
-// ensuring English, French, and Danish are always one tap/hold away.
-const DEFAULT_QUICK_PICK_LANGUAGE_CODES = ['en', 'fr', 'da'];
 const DOCUMENTARY_GENRE_ID = 99;
-const ACTIVE_GOLD_GRADIENT = ['#ECCB7D', '#D4A853', '#B5842D'];
-const ACTIVE_GOLD_INK = '#110E08';
 const PICKER_ROW_GRADIENT = ['rgba(212, 168, 83, 0.22)', 'rgba(212, 168, 83, 0.04)'];
-const EXCLUDED_CHIP_BG = 'rgba(217, 107, 107, 0.14)';
-const EXCLUDED_CHIP_BORDER = 'rgba(217, 107, 107, 0.48)';
-const EXCLUDED_CHIP_TEXT = '#E6A8A8';
 const GRADIENT_START = { x: 0, y: 0 };
 const GRADIENT_END = { x: 1, y: 1 };
 const HORIZONTAL_GRADIENT_END = { x: 1, y: 0 };
-const COUNTRY_SCOPED_SMART_TAG_KEYS = new Set(
-  REGION_QUICK_PICK_FILTERS.filter(
-    (f) => Array.isArray(f.originCountries) && f.originCountries.length > 0,
-  ).map((f) => f.key),
-);
+const RIPPLE_SUBTLE = { color: 'rgba(212, 168, 83, 0.16)', borderless: false };
+const RIPPLE_PRIMARY = { color: 'rgba(17, 14, 8, 0.18)', borderless: false };
+
 const discoverKeyExtractor = (item) => `${item.tmdbId}-${item.mediaType}`;
 
-// Resolve an ISO 639-1 code to a human label using the TMDB language list the vm
-// already loads; falls back to the resolved language name before that list arrives.
 function labelForLanguageCode(code, languages) {
   const match = Array.isArray(languages) ? languages.find((l) => l.code === code) : null;
   return match?.label || resolveLanguageLabel(code);
+}
+
+function labelForLanguagePreset(presetId) {
+  if (presetId === 'non_english') return 'Non-English';
+  const match =
+    LANGUAGE_QUICK_PICK_PRESETS.find((p) => p.id === presetId) || findPreset(presetId);
+  return match?.label || presetId;
+}
+
+function labelForCountryPreset(presetId) {
+  const match =
+    COUNTRY_QUICK_PICK_PRESETS.find((p) => p.id === presetId) || findCountryPreset(presetId);
+  return match?.label || presetId;
 }
 
 function buildMultiLabel(items, selectedCodes, emptyLabel, noun) {
@@ -177,7 +176,7 @@ const MediaTypeTabs = React.memo(function MediaTypeTabs({ mediaType, onChange, c
       {tabs.map((tab) => {
         const active = mediaType === tab.key;
         return (
-          <TouchableOpacity
+          <Pressable
             key={tab.key}
             style={styles.mediaTab}
             onPress={() => {
@@ -186,29 +185,31 @@ const MediaTypeTabs = React.memo(function MediaTypeTabs({ mediaType, onChange, c
                 onChange(tab.key);
               }
             }}
-            activeOpacity={0.78}
+            android_ripple={RIPPLE_SUBTLE}
             accessibilityRole="tab"
             accessibilityLabel={tab.key === 'movie' ? 'Show movie filters' : 'Show TV show filters'}
             accessibilityState={{ selected: active }}
           >
-            <Ionicons
-              name={tab.icon}
-              size={14}
-              color={active ? GOLD_ACCENT : colors.onSurfaceVariant}
-              style={{ marginRight: 6 }}
-            />
-            <Text
-              style={[
-                styles.mediaTabLabel,
-                {
-                  color: active ? colors.onSurface : colors.onSurfaceVariant,
-                  ...typography.labelSm,
-                },
-                active && styles.mediaTabLabelActive,
-              ]}
-            >
-              {tab.label}
-            </Text>
+            <View style={styles.mediaTabInner}>
+              <Ionicons
+                name={tab.icon}
+                size={14}
+                color={active ? GOLD_ACCENT : colors.onSurfaceVariant}
+                style={{ marginRight: 6 }}
+              />
+              <Text
+                style={[
+                  styles.mediaTabLabel,
+                  {
+                    color: active ? colors.onSurface : colors.onSurfaceVariant,
+                    ...typography.labelSm,
+                  },
+                  active && styles.mediaTabLabelActive,
+                ]}
+              >
+                {tab.label}
+              </Text>
+            </View>
             {active && (
               <LinearGradient
                 colors={ACTIVE_GOLD_GRADIENT}
@@ -217,7 +218,7 @@ const MediaTypeTabs = React.memo(function MediaTypeTabs({ mediaType, onChange, c
                 style={styles.mediaTabUnderline}
               />
             )}
-          </TouchableOpacity>
+          </Pressable>
         );
       })}
     </View>
@@ -246,8 +247,9 @@ const PickerItem = React.memo(({ item, active, onPress, colors, typography }) =>
   );
 
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
+      android_ripple={RIPPLE_SUBTLE}
       accessibilityRole="button"
       accessibilityLabel={item.label}
       accessibilityState={{ selected: active }}
@@ -264,12 +266,10 @@ const PickerItem = React.memo(({ item, active, onPress, colors, typography }) =>
       ) : (
         <View style={pickerStyles.pickerRow}>{rowContent}</View>
       )}
-    </TouchableOpacity>
+    </Pressable>
   );
 });
 
-// The pinned-section header row (RECENT / SUGGESTED / ALL …). A fixed height so
-// the layout table's getItemLayout stays exact against the taller item rows.
 const PickerSectionHeader = React.memo(({ label, colors, typography }) => (
   <View style={pickerStyles.sectionHeader}>
     <Text
@@ -287,13 +287,11 @@ const PickerSectionHeader = React.memo(({ label, colors, typography }) => (
   </View>
 ));
 
-// A removable chip for one current selection — the sheet's live, always-visible
-// answer to "what have I picked?", so the selection is never a scavenger hunt for
-// checkmarks down the list. Tapping the × drops it.
-const SelectedChip = React.memo(({ label, onRemove, colors, typography, radii }) => (
-  <TouchableOpacity
+const SelectedChip = React.memo(({ label, onRemove, typography }) => (
+  <Pressable
     onPress={onRemove}
-    activeOpacity={0.8}
+    android_ripple={RIPPLE_PRIMARY}
+    style={pickerStyles.selectedChipShell}
     accessibilityRole="button"
     accessibilityLabel={`Remove ${label}`}
   >
@@ -301,7 +299,7 @@ const SelectedChip = React.memo(({ label, onRemove, colors, typography, radii })
       colors={ACTIVE_GOLD_GRADIENT}
       start={GRADIENT_START}
       end={GRADIENT_END}
-      style={[pickerStyles.selectedChip, { borderRadius: radii.full }]}
+      style={pickerStyles.selectedChip}
     >
       <Text
         style={[{ color: ACTIVE_GOLD_INK, ...typography.labelSm, fontWeight: '800' }]}
@@ -309,16 +307,16 @@ const SelectedChip = React.memo(({ label, onRemove, colors, typography, radii })
       >
         {label}
       </Text>
-      <Ionicons name="close" size={13} color={ACTIVE_GOLD_INK} style={{ marginLeft: 5 }} />
+      <Ionicons name="close" size={13} color={ACTIVE_GOLD_INK} style={{ marginLeft: 4 }} />
     </LinearGradient>
-  </TouchableOpacity>
+  </Pressable>
 ));
 
 function SearchablePickerModal({
   visible,
   onClose,
   title,
-  items, // [{ code, label }] — a leading { code: null } "Any" sentinel is ignored
+  items,
   selectedCodes = [],
   recentCodes = [],
   suggestedCodes = [],
@@ -334,12 +332,6 @@ function SearchablePickerModal({
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const insets = useSafeAreaInsets();
 
-  // Lift the bottom-anchored sheet above the soft keyboard. A React Native Modal
-  // runs in its own window that does NOT resize with the keyboard (adjustResize
-  // on the activity doesn't reach it), so KeyboardAvoidingView is unreliable
-  // here — as the filtered list shrinks the sheet collapses to a short bar that
-  // the keyboard then covers. Tracking the keyboard height and reserving that
-  // much space below the sheet keeps the search box and results on screen.
   useEffect(() => {
     if (!visible) return undefined;
     const showEvt = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
@@ -354,8 +346,6 @@ function SearchablePickerModal({
     };
   }, [visible]);
 
-  // Typed rows (Recent → Suggested → All, or flat matches while searching) plus
-  // the per-index layout table for getItemLayout. See discoverPickerSections.
   const { rows, layout } = useMemo(
     () =>
       buildPickerSections({
@@ -369,8 +359,6 @@ function SearchablePickerModal({
     [items, selectedCodes, recentCodes, suggestedCodes, query, allLabel],
   );
 
-  // Selected options, in selection order, for the chip strip. Resolved against
-  // the full item list so a code always renders with its human label.
   const selectedItems = useMemo(() => {
     const byCode = new Map((items || []).map((it) => [it.code, it]));
     return selectedCodes.map((code) => ({ code, label: byCode.get(code)?.label || code }));
@@ -431,19 +419,15 @@ function SearchablePickerModal({
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={handleClose}>
       <View style={pickerStyles.overlay}>
-        {/* Reserve the keyboard's height below the sheet so it rides just above
-            the keyboard instead of being covered when the list shrinks. */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
         <View style={[{ flex: 1, justifyContent: 'flex-end' }, { paddingBottom: keyboardHeight }]}>
           <View
             style={[
               pickerStyles.sheet,
               {
                 backgroundColor: colors.surface,
-                borderRadius: radii.xl,
-                // The safe-area inset only matters when the keyboard is down; when
-                // it's up the reserved keyboardHeight already clears the nav bar.
-                // On Android Modal windows, insets.bottom can report 0 under 3-button nav,
-                // so enforce a minimum 48dp floor on Android.
+                borderTopLeftRadius: radii.xl,
+                borderTopRightRadius: radii.xl,
                 paddingBottom:
                   keyboardHeight > 0
                     ? 16
@@ -451,6 +435,8 @@ function SearchablePickerModal({
               },
             ]}
           >
+            <View style={[pickerStyles.sheetHandle, { backgroundColor: colors.outlineVariant }]} />
+
             {/* Header: title (with a live selection count) + Clear (when any) + Done */}
             <View style={pickerStyles.sheetHeader}>
               <Text
@@ -461,16 +447,16 @@ function SearchablePickerModal({
               >
                 {title}
                 {hasSelection ? (
-                  <Text style={[{ color: colors.onSurfaceVariant, ...typography.labelSm }]}>
+                  <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm }]}>
                     {`  ·  ${selectedCodes.length}`}
                   </Text>
                 ) : null}
               </Text>
               {hasSelection && (
-                <TouchableOpacity
+                <Pressable
                   onPress={handleClear}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                  style={{ marginRight: 20 }}
+                  hitSlop={10}
+                  style={{ marginRight: 16 }}
                   accessibilityRole="button"
                   accessibilityLabel={`Clear ${title.toLowerCase()} selection`}
                 >
@@ -481,21 +467,21 @@ function SearchablePickerModal({
                   >
                     Clear
                   </Text>
-                </TouchableOpacity>
+                </Pressable>
               )}
-              <TouchableOpacity
+              <Pressable
                 onPress={handleClose}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                hitSlop={10}
                 accessibilityRole="button"
                 accessibilityLabel={`Done selecting ${title.toLowerCase()}`}
               >
                 <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '800' }]}>
                   Done
                 </Text>
-              </TouchableOpacity>
+              </Pressable>
             </View>
 
-            {/* Selected chips — the always-visible summary of the current picks */}
+            {/* Selected chips */}
             {hasSelection && (
               <ScrollView
                 horizontal
@@ -509,22 +495,18 @@ function SearchablePickerModal({
                     key={it.code}
                     label={it.label}
                     onRemove={() => handleSelect(it.code)}
-                    colors={colors}
                     typography={typography}
-                    radii={radii}
                   />
                 ))}
               </ScrollView>
             )}
 
-            {/* Search input */}
+            {/* Borderless tonal search input */}
             <View
               style={[
                 pickerStyles.searchBox,
                 {
-                  backgroundColor: colors.surfaceContainerHigh,
-                  borderColor: GOLD_DIM,
-                  borderWidth: StyleSheet.hairlineWidth,
+                  backgroundColor: colors.surfaceContainerHighest,
                   borderRadius: radii.md,
                 },
               ]}
@@ -532,7 +514,7 @@ function SearchablePickerModal({
               <Ionicons
                 name="search-outline"
                 size={16}
-                color={GOLD_ACCENT}
+                color={colors.onSurfaceVariant}
                 style={{ marginRight: 8 }}
               />
               <TextInput
@@ -550,14 +532,14 @@ function SearchablePickerModal({
                 autoCorrect={false}
               />
               {query.length > 0 && (
-                <TouchableOpacity
+                <Pressable
                   onPress={() => setQuery('')}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  hitSlop={8}
                   accessibilityRole="button"
                   accessibilityLabel="Clear picker search"
                 >
                   <Ionicons name="close-circle-outline" size={18} color={colors.onSurfaceVariant} />
-                </TouchableOpacity>
+                </Pressable>
               )}
             </View>
 
@@ -598,7 +580,7 @@ function SearchablePickerModal({
   );
 }
 
-// ─── Sticky Footer (isolated from DiscoverScreen so nav auto-hide only re-renders this bar) ───
+// ─── Sticky Footer (solid tonal bar + top fade scrim + paired text/filled actions) ───
 const DiscoverStickyFooter = React.memo(function DiscoverStickyFooter({
   colors,
   typography,
@@ -618,12 +600,9 @@ const DiscoverStickyFooter = React.memo(function DiscoverStickyFooter({
   const { visible: navVisible } = useBottomNavVisibility();
   const footerTranslate = useRef(new Animated.Value(0)).current;
 
-  // Slide the footer down in concert with the bottom nav. Mirrors BottomNav's own
-  // RN-Animated translateY, which is the one place native-driver translate is
-  // proven reliable here.
   useEffect(() => {
     Animated.timing(footerTranslate, {
-      toValue: navVisible ? 0 : footerH + scale(24),
+      toValue: navVisible ? 0 : footerH + 24,
       duration: FADE_MS,
       useNativeDriver: true,
     }).start();
@@ -634,13 +613,20 @@ const DiscoverStickyFooter = React.memo(function DiscoverStickyFooter({
       style={[
         styles.stickyFooter,
         {
-          backgroundColor: colors.background,
-          paddingBottom: insetBottom + scale(54) + scale(10),
+          backgroundColor: colors.surface,
+          paddingBottom: insetBottom + scale(54) + 12,
           transform: [{ translateY: footerTranslate }],
         },
       ]}
       onLayout={onFooterLayout}
     >
+      {/* Top fade scrim so scrolled content tucks smoothly beneath the solid bar */}
+      <LinearGradient
+        colors={['transparent', colors.surface]}
+        style={styles.stickyFooterFade}
+        pointerEvents="none"
+      />
+
       {validationError && (
         <View
           style={[
@@ -656,9 +642,11 @@ const DiscoverStickyFooter = React.memo(function DiscoverStickyFooter({
       )}
 
       <View style={styles.actionRow}>
-        <TouchableOpacity
-          style={[styles.resetBtn, { borderRadius: radii.md, borderColor: GOLD_DIM }]}
+        {/* Borderless M3 Text Button — subordinate to primary filled Search */}
+        <Pressable
+          style={({ pressed }) => [styles.resetBtn, pressed && styles.resetBtnPressed]}
           onPress={onReset}
+          android_ripple={RIPPLE_SUBTLE}
           accessibilityRole="button"
           accessibilityLabel="Reset discover filters"
         >
@@ -667,68 +655,73 @@ const DiscoverStickyFooter = React.memo(function DiscoverStickyFooter({
           >
             Reset
           </Text>
-        </TouchableOpacity>
+        </Pressable>
 
-        <TouchableOpacity
-          style={{ flex: 2 }}
-          onPress={onSearch}
-          activeOpacity={0.85}
-          disabled={searchDisabled}
-          accessibilityRole="button"
-          accessibilityLabel={searchAccessibilityLabel}
-          accessibilityState={{ disabled: searchDisabled }}
-        >
-          {!zeroMatches || loading ? (
-            <LinearGradient
-              colors={ACTIVE_GOLD_GRADIENT}
-              start={GRADIENT_START}
-              end={GRADIENT_END}
-              style={[styles.searchBtn, { borderRadius: radii.md }]}
-            >
-              {loading ? (
-                <View style={styles.searchBtnLoader}>
-                  <SkeletonBlock style={StyleSheet.absoluteFill} />
-                </View>
-              ) : (
+        {/* Primary filled M3 action button */}
+        <View style={styles.searchBtnWrap}>
+          <Pressable
+            style={({ pressed }) => [
+              styles.searchBtnPressable,
+              { borderRadius: radii.lg },
+              pressed && !searchDisabled && { opacity: 0.9 },
+            ]}
+            onPress={onSearch}
+            disabled={searchDisabled}
+            android_ripple={RIPPLE_PRIMARY}
+            accessibilityRole="button"
+            accessibilityLabel={searchAccessibilityLabel}
+            accessibilityState={{ disabled: searchDisabled }}
+          >
+            {!zeroMatches || loading ? (
+              <LinearGradient
+                colors={ACTIVE_GOLD_GRADIENT}
+                start={GRADIENT_START}
+                end={GRADIENT_END}
+                style={[styles.searchBtn, { borderRadius: radii.lg }]}
+              >
+                {loading ? (
+                  <View style={styles.searchBtnLoader}>
+                    <SkeletonBlock style={StyleSheet.absoluteFill} />
+                  </View>
+                ) : (
+                  <Text
+                    style={[
+                      styles.actionBtnText,
+                      {
+                        color: ACTIVE_GOLD_INK,
+                        ...typography.labelSm,
+                      },
+                    ]}
+                  >
+                    {searchLabel}
+                  </Text>
+                )}
+              </LinearGradient>
+            ) : (
+              <View
+                style={[
+                  styles.searchBtn,
+                  {
+                    backgroundColor: colors.surfaceContainerHighest,
+                    borderRadius: radii.lg,
+                  },
+                ]}
+              >
                 <Text
                   style={[
                     styles.actionBtnText,
                     {
-                      color: ACTIVE_GOLD_INK,
+                      color: colors.onSurfaceVariant,
                       ...typography.labelSm,
                     },
                   ]}
                 >
                   {searchLabel}
                 </Text>
-              )}
-            </LinearGradient>
-          ) : (
-            <View
-              style={[
-                styles.searchBtn,
-                {
-                  backgroundColor: colors.surfaceContainerHigh,
-                  borderRadius: radii.md,
-                  borderWidth: StyleSheet.hairlineWidth,
-                  borderColor: GOLD_DIM,
-                },
-              ]}
-            >
-              <Text
-                style={[
-                  styles.actionBtnText,
-                  {
-                    color: colors.onSurfaceVariant,
-                    ...typography.labelSm,
-                  },
-                ]}
-              >
-                {searchLabel}
-              </Text>
-            </View>
-          )}
-        </TouchableOpacity>
+              </View>
+            )}
+          </Pressable>
+        </View>
       </View>
     </Animated.View>
   );
@@ -762,21 +755,14 @@ export function DiscoverScreen({
   const [advancedExpanded, setAdvancedExpanded] = useState(false);
   const watchlistIdSet = useMemo(() => new Set(watchlistIds), [watchlistIds]);
 
-  // Recent language / country picks, persisted so a returning user sees what they
-  // chose last time instead of a cold alphabetical scroll (see
-  // discoverRecentsStorage). Loaded once on mount; pushed on each add.
   const [recentLanguageCodes, setRecentLanguageCodes] = useState([]);
   const [recentCountryCodes, setRecentCountryCodes] = useState([]);
 
-  // Sticky footer height for list padding & scroll-to-top clearance.
-  // Bottom-nav visibility and translate animation live inside DiscoverStickyFooter.
-  const [footerH, setFooterH] = useState(scale(120));
+  const [footerH, setFooterH] = useState(scale(128));
   const handleFooterLayout = useCallback((e) => {
     setFooterH(e.nativeEvent.layout.height);
   }, []);
 
-  // Y offset of the results section inside ListHeaderComponent so tapping
-  // Search smoothly scrolls past the filter controls straight to the results.
   const resultsAnchorYRef = useRef(0);
   const handleResultsAnchorLayout = useCallback((e) => {
     resultsAnchorYRef.current = e.nativeEvent.layout.y;
@@ -786,7 +772,7 @@ export function DiscoverScreen({
     const y = resultsAnchorYRef.current;
     if (y > 0 && scrollRef.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({
-        offset: Math.max(0, y - scale(8)),
+        offset: Math.max(0, y - 8),
         animated: true,
       });
     }
@@ -802,7 +788,6 @@ export function DiscoverScreen({
     });
   }, [vm.search, scrollToResults]);
 
-  // Sort options depend on mediaType and airing filter
   const sortOptions = useMemo(() => {
     const base = vm.filters.mediaType === 'movie' ? SORT_OPTIONS_MOVIE : SORT_OPTIONS_TV;
     if (vm.filters.mediaType === 'tv' && vm.filters.airingThisWeek) {
@@ -811,28 +796,11 @@ export function DiscoverScreen({
     return base;
   }, [vm.filters.mediaType, vm.filters.airingThisWeek]);
 
-  // Ensure current sortBy is valid for the current media type
   const validSortValues = sortOptions.map((o) => o.value);
   const displayedSortBy = validSortValues.includes(vm.filters.sortBy)
     ? vm.filters.sortBy
     : 'popularity.desc';
 
-  // Personalized top languages from Highly Recommend (falling back to English,
-  // French, Danish so those favourites are always immediately reachable).
-  const quickPickLanguages = useMemo(() => {
-    const baseCodes =
-      Array.isArray(recommendedLanguageCodes) && recommendedLanguageCodes.length > 0
-        ? recommendedLanguageCodes
-        : DEFAULT_QUICK_PICK_LANGUAGE_CODES;
-    // Ensure English, French, Danish are always present alongside personalized top picks
-    const mergedCodes = [...new Set([...baseCodes, ...DEFAULT_QUICK_PICK_LANGUAGE_CODES])];
-    return mergedCodes.map((code) => ({
-      code,
-      label: labelForLanguageCode(code, vm.languages),
-    }));
-  }, [recommendedLanguageCodes, vm.languages]);
-
-  // Vibes & Formats quick picks applicable to the active mediaType (Movies vs Shows).
   const vibeQuickPicks = useMemo(
     () =>
       VIBE_QUICK_PICK_FILTERS.filter((f) =>
@@ -841,11 +809,6 @@ export function DiscoverScreen({
     [vm.filters.mediaType],
   );
 
-  // Suggested languages for the picker's pinned group: the user's own top
-  // languages first (the same signal Quick Picks runs on), then the static
-  // popular set as a fallback so a thin recommend list still yields a useful
-  // short list. Country has no per-user signal, so its Suggested group is just
-  // the popular set.
   const suggestedLanguageCodes = useMemo(
     () => [...recommendedLanguageCodes, ...POPULAR_LANGUAGE_CODES],
     [recommendedLanguageCodes],
@@ -853,33 +816,29 @@ export function DiscoverScreen({
 
   const selectedLanguageCodes = vm.filters.languageCodes || [];
   const excludedLanguageCodes = vm.filters.excludeLanguageCodes || [];
+  const includeLanguagePresets = vm.filters.includeLanguagePresets || [];
+  const excludeLanguagePresets = vm.filters.excludeLanguagePresets || [];
+
   const selectedOriginCountries = vm.filters.originCountries || [];
+  const excludedOriginCountries = vm.filters.excludeOriginCountries || [];
+  const includeCountryPresets = vm.filters.includeCountryPresets || [];
+  const excludeCountryPresets = vm.filters.excludeCountryPresets || [];
+
   const includeSmartTags = vm.filters.includeSmartTags || [];
   const excludeSmartTags = vm.filters.excludeSmartTags || [];
-
-  const activeRegionTags = useMemo(
-    () =>
-      REGION_QUICK_PICK_FILTERS.filter(
-        (f) => includeSmartTags.includes(f.key) || excludeSmartTags.includes(f.key),
-      ),
-    [includeSmartTags, excludeSmartTags],
-  );
 
   const languageActive =
     selectedLanguageCodes.length > 0 ||
     excludedLanguageCodes.length > 0 ||
-    !!vm.filters.excludeEnglish ||
-    activeRegionTags.length > 0;
+    includeLanguagePresets.length > 0 ||
+    excludeLanguagePresets.length > 0 ||
+    !!vm.filters.excludeEnglish;
 
-  const languageLabel = useMemo(() => {
+  const languagePickerActive =
+    selectedLanguageCodes.length > 0 || excludedLanguageCodes.length > 0;
+
+  const languagePickerLabel = useMemo(() => {
     const parts = [];
-    activeRegionTags.forEach((f) => {
-      const isEx = excludeSmartTags.includes(f.key);
-      parts.push(isEx ? `Not ${f.label}` : f.label);
-    });
-    if (vm.filters.excludeEnglish && !includeSmartTags.includes('non_english')) {
-      parts.push('Non-English');
-    }
     if (selectedLanguageCodes.length > 0) {
       parts.push(buildMultiLabel(vm.languages, selectedLanguageCodes, '', 'languages'));
     }
@@ -887,47 +846,77 @@ export function DiscoverScreen({
       const exLabel = buildMultiLabel(vm.languages, excludedLanguageCodes, '', 'languages');
       parts.push(`Not ${exLabel}`);
     }
-    if (parts.length === 0) return 'Any Language';
+    if (parts.length === 0) return 'Pick specific language…';
     return parts.join(' · ');
+  }, [selectedLanguageCodes, excludedLanguageCodes, vm.languages]);
+
+  const languageSummaryValue = useMemo(() => {
+    const parts = [];
+    includeLanguagePresets.forEach((id) => parts.push(labelForLanguagePreset(id)));
+    excludeLanguagePresets.forEach((id) => parts.push(`Not ${labelForLanguagePreset(id)}`));
+    if (vm.filters.excludeEnglish && !includeLanguagePresets.includes('non_english')) {
+      parts.push('Non-English');
+    }
+    if (selectedLanguageCodes.length > 0) {
+      parts.push(buildMultiLabel(vm.languages, selectedLanguageCodes, '', 'more'));
+    }
+    if (excludedLanguageCodes.length > 0) {
+      parts.push(`Not ${buildMultiLabel(vm.languages, excludedLanguageCodes, '', 'more')}`);
+    }
+    return parts.length > 0 ? parts.join(' · ') : null;
   }, [
-    activeRegionTags,
-    excludeSmartTags,
-    includeSmartTags,
+    includeLanguagePresets,
+    excludeLanguagePresets,
     vm.filters.excludeEnglish,
     selectedLanguageCodes,
     excludedLanguageCodes,
     vm.languages,
   ]);
 
-  const activeCountryScopedTags = useMemo(
-    () =>
-      REGION_QUICK_PICK_FILTERS.filter(
-        (f) =>
-          Array.isArray(f.originCountries) &&
-          f.originCountries.length > 0 &&
-          (includeSmartTags.includes(f.key) || excludeSmartTags.includes(f.key)),
-      ),
-    [includeSmartTags, excludeSmartTags],
-  );
+  const countryActive =
+    selectedOriginCountries.length > 0 ||
+    excludedOriginCountries.length > 0 ||
+    includeCountryPresets.length > 0 ||
+    excludeCountryPresets.length > 0;
 
-  const countryActive = selectedOriginCountries.length > 0 || activeCountryScopedTags.length > 0;
-  const countryLabel = useMemo(() => {
+  const countryPickerActive =
+    selectedOriginCountries.length > 0 || excludedOriginCountries.length > 0;
+
+  const countryPickerLabel = useMemo(() => {
     const parts = [];
-    activeCountryScopedTags.forEach((f) => {
-      const isEx = excludeSmartTags.includes(f.key);
-      parts.push(isEx ? `Not ${f.label}` : `${f.label} (${f.originCountries.length})`);
-    });
     if (selectedOriginCountries.length > 0) {
       parts.push(buildMultiLabel(vm.countries, selectedOriginCountries, '', 'countries'));
     }
-    if (parts.length === 0) return 'Any Country';
+    if (excludedOriginCountries.length > 0) {
+      const exLabel = buildMultiLabel(vm.countries, excludedOriginCountries, '', 'countries');
+      parts.push(`Not ${exLabel}`);
+    }
+    if (parts.length === 0) return 'Pick specific country…';
     return parts.join(' · ');
-  }, [activeCountryScopedTags, excludeSmartTags, selectedOriginCountries, vm.countries]);
+  }, [selectedOriginCountries, excludedOriginCountries, vm.countries]);
+
+  const countrySummaryValue = useMemo(() => {
+    const parts = [];
+    includeCountryPresets.forEach((id) => parts.push(labelForCountryPreset(id)));
+    excludeCountryPresets.forEach((id) => parts.push(`Not ${labelForCountryPreset(id)}`));
+    if (selectedOriginCountries.length > 0) {
+      parts.push(buildMultiLabel(vm.countries, selectedOriginCountries, '', 'more'));
+    }
+    if (excludedOriginCountries.length > 0) {
+      parts.push(`Not ${buildMultiLabel(vm.countries, excludedOriginCountries, '', 'more')}`);
+    }
+    return parts.length > 0 ? parts.join(' · ') : null;
+  }, [
+    includeCountryPresets,
+    excludeCountryPresets,
+    selectedOriginCountries,
+    excludedOriginCountries,
+    vm.countries,
+  ]);
 
   const [defaultCountry, setDefaultCountry] = useState(null);
   const [subscribedServices, setSubscribedServices] = useState(null);
 
-  // Load remembered country & subscribed services preferences and react live
   useEffect(() => {
     let alive = true;
     const applyPrefs = (prefs) => {
@@ -947,7 +936,6 @@ export function DiscoverScreen({
     };
   }, []);
 
-  // Clear active streaming service filter if the user unsubscribed from it in Settings
   useEffect(() => {
     const activeServiceKey = vm.filters.watchServiceKey;
     if (!activeServiceKey || isAllServicesSelected(subscribedServices)) return;
@@ -1033,21 +1021,17 @@ export function DiscoverScreen({
     !!vm.filters.maxRuntime ||
     vm.filters.sortBy !== 'popularity.desc';
 
-  // Load genres whenever mediaType changes (filter cleanup on switch happens
-  // atomically inside vm.setMediaType so preview never sees half-migrated state).
   useEffect(() => {
     vm.loadGenres(vm.filters.mediaType);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vm.filters.mediaType]);
 
-  // Preload languages & countries on mount
   useEffect(() => {
     vm.loadLanguages();
     vm.loadCountries();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Load persisted recent picks once on mount.
   useEffect(() => {
     let alive = true;
     loadRecentLanguageCodes().then((codes) => {
@@ -1061,8 +1045,6 @@ export function DiscoverScreen({
     };
   }, []);
 
-  // Record a picked code into the persisted recents (add-only: removing a
-  // selection leaves history intact). Fire-and-forget the write.
   const rememberRecentLanguage = useCallback((code) => {
     setRecentLanguageCodes((prev) => {
       const next = pushRecent(prev, code);
@@ -1079,12 +1061,6 @@ export function DiscoverScreen({
     });
   }, []);
 
-  // Two-gesture genre grammar (see genreTriState): TAP toggles "want it"
-  // (neutral \u2194 include, and clears an exclude), HOLD toggles "don't want it"
-  // (any state \u2192 exclude, exclude \u2192 neutral). The vm's toggle* helpers are pure
-  // include / exclude toggles that also clear the opposite group, so driving the
-  // chip to the reducer's target is a direct call \u2014 exclude is never routed
-  // through a transient include of the genre being rejected.
   const filtersRef = useRef(vm.filters);
   filtersRef.current = vm.filters;
 
@@ -1106,7 +1082,6 @@ export function DiscoverScreen({
     [vm.toggleGenre, vm.toggleExcludeGenre],
   );
 
-  // Same two-gesture grammar for a smart filter, over its include / exclude groups.
   const applySmartTag = useCallback(
     (key, gesture) => {
       const current = smartTagStateFor(key, filtersRef.current);
@@ -1125,27 +1100,42 @@ export function DiscoverScreen({
     [vm.toggleIncludeSmartTag, vm.toggleSmartTag],
   );
 
-  // Same two-gesture grammar for individual Quick Pick languages (English, French, Danish, …).
-  const applyLanguageQuickPick = useCallback(
-    (code, gesture) => {
-      const current = languageStateFor(code, filtersRef.current);
+  const applyLanguagePreset = useCallback(
+    (presetId, gesture) => {
+      const current = languagePresetStateFor(presetId, filtersRef.current);
       const target = reduceTriState(current, gesture);
       if (target === current) return;
       if (target === GENRE_STATE.INCLUDE) {
-        rememberRecentLanguage(code);
-        vm.toggleIncludeLanguage(code);
+        vm.toggleIncludeLanguagePreset(presetId);
       } else if (target === GENRE_STATE.EXCLUDE) {
-        vm.toggleExcludeLanguage(code);
+        vm.toggleExcludeLanguagePreset(presetId);
       } else if (current === GENRE_STATE.INCLUDE) {
-        vm.toggleIncludeLanguage(code);
+        vm.toggleIncludeLanguagePreset(presetId);
       } else {
-        vm.toggleExcludeLanguage(code);
+        vm.toggleExcludeLanguagePreset(presetId);
       }
     },
-    [rememberRecentLanguage, vm.toggleIncludeLanguage, vm.toggleExcludeLanguage],
+    [vm.toggleIncludeLanguagePreset, vm.toggleExcludeLanguagePreset],
   );
 
-  // Same two-gesture grammar for "Airing this week" schedule Quick Pick.
+  const applyCountryPreset = useCallback(
+    (presetId, gesture) => {
+      const current = countryPresetStateFor(presetId, filtersRef.current);
+      const target = reduceTriState(current, gesture);
+      if (target === current) return;
+      if (target === GENRE_STATE.INCLUDE) {
+        vm.toggleIncludeCountryPreset(presetId);
+      } else if (target === GENRE_STATE.EXCLUDE) {
+        vm.toggleExcludeCountryPreset(presetId);
+      } else if (current === GENRE_STATE.INCLUDE) {
+        vm.toggleIncludeCountryPreset(presetId);
+      } else {
+        vm.toggleExcludeCountryPreset(presetId);
+      }
+    },
+    [vm.toggleIncludeCountryPreset, vm.toggleExcludeCountryPreset],
+  );
+
   const applyAiringQuickPick = useCallback(
     (gesture) => {
       const current = airingStateFor(filtersRef.current);
@@ -1190,19 +1180,31 @@ export function DiscoverScreen({
   );
   const handleOpenLangModal = useCallback(() => setLangModalVisible(true), []);
   const handleOpenCountryModal = useCallback(() => setCountryModalVisible(true), []);
+  const handleClearLanguage = useCallback(() => {
+    if (typeof vm.clearLanguageFilters === 'function') {
+      vm.clearLanguageFilters();
+    } else {
+      vm.clearPreset();
+    }
+  }, [vm.clearLanguageFilters, vm.clearPreset]);
+  const handleClearLanguagePicker = useCallback(() => {
+    vm.updateFilters({ languageCodes: [], excludeLanguageCodes: [] });
+  }, [vm.updateFilters]);
   const handleClearCountry = useCallback(() => {
-    const f = filtersRef.current;
-    vm.updateFilters({
-      originCountries: [],
-      excludeOriginCountries: [],
-      activeCountryPreset: null,
-      includeSmartTags: (f.includeSmartTags || []).filter(
-        (key) => !COUNTRY_SCOPED_SMART_TAG_KEYS.has(key),
-      ),
-      excludeSmartTags: (f.excludeSmartTags || []).filter(
-        (key) => !COUNTRY_SCOPED_SMART_TAG_KEYS.has(key),
-      ),
-    });
+    if (typeof vm.clearCountryFilters === 'function') {
+      vm.clearCountryFilters();
+    } else {
+      vm.updateFilters({
+        originCountries: [],
+        excludeOriginCountries: [],
+        includeCountryPresets: [],
+        excludeCountryPresets: [],
+        activeCountryPreset: null,
+      });
+    }
+  }, [vm.clearCountryFilters, vm.updateFilters]);
+  const handleClearCountryPicker = useCallback(() => {
+    vm.updateFilters({ originCountries: [], excludeOriginCountries: [] });
   }, [vm.updateFilters]);
   const handleClearStreaming = useCallback(() => {
     vm.updateFilters({
@@ -1212,7 +1214,7 @@ export function DiscoverScreen({
     });
   }, [vm.updateFilters]);
 
-  const filterSurface = colors.glass;
+  const filterSurface = colors.surfaceContainerHighest;
 
   // ── Search button: live count + stale-aware label ──────────────────────────
   const previewCount = vm.previewCount;
@@ -1237,13 +1239,6 @@ export function DiscoverScreen({
         hasPreview ? `, ${previewCount} titles` : ''
       }`;
 
-  // Rec #1(a): the whole screen is now a single virtualized FlatList — the filter
-  // stack rides in ListHeaderComponent, the poster grid is the list data, and
-  // `onEndReached` prefetches the next page so a browse session never stops under
-  // the thumb. The old manual "Load More" button survives as a fast-flick fallback
-  // and the retry affordance (see buildResultsView). Virtualization is what makes
-  // auto-prefetch safe: without recycling, auto-loading would grow an unbounded
-  // tree of mounted poster cards — the very tree the tap-friction used to bound.
   const handleEndReached = useCallback(() => {
     if (
       !shouldPrefetchNextPage({
@@ -1353,6 +1348,23 @@ export function DiscoverScreen({
       }
     }
 
+    (f.includeLanguagePresets || []).forEach((presetId) => {
+      pills.push({
+        key: `inc-lang-preset:${presetId}`,
+        label: labelForLanguagePreset(presetId),
+        excluded: false,
+        onRemove: () => vm.toggleIncludeLanguagePreset(presetId),
+      });
+    });
+    (f.excludeLanguagePresets || []).forEach((presetId) => {
+      pills.push({
+        key: `exc-lang-preset:${presetId}`,
+        label: `Not ${labelForLanguagePreset(presetId)}`,
+        excluded: true,
+        onRemove: () => vm.toggleExcludeLanguagePreset(presetId),
+      });
+    });
+
     (f.languageCodes || []).forEach((code) => {
       pills.push({
         key: `inc-lang:${code}`,
@@ -1371,6 +1383,7 @@ export function DiscoverScreen({
     });
     if (
       f.excludeEnglish &&
+      !(f.includeLanguagePresets || []).includes('non_english') &&
       !(f.includeSmartTags || []).includes('non_english') &&
       !(f.excludeLanguageCodes || []).includes('en')
     ) {
@@ -1382,12 +1395,43 @@ export function DiscoverScreen({
       });
     }
 
+    (f.includeCountryPresets || []).forEach((presetId) => {
+      pills.push({
+        key: `inc-country-preset:${presetId}`,
+        label: labelForCountryPreset(presetId),
+        excluded: false,
+        onRemove: () => vm.toggleIncludeCountryPreset(presetId),
+      });
+    });
+    (f.excludeCountryPresets || []).forEach((presetId) => {
+      pills.push({
+        key: `exc-country-preset:${presetId}`,
+        label: `Not ${labelForCountryPreset(presetId)}`,
+        excluded: true,
+        onRemove: () => vm.toggleExcludeCountryPreset(presetId),
+      });
+    });
+
     (f.originCountries || []).forEach((code) => {
       pills.push({
         key: `country:${code}`,
         label: countryNameByCode.get(code) || code,
         excluded: false,
-        onRemove: () => vm.toggleFilterValue('originCountries', code),
+        onRemove: () =>
+          typeof vm.toggleIncludeCountry === 'function'
+            ? vm.toggleIncludeCountry(code)
+            : vm.toggleFilterValue('originCountries', code),
+      });
+    });
+    (f.excludeOriginCountries || []).forEach((code) => {
+      pills.push({
+        key: `exc-country:${code}`,
+        label: `Not ${countryNameByCode.get(code) || code}`,
+        excluded: true,
+        onRemove: () =>
+          typeof vm.toggleExcludeCountry === 'function'
+            ? vm.toggleExcludeCountry(code)
+            : vm.toggleFilterValue('excludeOriginCountries', code),
       });
     });
 
@@ -1454,8 +1498,14 @@ export function DiscoverScreen({
     vm.toggleExcludeGenre,
     vm.updateFilters,
     vm.updateFilter,
+    vm.toggleIncludeLanguagePreset,
+    vm.toggleExcludeLanguagePreset,
     vm.toggleIncludeLanguage,
     vm.toggleExcludeLanguage,
+    vm.toggleIncludeCountryPreset,
+    vm.toggleExcludeCountryPreset,
+    vm.toggleIncludeCountry,
+    vm.toggleExcludeCountry,
     vm.toggleFilterValue,
     handleClearStreaming,
     displayedSortBy,
@@ -1487,9 +1537,6 @@ export function DiscoverScreen({
     [c, typography, radii, onSelectItem, onToggleWatchlist, watchlistIdSet, rv.showAirDay],
   );
 
-  // The filter stack + the results/trending section header. Memoized so
-  // scroll-driven state changes (showScrollToTop, navVisible, footerH) and
-  // watchlist toggles never re-render the entire filter tree during scrolling.
   const listHeader = useMemo(
     () => (
       <>
@@ -1506,13 +1553,13 @@ export function DiscoverScreen({
           typography={typography}
         />
 
+        {/* Single unified tri-state gesture hint for all filter chips below */}
+        <GestureLegendRow colors={c} typography={typography} />
+
         <View style={styles.filterBand}>
           <QuickPicksSection
-            languages={quickPickLanguages}
-            regionFilters={REGION_QUICK_PICK_FILTERS}
             vibeFilters={vibeQuickPicks}
             filters={vm.filters}
-            onApplyLanguage={applyLanguageQuickPick}
             onApplySmartTag={applySmartTag}
             onApplyAiring={applyAiringQuickPick}
             onApplyGenre={applyGenre}
@@ -1526,7 +1573,8 @@ export function DiscoverScreen({
         <FilterDivider />
 
         <View style={styles.filterBand}>
-          <GenreFilterSection
+          <DiscoverGenreSection
+            mediaType={vm.filters.mediaType}
             genres={vm.genres}
             genresLoading={vm.genresLoading}
             genreIds={vm.filters.genreIds}
@@ -1600,44 +1648,107 @@ export function DiscoverScreen({
 
         <FilterDivider />
 
+        {/* Language: Non-English + continent/region quick picks (tri-state) + specific picker */}
         <View style={styles.filterBand}>
-          <SectionLabel label="Language" colors={c} typography={typography} />
-          <InlinePickerButton
-            icon="language-outline"
-            label={languageLabel}
-            active={languageActive}
-            onOpen={handleOpenLangModal}
-            onClear={vm.clearPreset}
-            accessibilityLabel={`Language, ${languageLabel}`}
-            clearAccessibilityLabel="Clear language filter"
-            surface={filterSurface}
-            colors={c}
-            typography={typography}
-            radii={radii}
-          />
+          <View style={styles.sectionRow}>
+            <Text style={[styles.sectionLabelInline, { color: c.onSurface, ...typography.labelSm }]}>
+              Language
+            </Text>
+            {languageActive ? (
+              <Pressable
+                onPress={handleClearLanguage}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Clear all language filters"
+              >
+                <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700' }]}>
+                  Clear
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+          <View style={styles.chipWrap}>
+            {LANGUAGE_QUICK_PICK_PRESETS.map((preset) => (
+              <DiscoverChip
+                key={`lang-preset:${preset.id}`}
+                label={preset.label}
+                state={languagePresetStateFor(preset.id, vm.filters)}
+                onGesture={(gesture) => applyLanguagePreset(preset.id, gesture)}
+                accessibilityLabel={`${preset.label} language filter`}
+                colors={c}
+                typography={typography}
+              />
+            ))}
+          </View>
+          <View style={styles.pickerSpacer}>
+            <InlinePickerButton
+              label={languagePickerLabel}
+              active={languagePickerActive}
+              onOpen={handleOpenLangModal}
+              onClear={handleClearLanguagePicker}
+              accessibilityLabel={`Language, ${languageSummaryValue || languagePickerLabel}`}
+              clearAccessibilityLabel="Clear specific language selection"
+              surface={filterSurface}
+              colors={c}
+              typography={typography}
+              radii={radii}
+            />
+          </View>
         </View>
 
-        {/* Country (origin) — now offered for movies and TV alike. */}
         <FilterDivider />
+
+        {/* Country: continent/region quick picks (tri-state) + specific picker */}
         <View style={styles.filterBand}>
-          <SectionLabel label="Country" colors={c} typography={typography} />
-          <InlinePickerButton
-            icon="globe-outline"
-            label={countryLabel}
-            active={countryActive}
-            onOpen={handleOpenCountryModal}
-            onClear={handleClearCountry}
-            accessibilityLabel={`Country, ${countryLabel}`}
-            clearAccessibilityLabel="Clear country filter"
-            surface={filterSurface}
-            colors={c}
-            typography={typography}
-            radii={radii}
-          />
+          <View style={styles.sectionRow}>
+            <Text style={[styles.sectionLabelInline, { color: c.onSurface, ...typography.labelSm }]}>
+              Country
+            </Text>
+            {countryActive ? (
+              <Pressable
+                onPress={handleClearCountry}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Clear all country filters"
+              >
+                <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700' }]}>
+                  Clear
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+          <View style={styles.chipWrap}>
+            {COUNTRY_QUICK_PICK_PRESETS.map((preset) => (
+              <DiscoverChip
+                key={`country-preset:${preset.id}`}
+                label={preset.label}
+                state={countryPresetStateFor(preset.id, vm.filters)}
+                onGesture={(gesture) => applyCountryPreset(preset.id, gesture)}
+                accessibilityLabel={`${preset.label} country filter`}
+                colors={c}
+                typography={typography}
+              />
+            ))}
+          </View>
+          <View style={styles.pickerSpacer}>
+            <InlinePickerButton
+              label={countryPickerLabel}
+              active={countryPickerActive}
+              onOpen={handleOpenCountryModal}
+              onClear={handleClearCountryPicker}
+              accessibilityLabel={`Country, ${countrySummaryValue || countryPickerLabel}`}
+              clearAccessibilityLabel="Clear specific country selection"
+              surface={filterSurface}
+              colors={c}
+              typography={typography}
+              radii={radii}
+            />
+          </View>
         </View>
+
+        <FilterDivider />
 
         {/* Streaming Service & Region */}
-        <FilterDivider />
         <View style={styles.filterBand}>
           <SectionLabel
             label="Streaming"
@@ -1663,29 +1774,31 @@ export function DiscoverScreen({
         <FilterDivider />
 
         <View style={styles.filterBand}>
-          <TouchableOpacity
+          <Pressable
             style={styles.advancedToggle}
             onPress={() => {
               Haptics.selectionAsync();
               setAdvancedExpanded((open) => !open);
             }}
-            activeOpacity={0.78}
+            android_ripple={RIPPLE_SUBTLE}
             accessibilityRole="button"
             accessibilityLabel={`${advancedExpanded ? 'Collapse' : 'Expand'} advanced filters`}
             accessibilityState={{ expanded: advancedExpanded }}
           >
             <View style={{ flex: 1 }}>
-              <Text style={[styles.sectionLabel, { color: c.onSurface, ...typography.labelSm }]}>
+              <Text
+                style={[styles.sectionLabelInline, { color: c.onSurface, ...typography.labelSm }]}
+              >
                 Advanced
               </Text>
               {advancedCriteriaActive ? (
-                <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, marginTop: 2 }]}>
+                <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, marginTop: 4 }]}>
                   {vm.filters.mediaType === 'tv'
                     ? 'Year or sort customized'
                     : 'Year, runtime, or sort customized'}
                 </Text>
               ) : (
-                <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginTop: 2 }]}>
+                <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginTop: 4 }]}>
                   {vm.filters.mediaType === 'tv'
                     ? 'Release year, sort order'
                     : 'Release year, runtime, sort order'}
@@ -1697,7 +1810,7 @@ export function DiscoverScreen({
               size={16}
               color={advancedCriteriaActive ? GOLD_ACCENT : c.onSurfaceVariant}
             />
-          </TouchableOpacity>
+          </Pressable>
         </View>
 
         {advancedExpanded && (
@@ -1750,7 +1863,6 @@ export function DiscoverScreen({
                 onChange={handleSortChange}
                 colors={c}
                 typography={typography}
-                radii={radii}
               />
             </View>
           </>
@@ -1768,29 +1880,35 @@ export function DiscoverScreen({
       vm.clearQuickPicks,
       vm.genres,
       vm.genresLoading,
-      vm.clearPreset,
       c,
       typography,
       radii,
-      quickPickLanguages,
       vibeQuickPicks,
-      applyLanguageQuickPick,
       applySmartTag,
       applyAiringQuickPick,
       applyGenre,
+      applyLanguagePreset,
+      applyCountryPreset,
       handleUpdateGenreLogic,
       clearGenreFilters,
       handleRatingChange,
       handleTvStatusChange,
       handleSeasonsChange,
-      languageLabel,
       languageActive,
+      languagePickerActive,
+      languagePickerLabel,
+      languageSummaryValue,
       handleOpenLangModal,
+      handleClearLanguage,
+      handleClearLanguagePicker,
       filterSurface,
-      countryLabel,
       countryActive,
+      countryPickerActive,
+      countryPickerLabel,
+      countrySummaryValue,
       handleOpenCountryModal,
       handleClearCountry,
+      handleClearCountryPicker,
       streamingActive,
       streamingLabel,
       openStreamingSheet,
@@ -1829,7 +1947,7 @@ export function DiscoverScreen({
         updateCellsBatchingPeriod={50}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + scale(12), paddingBottom: footerH + scale(16) },
+          { paddingTop: insets.top + 16, paddingBottom: footerH + 32 },
         ]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
@@ -1844,7 +1962,7 @@ export function DiscoverScreen({
         pointerEvents="none"
       />
 
-      {/* ── Language Picker Modal (kept as Modal for keyboard support) ── */}
+      {/* ── Language Picker Modal ── */}
       <SearchablePickerModal
         visible={langModalVisible}
         onClose={() => setLangModalVisible(false)}
@@ -1858,14 +1976,14 @@ export function DiscoverScreen({
           if (!selectedLanguageCodes.includes(code)) rememberRecentLanguage(code);
           vm.toggleIncludeLanguage(code);
         }}
-        onClear={() => vm.clearPreset()}
+        onClear={handleClearLanguagePicker}
         loading={vm.languagesLoading}
         colors={c}
         typography={typography}
         radii={radii}
       />
 
-      {/* ── Country Picker Modal (kept as Modal for keyboard support) ── */}
+      {/* ── Country Picker Modal ── */}
       <SearchablePickerModal
         visible={countryModalVisible}
         onClose={() => setCountryModalVisible(false)}
@@ -1877,20 +1995,24 @@ export function DiscoverScreen({
         allLabel="ALL COUNTRIES"
         onToggle={(code) => {
           if (!selectedOriginCountries.includes(code)) rememberRecentCountry(code);
-          vm.toggleFilterValue('originCountries', code);
+          if (typeof vm.toggleIncludeCountry === 'function') {
+            vm.toggleIncludeCountry(code);
+          } else {
+            vm.toggleFilterValue('originCountries', code);
+          }
         }}
-        onClear={() => vm.updateFilter('originCountries', [])}
+        onClear={handleClearCountryPicker}
         loading={vm.countriesLoading}
         colors={c}
         typography={typography}
         radii={radii}
       />
 
-      {/* ── Sticky action bar: Reset + Search (with live count) ── */}
+      {/* ── Sticky action bar: Reset (borderless text) + Search (primary filled) ── */}
       <ScrollToTopButton
         visible={showScrollToTop}
         onPress={scrollToTop}
-        navVisibleBottomOffset={footerH + scale(12)}
+        navVisibleBottomOffset={footerH + 16}
       />
       <DiscoverStickyFooter
         colors={c}
@@ -1912,40 +2034,20 @@ export function DiscoverScreen({
   );
 }
 
-// ─── Shared Tri-State Legend & Quick Pick Chip ────────────────────────────────
-// Maps each gesture to the exact chip styling it produces:
-//   TAP  → Gold pill with checkmark (Included)
-//   HOLD → Struck-out muted grey pill with close icon (Excluded)
-
-function GestureLegendRow({ colors: c, typography, radii }) {
+// ─── Single Unified Tri-State Gesture Hint ────────────────────────────────────
+function GestureLegendRow({ colors: c, typography }) {
   return (
-    <View style={genreStyles.legendRow}>
-      <LinearGradient
-        colors={ACTIVE_GOLD_GRADIENT}
-        start={GRADIENT_START}
-        end={GRADIENT_END}
-        style={[genreStyles.legendSwatch, { borderRadius: radii.full }]}
-      >
-        <Ionicons name="checkmark" size={11} color={ACTIVE_GOLD_INK} />
-      </LinearGradient>
-      <Text style={[genreStyles.legendText, { color: c.onSurfaceVariant, ...typography.labelSm }]}>
+    <View style={styles.legendRow}>
+      <View style={[styles.legendDot, { backgroundColor: GOLD_ACCENT }]}>
+        <Ionicons name="checkmark" size={10} color={ACTIVE_GOLD_INK} />
+      </View>
+      <Text style={[styles.legendText, { color: c.onSurfaceVariant, ...typography.labelSm }]}>
         Tap to include
       </Text>
-      <View
-        style={[
-          genreStyles.legendSwatch,
-          {
-            backgroundColor: EXCLUDED_CHIP_BG,
-            borderRadius: radii.full,
-            borderWidth: 1,
-            borderColor: EXCLUDED_CHIP_BORDER,
-            marginLeft: 18,
-          },
-        ]}
-      >
-        <Ionicons name="close" size={11} color={EXCLUDED_CHIP_TEXT} />
+      <View style={[styles.legendDot, { backgroundColor: EXCLUDED_CHIP_BG, marginLeft: 16 }]}>
+        <Ionicons name="close" size={10} color={EXCLUDED_CHIP_TEXT} />
       </View>
-      <Text style={[genreStyles.legendText, { color: c.onSurfaceVariant, ...typography.labelSm }]}>
+      <Text style={[styles.legendText, { color: c.onSurfaceVariant, ...typography.labelSm }]}>
         Hold to exclude
       </Text>
     </View>
@@ -1959,108 +2061,23 @@ const TriStateQuickPickChip = React.memo(function TriStateQuickPickChip({
   accessibilityCategory = 'quick pick',
   colors: c,
   typography,
-  radii,
 }) {
-  const included = state === GENRE_STATE.INCLUDE;
-  const excluded = state === GENRE_STATE.EXCLUDE;
-
-  let chipBg = c.surfaceContainerHigh;
-  let chipBorder = { borderWidth: 1, borderColor: GOLD_DIM };
-  let textColor = c.onSurfaceVariant;
-  let icon = null;
-  let iconColor = null;
-
-  if (included) {
-    chipBg = GOLD_ACCENT;
-    chipBorder = { overflow: 'hidden' };
-    textColor = ACTIVE_GOLD_INK;
-    icon = 'checkmark';
-    iconColor = ACTIVE_GOLD_INK;
-  } else if (excluded) {
-    chipBg = EXCLUDED_CHIP_BG;
-    chipBorder = { borderWidth: 1, borderColor: EXCLUDED_CHIP_BORDER };
-    textColor = EXCLUDED_CHIP_TEXT;
-    icon = 'close';
-    iconColor = EXCLUDED_CHIP_TEXT;
-  }
-
-  const chipInner = (
-    <>
-      {icon && (
-        <Ionicons name={icon} size={12} color={iconColor} style={{ marginRight: 3 }} />
-      )}
-      <Text
-        style={[
-          styles.chipText,
-          { color: textColor, ...typography.labelSm },
-          excluded && styles.chipTextExcluded,
-        ]}
-      >
-        {label}
-      </Text>
-    </>
-  );
-
   return (
-    <TouchableOpacity
-      onPress={() => {
-        Haptics.selectionAsync();
-        onGesture('tap');
-      }}
-      onLongPress={() => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-        onGesture('hold');
-      }}
-      delayLongPress={220}
-      activeOpacity={0.8}
-      accessibilityRole="button"
-      accessibilityLabel={`${label} ${accessibilityCategory}${
-        included ? ', included' : excluded ? ', excluded' : ''
-      }`}
-      accessibilityHint="Tap to include, long-press to exclude"
-      accessibilityState={{ selected: included || excluded }}
-      accessibilityActions={[{ name: 'longpress', label: excluded ? 'Clear' : 'Exclude' }]}
-      onAccessibilityAction={(e) => {
-        if (e.nativeEvent.actionName === 'longpress') onGesture('hold');
-      }}
-    >
-      {included ? (
-        <LinearGradient
-          colors={ACTIVE_GOLD_GRADIENT}
-          start={GRADIENT_START}
-          end={GRADIENT_END}
-          style={[styles.chip, { borderRadius: radii.full }]}
-        >
-          {chipInner}
-        </LinearGradient>
-      ) : (
-        <View
-          style={[
-            styles.chip,
-            { borderRadius: radii.full, backgroundColor: chipBg },
-            chipBorder,
-          ]}
-        >
-          {chipInner}
-        </View>
-      )}
-    </TouchableOpacity>
+    <DiscoverChip
+      label={label}
+      state={state}
+      onGesture={onGesture}
+      accessibilityLabel={`${label} ${accessibilityCategory}`}
+      colors={c}
+      typography={typography}
+    />
   );
 });
 
-// ─── Quick Picks Section ───────────────────────────────────────────────────────
-// Unified two-gesture tri-state grammar across:
-//   1. Languages & Regions (English, French, Danish, …, Non-English, European Union,
-//      Middle East, Asian, African, Nordic, Latin America)
-//   2. Vibes & Formats (Airing this week, Miniseries / Under 100m, Anime,
-//      Based on a Book, True Story, Stand-Up, Hidden Gems, Documentary)
-
+// ─── Quick Picks Section (Vibes & Formats only — Language & Region live in their own filters) ───
 const QuickPicksSection = React.memo(function QuickPicksSection({
-  languages,
-  regionFilters,
   vibeFilters,
   filters,
-  onApplyLanguage,
   onApplySmartTag,
   onApplyAiring,
   onApplyGenre,
@@ -2073,22 +2090,15 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
   const airingState = airingStateFor(filters);
 
   const hasAnyQuickPick =
-    (filters.languageCodes && filters.languageCodes.length > 0) ||
-    (filters.excludeLanguageCodes && filters.excludeLanguageCodes.length > 0) ||
-    !!filters.excludeEnglish ||
     (filters.includeSmartTags && filters.includeSmartTags.length > 0) ||
     (filters.excludeSmartTags && filters.excludeSmartTags.length > 0) ||
     !!filters.airingThisWeek ||
     !!filters.excludeAiringThisWeek ||
     documentaryState !== GENRE_STATE.NEUTRAL;
 
-  // Build concise descriptions for any active smart tags so the user can see
-  // exactly how regional & vibe filters scope the query (e.g. EU's 23 non-English
-  // languages + 27 EU member states).
   const activeSmartSummaries = useMemo(() => {
     const items = [];
-    const allSmart = [...regionFilters, ...vibeFilters];
-    allSmart.forEach((f) => {
+    vibeFilters.forEach((f) => {
       if (filters.includeSmartTags?.includes(f.key)) {
         items.push({ key: f.key, label: f.label, text: f.includeDescription, included: true });
       } else if (filters.excludeSmartTags?.includes(f.key)) {
@@ -2096,16 +2106,17 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
       }
     });
     return items;
-  }, [regionFilters, vibeFilters, filters.includeSmartTags, filters.excludeSmartTags]);
+  }, [vibeFilters, filters.includeSmartTags, filters.excludeSmartTags]);
 
   return (
     <View>
       <View style={styles.sectionRow}>
-        <SectionLabel label="Quick picks" colors={c} typography={typography} />
+        <Text style={[styles.sectionLabelInline, { color: c.onSurface, ...typography.labelSm }]}>
+          Quick picks
+        </Text>
         {hasAnyQuickPick && (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
-              Haptics.selectionAsync();
               onClearAll();
               if (documentaryState !== GENRE_STATE.NEUTRAL) {
                 onApplyGenre(
@@ -2114,61 +2125,17 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
                 );
               }
             }}
+            hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel="Clear all quick picks"
           >
-            <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm }]}>Clear all</Text>
-          </TouchableOpacity>
+            <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700' }]}>
+              Clear
+            </Text>
+          </Pressable>
         )}
       </View>
 
-      <GestureLegendRow colors={c} typography={typography} radii={radii} />
-
-      {/* Sub-group 1: Languages & Regions */}
-      <Text
-        style={[
-          styles.quickPickSubheader,
-          { color: c.onSurfaceVariant, ...typography.labelSm },
-        ]}
-      >
-        LANGUAGES & REGIONS
-      </Text>
-      <View style={styles.chipWrap}>
-        {regionFilters.map((region) => (
-          <TriStateQuickPickChip
-            key={region.key}
-            label={region.label}
-            state={smartTagStateFor(region.key, filters)}
-            onGesture={(gesture) => onApplySmartTag(region.key, gesture)}
-            accessibilityCategory="region filter"
-            colors={c}
-            typography={typography}
-            radii={radii}
-          />
-        ))}
-        {languages.map((lang) => (
-          <TriStateQuickPickChip
-            key={`lang:${lang.code}`}
-            label={lang.label}
-            state={languageStateFor(lang.code, filters)}
-            onGesture={(gesture) => onApplyLanguage(lang.code, gesture)}
-            accessibilityCategory="language filter"
-            colors={c}
-            typography={typography}
-            radii={radii}
-          />
-        ))}
-      </View>
-
-      {/* Sub-group 2: Vibes & Formats */}
-      <Text
-        style={[
-          styles.quickPickSubheader,
-          { color: c.onSurfaceVariant, ...typography.labelSm, marginTop: 10 },
-        ]}
-      >
-        VIBES & FORMATS
-      </Text>
       <View style={styles.chipWrap}>
         {filters.mediaType === 'tv' && (
           <TriStateQuickPickChip
@@ -2179,7 +2146,6 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
             accessibilityCategory="schedule filter"
             colors={c}
             typography={typography}
-            radii={radii}
           />
         )}
         {vibeFilters.map((vibe) => (
@@ -2191,7 +2157,6 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
             accessibilityCategory="vibe filter"
             colors={c}
             typography={typography}
-            radii={radii}
           />
         ))}
         <TriStateQuickPickChip
@@ -2202,25 +2167,22 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
           accessibilityCategory="genre filter"
           colors={c}
           typography={typography}
-          radii={radii}
         />
       </View>
 
       {activeSmartSummaries.length > 0 && (
-        <View style={{ marginTop: 6 }}>
+        <View style={{ marginTop: 8 }}>
           {activeSmartSummaries.map((item) => {
             const accentColor = item.included ? GOLD_ACCENT : c.onSurfaceVariant;
             return (
               <View
                 key={item.key}
                 style={[
-                  genreStyles.smartTagInfo,
+                  styles.smartTagInfo,
                   {
-                    backgroundColor: accentColor + '10',
-                    borderRadius: radii.sm,
+                    backgroundColor: c.surfaceContainer,
+                    borderRadius: radii.md,
                     borderLeftColor: accentColor,
-                    marginLeft: 0,
-                    marginBottom: 6,
                   },
                 ]}
               >
@@ -2239,11 +2201,7 @@ const QuickPicksSection = React.memo(function QuickPicksSection({
   );
 });
 
-// ─── Inline Picker Button ──────────────────────────────────────────────────────
-// The Language / Country control: opens a searchable value picker, shows the
-// current selection, and offers an inline clear. Replaces the old nested
-// "Language & Country" sheet-that-opened-another-sheet.
-
+// ─── Inline Picker Button (borderless M3 tonal surface) ───────────────────────
 const InlinePickerButton = React.memo(function InlinePickerButton({
   icon,
   label,
@@ -2258,120 +2216,93 @@ const InlinePickerButton = React.memo(function InlinePickerButton({
   radii,
 }) {
   return (
-    <TouchableOpacity
+    <View
       style={[
-        styles.pickerButton,
+        styles.pickerButtonShell,
         {
-          backgroundColor: surface,
+          backgroundColor: active ? 'rgba(212, 168, 83, 0.12)' : surface,
           borderRadius: radii.md,
-          borderColor: active ? GOLD_ACCENT + '55' : GOLD_DIM,
         },
       ]}
-      onPress={onOpen}
-      activeOpacity={0.8}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
     >
-      <Ionicons
-        name={icon}
-        size={16}
-        color={active ? GOLD_ACCENT : c.onSurfaceVariant}
-        style={{ marginRight: 8 }}
-      />
-      <Text
-        style={[
-          { flex: 1, color: active ? c.onSurface : c.onSurfaceVariant, ...typography.bodyMd },
-        ]}
-        numberOfLines={1}
+      <Pressable
+        style={({ pressed }) => [styles.pickerButton, pressed && { opacity: 0.85 }]}
+        onPress={onOpen}
+        android_ripple={RIPPLE_SUBTLE}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
       >
-        {label}
-      </Text>
-      {active && (
-        <TouchableOpacity
-          onPress={onClear}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          accessibilityRole="button"
-          accessibilityLabel={clearAccessibilityLabel}
+        {icon ? (
+          <Ionicons
+            name={icon}
+            size={16}
+            color={active ? GOLD_ACCENT : c.onSurfaceVariant}
+            style={{ marginRight: 8 }}
+          />
+        ) : null}
+        <Text
+          style={[
+            {
+              flex: 1,
+              color: active ? c.onSurface : c.onSurfaceVariant,
+              ...typography.bodyMd,
+              fontWeight: active ? '600' : '400',
+            },
+          ]}
+          numberOfLines={1}
         >
-          <Ionicons name="close-circle-outline" size={16} color={c.onSurfaceVariant} />
-        </TouchableOpacity>
-      )}
-      <Ionicons
-        name="chevron-down-outline"
-        size={16}
-        color={c.onSurfaceVariant}
-        style={{ marginLeft: 4 }}
-      />
-    </TouchableOpacity>
+          {label}
+        </Text>
+        {active && (
+          <Pressable
+            onPress={onClear}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={clearAccessibilityLabel}
+          >
+            <Ionicons name="close-circle-outline" size={16} color={c.onSurfaceVariant} />
+          </Pressable>
+        )}
+        <Ionicons
+          name="chevron-down-outline"
+          size={16}
+          color={active ? GOLD_ACCENT : c.onSurfaceVariant}
+          style={{ marginLeft: 8 }}
+        />
+      </Pressable>
+    </View>
   );
 });
 
-// ─── More Filters Bottom Sheet ───────────────────────────────────────────────
-
-const SortByControl = React.memo(function SortByControl({ sortOptions, displayedSortBy, onChange, colors: c, typography, radii }) {
+// ─── Sort Control (compact borderless M3 chips) ───────────────────────────────
+const SortByControl = React.memo(function SortByControl({
+  sortOptions,
+  displayedSortBy,
+  onChange,
+  colors: c,
+  typography,
+}) {
   return (
     <View style={styles.hScrollWrap}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={[styles.hScroll, { marginBottom: 8 }]}
+        style={styles.hScroll}
         contentContainerStyle={styles.hChipRow}
       >
         {sortOptions.map((opt) => {
           const active = displayedSortBy === opt.value;
           return (
-            <TouchableOpacity
+            <DiscoverChip
               key={opt.value}
-              onPress={() => {
-                Haptics.selectionAsync();
-                onChange(opt.value);
-              }}
-              activeOpacity={0.8}
-              accessibilityRole="button"
+              label={hugLabel(opt.label)}
+              selected={active}
+              uppercase
+              onPress={() => onChange(opt.value)}
               accessibilityLabel={`Sort by ${opt.label}`}
-              accessibilityState={{ selected: active }}
-            >
-              {active ? (
-                <LinearGradient
-                  colors={ACTIVE_GOLD_GRADIENT}
-                  start={GRADIENT_START}
-                  end={GRADIENT_END}
-                  style={[styles.chip, { borderRadius: radii.md }]}
-                >
-                  <Text
-                    numberOfLines={1}
-                    style={[
-                      styles.chipTextUpper,
-                      { color: ACTIVE_GOLD_INK, ...typography.labelSm },
-                    ]}
-                  >
-                    {hugLabel(opt.label)}
-                  </Text>
-                </LinearGradient>
-              ) : (
-                <View
-                  style={[
-                    styles.chip,
-                    {
-                      borderRadius: radii.md,
-                      backgroundColor: c.surfaceContainerHigh,
-                      borderWidth: 1,
-                      borderColor: GOLD_DIM,
-                    },
-                  ]}
-                >
-                  <Text
-                    numberOfLines={1}
-                    style={[
-                      styles.chipTextUpper,
-                      { color: c.onSurfaceVariant, ...typography.labelSm },
-                    ]}
-                  >
-                    {hugLabel(opt.label)}
-                  </Text>
-                </View>
-              )}
-            </TouchableOpacity>
+              colors={c}
+              typography={typography}
+            />
           );
         })}
       </ScrollView>
@@ -2386,229 +2317,12 @@ const SortByControl = React.memo(function SortByControl({ sortOptions, displayed
   );
 });
 
-// ─── Genre Filter Section ─────────────────────────────────────────────────────
-// One two-gesture grammar for the whole section: TAP a genre (or smart filter)
-// to include it, LONG-PRESS to exclude it. Tap again clears an include; long-
-// press again (or tap) clears an exclude. No tabs, no per-tab colour remapping —
-// a chip means exactly one thing at all times, and exclude is always one gesture
-// away instead of routed through a transient include.
-
-const GenreFilterSection = React.memo(function GenreFilterSection({
-  genres,
-  genresLoading,
-  genreIds,
-  genreLogic,
-  excludeGenreIds,
-  onApplyGenre,
-  onUpdateGenreLogic,
-  onClearAll,
-  colors: c,
-  typography,
-  radii,
-}) {
-  const hasAnySelection = genreIds.length > 0 || excludeGenreIds.length > 0;
-
-  return (
-    <View>
-      {/* ── Section header ── */}
-      <View style={styles.sectionRow}>
-        <SectionLabel label="Genres" colors={c} typography={typography} />
-        {hasAnySelection && (
-          <TouchableOpacity
-            onPress={onClearAll}
-            accessibilityRole="button"
-            accessibilityLabel="Clear all genre filters"
-          >
-            <Text style={[{ color: GOLD_ACCENT, ...typography.labelSm }]}>Clear all</Text>
-          </TouchableOpacity>
-        )}
-      </View>
-
-      {/* ── Legend: the single explainer for the section — maps each gesture to
-          the exact chip styling it produces (a struck grey chip = excluded). ── */}
-      <GestureLegendRow colors={c} typography={typography} radii={radii} />
-
-      {/* ── AND / OR logic — governs how included genres combine. Only shown with
-          2+ included genres, where the combinator actually changes results. ── */}
-      {genreIds.length > 1 && (
-        <View style={[genreStyles.logicRow]}>
-          <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginRight: 8 }]}>
-            Match:
-          </Text>
-          <View
-            style={[
-              styles.logicPill,
-              { backgroundColor: c.surfaceContainerHigh, borderRadius: radii.full },
-            ]}
-          >
-            {['AND', 'OR'].map((mode) => {
-              const active = genreLogic === mode;
-              return (
-                <TouchableOpacity
-                  key={mode}
-                  onPress={() => {
-                    if (genreLogic !== mode) {
-                      Haptics.selectionAsync();
-                    }
-                    onUpdateGenreLogic(mode);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Use ${mode} genre matching`}
-                  accessibilityState={{ selected: active }}
-                >
-                  {active ? (
-                    <LinearGradient
-                      colors={ACTIVE_GOLD_GRADIENT}
-                      start={GRADIENT_START}
-                      end={GRADIENT_END}
-                      style={[styles.logicOption, { borderRadius: radii.full }]}
-                    >
-                      <Text
-                        style={[
-                          {
-                            color: ACTIVE_GOLD_INK,
-                            ...typography.labelSm,
-                            fontWeight: '700',
-                          },
-                        ]}
-                      >
-                        {mode}
-                      </Text>
-                    </LinearGradient>
-                  ) : (
-                    <View style={styles.logicOption}>
-                      <Text
-                        style={[
-                          {
-                            color: c.onSurfaceVariant,
-                            ...typography.labelSm,
-                            fontWeight: '700',
-                          },
-                        ]}
-                      >
-                        {mode}
-                      </Text>
-                    </View>
-                  )}
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-          <Text
-            style={[{ color: c.onSurfaceVariant, ...typography.labelSm, marginLeft: 8, flex: 1 }]}
-            numberOfLines={1}
-          >
-            {genreLogic === 'AND' ? 'all included genres' : 'any included genre'}
-          </Text>
-        </View>
-      )}
-
-      {/* ── Genre chips (tri-state) ── */}
-      {genresLoading ? (
-        <GenreChipSkeleton count={10} />
-      ) : (
-        <View style={styles.chipWrap}>
-          {genres.map((genre) => {
-            const included = genreIds.includes(genre.id);
-            const excluded = excludeGenreIds.includes(genre.id);
-            let chipBg = c.surfaceContainerHigh;
-            let chipBorder = { borderWidth: 1, borderColor: GOLD_DIM };
-            let textColor = c.onSurfaceVariant;
-            let icon = null;
-            let iconColor = null;
-            if (included) {
-              chipBg = GOLD_ACCENT;
-              chipBorder = { overflow: 'hidden' };
-              textColor = ACTIVE_GOLD_INK;
-              icon = 'checkmark';
-              iconColor = ACTIVE_GOLD_INK;
-            } else if (excluded) {
-              chipBg = EXCLUDED_CHIP_BG;
-              chipBorder = { borderWidth: 1, borderColor: EXCLUDED_CHIP_BORDER };
-              textColor = EXCLUDED_CHIP_TEXT;
-              icon = 'close';
-              iconColor = EXCLUDED_CHIP_TEXT;
-            }
-
-            const genreChipInner = (
-              <>
-                {icon && (
-                  <Ionicons name={icon} size={12} color={iconColor} style={{ marginRight: 3 }} />
-                )}
-                <Text
-                  style={[
-                    styles.chipText,
-                    { color: textColor, ...typography.labelSm },
-                    excluded && styles.chipTextExcluded,
-                  ]}
-                >
-                  {genre.name}
-                </Text>
-              </>
-            );
-
-            return (
-              <TouchableOpacity
-                key={genre.id}
-                onPress={() => {
-                  Haptics.selectionAsync();
-                  onApplyGenre(genre.id, 'tap');
-                }}
-                onLongPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                  onApplyGenre(genre.id, 'hold');
-                }}
-                delayLongPress={220}
-                activeOpacity={0.8}
-                accessibilityRole="button"
-                accessibilityLabel={`${genre.name} genre${
-                  included ? ', included' : excluded ? ', excluded' : ''
-                }`}
-                accessibilityHint="Tap to include, long-press to exclude"
-                accessibilityState={{ selected: included || excluded }}
-                accessibilityActions={[
-                  { name: 'longpress', label: excluded ? 'Clear' : 'Exclude' },
-                ]}
-                onAccessibilityAction={(e) => {
-                  if (e.nativeEvent.actionName === 'longpress') onApplyGenre(genre.id, 'hold');
-                }}
-              >
-                {included ? (
-                  <LinearGradient
-                    colors={ACTIVE_GOLD_GRADIENT}
-                    start={GRADIENT_START}
-                    end={GRADIENT_END}
-                    style={[styles.chip, { borderRadius: radii.full }]}
-                  >
-                    {genreChipInner}
-                  </LinearGradient>
-                ) : (
-                  <View
-                    style={[
-                      styles.chip,
-                      { borderRadius: radii.full, backgroundColor: chipBg },
-                      chipBorder,
-                    ]}
-                  >
-                    {genreChipInner}
-                  </View>
-                )}
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      )}
-    </View>
-  );
-});
-
-// ─── Active Filter Pill Strip ─────────────────────────────────────────────────
+// ─── Active Filter Pill Strip (tonal, borderless M3 chips) ───────────────────
 const ActiveFilterPillStrip = React.memo(function ActiveFilterPillStrip({
   pills,
   onEditFilters,
   colors: c,
   typography,
-  radii,
 }) {
   if (!pills || pills.length === 0) return null;
 
@@ -2619,84 +2333,33 @@ const ActiveFilterPillStrip = React.memo(function ActiveFilterPillStrip({
       style={styles.activePillsScroll}
       contentContainerStyle={styles.activePillsRow}
     >
-      <TouchableOpacity
-        onPress={() => {
-          Haptics.selectionAsync();
-          onEditFilters?.();
-        }}
-        activeOpacity={0.8}
-        style={[
-          styles.editFiltersPill,
-          {
-            backgroundColor: GOLD_ACCENT + '18',
-            borderColor: GOLD_ACCENT + '55',
-            borderRadius: radii.full,
-          },
-        ]}
-        accessibilityRole="button"
+      <DiscoverChip
+        label="Edit Filters"
+        leadingIcon="options-outline"
+        accentText
+        onPress={onEditFilters}
         accessibilityLabel="Edit filters, scroll to top"
-      >
-        <Ionicons
-          name="options-outline"
-          size={13}
-          color={GOLD_ACCENT}
-          style={{ marginRight: 5 }}
-        />
-        <Text style={[styles.activePillText, { color: GOLD_ACCENT, ...typography.labelSm }]}>
-          Edit Filters
-        </Text>
-      </TouchableOpacity>
+        colors={c}
+        typography={typography}
+      />
 
       {pills.map((pill) => (
-        <TouchableOpacity
+        <DiscoverChip
           key={pill.key}
-          onPress={() => {
-            Haptics.selectionAsync();
-            pill.onRemove?.();
-          }}
-          activeOpacity={0.8}
-          style={[
-            styles.activeFilterPill,
-            {
-              backgroundColor: pill.excluded ? EXCLUDED_CHIP_BG : c.surfaceContainerHigh,
-              borderColor: pill.excluded ? EXCLUDED_CHIP_BORDER : GOLD_DIM,
-              borderRadius: radii.full,
-            },
-          ]}
-          accessibilityRole="button"
+          label={pill.label}
+          state={pill.excluded ? GENRE_STATE.EXCLUDE : GENRE_STATE.NEUTRAL}
+          trailingIcon="close"
+          onPress={pill.onRemove}
           accessibilityLabel={`Remove ${pill.label} filter`}
-        >
-          <Text
-            style={[
-              styles.activePillText,
-              {
-                color: pill.excluded ? EXCLUDED_CHIP_TEXT : c.onSurface,
-                ...typography.labelSm,
-              },
-              pill.excluded && styles.chipTextExcluded,
-            ]}
-            numberOfLines={1}
-          >
-            {pill.label}
-          </Text>
-          <Ionicons
-            name="close"
-            size={13}
-            color={pill.excluded ? EXCLUDED_CHIP_TEXT : c.onSurfaceVariant}
-            style={{ marginLeft: 5 }}
-          />
-        </TouchableOpacity>
+          colors={c}
+          typography={typography}
+        />
       ))}
     </ScrollView>
   );
 });
 
 // ─── Results View ─────────────────────────────────────────────────────────────
-// Computes the four FlatList slots — the grid data, the section header (rides in
-// ListHeaderComponent under the filters), the empty/placeholder node, and the
-// footer (load-more / retry / end-of-results) — for whichever state Discover is
-// in. Pure: it builds elements but mounts nothing, so the parent FlatList owns
-// scrolling and virtualization.
 function buildResultsView({
   vm,
   colors: c,
@@ -2729,9 +2392,6 @@ function buildResultsView({
     showAirDay: false,
   };
 
-  // Only skeleton on a first search. A refine keeps the previous grid on screen
-  // (see search() — it no longer blanks results) and swaps under an inline
-  // "updating" badge instead of flickering to a skeleton.
   if (loading && results.length === 0) {
     return {
       ...empty,
@@ -2766,9 +2426,6 @@ function buildResultsView({
   }
 
   if (!hasSearched) {
-    // Pre-search: show the Trakt trending rail already fetched on mount instead
-    // of a blank prompt — the screen gives value on arrival. Falls back to the
-    // prompt only if trending is genuinely unavailable.
     if (vm.trendingLoading && vm.trendingResults.length === 0) {
       return {
         ...empty,
@@ -2777,8 +2434,6 @@ function buildResultsView({
       };
     }
     if (vm.trendingResults.length > 0) {
-      // The trending rail is a single fixed page, so it has no footer and
-      // onEndReached is inert here (handleEndReached bails when !hasSearched).
       return {
         ...empty,
         gridData: vm.trendingResults,
@@ -2856,9 +2511,6 @@ function buildResultsView({
   }
 
   const airingFilterActive = vm.filters.airingThisWeek && vm.filters.mediaType === 'tv';
-  // The airing count is now server-truthful (air_date window returns a real
-  // total_results), so it's the same honest `totalResults` every other query uses
-  // — no more "however many of page 1 survived the client sieve".
   const resultCount = totalResults;
 
   const headerNode = (
@@ -2870,11 +2522,7 @@ function buildResultsView({
             <View
               style={[
                 styles.enrichmentBadge,
-                {
-                  backgroundColor: c.surfaceContainerHigh,
-                  borderRadius: radii.full,
-                  borderColor: GOLD_DIM,
-                },
+                { backgroundColor: c.surfaceContainerHighest, borderRadius: radii.full },
               ]}
             >
               <SkeletonBlock style={styles.enrichmentDot} />
@@ -2896,7 +2544,7 @@ function buildResultsView({
             <View
               style={[
                 styles.countBadge,
-                { backgroundColor: c.surfaceContainerHigh, borderRadius: radii.full },
+                { backgroundColor: c.surfaceContainerHighest, borderRadius: radii.full },
               ]}
             >
               <Text style={[{ color: c.onSurfaceVariant, ...typography.labelSm, fontWeight: '700' }]}>
@@ -2908,11 +2556,7 @@ function buildResultsView({
             <View
               style={[
                 styles.enrichmentBadge,
-                {
-                  backgroundColor: c.surfaceContainerHigh,
-                  borderRadius: radii.full,
-                  borderColor: GOLD_DIM,
-                },
+                { backgroundColor: c.surfaceContainerHighest, borderRadius: radii.full },
               ]}
             >
               <SkeletonBlock style={styles.enrichmentDot} />
@@ -2948,72 +2592,59 @@ function buildResultsView({
         onEditFilters={onEditFilters}
         colors={c}
         typography={typography}
-        radii={radii}
       />
     </View>
   );
 
-  // Footer: the load-more skeleton while a page is in flight (auto or manual),
-  // then either the inline retry (on a failed page) or the manual "Load More"
-  // fallback (Rec #1 keeps it for a fast flick past the prefetch trigger), then
-  // the honest end-of-results line.
   const footerNode = (
     <View>
       {!loading && loadingMore && <LoadMoreSkeleton />}
 
       {!loading && !loadingMore && loadMoreError ? (
-        <TouchableOpacity
+        <Pressable
           style={[
             styles.loadMoreBtn,
             styles.loadMoreErrorBtn,
-            {
-              backgroundColor: c.error + '12',
-              borderRadius: radii.md,
-              borderColor: c.error + '44',
-            },
+            { backgroundColor: c.error + '16', borderRadius: radii.md },
           ]}
           onPress={() => {
             clearLoadMoreError();
             loadMore();
           }}
-          activeOpacity={0.8}
+          android_ripple={RIPPLE_SUBTLE}
           accessibilityRole="button"
           accessibilityLabel="Retry loading more results"
         >
           <Ionicons name="refresh-outline" size={16} color={c.error} />
           <Text
-            style={[{ color: c.error, ...typography.labelSm, fontWeight: '800', marginLeft: 6 }]}
+            style={[{ color: c.error, ...typography.labelSm, fontWeight: '800', marginLeft: 8 }]}
           >
             Couldn't load more. Tap to retry.
           </Text>
-        </TouchableOpacity>
+        </Pressable>
       ) : (
         !loading &&
         !loadingMore &&
         hasMore && (
-          <TouchableOpacity
+          <Pressable
             style={[
               styles.loadMoreBtn,
-              {
-                backgroundColor: c.surfaceContainerHigh,
-                borderRadius: radii.md,
-                borderColor: GOLD_DIM,
-              },
+              { backgroundColor: c.surfaceContainerHighest, borderRadius: radii.md },
             ]}
             onPress={loadMore}
-            activeOpacity={0.8}
+            android_ripple={RIPPLE_SUBTLE}
             accessibilityRole="button"
             accessibilityLabel="Load more results"
           >
             <Ionicons name="chevron-down-outline" size={16} color={GOLD_ACCENT} />
             <Text
               style={[
-                { color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700', marginLeft: 6 },
+                { color: GOLD_ACCENT, ...typography.labelSm, fontWeight: '700', marginLeft: 8 },
               ]}
             >
               Load More
             </Text>
-          </TouchableOpacity>
+          </Pressable>
         )
       )}
 
@@ -3034,11 +2665,6 @@ function buildResultsView({
   };
 }
 
-// A result tile: the poster (with its always-visible bookmark button) plus an
-// OMDb ratings footnote. Saving goes through the one visible bookmark control on
-// the poster — there is no hidden swipe gesture; a swipe-action is a list-row
-// idiom that only fought the grid's own vertical scroll here.
-
 const DiscoverCard = React.memo(function DiscoverCard({
   item,
   colors: c,
@@ -3058,17 +2684,8 @@ const DiscoverCard = React.memo(function DiscoverCard({
   const imdbRating = omdb.imdbRating ? omdb.imdbRating.replace('/10', '') : null;
   const rottenTomatoes = omdb.rottenTomatoes || null;
 
-  // The poster already letters the title (and MediaArtwork renders it in-frame for
-  // the posterless tail), so we drop GridPosterCard's caption entirely — no title,
-  // no media-type icon/label. All surviving metadata is one line we own here.
-  // Lead with the air day (only under the TV "airing this week" filter) or the
-  // release year; IMDb / Rotten Tomatoes follow. Content rating (PG-13/R/TV-MA) is
-  // intentionally gone.
   const isAirDay = showAirDay && !!item.airDay;
   const leadMeta = isAirDay ? item.airDay : item.year ? String(item.year) : null;
-  // Ratings trail the lead; under the airing filter the lead is the air day,
-  // rendered gold + bold so the grid reads as a chronological agenda rather than
-  // a poster wall with a date buried in grey.
   const seasonsLabel =
     item.mediaType === 'tv' && item.numberOfSeasons
       ? formatSeasonsCountLabel(item.numberOfSeasons)
@@ -3119,18 +2736,14 @@ const DiscoverCard = React.memo(function DiscoverCard({
 });
 
 // ─── Micro Components ──────────────────────────────────────────────────────────
-
 const SectionLabel = React.memo(function SectionLabel({ label, value, colors, typography }) {
-  // With a `value`, the label carries a live readout on the right — the current
-  // range made legible (e.g. "RATING · 7+"), so a bound like the default 7.0 floor
-  // announces itself instead of hiding inside a control.
   if (value) {
     return (
       <View style={styles.rangeLabelRow}>
         <Text
           style={[
-            styles.sectionLabel,
-            { color: colors.onSurface, ...typography.labelSm, marginBottom: 0 },
+            styles.sectionLabelInline,
+            { color: colors.onSurface, ...typography.labelSm },
           ]}
         >
           {label}
@@ -3149,16 +2762,22 @@ const SectionLabel = React.memo(function SectionLabel({ label, value, colors, ty
 });
 
 // ─── Picker Sheet Styles ───────────────────────────────────────────────────────
-
 const pickerStyles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(0,0,0,0.56)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+  },
+  sheetHandle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 16,
   },
   sheetHeader: {
     flexDirection: 'row',
@@ -3170,133 +2789,57 @@ const pickerStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    minHeight: 46,
+    minHeight: 44,
     marginBottom: 8,
   },
   searchInput: {
     flex: 1,
     minHeight: 36,
-    fontSize: 16,
+    fontSize: 15,
     lineHeight: 20,
     paddingVertical: 4,
     includeFontPadding: false,
   },
-  // Fixed height (not minHeight) so the getItemLayout offset table stays exact;
-  // labels are numberOfLines={1} so a long name can't grow the row.
   pickerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 4,
+    paddingHorizontal: 8,
     height: 48,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(128,128,128,0.2)',
+    borderBottomColor: 'rgba(128,128,128,0.16)',
   },
   sectionHeader: {
     height: 40,
     justifyContent: 'flex-end',
     paddingBottom: 8,
-    paddingHorizontal: 4,
+    paddingHorizontal: 8,
   },
   selectedScroll: {
-    maxHeight: 44,
-    marginBottom: 8,
+    maxHeight: 40,
+    marginBottom: 12,
   },
   selectedRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    paddingVertical: 4,
     paddingRight: 8,
+  },
+  selectedChipShell: {
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   selectedChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    minHeight: 36,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    minHeight: 32,
   },
 });
 
-const genreStyles = StyleSheet.create({
-  tabRow: {
-    flexDirection: 'row',
-    padding: 4,
-    marginBottom: 16,
-  },
-  tabBtn: {
-    flex: 1,
-    paddingVertical: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logicRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-    paddingHorizontal: 4,
-  },
-  legendRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 14,
-    paddingHorizontal: 4,
-  },
-  legendSwatch: {
-    width: 18,
-    height: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 6,
-  },
-  legendText: {
-    fontWeight: '600',
-  },
-  infoBanner: {
-    flexDirection: 'row',
-    padding: 12,
-    borderLeftWidth: 4,
-    marginBottom: 16,
-  },
-  smartTagsHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 20,
-    marginBottom: 12,
-    paddingHorizontal: 4,
-  },
-  smartTagChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 14,
-    borderWidth: 1,
-    marginBottom: 8,
-  },
-  smartTagBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    marginLeft: 12,
-  },
-  smartTagInfo: {
-    padding: 12,
-    borderLeftWidth: 2,
-    marginBottom: 12,
-    marginLeft: 8,
-  },
-});
-
-// ─── Styles ───────────────────────────────────────────────────────────────────
-
+// ─── Main Styles (strict 8dp vertical/internal rhythm) ────────────────────────
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  atmosphereTop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: scale(220),
-    zIndex: 0,
-  },
   content: {
     paddingHorizontal: GRID_PAD,
   },
@@ -3304,15 +2847,21 @@ const styles = StyleSheet.create({
   mediaTabsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: scale(28),
-    marginBottom: scale(4),
+    gap: 24,
+    marginBottom: 8,
   },
   mediaTab: {
     alignItems: 'center',
     minHeight: 48,
     justifyContent: 'center',
-    paddingHorizontal: scale(4),
+    paddingHorizontal: 8,
     position: 'relative',
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  mediaTabInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   mediaTabLabel: {
     fontWeight: '600',
@@ -3325,121 +2874,105 @@ const styles = StyleSheet.create({
   },
   mediaTabUnderline: {
     position: 'absolute',
-    bottom: 2,
+    bottom: 0,
     height: 2,
     width: '100%',
     borderRadius: 1,
   },
 
+  legendRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 8,
+    marginBottom: 8,
+  },
+  legendDot: {
+    width: 16,
+    height: 16,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 6,
+  },
+  legendText: {
+    fontWeight: '600',
+  },
+
   filterBand: {
-    paddingVertical: scale(14),
+    paddingVertical: 16,
   },
   advancedToggle: {
     alignItems: 'center',
     flexDirection: 'row',
     minHeight: 48,
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   filterHairline: {
     marginBottom: 0,
   },
   resultsHairline: {
-    marginBottom: scale(24),
-    marginTop: scale(8),
+    marginBottom: 24,
+    marginTop: 8,
   },
 
   sectionRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: scale(12),
+    marginBottom: 16,
   },
   sectionLabel: {
     fontWeight: '800',
     letterSpacing: 1.2,
-    marginBottom: scale(12),
+    marginBottom: 16,
     paddingEnd: 2,
     textTransform: 'uppercase',
-    fontSize: scale(11),
+    fontSize: 11,
   },
-
-  logicPill: { flexDirection: 'row', padding: 3 },
-  logicOption: {
-    minHeight: 44,
-    minWidth: 48,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  presetRow: { flexDirection: 'row', gap: 8, paddingVertical: 4, paddingRight: GRID_PAD },
-  presetCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderWidth: 1,
-    minHeight: 44,
-  },
-  presetLabel: {
+  sectionLabelInline: {
     fontWeight: '800',
-    letterSpacing: 0.4,
-    fontSize: scale(12),
+    letterSpacing: 1.2,
+    paddingEnd: 2,
+    textTransform: 'uppercase',
+    fontSize: 11,
   },
-  quickPickSubheader: {
-    fontWeight: '700',
-    letterSpacing: 0.9,
+
+  chipWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  pickerSpacer: {
+    marginTop: 12,
+  },
+  smartTagInfo: {
+    padding: 12,
+    borderLeftWidth: 2,
     marginBottom: 8,
-    paddingHorizontal: 2,
-    textTransform: 'uppercase',
-    fontSize: scale(10),
-  },
-  quickPickChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 8,
-    minHeight: 42,
   },
 
-  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    minHeight: 44,
-    justifyContent: 'center',
-  },
-  chipText: { fontWeight: '700' },
-  chipTextExcluded: { textDecorationLine: 'line-through' },
-  chipTextUpper: {
-    fontWeight: '800',
-    letterSpacing: 0.6,
-    paddingEnd: 2,
-    textTransform: 'uppercase',
-    fontSize: scale(10),
-    includeFontPadding: false,
-  },
   hScrollWrap: {
     position: 'relative',
     marginHorizontal: -GRID_PAD,
   },
-  hScroll: { marginBottom: 4 },
+  hScroll: {
+    marginBottom: 0,
+  },
   hChipRow: {
     flexDirection: 'row',
     gap: 8,
     paddingVertical: 4,
     paddingLeft: GRID_PAD,
-    paddingRight: GRID_PAD + scale(24),
+    paddingRight: GRID_PAD + 24,
   },
   hScrollRightFade: {
     position: 'absolute',
     top: 0,
-    bottom: 8,
+    bottom: 0,
     right: 0,
-    width: scale(24),
+    width: 24,
   },
   topSafeScrim: {
     position: 'absolute',
@@ -3449,22 +2982,14 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
 
-  moreFiltersBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 4,
-    minHeight: 48,
+  pickerButtonShell: {
+    overflow: 'hidden',
   },
   pickerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 4,
     minHeight: 48,
   },
 
@@ -3472,13 +2997,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: scale(12),
+    marginBottom: 16,
     gap: 12,
   },
   rangeReadout: {
     fontWeight: '800',
     letterSpacing: 0.4,
-    fontSize: scale(11),
+    fontSize: 11,
   },
 
   validationText: { flex: 1 },
@@ -3489,10 +3014,17 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     paddingHorizontal: GRID_PAD,
-    paddingTop: scale(12),
+    paddingTop: 16,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(255,255,255,0.08)',
+    borderTopColor: 'rgba(212, 168, 83, 0.14)',
     zIndex: 20,
+  },
+  stickyFooterFade: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: -24,
+    height: 24,
   },
   validationBannerFooter: {
     flexDirection: 'row',
@@ -3501,15 +3033,30 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 12,
   },
-  actionRow: { flexDirection: 'row', gap: 12 },
+  actionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+  },
   resetBtn: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 14,
-    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 16,
+    minWidth: 88,
     minHeight: 48,
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  resetBtnPressed: {
+    opacity: 0.65,
+  },
+  searchBtnWrap: {
+    flex: 1,
+  },
+  searchBtnPressable: {
+    overflow: 'hidden',
+    width: '100%',
   },
   searchBtn: {
     flexDirection: 'row',
@@ -3519,9 +3066,6 @@ const styles = StyleSheet.create({
     minHeight: 48,
     width: '100%',
   },
-  // Shared label styling for the two footer actions (Reset / Search). Now that
-  // both are text-only, the button's own justifyContent centres the label — no
-  // flex:1 width hack needed to balance a vanished icon.
   actionBtnText: {
     fontWeight: '800',
     letterSpacing: 0.8,
@@ -3538,7 +3082,7 @@ const styles = StyleSheet.create({
   stateBox: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 60,
+    paddingVertical: 64,
     paddingHorizontal: 32,
   },
   stateEyebrow: {
@@ -3557,16 +3101,15 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
 
-  resultsSection: { marginBottom: 32 },
   resultsHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    marginBottom: scale(12),
+    marginBottom: 16,
     gap: 12,
   },
   activePillsScroll: {
-    marginBottom: scale(16),
+    marginBottom: 16,
   },
   activePillsRow: {
     flexDirection: 'row',
@@ -3575,33 +3118,13 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     paddingRight: GRID_PAD,
   },
-  editFiltersPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    minHeight: scale(34),
-    borderWidth: 1,
-  },
-  activeFilterPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 11,
-    paddingVertical: 7,
-    minHeight: scale(34),
-    borderWidth: 1,
-  },
-  activePillText: {
-    fontWeight: '700',
-  },
-  resultsHeaderBadges: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: scale(4) },
-  countBadge: { paddingHorizontal: 12, paddingVertical: 5 },
+  resultsHeaderBadges: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 4 },
+  countBadge: { paddingHorizontal: 12, paddingVertical: 6 },
   enrichmentBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderWidth: StyleSheet.hairlineWidth,
+    paddingVertical: 6,
   },
   enrichmentDot: {
     borderRadius: 7,
@@ -3610,12 +3133,6 @@ const styles = StyleSheet.create({
   },
 
   gridCard: { width: GRID_COL_W },
-  resultsGrid: {
-    paddingHorizontal: 0,
-  },
-  // 2-up poster rows in the FlatList: one GRID_GAP between the columns and one
-  // below each row, matching the old PosterGrid `gap`. Each card is a fixed
-  // GRID_COL_W, so a lone trailing item stays left-aligned (no spacer needed).
   gridColumnWrapper: {
     gap: GRID_GAP,
     marginBottom: GRID_GAP,
@@ -3628,8 +3145,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 14,
     marginTop: 24,
-    borderWidth: StyleSheet.hairlineWidth,
     minHeight: 48,
+    overflow: 'hidden',
   },
   loadMoreErrorBtn: { paddingHorizontal: 12 },
   endText: {
@@ -3638,22 +3155,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     paddingEnd: 2,
     textTransform: 'uppercase',
-    fontSize: scale(10),
+    fontSize: 10,
     fontWeight: '700',
-  },
-  streamingTextButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-    backgroundColor: 'transparent',
-    borderWidth: 0,
-  },
-  streamingTextLabel: {
-    letterSpacing: 0.2,
-  },
-  streamingClearButton: {
-    paddingVertical: 2,
-    paddingHorizontal: 6,
   },
 });

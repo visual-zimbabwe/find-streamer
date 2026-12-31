@@ -66,6 +66,40 @@ test('buildTitleDetailRows renders country alone when language is missing', () =
   assert.deepEqual(rows, [{ key: 'country', label: 'Country', value: 'Ireland' }]);
 });
 
+test('buildTitleDetailRows appends Production Country as a separate third row without merging with origin country', () => {
+  const rows = buildTitleDetailRows(
+    {
+      languages: ['English'],
+      countries: ['United States'],
+    },
+    {
+      productionCountries: ['United States', 'Egypt', 'Egypt', '  '],
+    },
+  );
+  assert.deepEqual(rows, [
+    { key: 'language', label: 'Language', value: 'English' },
+    { key: 'country', label: 'Country', value: 'United States' },
+    {
+      key: 'productionCountry',
+      label: 'Production Countries',
+      value: 'United States, Egypt',
+    },
+  ]);
+
+  // Singular label when only 1 production country
+  const single = buildTitleDetailRows(null, { productionCountries: ['Senegal'] });
+  assert.deepEqual(single, [
+    { key: 'productionCountry', label: 'Production Country', value: 'Senegal' },
+  ]);
+
+  // Omitted when empty or missing
+  const omitted = buildTitleDetailRows(
+    { languages: ['French'], countries: ['France'] },
+    { productionCountries: [] },
+  );
+  assert.deepEqual(omitted.map((r) => r.key), ['language', 'country']);
+});
+
 test('stickyTitleFontSize keeps short titles at the full bar size', () => {
   assert.equal(stickyTitleFontSize('Oppenheimer'), 18);
   assert.equal(stickyTitleFontSize('Game of Thrones'), 18);
