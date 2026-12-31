@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  COUNTRY_QUICK_PICK_PRESETS,
   codesForCountryPreset,
   findCountryPreset,
   filterCountriesByPreset,
 } from '../src/lib/countryPresets.js';
 import {
+  LANGUAGE_QUICK_PICK_PRESETS,
   codesForPreset,
   resolvePreset,
   findPreset,
@@ -96,4 +98,55 @@ test('language presets link to their matching country preset', () => {
   assert.equal(LANGUAGE_TO_COUNTRY_PRESET.latin_america, 'latin_america');
   assert.equal(LANGUAGE_TO_COUNTRY_PRESET.middle_east, 'middle_east');
   assert.equal(findPreset('middle_east').label, 'Middle East');
+});
+
+// ─── Continent & Regional Quick Pick Lists for Country & Language Filters ─────
+
+test('COUNTRY_QUICK_PICK_PRESETS exposes all 6 continents followed by regional groupings', () => {
+  assert.deepEqual(
+    COUNTRY_QUICK_PICK_PRESETS.map((p) => p.id),
+    [
+      'africa',
+      'europe',
+      'asia',
+      'north_america',
+      'south_america',
+      'oceania',
+      'eu',
+      'nordic',
+      'latin_america',
+      'middle_east',
+    ],
+  );
+  const africa = findCountryPreset('africa');
+  assert.ok(africa.codes.includes('SN'), 'Africa preset includes Senegal');
+  assert.ok(africa.codes.includes('GW'), 'Africa preset includes Guinea-Bissau');
+  const europe = findCountryPreset('europe');
+  assert.ok(europe.codes.includes('FR'), 'Europe preset includes France');
+});
+
+test('LANGUAGE_QUICK_PICK_PRESETS exposes Non-English, continent language groups, and regions', () => {
+  assert.deepEqual(
+    LANGUAGE_QUICK_PICK_PRESETS.map((p) => p.id),
+    [
+      'non_english',
+      'europe',
+      'asia',
+      'africa',
+      'americas',
+      'oceania',
+      'eu',
+      'nordic',
+      'middle_east',
+      'latin_america',
+    ],
+  );
+  assert.equal(LANGUAGE_QUICK_PICK_PRESETS[0].label, 'Non-English');
+  assert.equal(LANGUAGE_QUICK_PICK_PRESETS[0].isSpecial, true);
+  assert.deepEqual(resolvePreset('non_english'), { languageCodes: [], excludeEnglish: true });
+  assert.ok(codesForPreset('americas').includes('es'));
+  assert.ok(codesForPreset('americas').includes('pt'));
+  assert.ok(codesForPreset('oceania').includes('mi'));
+  assert.ok(codesForPreset('europe').includes('fr'));
+  assert.ok(codesForPreset('europe').includes('de'));
 });

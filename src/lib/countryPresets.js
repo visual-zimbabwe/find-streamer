@@ -415,6 +415,28 @@ export const COUNTRY_PRESETS = [
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+const COUNTRY_QUICK_PICK_ORDER = [
+  { id: 'africa', group: 'continent' },
+  { id: 'europe', group: 'continent' },
+  { id: 'asia', group: 'continent' },
+  { id: 'north_america', group: 'continent' },
+  { id: 'south_america', group: 'continent' },
+  { id: 'oceania', group: 'continent' },
+  { id: 'eu', group: 'region' },
+  { id: 'nordic', group: 'region' },
+  { id: 'latin_america', group: 'region' },
+  { id: 'middle_east', group: 'region' },
+];
+
+/**
+ * Ordered continent & regional quick picks for the Discover Country filter.
+ * Continents come first, followed by curated regional groupings.
+ */
+export const COUNTRY_QUICK_PICK_PRESETS = COUNTRY_QUICK_PICK_ORDER.map(({ id, group }) => {
+  const preset = COUNTRY_PRESETS.find((p) => p.id === id);
+  return preset ? { ...preset, group } : null;
+}).filter(Boolean);
+
 /** Returns the flat array of ISO 3166-1 codes for a given continent preset id. */
 export function codesForCountryPreset(presetId) {
   const preset = COUNTRY_PRESETS.find((p) => p.id === presetId);

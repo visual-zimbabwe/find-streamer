@@ -61,6 +61,85 @@ export function languageStateFor(code, filters = {}) {
 }
 
 /**
+ * Current tri-state of a language quick-pick preset id (e.g. 'non_english',
+ * 'europe', 'asia', 'africa', 'americas', 'oceania', 'eu', 'nordic', etc.).
+ * @param {string} presetId
+ * @param {{ includeLanguagePresets?: any[], excludeLanguagePresets?: any[], excludeEnglish?: boolean, includeSmartTags?: any[], excludeSmartTags?: any[] }} filters
+ * @returns {'neutral'|'include'|'exclude'}
+ */
+export function languagePresetStateFor(presetId, filters = {}) {
+  if (
+    Array.isArray(filters.includeLanguagePresets) &&
+    filters.includeLanguagePresets.includes(presetId)
+  ) {
+    return GENRE_STATE.INCLUDE;
+  }
+  if (
+    Array.isArray(filters.excludeLanguagePresets) &&
+    filters.excludeLanguagePresets.includes(presetId)
+  ) {
+    return GENRE_STATE.EXCLUDE;
+  }
+  if (presetId === 'non_english') {
+    if (
+      filters.excludeEnglish ||
+      (Array.isArray(filters.includeSmartTags) && filters.includeSmartTags.includes('non_english'))
+    ) {
+      return GENRE_STATE.INCLUDE;
+    }
+    if (
+      Array.isArray(filters.excludeSmartTags) &&
+      filters.excludeSmartTags.includes('non_english')
+    ) {
+      return GENRE_STATE.EXCLUDE;
+    }
+  }
+  return GENRE_STATE.NEUTRAL;
+}
+
+/**
+ * Current tri-state of an individual ISO 3166-1 country code given the live filters.
+ * @param {string} code
+ * @param {{ originCountries?: any[], excludeOriginCountries?: any[] }} filters
+ * @returns {'neutral'|'include'|'exclude'}
+ */
+export function countryStateFor(code, filters = {}) {
+  if (Array.isArray(filters.originCountries) && filters.originCountries.includes(code)) {
+    return GENRE_STATE.INCLUDE;
+  }
+  if (
+    Array.isArray(filters.excludeOriginCountries) &&
+    filters.excludeOriginCountries.includes(code)
+  ) {
+    return GENRE_STATE.EXCLUDE;
+  }
+  return GENRE_STATE.NEUTRAL;
+}
+
+/**
+ * Current tri-state of a country quick-pick preset id (e.g. 'africa', 'europe',
+ * 'asia', 'north_america', 'south_america', 'oceania', 'eu', 'nordic', etc.).
+ * @param {string} presetId
+ * @param {{ includeCountryPresets?: any[], excludeCountryPresets?: any[] }} filters
+ * @returns {'neutral'|'include'|'exclude'}
+ */
+export function countryPresetStateFor(presetId, filters = {}) {
+  if (
+    Array.isArray(filters.includeCountryPresets) &&
+    filters.includeCountryPresets.includes(presetId)
+  ) {
+    return GENRE_STATE.INCLUDE;
+  }
+  if (
+    Array.isArray(filters.excludeCountryPresets) &&
+    filters.excludeCountryPresets.includes(presetId)
+  ) {
+    return GENRE_STATE.EXCLUDE;
+  }
+  return GENRE_STATE.NEUTRAL;
+}
+
+/**
  * Current tri-state of the "Airing this week" schedule quick pick.
  * @param {{ airingThisWeek?: boolean, excludeAiringThisWeek?: boolean }} filters
  * @returns {'neutral'|'include'|'exclude'}

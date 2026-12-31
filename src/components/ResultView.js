@@ -1585,7 +1585,9 @@ export const ResultView = React.memo(function ResultView({
   const tabs = buildDetailTabs({ hasSeasonDetails });
 
   const currentTab = tabs.some((t) => t.id === activeTab) ? activeTab : 'watch';
-  const detailRows = buildTitleDetailRows(wikiData);
+  const detailRows = buildTitleDetailRows(wikiData, {
+    productionCountries: result.productionCountries,
+  });
   const totalPeopleCount = peopleSections.crewPeople.length + peopleSections.castPeople.length;
   /** Rails stay capped; the full list is a destination, not an expansion. */
   const visibleCastPeople = peopleSections.castPeople.slice(0, RAIL_PERSON_CAP);

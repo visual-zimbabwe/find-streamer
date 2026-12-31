@@ -12,6 +12,14 @@ import {
   buildDiscoverQueryParams,
   isAnimeItem,
   isExcludedBySmartFilters,
+  extractItemCountryCodes,
+  hasIncludedOriginCountry,
+  hasExcludedOriginCountry,
+  shouldAugmentCountryCoproductions,
+  splitCoproductionLanguageBuckets,
+  resolveCoproductionHubCountries,
+  sortDiscoverResults,
+  mergeAndDedupeCoproductionResults,
   isSmartFilterApplicableToMediaType,
   ANIME_KEYWORD_ID,
   BASED_ON_BOOK_KEYWORD_ID,
@@ -375,4 +383,285 @@ test('buildDiscoverQueryParams defaults release/air date ceiling to today unless
 
   const airingTv = buildDiscoverQueryParams({ mediaType: 'tv', airingThisWeek: true }, fixedNow);
   assert.equal(airingTv.params['first_air_date.lte'], undefined);
+});
+
+// ─── Continent Quick Picks for Country & Language Filters ────────────────────
+
+test('Country = Africa + Language = Europe cross-filter matches films like Dao (French, Senegal & Guinea-Bissau)', () => {
+  for (const mediaType of ['movie', 'tv']) {
+    const built = buildDiscoverQueryParams({
+      mediaType,
+      includeCountryPresets: ['africa'],
+      includeLanguagePresets: ['europe'],
+    });
+    const countries = (built.params.with_origin_country || '').split('|');
+    const languages = (built.params.with_original_language || '').split('|');
+
+    assert.ok(countries.includes('SN'), `${mediaType}: Africa includes Senegal`);
+    assert.ok(countries.includes('GW'), `${mediaType}: Africa includes Guinea-Bissau`);
+    assert.ok(!countries.includes('FR'), `${mediaType}: Language=Europe must not pollute Country with FR`);
+
+    assert.ok(languages.includes('fr'), `${mediaType}: Europe languages include French`);
+    assert.ok(languages.includes('es'), `${mediaType}: Europe languages include Spanish`);
+    assert.ok(languages.includes('de'), `${mediaType}: Europe languages include German`);
+    assert.ok(languages.includes('it'), `${mediaType}: Europe languages include Italian`);
+    assert.equal(built.params['vote_count.gte'], 5, 'Africa country preset lowers vote floor to 5');
+  }
+});
+
+test('Co-production exclusion: Country = Africa (include) + Europe (exclude) excludes Dao (SN + GW + FR)', () => {
+  const built = buildDiscoverQueryParams({
+    mediaType: 'movie',
+    includeCountryPresets: ['africa'],
+    excludeCountryPresets: ['europe'],
+  });
+  const includedCountries = (built.params.with_origin_country || '').split('|');
+  assert.ok(includedCountries.includes('SN'));
+  assert.ok(includedCountries.includes('GW'));
+  assert.ok(built.excludedOriginCountries.includes('FR'));
+  assert.ok(built.excludedOriginCountries.includes('DE'));
+
+  // Dao via origin_country
+  const daoOriginOnly = { original_language: 'fr', origin_country: ['SN', 'GW', 'FR'] };
+  assert.equal(
+    isExcludedBySmartFilters(daoOriginOnly, [], {
+      excludedOriginCountries: built.excludedOriginCountries,
+    }),
+    true,
+    'Co-production with FR in origin_country must be excluded when Europe is excluded',
+  );
+
+  // Dao via movie /movie/{id} production_countries (raw /discover/movie omits origin_country)
+  const daoRawMovie = { original_language: 'fr' };
+  const daoDetailCountries = extractItemCountryCodes({
+    origin_country: ['FR'],
+    production_countries: [
+      { iso_3166_1: 'SN', name: 'Senegal' },
+      { iso_3166_1: 'GW', name: 'Guinea-Bissau' },
+      { iso_3166_1: 'FR', name: 'France' },
+    ],
+  });
+  assert.deepEqual(daoDetailCountries.sort(), ['FR', 'GW', 'SN']);
+  assert.equal(
+    hasExcludedOriginCountry(daoRawMovie, built.excludedOriginCountries, daoDetailCountries),
+    true,
+    'Co-production with FR in production_countries must be excluded when Europe is excluded',
+  );
+
+  // Pure African film (Senegal & Guinea-Bissau only) must be kept
+  const pureAfricanFilm = { original_language: 'fr', origin_country: ['SN', 'GW'] };
+  assert.equal(
+    isExcludedBySmartFilters(pureAfricanFilm, [], {
+      excludedOriginCountries: built.excludedOriginCountries,
+    }),
+    false,
+    'Pure African film without European co-production must NOT be excluded',
+  );
+});
+
+test('Country = Europe (include) + individual France (exclude) removes FR from query and excludes DE+FR co-productions', () => {
+  const built = buildDiscoverQueryParams({
+    mediaType: 'movie',
+    includeCountryPresets: ['europe'],
+    excludeOriginCountries: ['FR'],
+  });
+  const includedCountries = (built.params.with_origin_country || '').split('|');
+  assert.ok(includedCountries.includes('DE'));
+  assert.ok(!includedCountries.includes('FR'));
+  assert.deepEqual(built.excludedOriginCountries, ['FR']);
+
+  assert.equal(
+    hasExcludedOriginCountry({ origin_country: ['DE', 'FR'] }, built.excludedOriginCountries),
+    true,
+  );
+  assert.equal(
+    hasExcludedOriginCountry({ origin_country: ['DE'] }, built.excludedOriginCountries),
+    false,
+  );
+});
+
+test('Language filter Non-English and continent include/exclude set algebra', () => {
+  // Include Non-English
+  const nonEn = resolveEffectiveLanguageFilter({ includeLanguagePresets: ['non_english'] });
+  assert.ok(nonEn.withOriginalLanguage.length > 20);
+  assert.ok(!nonEn.withOriginalLanguage.includes('en'));
+  assert.ok(nonEn.excludedLanguageCodes.includes('en'));
+
+  // Exclude Non-English -> English-only
+  const enOnly = resolveEffectiveLanguageFilter({ excludeLanguagePresets: ['non_english'] });
+  assert.deepEqual(enOnly.withOriginalLanguage, ['en']);
+
+  // Americas + Non-English -> excludes 'en', keeps 'es', 'pt', 'fr'
+  const americasNonEn = resolveEffectiveLanguageFilter({
+    includeLanguagePresets: ['americas', 'non_english'],
+  });
+  assert.ok(!americasNonEn.withOriginalLanguage.includes('en'));
+  assert.ok(americasNonEn.withOriginalLanguage.includes('es'));
+  assert.ok(americasNonEn.withOriginalLanguage.includes('pt'));
+  assert.ok(americasNonEn.withOriginalLanguage.includes('fr'));
+
+  // Include Europe, exclude Nordic -> keeps French/German, drops Danish/Swedish
+  const europeMinusNordic = resolveEffectiveLanguageFilter({
+    includeLanguagePresets: ['europe'],
+    excludeLanguagePresets: ['nordic'],
+  });
+  assert.ok(europeMinusNordic.withOriginalLanguage.includes('fr'));
+  assert.ok(europeMinusNordic.withOriginalLanguage.includes('de'));
+  assert.ok(!europeMinusNordic.withOriginalLanguage.includes('da'));
+  assert.ok(!europeMinusNordic.withOriginalLanguage.includes('sv'));
+
+  // Exclude Asia only -> English & European languages remain, Japanese/Korean excluded
+  const noAsia = resolveEffectiveLanguageFilter({
+    excludeLanguagePresets: ['asia'],
+  });
+  assert.ok(noAsia.withOriginalLanguage.includes('en'));
+  assert.ok(noAsia.withOriginalLanguage.includes('fr'));
+  assert.ok(!noAsia.withOriginalLanguage.includes('ja'));
+  assert.ok(!noAsia.withOriginalLanguage.includes('ko'));
+});
+
+// ─── Co-Production Augmentation Helpers & Guardrails ─────────────────────────
+
+test('hasIncludedOriginCountry matches co-productions listed only in production_countries (Dao)', () => {
+  const africaBuilt = buildDiscoverQueryParams({
+    mediaType: 'movie',
+    includeCountryPresets: ['africa'],
+    languageCodes: ['fr'],
+    fromYear: '2025',
+    sortBy: 'vote_average.desc',
+  });
+  const daoDetails = extractItemCountryCodes({
+    origin_country: ['FR'],
+    production_countries: [
+      { iso_3166_1: 'FR', name: 'France' },
+      { iso_3166_1: 'GW', name: 'Guinea-Bissau' },
+      { iso_3166_1: 'SN', name: 'Senegal' },
+    ],
+  });
+  assert.equal(
+    hasIncludedOriginCountry({ id: 1135582, original_language: 'fr' }, africaBuilt.withOriginCountries, daoDetails),
+    true,
+    'Dao must match Africa via production_countries (GW, SN)',
+  );
+
+  // Co-production exclusion takes precedence when Europe is also excluded
+  const africaNotEurope = buildDiscoverQueryParams({
+    mediaType: 'movie',
+    includeCountryPresets: ['africa'],
+    excludeCountryPresets: ['europe'],
+    languageCodes: ['fr'],
+    fromYear: '2025',
+    sortBy: 'vote_average.desc',
+  });
+  assert.equal(
+    hasIncludedOriginCountry({ id: 1135582 }, africaNotEurope.withOriginCountries, daoDetails),
+    true,
+  );
+  assert.equal(
+    hasExcludedOriginCountry({ id: 1135582 }, africaNotEurope.excludedOriginCountries, daoDetails),
+    true,
+    'Dao must still be excluded when Europe is excluded because FR is in its countries',
+  );
+});
+
+test('shouldAugmentCountryCoproductions enforces broad-query guardrails', () => {
+  // Narrowed by language + year -> augment
+  assert.equal(
+    shouldAugmentCountryCoproductions({
+      with_origin_country: 'SN|GW',
+      with_original_language: 'fr',
+      'primary_release_date.gte': '2025-01-01',
+    }),
+    true,
+  );
+  // Narrowed by genre alone -> augment
+  assert.equal(
+    shouldAugmentCountryCoproductions({ with_origin_country: 'SN|GW', with_genres: '18' }),
+    true,
+  );
+  // Broad query: Country only, no narrowing predicates -> do NOT scan unbounded catalog
+  assert.equal(
+    shouldAugmentCountryCoproductions({
+      with_origin_country: 'SN|GW',
+      'vote_count.gte': 5,
+      sort_by: 'popularity.desc',
+    }),
+    false,
+  );
+  // No include country filter -> false
+  assert.equal(
+    shouldAugmentCountryCoproductions({ with_original_language: 'fr' }),
+    false,
+  );
+});
+
+test('mergeAndDedupeCoproductionResults deduplicates by mediaType:tmdbId and sorts by active sortBy', () => {
+  const primary = [
+    { mediaType: 'movie', tmdbId: 1218412, title: 'Promised Sky', ratingValue: 6.2, popularity: 30, releaseDate: '2026-01-28' },
+    { mediaType: 'movie', tmdbId: 869048, title: 'Atoman', ratingValue: 3.3, popularity: 50, releaseDate: '2025-04-08' },
+  ];
+  const augmented = [
+    // Duplicate of primary -> must not be duplicated or counted in addedCount
+    { mediaType: 'movie', tmdbId: 1218412, title: 'Promised Sky (dup)', ratingValue: 6.2, popularity: 30, releaseDate: '2026-01-28' },
+    // New co-production -> must be inserted in rating order between 6.2 and 3.3
+    { mediaType: 'movie', tmdbId: 1135582, title: 'Dao', ratingValue: 4.2, popularity: 12, releaseDate: '2026-04-29' },
+  ];
+
+  const byRating = mergeAndDedupeCoproductionResults({
+    primaryItems: primary,
+    augmentedItems: augmented,
+    sortBy: 'vote_average.desc',
+  });
+  assert.equal(byRating.addedCount, 1);
+  assert.deepEqual(
+    byRating.results.map((r) => r.tmdbId),
+    [1218412, 1135582, 869048],
+  );
+  assert.equal(byRating.results[0].title, 'Promised Sky', 'Primary item wins on collision');
+
+  const byNewest = sortDiscoverResults(byRating.results, 'primary_release_date.desc');
+  assert.deepEqual(
+    byNewest.map((r) => r.tmdbId),
+    [1135582, 1218412, 869048],
+  );
+
+  const byPopularity = sortDiscoverResults(byRating.results, 'popularity.desc');
+  assert.deepEqual(
+    byPopularity.map((r) => r.tmdbId),
+    [869048, 1218412, 1135582],
+  );
+});
+
+test('splitCoproductionLanguageBuckets splits 2..6 explicit languages and skips single or broad presets', () => {
+  assert.deepEqual(splitCoproductionLanguageBuckets('fr|en'), ['fr', 'en']);
+  assert.deepEqual(splitCoproductionLanguageBuckets('fr|en|es|pt'), ['fr', 'en', 'es', 'pt']);
+  assert.deepEqual(splitCoproductionLanguageBuckets('fr|fr|en'), ['fr', 'en']);
+  assert.equal(splitCoproductionLanguageBuckets('fr'), null);
+  assert.equal(splitCoproductionLanguageBuckets(''), null);
+  assert.equal(splitCoproductionLanguageBuckets('fr|en|de|es|it|pt|nl'), null);
+});
+
+test('individual African originCountries (SN, GW) lower vote_count.gte to 5 while non-African countries keep 20', () => {
+  const sn = buildDiscoverQueryParams({ mediaType: 'movie', originCountries: ['SN'], languageCodes: ['fr'] });
+  assert.equal(sn.params['vote_count.gte'], 5);
+  const gw = buildDiscoverQueryParams({ mediaType: 'movie', originCountries: ['GW'] });
+  assert.equal(gw.params['vote_count.gte'], 5);
+  const fr = buildDiscoverQueryParams({ mediaType: 'movie', originCountries: ['FR'], languageCodes: ['fr'] });
+  assert.equal(fr.params['vote_count.gte'], 20);
+});
+
+test('resolveCoproductionHubCountries excludes already-included and excluded origin countries', () => {
+  const africaHubs = resolveCoproductionHubCountries(['SN', 'GW'], []);
+  assert.ok(africaHubs.includes('FR'));
+  assert.ok(africaHubs.includes('PT'));
+  assert.ok(africaHubs.includes('QA'));
+
+  const africaNotEuropeHubs = resolveCoproductionHubCountries(
+    ['SN', 'GW'],
+    ['FR', 'BE', 'CH', 'PT', 'NL', 'DE'],
+  );
+  assert.deepEqual(africaNotEuropeHubs, ['QA']);
+
+  const frNotIncluded = resolveCoproductionHubCountries(['FR'], []);
+  assert.ok(!frNotIncluded.includes('FR'));
 });

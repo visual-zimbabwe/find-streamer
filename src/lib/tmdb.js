@@ -3,6 +3,13 @@ import { fetchOmdbRatings, fetchOmdbRatingsWithBudget } from './omdb.js';
 import {
   buildDiscoverQueryParams,
   isExcludedBySmartFilters,
+  hasIncludedOriginCountry,
+  hasExcludedOriginCountry,
+  extractItemCountryCodes,
+  shouldAugmentCountryCoproductions,
+  splitCoproductionLanguageBuckets,
+  resolveCoproductionHubCountries,
+  mergeAndDedupeCoproductionResults,
 } from './smartFilters.js';
 import { matchesSeasonsRange } from './discoverRanges.js';
 import { createAppError, isRetryableStatus, retryWithBackoff } from './errors.js';
@@ -776,6 +783,12 @@ async function getTitleMetadata(mediaType, tmdbId) {
   const collectionSeed =
     mediaType === 'movie' ? mapCollectionSeed(data.belongs_to_collection) : null;
 
+  const productionCountries = Array.isArray(data.production_countries)
+    ? data.production_countries
+        .map((c) => (typeof c === 'string' ? c.trim() : String(c?.name || '').trim()))
+        .filter(Boolean)
+    : [];
+
   return {
     year,
     genres: genres.length ? genres.join(', ') : 'N/A',
@@ -786,6 +799,7 @@ async function getTitleMetadata(mediaType, tmdbId) {
     runtimeMinutes,
     imdbId,
     originalTitle,
+    productionCountries,
     // ISO 639-1 original language — so saving from the detail screen captures the
     // code for Discover's personalized language Quick Picks (mirrors the discover
     // and search mappers). Distinct from the Wikidata `originalLanguage` NAMES.
@@ -1360,11 +1374,17 @@ async function getDiscoverDetails(mediaType, tmdbId) {
             : null
         : null;
     const numberOfSeasons = rawSeasons && rawSeasons > 0 ? rawSeasons : null;
-    const details = { imdbId, runtimeMinutes, numberOfSeasons };
+    const originCountries = extractItemCountryCodes(data);
+    const details = { imdbId, runtimeMinutes, numberOfSeasons, originCountries };
     rememberBoundedMap(_discoverDetailsCache, cacheKey, details);
     return details;
   } catch {
-    const fallback = { imdbId: null, runtimeMinutes: null, numberOfSeasons: null };
+    const fallback = {
+      imdbId: null,
+      runtimeMinutes: null,
+      numberOfSeasons: null,
+      originCountries: [],
+    };
     rememberBoundedMap(_discoverDetailsCache, cacheKey, fallback);
     return fallback;
   }
@@ -1428,6 +1448,8 @@ function mapDiscoverRawItem(item, mediaType, extra = {}) {
     tmdbId: item.id,
     title: item.title || item.name || '(Untitled)',
     year: dateValue.length >= 4 ? dateValue.slice(0, 4) : 'N/A',
+    ...(dateValue ? { releaseDate: dateValue } : {}),
+    popularity: typeof item.popularity === 'number' ? item.popularity : 0,
     synopsis: (item.overview || '').trim() || 'No synopsis available.',
     posterUrl: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : null,
     backdropUrl: item.backdrop_path
@@ -1445,10 +1467,247 @@ function mapDiscoverRawItem(item, mediaType, extra = {}) {
   };
 }
 
+const COPROD_FULL_SCAN_MAX_RESULTS = 700;
+const COPROD_FULL_SCAN_MAX_PAGES = 35;
+const COPROD_SAMPLE_MAX_PAGES = 3;
+const _coprodAugmentCache = new Map();
+
+async function fetchAugmentedCoproductionsSingle({
+  mediaType,
+  secondaryParams,
+  withOriginCountries,
+  excludedOriginCountries,
+  filterRawItems,
+  hasSeasonsFilter,
+  minSeasons,
+  maxSeasons,
+  primaryIds,
+  prefetchedFirstPage = null,
+  allowHubFallback = true,
+}) {
+  // Build sort-invariant cache key for bounded full scans, and sort-scoped key
+  // for sampled broad scans.
+  const { sort_by: sortByVal, ...sortInvariantParams } = secondaryParams;
+  const incKey = [...withOriginCountries].sort().join(',');
+  const excKey = [...excludedOriginCountries].sort().join(',');
+  const seasonKey = hasSeasonsFilter ? `${minSeasons ?? ''}-${maxSeasons ?? ''}` : '';
+  const fullCacheKey = `${mediaType}|full|${JSON.stringify(sortInvariantParams)}|inc=${incKey}|exc=${excKey}|s=${seasonKey}`;
+  const sampleCacheKey = `${mediaType}|sample|${sortByVal}|${JSON.stringify(sortInvariantParams)}|inc=${incKey}|exc=${excKey}|s=${seasonKey}`;
+
+  if (_coprodAugmentCache.has(fullCacheKey)) {
+    return _coprodAugmentCache.get(fullCacheKey);
+  }
+  if (_coprodAugmentCache.has(sampleCacheKey)) {
+    return _coprodAugmentCache.get(sampleCacheKey);
+  }
+
+  let firstPage = prefetchedFirstPage;
+  if (!firstPage) {
+    try {
+      firstPage = await tmdbGet(`/discover/${mediaType}`, { ...secondaryParams, page: 1 });
+    } catch {
+      return [];
+    }
+  }
+
+  const totalResults = firstPage.total_results || 0;
+  const totalPages = firstPage.total_pages || 1;
+  if (totalResults === 0) {
+    rememberBoundedMap(_coprodAugmentCache, fullCacheKey, [], 24);
+    return [];
+  }
+
+  const isFullScan = totalResults <= COPROD_FULL_SCAN_MAX_RESULTS;
+  const maxPages = isFullScan
+    ? Math.min(totalPages, COPROD_FULL_SCAN_MAX_PAGES)
+    : Math.min(totalPages, COPROD_SAMPLE_MAX_PAGES);
+
+  const allRaw = [...(firstPage.results || [])];
+  if (maxPages > 1) {
+    const pageNums = [];
+    for (let p = 2; p <= maxPages; p += 1) pageNums.push(p);
+    const extraPages = await mapWithConcurrency(pageNums, 6, (p) =>
+      tmdbGet(`/discover/${mediaType}`, { ...secondaryParams, page: p }).catch(() => ({
+        results: [],
+      })),
+    );
+    for (const pageData of extraPages) {
+      allRaw.push(...(pageData.results || []));
+    }
+  }
+
+  const seen = new Set();
+  const dedupedRaw = allRaw.filter((item) => {
+    if (!item?.id || seen.has(item.id) || primaryIds.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+
+  const candidates = filterRawItems(dedupedRaw);
+  const augmented = [];
+
+  const enriched = await mapWithConcurrency(candidates, 10, async (item) => {
+    const details = await getDiscoverDetails(mediaType, item.id);
+    return { item, details };
+  });
+
+  for (const { item, details } of enriched) {
+    if (!hasIncludedOriginCountry(item, withOriginCountries, details.originCountries)) {
+      continue;
+    }
+    if (
+      excludedOriginCountries.length > 0 &&
+      hasExcludedOriginCountry(item, excludedOriginCountries, details.originCountries)
+    ) {
+      continue;
+    }
+    if (
+      hasSeasonsFilter &&
+      !matchesSeasonsRange(details.numberOfSeasons, minSeasons, maxSeasons)
+    ) {
+      continue;
+    }
+    augmented.push(
+      mapDiscoverRawItem(item, mediaType, {
+        ...(details.originCountries?.length ? { originCountries: details.originCountries } : {}),
+        ...(details.numberOfSeasons != null ? { numberOfSeasons: details.numberOfSeasons } : {}),
+        ...(details.imdbId ? { imdbId: details.imdbId } : {}),
+        ...(details.runtimeMinutes != null ? { runtimeMinutes: details.runtimeMinutes } : {}),
+      }),
+    );
+  }
+
+  // When the un-country-filtered pool exceeded the full-scan ceiling, also
+  // scan the major international co-production financing hubs (excluding any
+  // countries already queried or excluded) so mid-ranked co-productions (e.g.
+  // Dao under EU/Europe/Non-English/Any language) still surface accurately.
+  if (!isFullScan && allowHubFallback) {
+    const hubCountries = resolveCoproductionHubCountries(
+      withOriginCountries,
+      excludedOriginCountries,
+    );
+    if (hubCountries.length > 0) {
+      const hubItems = await fetchAugmentedCoproductionsSingle({
+        mediaType,
+        secondaryParams: {
+          ...secondaryParams,
+          with_origin_country: hubCountries.join('|'),
+        },
+        withOriginCountries,
+        excludedOriginCountries,
+        filterRawItems,
+        hasSeasonsFilter,
+        minSeasons,
+        maxSeasons,
+        primaryIds,
+        allowHubFallback: false,
+      });
+      const existingKeys = new Set(augmented.map((it) => `${it.mediaType}:${it.tmdbId}`));
+      for (const it of hubItems) {
+        const key = `${it.mediaType}:${it.tmdbId}`;
+        if (!existingKeys.has(key)) {
+          existingKeys.add(key);
+          augmented.push(it);
+        }
+      }
+    }
+  }
+
+  rememberBoundedMap(_coprodAugmentCache, isFullScan ? fullCacheKey : sampleCacheKey, augmented, 24);
+  return augmented;
+}
+
+async function fetchAugmentedCoproductions({
+  mediaType,
+  params,
+  withOriginCountries,
+  excludedOriginCountries,
+  filterRawItems,
+  hasSeasonsFilter,
+  minSeasons,
+  maxSeasons,
+  primaryIds,
+}) {
+  const secondaryParams = { ...params };
+  delete secondaryParams.with_origin_country;
+  delete secondaryParams.page;
+
+  const langBuckets = splitCoproductionLanguageBuckets(secondaryParams.with_original_language);
+  if (!langBuckets) {
+    return fetchAugmentedCoproductionsSingle({
+      mediaType,
+      secondaryParams,
+      withOriginCountries,
+      excludedOriginCountries,
+      filterRawItems,
+      hasSeasonsFilter,
+      minSeasons,
+      maxSeasons,
+      primaryIds,
+    });
+  }
+
+  // Probe the combined secondary pool first; if it already fits within the
+  // full-scan ceiling, scan it in one pass. Otherwise split per language so
+  // smaller languages (e.g. 'fr' = 187 <= 500) still get a full bounded scan
+  // and cache independently while huge languages (e.g. 'en' = 1,000+) stay
+  // capped at the fast 3-page sample.
+  let combinedFirstPage;
+  try {
+    combinedFirstPage = await tmdbGet(`/discover/${mediaType}`, { ...secondaryParams, page: 1 });
+  } catch {
+    return [];
+  }
+
+  if ((combinedFirstPage.total_results || 0) <= COPROD_FULL_SCAN_MAX_RESULTS) {
+    return fetchAugmentedCoproductionsSingle({
+      mediaType,
+      secondaryParams,
+      withOriginCountries,
+      excludedOriginCountries,
+      filterRawItems,
+      hasSeasonsFilter,
+      minSeasons,
+      maxSeasons,
+      primaryIds,
+      prefetchedFirstPage: combinedFirstPage,
+    });
+  }
+
+  const perLangLists = await Promise.all(
+    langBuckets.map((langCode) =>
+      fetchAugmentedCoproductionsSingle({
+        mediaType,
+        secondaryParams: { ...secondaryParams, with_original_language: langCode },
+        withOriginCountries,
+        excludedOriginCountries,
+        filterRawItems,
+        hasSeasonsFilter,
+        minSeasons,
+        maxSeasons,
+        primaryIds,
+      }),
+    ),
+  );
+
+  const seenKeys = new Set();
+  const merged = [];
+  for (const list of perLangLists) {
+    for (const item of list) {
+      const key = `${item.mediaType}:${item.tmdbId}`;
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      merged.push(item);
+    }
+  }
+  return merged;
+}
+
 export async function discoverTitles(filters = {}) {
   const { mediaType = 'movie' } = filters;
   const {
     params,
+    withOriginCountries,
     excludedLanguageCodes,
     excludedOriginCountries,
     excludeKeys,
@@ -1482,35 +1741,68 @@ export async function discoverTitles(filters = {}) {
     mediaType === 'tv' &&
     ((Number.isFinite(minSeasons) && minSeasons > 0) ||
       (Number.isFinite(maxSeasons) && maxSeasons > 0));
+  // TMDb /discover/movie items omit origin_country & production_countries, and
+  // /discover/tv items may omit co-production entries in production_countries.
+  // Whenever origin countries are excluded, inspect per-title details so
+  // co-productions (e.g. Senegal + Guinea-Bissau + France) are excluded accurately.
+  const needsCountryDetailCheck = excludedOriginCountries.length > 0;
+  const requestedPage = Number(filters.page) || 1;
+  const canAugmentCoproductions =
+    requestedPage === 1 &&
+    withOriginCountries.length > 0 &&
+    shouldAugmentCountryCoproductions(params);
 
-  if (!hasSeasonsFilter) {
+  if (!hasSeasonsFilter && !needsCountryDetailCheck) {
     const data = await tmdbGet(`/discover/${mediaType}`, params);
     const filtered = filterRawItems(data.results || []);
-    const results = filtered.map((item) => mapDiscoverRawItem(item, mediaType));
+    let results = filtered.map((item) => mapDiscoverRawItem(item, mediaType));
     const totalPages = data.total_pages || 1;
-    const adjustedTotal =
-      totalPages <= 1 ? results.length : Math.max(results.length, data.total_results || 0);
+    let addedCoprodCount = 0;
+
+    if (canAugmentCoproductions) {
+      const primaryIds = new Set(results.map((r) => r.tmdbId));
+      const augmented = await fetchAugmentedCoproductions({
+        mediaType,
+        params,
+        withOriginCountries,
+        excludedOriginCountries,
+        filterRawItems,
+        hasSeasonsFilter: false,
+        minSeasons: null,
+        maxSeasons: null,
+        primaryIds,
+      });
+      const merged = mergeAndDedupeCoproductionResults({
+        primaryItems: results,
+        augmentedItems: augmented,
+        sortBy: params.sort_by,
+      });
+      results = merged.results;
+      addedCoprodCount = merged.addedCount;
+    }
+
+    const baseTotal =
+      totalPages <= 1 ? results.length : Math.max(results.length, (data.total_results || 0) + addedCoprodCount);
 
     return {
       results,
-      totalResults: adjustedTotal,
+      totalResults: baseTotal,
       totalPages,
       page: data.page || 1,
       isEstimatedTotal: false,
     };
   }
 
-  // ── TV Number-of-Seasons Filter Pipeline ──────────────────────────────────
-  // TMDb's /discover/tv list endpoint does not expose a server-side season-count
-  // parameter or include `number_of_seasons` on list items. We harvest 2 raw pages
-  // per logical Discover page (and expand to 4 raw pages on page 1 if the initial
-  // batch yields fewer than 6 matches), resolve `/tv/{id}` details in parallel via
-  // the in-memory `_discoverDetailsCache`, filter by `[minSeasons, maxSeasons]`,
-  // and compute an honest sample-scaled `totalResults`.
-  const requestedPage = Number(filters.page) || 1;
+  // ── Detail-Backed Filter Pipeline (TV Seasons and/or Country Exclusion) ────
+  // TMDb's /discover list endpoints do not expose season counts or complete
+  // movie production_countries. We harvest 2 raw pages per logical Discover
+  // page (and expand to 4 raw pages on page 1 if the initial batch yields fewer
+  // than 6 matches), resolve `/{mediaType}/{id}` details in parallel via the
+  // in-memory `_discoverDetailsCache`, apply exact predicates, and compute an
+  // honest sample-scaled `totalResults`.
   const rawPageStart = (requestedPage - 1) * 2 + 1;
 
-  const firstPageData = await tmdbGet(`/discover/tv`, { ...params, page: rawPageStart });
+  const firstPageData = await tmdbGet(`/discover/${mediaType}`, { ...params, page: rawPageStart });
   const rawTotalPages = firstPageData.total_pages || 1;
   const rawTotalResults = firstPageData.total_results || 0;
 
@@ -1518,7 +1810,7 @@ export async function discoverTitles(filters = {}) {
   const rawCandidates = [...(firstPageData.results || [])];
 
   if (rawPageStart + 1 <= rawTotalPages) {
-    const secondPageData = await tmdbGet(`/discover/tv`, {
+    const secondPageData = await tmdbGet(`/discover/${mediaType}`, {
       ...params,
       page: rawPageStart + 1,
     }).catch(() => ({ results: [] }));
@@ -1539,33 +1831,44 @@ export async function discoverTitles(filters = {}) {
 
   const evaluateBatch = async (batch) => {
     const enrichedBatch = await mapWithConcurrency(batch, 6, async (item) => {
-      const details = await getDiscoverDetails('tv', item.id);
+      const details = await getDiscoverDetails(mediaType, item.id);
       return { item, details };
     });
     for (const { item, details } of enrichedBatch) {
-      if (matchesSeasonsRange(details.numberOfSeasons, minSeasons, maxSeasons)) {
-        matched.push(
-          mapDiscoverRawItem(item, 'tv', {
-            ...(details.numberOfSeasons != null ? { numberOfSeasons: details.numberOfSeasons } : {}),
-            ...(details.imdbId ? { imdbId: details.imdbId } : {}),
-            ...(details.runtimeMinutes != null ? { runtimeMinutes: details.runtimeMinutes } : {}),
-          }),
-        );
+      if (
+        needsCountryDetailCheck &&
+        hasExcludedOriginCountry(item, excludedOriginCountries, details.originCountries)
+      ) {
+        continue;
       }
+      if (
+        hasSeasonsFilter &&
+        !matchesSeasonsRange(details.numberOfSeasons, minSeasons, maxSeasons)
+      ) {
+        continue;
+      }
+      matched.push(
+        mapDiscoverRawItem(item, mediaType, {
+          ...(details.originCountries?.length ? { originCountries: details.originCountries } : {}),
+          ...(details.numberOfSeasons != null ? { numberOfSeasons: details.numberOfSeasons } : {}),
+          ...(details.imdbId ? { imdbId: details.imdbId } : {}),
+          ...(details.runtimeMinutes != null ? { runtimeMinutes: details.runtimeMinutes } : {}),
+        }),
+      );
     }
   };
 
   await evaluateBatch(candidates);
 
-  // On page 1, if a narrow season count (e.g. exact 3 seasons or 10+ seasons)
-  // yielded fewer than 6 items in the first 2 raw pages and more pages exist,
-  // scan up to 2 additional raw pages so the grid is well-populated.
+  // On page 1, if strict filtering yielded fewer than 6 items in the first 2
+  // raw pages and more pages exist, scan up to 2 additional raw pages so the
+  // grid is well-populated.
   if (requestedPage === 1 && matched.length < 6 && rawTotalPages > rawPagesScanned) {
     const extraPageNums = [3, 4].filter((p) => p <= rawTotalPages);
     if (extraPageNums.length > 0) {
       const extraPages = await Promise.all(
         extraPageNums.map((p) =>
-          tmdbGet(`/discover/tv`, { ...params, page: p }).catch(() => ({ results: [] })),
+          tmdbGet(`/discover/${mediaType}`, { ...params, page: p }).catch(() => ({ results: [] })),
         ),
       );
       rawPagesScanned += extraPageNums.length;
@@ -1577,12 +1880,39 @@ export async function discoverTitles(filters = {}) {
     }
   }
 
+  let addedCoprodCount = 0;
+  if (canAugmentCoproductions) {
+    const primaryIds = new Set(matched.map((r) => r.tmdbId));
+    const augmented = await fetchAugmentedCoproductions({
+      mediaType,
+      params,
+      withOriginCountries,
+      excludedOriginCountries,
+      filterRawItems,
+      hasSeasonsFilter,
+      minSeasons,
+      maxSeasons,
+      primaryIds,
+    });
+    const merged = mergeAndDedupeCoproductionResults({
+      primaryItems: matched,
+      augmentedItems: augmented,
+      sortBy: params.sort_by,
+    });
+    matched = merged.results;
+    addedCoprodCount = merged.addedCount;
+  }
+
   const checkedCount = candidates.length;
   let estimatedTotal = matched.length;
   if (rawPagesScanned < rawTotalPages && checkedCount > 0) {
     if (matched.length > 0) {
-      const matchRatio = matched.length / checkedCount;
-      estimatedTotal = Math.max(matched.length, Math.round(rawTotalResults * matchRatio));
+      const baseMatched = Math.max(0, matched.length - addedCoprodCount);
+      const matchRatio = baseMatched / checkedCount;
+      estimatedTotal = Math.max(
+        matched.length,
+        Math.round(rawTotalResults * matchRatio) + addedCoprodCount,
+      );
     } else {
       estimatedTotal = 0;
     }
